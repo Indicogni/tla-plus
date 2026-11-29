@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: MIT
+// Cloudflare Worker for https://indicogni.com/learn/tla-plus/
+// Static assets only: no Worker script, no bindings, no secrets. `node site/build.mjs` writes
+// `dist/learn/tla-plus/**` (matching the full request path), `dist/_headers` and `dist/_redirects`.
+// The root site's catch-all route never sees this traffic: this more specific route wins.
+//
+// Build: `node site/build.mjs`. Preview: `npx wrangler dev --local --port 8789`.
+// Deploy (owner only): `node site/build.mjs && npx wrangler deploy`.
+{
+  "name": "indicogni-tla-plus",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "indicogni.com/learn/tla-plus*", "zone_name": "indicogni.com" }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
