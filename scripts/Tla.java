@@ -1102,7 +1102,7 @@ public final class Tla {
         deleteTree(states);
         try { Files.deleteIfExists(traceJson); } catch (IOException ignored) { }
         List<String> cmd = new ArrayList<>(List.of(javaBin(), "-XX:+UseParallelGC", "-XX:ParallelGCThreads=1", "-Xmx" + envOr("TLA_TLC_HEAP", "1g"), "-cp", jar().toString(), "tlc2.TLC",
-                "-tool", "-workers", "1", "-fp", "7", "-seed", "1", "-noGenerateSpecTE",
+                "-tool", "-workers", "1", "-fp", "7", "-seed", "1", "-noGenerateSpecTE", "-lncheck", "final",
                 "-metadir", states.toString(), "-dumpTrace", "json", traceJson.toString()));
         if (o.coverage) cmd.addAll(List.of("-coverage", "1"));
         if (o.simulate != null) cmd.addAll(List.of("-simulate", "num=" + o.simulate[1], "-depth", String.valueOf(o.simulate[0])));

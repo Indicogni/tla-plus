@@ -1202,7 +1202,7 @@ There is one engine, `scripts/Tla.java`, a single-file Java program (Java 21) ru
 ### 8.3 TLC invocation (fixed)
 
 ```
-java -XX:+UseParallelGC -cp <jar> tlc2.TLC -tool -workers 1 -fp 7 -seed 1 -noGenerateSpecTE \
+java -XX:+UseParallelGC -cp <jar> tlc2.TLC -tool -workers 1 -fp 7 -seed 1 -noGenerateSpecTE -lncheck final \
      -metadir .tla-out/states/<id> -dumpTrace json .tla-out/<id>.trace.json \
      [-coverage 1] -config <cfg> <Module>
 ```

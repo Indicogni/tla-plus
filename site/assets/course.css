@@ -241,7 +241,7 @@ pre .vh { user-select: none; }
 .commit-form legend { padding: 0; margin-bottom: .5rem; }
 .opt { display: flex; align-items: flex-start; gap: .75rem; padding: .6rem .8rem; cursor: pointer; margin-bottom: .45rem; transition: var(--t); }
 .opt:hover { color: inherit; }
-.opt input, .ex-status input { margin: .3rem 0 0; accent-color: var(--accent); width: 1.1rem; height: 1.1rem; flex: none; }
+.opt input, .ex-status input { margin: .05rem 0 0; accent-color: var(--accent); width: 1.5rem; height: 1.5rem; flex: none; }
 .opt:has(input:checked) { border-color: var(--accent); background: var(--mark); }
 .conf { display: flex; gap: .5rem; flex-wrap: wrap; }
 .conf .opt { margin: 0; align-items: center; }
