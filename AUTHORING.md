@@ -966,6 +966,7 @@ Header keys:
 | `@goal` | starters, reviews, AI items | outcome once the gaps or flaw are fixed; equals the solution's `@expect` |
 | `@witness` | every `pass` goal or expect, unless `@witness: none reason=…` | operators W (state predicates in the module, its MC or its Props) that must be reachable. The engine checks that `~W` is violated. |
 | `@coverage` | every `pass` goal or expect | `all` (every named action of `Next` fires at least once), a list of action names, or `off reason=…` |
+| `@subscript` | optional | `all`: the box `[Next]_v` of the behavior spec must have every variable in its subscript. The cfg must use `SPECIFICATION`, and a run in which TLC reports a variable missing from the subscript (TLC message 2140) does not meet its outcome. Used where the chapter teaches subscripts (gate 04, 04-03-ex3). |
 | `@timeout` | optional | seconds, default 60, maximum 120 |
 | `@simulate` | optional | `depth=<n> num=<n>`; the engine adds `-seed 1` |
 | `@lab` | optional | the lab id that consumes this model's Tier A data |

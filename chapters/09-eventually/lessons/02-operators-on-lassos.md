@@ -150,7 +150,7 @@ The run of `NorthAgainAndAgain`, which passes:
 
 **Core.** A dishwasher program, and two lines from its product sheet. Write each one as a temporal formula, so that both pass on the real program, and each fails on at least one of the broken programs the course supplies.
 
-Before the Core, draw each broken program as a lasso on paper and mark where your formula's predicate holds. The table above does the rest.
+Before the Core, draw each broken program as a lasso on paper and mark where your formula's predicate holds. The table above does the rest. Afterwards, reread the help desk's liveness half from 09-01-ex2, `\A k \in 1..Max : (asked >= k) ~> (answered >= k)`: a `\A` in front of `~>` says "leads to" of every question at once.
 
 :::exercises
 

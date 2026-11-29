@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "key": "solutions/07-pluscal/ai/2-lock-free-ring/output/MCRingBuffer",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "InOrder"},
+  "vars": ["pc", "buf", "head", "tail", "next", "got"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"producer": "PWait", "consumer": "CWait"}
+        },
+        "buf": {
+          "fn": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        "head": 0,
+        "tail": 0,
+        "next": 1,
+        "got": {"seq": []}
+      },
+      "text": {"pc": "[producer |-> \"PWait\", consumer |-> \"CWait\"]", "buf": "(0 :> 0 @@ 1 :> 0)", "head": "0", "tail": "0", "next": "1", "got": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "PWait",
+      "v": {
+        "pc": {
+          "rec": {"producer": "PPublish", "consumer": "CWait"}
+        },
+        "buf": {
+          "fn": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        "head": 0,
+        "tail": 0,
+        "next": 1,
+        "got": {"seq": []}
+      },
+      "text": {"pc": "[producer |-> \"PPublish\", consumer |-> \"CWait\"]", "buf": "(0 :> 0 @@ 1 :> 0)", "head": "0", "tail": "0", "next": "1", "got": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "PPublish",
+      "v": {
+        "pc": {
+          "rec": {"producer": "PWrite", "consumer": "CWait"}
+        },
+        "buf": {
+          "fn": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        "head": 0,
+        "tail": 1,
+        "next": 1,
+        "got": {"seq": []}
+      },
+      "text": {"pc": "[producer |-> \"PWrite\", consumer |-> \"CWait\"]", "buf": "(0 :> 0 @@ 1 :> 0)", "head": "0", "tail": "1", "next": "1", "got": "<<>>"}
+    },
+    {
+      "n": 4,
+      "action": "CWait",
+      "v": {
+        "pc": {
+          "rec": {"producer": "PWrite", "consumer": "CRead"}
+        },
+        "buf": {
+          "fn": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        "head": 0,
+        "tail": 1,
+        "next": 1,
+        "got": {"seq": []}
+      },
+      "text": {"pc": "[producer |-> \"PWrite\", consumer |-> \"CRead\"]", "buf": "(0 :> 0 @@ 1 :> 0)", "head": "0", "tail": "1", "next": "1", "got": "<<>>"}
+    },
+    {
+      "n": 5,
+      "action": "CRead",
+      "v": {
+        "pc": {
+          "rec": {"producer": "PWrite", "consumer": "CRelease"}
+        },
+        "buf": {
+          "fn": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        "head": 0,
+        "tail": 1,
+        "next": 1,
+        "got": {
+          "seq": [0]
+        }
+      },
+      "text": {"pc": "[producer |-> \"PWrite\", consumer |-> \"CRelease\"]", "buf": "(0 :> 0 @@ 1 :> 0)", "head": "0", "tail": "1", "next": "1", "got": "<<0>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,9 @@
+solutions/07-pluscal/ai/2-lock-free-ring/output/RingBufferFinest  RingBufferFinest.cfg  (Items=3, Slots=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 81 distinct states (136 generated, depth 27)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness Full reached (trace of 8 states)
+witness Wrapped reached (trace of 16 states)
+witness AllReceived reached (trace of 23 states)

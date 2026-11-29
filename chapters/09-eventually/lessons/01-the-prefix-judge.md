@@ -141,9 +141,9 @@ The stuck light's safety run, which passes:
 
 **Warm-up.** Fix the stuck light, so that its liveness cfg passes as well as its safety cfg.
 
-**Core.** A help desk manager's requirement mixes a safety half and a liveness half. Write each half as its own formula, then make both pass on the real desk, each fail on the broken desks the course supplies, and the liveness half pass on a desk where the customer may stop asking. The liveness half needs `~>`, from lesson 09-02: do this Core after 09-02.
+**Core.** A help desk manager's requirement mixes a safety half and a liveness half. The liveness half is written for you; write the safety half, then the deadline a product owner offers in place of "sooner or later". Then let TLC show you which desks keep which promise.
 
-Before you write the Core, decide for each half: if it were broken, could you show the breakage with a finite trace?
+Before you write the Core, decide for each of the three formulas: if it were broken, could you show the breakage with a finite trace?
 
 :::exercises
 

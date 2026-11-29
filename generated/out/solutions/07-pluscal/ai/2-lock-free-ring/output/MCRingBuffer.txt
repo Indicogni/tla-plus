@@ -1,0 +1,11 @@
+solutions/07-pluscal/ai/2-lock-free-ring/output/MCRingBuffer  MCRingBuffer.cfg  (Items=3, Slots=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant InOrder violated; trace has 5 states (4 steps); 8 distinct states
+expected outcome met: violation InOrder
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      pc = [producer |-> "PWait", consumer |-> "CWait"], buf = (0 :> 0 @@ 1 :> 0), head = 0, tail = 0, next = 1, got = <<>>
+  2  PWait     pc: [producer |-> "PWait", consumer |-> "CWait"] -> [producer |-> "PPublish", consumer |-> "CWait"]
+  3  PPublish  pc: [producer |-> "PPublish", consumer |-> "CWait"] -> [producer |-> "PWrite", consumer |-> "CWait"], tail: 0 -> 1
+  4  CWait     pc: [producer |-> "PWrite", consumer |-> "CWait"] -> [producer |-> "PWrite", consumer |-> "CRead"]
+  5  CRead     pc: [producer |-> "PWrite", consumer |-> "CRead"] -> [producer |-> "PWrite", consumer |-> "CRelease"], got: <<>> -> <<0>>

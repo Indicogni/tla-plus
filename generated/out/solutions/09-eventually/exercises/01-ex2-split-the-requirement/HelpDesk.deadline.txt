@@ -1,0 +1,8 @@
+solutions/09-eventually/exercises/01-ex2-split-the-requirement/HelpDesk.deadline  HelpDesk.deadline.cfg  (Max=2)
+parse ok
+model check: invariant AnsweredBeforeNext violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: violation AnsweredBeforeNext
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  asked = 0, answered = 0
+  2  Ask   asked: 0 -> 1
+  3  Ask   asked: 1 -> 2

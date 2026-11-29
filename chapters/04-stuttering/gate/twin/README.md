@@ -30,12 +30,10 @@ The skeleton gives you the variables, `TypeOK`, `Init`, the witness `TripBehind`
 
 1. Every name in the table exists.
 2. Your own `Odometer.cfg` passes, with every action firing and `TripBehind` reached.
-3. Hidden properties about the two counters and the key hold on your spec, and so do hidden invariants: one about the two counters, and three that say a key turn, a kilometre of driving and a trip reset each work whenever the requirement says they can.
+3. Hidden properties about the two counters and the key hold on your spec, and so do hidden invariants: one about the two counters, and three that say a key turn, a kilometre of driving and a trip reset each work whenever the requirement says they can. The same step checks the box in your `Spec`: every variable must be in its subscript. A variable left out fails the step, with lesson 04-03 to revisit, because the box then allows that variable to change at any time. Write the subscript as a tuple of the variables, as lesson 04-03 does: the check reads the tuple as written, so a variable that sits inside a record or a function in the subscript counts as left out, even where that box would mean the same.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: a reset trip meter behind the odometer, a parked car that has been driven, and a car driving on after a reset.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant: a teammate's version of the dashboard with one realistic bug. A hand mutant that survives is named, with the lesson to revisit. The engine also tries its own systematic mutants, but only those the reference `Safety` catches count, and for this dashboard the hand mutants do the grading.
-
-The grader does not yet look at the subscript of your box. A `Spec` whose subscript leaves out a variable passes every step above, and TLC only warns about it. Before you grade, run `./tla check chapters/04-stuttering/gate/twin/Odometer.cfg` and read any `TLC warning:` line, then the whole warning in the raw log it names.
 
 Run the grader from the repository root:
 

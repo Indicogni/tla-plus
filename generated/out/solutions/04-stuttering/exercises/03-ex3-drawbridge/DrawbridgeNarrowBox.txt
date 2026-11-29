@@ -1,0 +1,7 @@
+solutions/04-stuttering/exercises/03-ex3-drawbridge/DrawbridgeNarrowBox  DrawbridgeNarrowBox.cfg  (MaxBoats=2)
+parse ok
+model check: no violation found in 9 distinct states (20 generated, depth 5)
+TLC warning: The subscript of the next-state relation specified by the specification
+expected outcome met: pass
+coverage: ArriveBoat, CloseGates, OpenGates, Raise, PassBoat, Lower fired
+witness BoatUnder reached (trace of 4 states)

@@ -19,15 +19,15 @@ The placeholder line is about `turn'`. Which direction should be allowed to go g
 
 ### 09-01-ex2 hint 1
 
-Ask of each half: if it were broken, could you point at one state? "An answer nobody asked for" is visible in a single state, as a relation between the two counts. "Every question gets an answer" is not.
+Ask of each formula: if it were broken, could you point at one state? "An answer nobody asked for" is visible in a single state, as a relation between the two counts. So is "a question still open when the next one is asked": a state with too many questions waiting. "Every question gets an answer" is not visible in any one state, which is why it is written for you and checked under `PROPERTY`, in `HelpDesk.live.cfg`.
 
 ### 09-01-ex2 hint 2
 
-The safety half compares `answered` with `asked`. The liveness half is about each question number `k` from 1 to `Max`: once `k` questions have been asked, `k` answers come, sooner or later. That is a job for `~>` inside a `\A`.
+Both of your formulas compare `answered` with `asked`. The safety half says which count may never be ahead. The deadline says how far behind the answers may fall: when the customer asks question `k + 1`, question `k` already has its answer.
 
 ### 09-01-ex2 hint 3
 
-Safety: one comparison between the two variables, the right way round. Liveness: a quantifier over the question numbers, and one operator from 09-02's table between a fact about `asked` and a fact about `answered`. If the lazy desk passes, check that your liveness half says "whenever", not "if, in the first state". If the one-answer desk passes, it covers only the first question; if the batch desk passes, only the last; if the quiet desk fails, it demands that every question be asked.
+Safety: one comparison between the two variables, the right way round. Deadline: a bound on `asked - answered`. If the echo desk passes, your safety half allows a second answer to one question. If `HelpDesk.deadline.cfg` passes, your bound lets two questions wait at once. If `MCHelpDesk.impatient.cfg` passes, your deadline covers only one question, the first or the last. If the silent desk reports an invariant instead of the liveness half, one of your formulas forbids a state in which one question is waiting, which the deadline allows.
 
 ### 09-02-ex1 hint 1
 
@@ -199,9 +199,9 @@ Write `TypeOK`, `Init`, `TakeTicket` and `ShutWindow` first, with the cfg, and r
 
 ### 09-01 check your explanation
 
-**A good answer:** "`NoAnswerUnasked` says answers never outnumber questions; it is safety, because a desk that breaks it does so in one visible state, and the eager desk shows that in one step. `EveryQuestionAnswered` says that once k questions are asked, k answers follow; it is liveness, because no finite stretch can show an answer will never come. The liveness half depends on the fairness conjunct in `Spec`: the lazy desk, without it, fails. TLC checked a desk with `Max = 2`; it says nothing about how long anyone waits."
+**A good answer:** "`NoAnswerUnasked` says answers never outnumber questions; it is safety, because a desk that breaks it does so in one visible state, as the echo desk does with its second answer. `AnsweredBeforeNext` is safety too: the deadline makes a violation finite, two questions waiting at once, and TLC shows the real desk reaching that state in a short trace. `EveryQuestionAnswered` is liveness, because no finite stretch can show that an answer will never come. The two requirements are different, not stronger and weaker: the real desk meets the manager's and misses the deadline, and the silent desk meets the deadline, because its customer never asks again, and leaves the question unanswered for good. Only the liveness half depends on the fairness conjunct in `Spec`. TLC checked desks of two and three questions; it says nothing about how long anyone waits in time."
 
-**A weak answer:** "I wrote the two properties and all seven cfgs met their goals." It does not say which half is which kind, why, or what the liveness half assumes.
+**A weak answer:** "I wrote the two formulas and all six cfgs met their goals." It does not say which formula is which kind, why, or what the silent desk shows about a deadline counted in questions.
 
 ### 09-02 check your explanation
 

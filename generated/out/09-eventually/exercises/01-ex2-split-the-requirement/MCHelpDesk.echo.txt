@@ -1,0 +1,7 @@
+09-01-ex2  MCHelpDesk.echo.cfg  (Max=2)
+parse ok
+model check: no violation found in 7 distinct states (11 generated, depth 5)
+TLC warning: The invariant NoAnswerUnasked is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+coverage: all 4 actions fired
+witness TwoWaiting reached (trace of 3 states)

@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/ai/2-compare-and-set/output/InventedSale  InventedSale.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: no violation found in 155 distinct states (223 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Overcounted reached (trace of 7 states)

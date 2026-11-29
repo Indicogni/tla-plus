@@ -37,6 +37,7 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`; 07-05 adds a Stre
 - `specs/`: the models the lessons run.
 - `review/` (`07-review`): a teammate reorders a release pipeline's two writes and calls them independent.
 - `ai/1-coarse-labels/` (`07-ai1`): an AI translates an English mutex description into PlusCal, and its labels are too coarse.
+- `ai/2-lock-free-ring/` (`07-ai2`): an AI models a lock-free ring buffer in PlusCal. Decide, with evidence, whether its claims hold.
 - `gate/` (`07-gate`): a bounded job pool with two workers; `gate/twin/` (`07-gate-twin`): a print spooler. The skeletons supply the interface; you write the algorithm, `TypeOK` and `Safety`.
 
 ## Run it

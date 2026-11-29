@@ -30,12 +30,10 @@ The skeleton gives you the variables, `TypeOK`, `Init`, the witness `LapRecorded
 
 1. Every name in the table exists.
 2. Your own `Stopwatch.cfg` passes, with every action firing and `LapRecorded` reached.
-3. Hidden properties about the running time, the lap display and the Start/Stop button hold on your spec, and so do hidden invariants: one about the two displays, and four that say a Start/Stop press, a tick, a lap and a reset each work whenever the requirement says they can.
+3. Hidden properties about the running time, the lap display and the Start/Stop button hold on your spec, and so do hidden invariants: one about the two displays, and four that say a Start/Stop press, a tick, a lap and a reset each work whenever the requirement says they can. The same step checks the box in your `Spec`: every variable must be in its subscript. A variable left out fails the step, with lesson 04-03 to revisit, because the box then allows that variable to change at any time. Write the subscript as a tuple of the variables, as lesson 04-03 does: the check reads the tuple as written, so a variable that sits inside a record or a function in the subscript counts as left out, even where that box would mean the same.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: a recorded lap, a stopped watch with time on it, and a watch still running after a lap.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant: a teammate's version of the stopwatch with one realistic bug. A hand mutant that survives is named, with the lesson to revisit. The engine also tries its own systematic mutants, but only those the reference `Safety` catches count, and for this stopwatch the hand mutants do the grading.
-
-The grader does not yet look at the subscript of your box. A `Spec` whose subscript leaves out a variable passes every step above, and TLC only warns about it. Before you grade, run `./tla check chapters/04-stuttering/gate/Stopwatch.cfg` and read any `TLC warning:` line, then the whole warning in the raw log it names.
 
 Run the grader from the repository root:
 

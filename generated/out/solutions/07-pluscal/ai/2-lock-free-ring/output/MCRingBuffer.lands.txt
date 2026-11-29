@@ -1,0 +1,7 @@
+solutions/07-pluscal/ai/2-lock-free-ring/output/MCRingBuffer.lands  MCRingBuffer.lands.cfg  (Items=3, Slots=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 166 distinct states (260 generated, depth 21)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllReceived reached (trace of 17 states)

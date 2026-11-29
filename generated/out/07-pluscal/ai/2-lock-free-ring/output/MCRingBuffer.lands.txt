@@ -1,0 +1,7 @@
+07-ai2  MCRingBuffer.lands.cfg  (Items=3, Slots=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 46 distinct states (72 generated, depth 21)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllReceived reached (trace of 18 states)

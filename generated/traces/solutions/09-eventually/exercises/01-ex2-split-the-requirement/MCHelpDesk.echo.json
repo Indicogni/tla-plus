@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/01-ex2-split-the-requirement/MCHelpDesk.echo",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoAnswerUnasked"},
+  "vars": ["asked", "answered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"asked": 0, "answered": 0},
+      "text": {"asked": "0", "answered": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Ask",
+      "v": {"asked": 1, "answered": 0},
+      "text": {"asked": "1", "answered": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Answer",
+      "v": {"asked": 1, "answered": 1},
+      "text": {"asked": "1", "answered": "1"}
+    },
+    {
+      "n": 4,
+      "action": "EchoAnswer",
+      "v": {"asked": 1, "answered": 2},
+      "text": {"asked": "1", "answered": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

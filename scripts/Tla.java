@@ -58,6 +58,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -663,6 +664,17 @@ public final class Tla {
             return v;
         }
 
+        /**
+         * `@subscript: all`: the box of the behavior spec must have every variable in its
+         * subscript. A run in which TLC reports a variable missing from it does not meet the outcome.
+         */
+        boolean subscriptAll() {
+            String s = one("subscript");
+            if (s == null) return false;
+            if (!s.equals("all")) throw new Setup(where + ": write `@subscript: all`");
+            return true;
+        }
+
         /** {depth, num} for @simulate, or null. */
         int[] simulate() {
             String s = one("simulate");
@@ -869,7 +881,7 @@ public final class Tla {
                 "TLC_COUNTER_EXAMPLE", "TLC_INITIAL_STATE", "TLC_STATE_PRINT1", "TLC_STATE_PRINT2", "TLC_STATE_PRINT3",
                 "TLC_BACK_TO_STATE", "TLC_STATS", "TLC_STATS_SIMU", "TLC_SEARCH_DEPTH", "TLC_COVERAGE_START",
                 "TLC_COVERAGE_END", "TLC_COVERAGE_NEXT", "TLC_COVERAGE_INIT", "TLC_CONFIG_SPECIFIED_NOT_DEFINED",
-                "TLC_FEATURE_UNSUPPORTED_LIVENESS_SYMMETRY", "TLC_MODULE_DIVISION_BY_ZERO");
+                "TLC_FEATURE_UNSUPPORTED_LIVENESS_SYMMETRY", "TLC_MODULE_DIVISION_BY_ZERO", "TLC_SUBSCRIPT_CONTAIN_NO_STATE_VAR");
         static final List<String> MP_NAMES = List.of("NONE", "ERROR", "TLCBUG", "WARNING", "STATE");
         final Map<String, Integer> ec = new LinkedHashMap<>();
         final Map<String, Integer> mp = new LinkedHashMap<>();
@@ -967,6 +979,8 @@ public final class Tla {
         final LinkedHashMap<String, long[]> coverage = new LinkedHashMap<>(); // action -> {distinct, generated}
         boolean coverageRan;
         final List<String> warnings = new ArrayList<>();
+        /** Variables TLC says the behavior spec's [Next]_v leaves out of v (message 2140). */
+        final List<String> subscriptGaps = new ArrayList<>();
         final List<Loc> locs = new ArrayList<>();
         String log = "";
         double seconds;
@@ -1182,6 +1196,14 @@ public final class Tla {
                     long d = Long.parseLong(v.group(3)), g = Long.parseLong(v.group(4));
                     run.coverage.put(name, prev == null ? new long[] {d, g} : new long[] {prev[0] + d, prev[1] + g});
                 }
+            } else if (code == c.c("TLC_SUBSCRIPT_CONTAIN_NO_STATE_VAR")) {
+                // "The subscript of the next-state relation specified by the specification does not
+                // seem to contain the state variable lap". TLC sends it when, with every definition
+                // expanded, the variable is not a component of the subscript tuple (nested tuples
+                // count; `elapsed + lap` or `IF lap > 9 THEN 1 ELSE 0` do not).
+                run.warnings.add(m.text);
+                Matcher v = Pattern.compile("state variable (\\w+)").matcher(m.text);
+                if (v.find() && !run.subscriptGaps.contains(v.group(1))) run.subscriptGaps.add(v.group(1));
             } else if (m.cls == c.cls("WARNING")) {
                 run.warnings.add(m.text);
             } else if (m.cls == c.cls("ERROR") || m.cls == c.cls("TLCBUG")) {
@@ -1307,6 +1329,7 @@ public final class Tla {
         Outcome goal;             // the cfg's @goal, or null
         int filledGaps;           // GAP regions in this working copy with no `\* GAP` placeholder left
         boolean distinctGoalMet;  // met a @goal that differs from the starter's @expect
+        boolean subscriptFailed;  // `@subscript: all` and TLC reported a variable missing from the box
         int starterAt = -1;       // index in `lines` of a "starter state" verdict, or -1
         int nextAt = -1;          // index of the "next: fill ..." line after it, or -1
         String key;
@@ -1362,6 +1385,7 @@ public final class Tla {
         Cfg cfg = new Cfg(t.cfg, where);
         Outcome expect = cfg.expect();
         Outcome goal = cfg.goal();
+        cfg.subscriptAll();   // a malformed @subscript header is a setup problem in every mode
         String module = moduleOfCfg(t.cfg);
         String runSlug = slug(t.id != null ? t.id + "__" + t.cfg.getFileName() : res.key);
         Path work = stage(runSlug, t.layers);
@@ -1437,6 +1461,14 @@ public final class Tla {
         for (Loc l : run.locs) res.add(Style.BAD, "  " + originOf(t, l.module) + ":" + l.line + ":" + l.col + ": " + l.message);
 
         boolean met = matches(target, run);
+        // `@subscript: all`: what is wrong with the box, or null. TLC analyses the subscript only
+        // when it reads the box from a SPECIFICATION; with INIT and NEXT it never sees one, so a
+        // cfg without SPECIFICATION cannot meet this header.
+        List<String> specNames = cfg.names("SPECIFICATION");
+        String specName = specNames.isEmpty() ? null : specNames.get(0);
+        String subProblem = !cfg.subscriptAll() ? null
+                : specName == null ? "@subscript: all checks the box of a SPECIFICATION, and this cfg uses INIT and NEXT"
+                : !run.subscriptGaps.isEmpty() ? "the subscript of " + specName + " leaves out " + String.join(", ", run.subscriptGaps) : null;
         boolean authoringStrict = committed || isCourseContent(t.cfg);
         boolean ai = isAiItem(t);
         if (res.starter) {
@@ -1476,19 +1508,31 @@ public final class Tla {
                     res.lines.set(verdictAt, new Line(Style.BAD, (isGoal ? "goal not met: " : "expected outcome not met: ")
                             + "no violation found, but the coverage or witness check below failed"));
             }
-            res.distinctGoalMet = isGoal && res.exit == 0 && !goal.equals(expect);
+            // `@subscript: all`: TLC explores only Next steps and complete stuttering steps, so no
+            // property can see a box whose subscript leaves a variable out; TLC's own analysis can.
+            if (subProblem != null)
+                res.lines.set(verdictAt, new Line(Style.BAD, (isGoal ? "goal not met: " : "expected outcome not met: ")
+                        + "TLC got " + target + ", but " + subProblem));
+            res.distinctGoalMet = isGoal && res.exit == 0 && !goal.equals(expect) && subProblem == null;
         } else {
             res.add(Style.BAD, (goal != null && target == goal ? "goal not met: expected " : "expected outcome not met: expected ")
                     + target + ", got " + describeAgainst(target, run));
             res.exit = 1;
         }
 
+        if (!res.starter && subProblem != null) {
+            res.add(Style.BAD, specName == null ? SUBSCRIPT_NO_SPEC_TEXT : subscriptGapText(run.subscriptGaps));
+            res.add(Style.PLAIN, "revisit " + SUBSCRIPT_LESSON + ": " + shortUrl(SUBSCRIPT_LESSON));
+            res.exit = 1;
+            res.subscriptFailed = true;
+        }
         if (run.trace != null) {
             writeLastTrace(res, run);
             res.add(Style.PLAIN, "trace (changed variables only; ./tla trace --full shows all):");
             for (String l : prettyTrace(run.trace, false)) res.add(Style.DIM, l);
         }
-        res.summary = (res.starter ? "starter: " : "") + (met ? target.toString() : run.describe());
+        res.summary = (res.starter ? "starter: " : "") + (met && res.subscriptFailed ? subProblem
+                : met ? target.toString() : run.describe());
         footer(res, runSlug);
         return res;
     }
@@ -2199,12 +2243,50 @@ public final class Tla {
     static final class GateReport {
         final List<Line> lines = new ArrayList<>();
         boolean passed = true;
-        final Set<String> remediation = new LinkedHashSet<>();
+        /** The lowest step number that failed, or 0. */
+        int firstFailed = 0;
+        final Set<Integer> failedSteps = new TreeSet<>();
+        /** Lessons to revisit, by the step whose failure named them. */
+        final Map<Integer, Set<String>> lessons = new TreeMap<>();
         void step(int k, String name, boolean ok, String detail) {
             lines.add(new Line(ok ? Style.OK : Style.BAD, String.format("%d %-14s %s %s", k, name, ok ? "ok  " : "FAIL", detail)));
-            if (!ok) passed = false;
+            if (!ok) { passed = false; failedSteps.add(k); if (firstFailed == 0 || k < firstFailed) firstFailed = k; }
         }
         void note(String s) { lines.add(new Line(Style.DIM, "                   " + s)); }
+        void lesson(int step, String id) { if (id != null) lessons.computeIfAbsent(step, x -> new LinkedHashSet<>()).add(id); }
+        /**
+         * The lessons to revisit: those of the first failed step that names any, and no others. A
+         * later step often fails because of the earlier failure (a spec that breaks a hidden property
+         * may also let a mutant through), so its lessons would send the learner the wrong way first.
+         * Steps 2 and 7 usually name none (step 2 only for a subscript failure): a buggy spec often
+         * fails the learner's own cfg too, and that must not hide the lesson the next step names.
+         */
+        Set<String> remediation() {
+            for (int k : failedSteps) {
+                Set<String> l = lessons.get(k);
+                if (l != null && !l.isEmpty()) return l;
+            }
+            return Set.of();
+        }
+    }
+
+    /** The lesson that teaches the subscript of a box. */
+    static final String SUBSCRIPT_LESSON = "04-03";
+
+    /** Why a cfg with `@subscript: all` must name a SPECIFICATION, for the learner. */
+    static final String SUBSCRIPT_NO_SPEC_TEXT = "With INIT and NEXT, TLC builds the steps from Next alone and never reads the box"
+            + " in your Spec, so nothing checks its subscript. Name the behavior spec with SPECIFICATION Spec (lesson " + SUBSCRIPT_LESSON + ")";
+
+    /** Why a box whose subscript leaves out `gaps` is wrong, for the learner. */
+    static String subscriptGapText(List<String> gaps) {
+        boolean one = gaps.size() == 1;
+        String and = one ? gaps.get(0) : String.join(", ", gaps.subList(0, gaps.size() - 1)) + " and " + gaps.get(gaps.size() - 1);
+        return "TLC says the subscript of your Spec's box does not have " + and + " as " + (one ? "a component" : "components")
+                + " of its tuple. [Next]_v allows every step that leaves v unchanged, so your Spec allows a step that changes "
+                + and + " while the subscript stays the same: it counts as stuttering, whatever it does to " + (one ? "that variable" : "them")
+                + ". Write the subscript as a tuple of every variable, as in [Next]_vars (lesson " + SUBSCRIPT_LESSON + ")."
+                + " TLC reads the subscript as written: a variable inside a record, a function or any other expression in it"
+                + " is reported too, even where that box would mean the same";
     }
 
     /** `\* @lesson NN-LL` annotations: the lesson behind each definition in Hidden.tla. */
@@ -2297,6 +2379,11 @@ public final class Tla {
                 : own.summary == null ? "see the output of ./tla check on " + rel(ownCfg) : own.summary;
         rep.step(2, "own cfg", ownOk, ownOk ? "goal met: pass" : ownWhy);
         if (!ownOk) for (Line l : own.lines) if (l.style == Style.BAD || l.style == Style.WARN) rep.note(l.text.strip());
+        if (own.subscriptFailed) rep.lesson(2, SUBSCRIPT_LESSON);
+        // The counterexample of the first failing cfg of step 2, if it has one. Later steps (a
+        // capstone's replays in step 8, the refinement check in step 7) write traces too, so this
+        // one is written again at the end: `./tla trace` shows the step the report says to start with.
+        Map<String, Object> step2Trace = !ownOk && own.run != null && own.run.trace != null ? traceJson(own.key, own.target.id, own.run) : null;
         // 2b. Every wrapper cfg the gate folder ships (MC*.cfg with a @goal, such as a fairness
         // ceiling) must meet its goal on the learner's spec too, so that it is graded, not only run.
         // A capstone's deliverables are every cfg in spec/ (its README's "Done when"), so there
@@ -2311,6 +2398,8 @@ public final class Tla {
             boolean wOk = w.exit == 0 && !w.starter;
             rep.step(2, "own cfg", wOk, mn + ": " + (wOk ? "goal met" : w.summary == null ? "goal not met" : w.summary));
             if (!wOk) for (Line l : w.lines) if (l.style == Style.BAD || l.style == Style.WARN) rep.note(l.text.strip());
+            if (w.subscriptFailed) rep.lesson(2, SUBSCRIPT_LESSON);
+            if (!wOk && step2Trace == null && w.run != null && w.run.trace != null) step2Trace = traceJson(w.key, w.target.id, w.run);
         }
 
         // 3-5. Hidden properties, coverage and witnesses, against the learner's spec.
@@ -2323,11 +2412,23 @@ public final class Tla {
         o.timeout = hcfg.timeout();
         Run hidden = tlc(work3, "GateHidden", "GateHidden.cfg", base + "__hidden", o);
         saveLog(base + "__hidden", hidden.log);
-        if (hidden.kind.equals("pass")) rep.step(3, "hidden props", true, "every hidden property holds (" + hidden.distinct + " distinct states)");
+        // The hidden cfg checks SPECIFICATION Spec, the learner's own, so TLC's subscript analysis
+        // of that run is the grader's check of the box: every variable must be in the subscript.
+        // A box that leaves one out allows that variable to change at any time, and no property
+        // can see it, because TLC explores only Next steps and complete stuttering steps.
+        List<String> gaps = hidden.subscriptGaps;
+        if (hidden.kind.equals("pass") && gaps.isEmpty()) rep.step(3, "hidden props", true, "every hidden property holds (" + hidden.distinct + " distinct states)");
         else {
-            rep.step(3, "hidden props", false, hidden.kind.equals("violation") || hidden.kind.equals("property")
-                    ? "hidden property " + hidden.name + " is violated" : hidden.describe());
-            if (hidden.name != null && hiddenLessons.containsKey(hidden.name)) rep.remediation.add(hiddenLessons.get(hidden.name));
+            if (!hidden.kind.equals("pass")) {
+                rep.step(3, "hidden props", false, hidden.kind.equals("violation") || hidden.kind.equals("property")
+                        ? "hidden property " + hidden.name + " is violated" : hidden.describe());
+                if (hidden.name != null && hiddenLessons.containsKey(hidden.name)) rep.lesson(3, hiddenLessons.get(hidden.name));
+            }
+            if (!gaps.isEmpty()) {
+                rep.step(3, "hidden props", false, "subscript of Spec leaves out " + String.join(", ", gaps));
+                rep.note(subscriptGapText(gaps));
+                rep.lesson(3, SUBSCRIPT_LESSON);
+            }
         }
         if (hidden.kind.equals("pass")) {
             List<String> never = new ArrayList<>();
@@ -2339,7 +2440,7 @@ public final class Tla {
             List<String> missed = new ArrayList<>();
             for (String w : wits) {
                 WitnessResult wr = runWitness(hcfg, work3, "GateHidden", w, base + "__hidden");
-                if (!wr.ok) { missed.add(w); if (hiddenLessons.containsKey(w)) rep.remediation.add(hiddenLessons.get(w)); }
+                if (!wr.ok) { missed.add(w); if (hiddenLessons.containsKey(w)) rep.lesson(5, hiddenLessons.get(w)); }
             }
             rep.step(5, "witnesses", missed.isEmpty(), missed.isEmpty() ? (wits.isEmpty() ? "none required" : "reached: " + String.join(", ", wits))
                     : "never reached: " + String.join(", ", missed));
@@ -2380,7 +2481,7 @@ public final class Tla {
                     String[] what = readWhat(md.resolve("WHAT.md"));
                     details.add("Mutant " + md.getFileName().toString().replaceFirst("^M", "") + ": " + what[0] + " Your properties didn't notice"
                             + (mr.kind.equals("pass") ? "." : " (" + mr.describe() + ")."));
-                    if (what[1] != null) rep.remediation.add(what[1]);
+                    rep.lesson(6, what[1]);
                 }
             }
             // Systematic mutants: only the ones the reference properties kill count.
@@ -2405,6 +2506,7 @@ public final class Tla {
         for (int i = 1; i < details.size(); i++) rep.note(details.get(i));
 
         // 7. Refinement, when the gate ships GateRef.tla.
+        Run refinementTrace = null;
         if (Files.isRegularFile(g.learner.resolve("GateRef.tla"))) {
             Path work7 = stage(base + "__refinement", learnerLayers);
             boolean refLive = definesOp(readString(g.learner.resolve("GateRef.tla")), "Liveness");
@@ -2418,12 +2520,38 @@ public final class Tla {
             o7.timeout = hcfg.timeout();
             Run rr = tlc(work7, "GateRefCheck", "GateRefCheck.cfg", base + "__refinement", o7);
             saveLog(base + "__refinement", rr.log);
-            rep.step(7, "refinement", rr.kind.equals("pass"), rr.kind.equals("pass") ? "your spec implements Ref!Spec" : rr.describe());
+            // TLC reports a violated conjunct of a formula inside an INSTANCEd module by its location
+            // in GateRef.tla, not by name. GateRefCheck checks two formulas: Ref!Spec, and
+            // RefLiveness when GateRef has one, which is a temporal formula with no box and no
+            // initial predicate (every GateRef.tla in the course). So a location-only violation of
+            // the box (an action property) or of the initial predicate (TLC's "violated by the
+            // initial state", kind "property") is always Ref!Spec's.
+            boolean located = rr.kind.equals("property") && "?".equals(rr.name);
+            boolean refStep = located && "action property".equals(rr.propertyKind);
+            boolean refInit = located && "property".equals(rr.propertyKind);
+            if (refStep || refInit) rr.name = "RefSpec";
+            if (!rr.kind.equals("pass") && rr.trace != null && !rr.trace.states.isEmpty()) refinementTrace = rr;
+            // `./tla trace` shows step 2's counterexample when step 2 has one (it comes first).
+            String where = refinementTrace == null ? "" : step2Trace == null ? " (./tla trace shows it)" : " (its trace is in the raw log; ./tla trace shows step 2's)";
+            rep.step(7, "refinement", rr.kind.equals("pass"), rr.kind.equals("pass") ? "your spec implements Ref!Spec"
+                    : refStep ? "a step of your spec is not a step of Ref!Spec" + where
+                    : refInit ? "the initial state of your spec is not an initial state of Ref!Spec under your mapping" + where
+                    : rr.describe());
+            if (!rr.kind.equals("pass")) rep.note("raw log: " + rel(outDir.resolve(base + "__refinement.log")));
         } else rep.lines.add(new Line(Style.DIM, "7 refinement     (not required for this gate)"));
 
         // 8. Capstones: the TraceSpec replays every committed log of the canned implementations
         // (A, B and the agent's), each with the verdict the reference gives it.
         if (g.capstone()) replayStep(rep, g, learnerLayers, own, base);
+        // Written last, so that `./tla trace` shows the counterexample of the first failing step
+        // that has one (step 2's own cfg, then step 7's refinement check), not a replay of step 8.
+        // The hidden run of step 3 has a trace too, but it would show the hidden properties.
+        Map<String, Object> shown = step2Trace != null ? step2Trace
+                : refinementTrace != null ? traceJson(base + "__refinement", g.id, refinementTrace) : null;
+        if (shown != null) {
+            mkdirs(outDir);
+            writeString(outDir.resolve("last-trace.json"), Json.write(shown, true) + "\n");
+        }
         return finishGate(rep, g);
     }
 
@@ -2479,7 +2607,7 @@ public final class Tla {
                 ? "your TraceSpec gives the reference's verdict on all " + cfgs.size() + " further logs of the implementations"
                 : "your TraceSpec and the reference disagree on " + wrong.size() + " of " + cfgs.size() + " logs of the implementations");
         for (String w : wrong) rep.note(w);
-        if (!wrong.isEmpty()) rep.remediation.add("14-02");
+        if (!wrong.isEmpty()) rep.lesson(8, "14-02");
     }
 
     GateReport finishGate(GateReport rep, GateDirs g) {
@@ -2487,7 +2615,9 @@ public final class Tla {
         if (rep.passed) rep.lines.add(new Line(Style.OK, what + " passed"));
         else {
             rep.lines.add(new Line(Style.BAD, what + " not passed"));
-            for (String l : rep.remediation) rep.lines.add(new Line(Style.PLAIN, "revisit " + l + ": " + shortUrl(l)));
+            if (rep.failedSteps.size() > 1)
+                rep.lines.add(new Line(Style.PLAIN, "start with step " + rep.firstFailed + ": a later failure may only be a consequence of it"));
+            for (String l : rep.remediation()) rep.lines.add(new Line(Style.PLAIN, "revisit " + l + ": " + shortUrl(l)));
             if (g.id.matches("\\d\\d-gate.*")) rep.lines.add(new Line(Style.DIM, "hints: " + shortUrl(g.id)));
         }
         return rep;
@@ -4746,15 +4876,48 @@ public final class Tla {
                     missing.isEmpty());
         }
         expect.accept("exec: only a JVM gets a private temp folder", isJava(List.of("/opt/jdk/bin/java", "-version")) && isJava(List.of("C:\\jdk\\bin\\java.exe")) && !isJava(List.of("node", "x.mjs")));
+        {
+            // The revisit lines of a failed gate come from the first step that failed, not a later one.
+            GateReport gr = new GateReport();
+            gr.step(2, "own cfg", true, "");
+            gr.step(6, "properties", false, "");
+            gr.lesson(6, "04-03");
+            gr.step(3, "hidden props", false, "");
+            gr.lesson(3, "02-03");
+            gr.step(8, "trace replays", false, "");
+            gr.lesson(8, "14-02");
+            expect.accept("gate remediation: only the lessons of the first failing step", gr.firstFailed == 3 && gr.remediation().equals(Set.of("02-03")));
+            // A failed step that names no lesson (step 2 on a buggy spec, step 7) does not hide the
+            // lessons of the next failed step that names one.
+            GateReport quiet = new GateReport();
+            quiet.step(2, "own cfg", false, "");
+            quiet.step(8, "trace replays", false, "");
+            quiet.lesson(8, "14-02");
+            expect.accept("gate remediation: a first failing step with no lesson falls through to the next", quiet.firstFailed == 2 && quiet.remediation().equals(Set.of("14-02")));
+            GateReport both = new GateReport();
+            both.step(2, "own cfg", false, "");
+            both.step(3, "hidden props", false, "");
+            both.lesson(3, "02-03");
+            both.step(6, "properties", false, "");
+            both.lesson(6, "04-03");
+            expect.accept("gate remediation: steps 2 and 3 fail, step 3's lesson only", both.firstFailed == 2 && both.remediation().equals(Set.of("02-03")));
+            GateReport none = new GateReport();
+            none.step(2, "own cfg", false, "");
+            none.step(7, "refinement", false, "");
+            expect.accept("gate remediation: none when no failed step names a lesson", none.remediation().isEmpty());
+            expect.accept("subscript text: names the variables and lesson 04-03",
+                    subscriptGapText(List.of("elapsed", "lap")).contains("does not have elapsed and lap as components") && subscriptGapText(List.of("lap")).contains("(lesson 04-03)"));
+        }
 
         // Then every command, each in a child engine process. Besides the pristine fixture (F) there
-        // are three copies under .tla-out/selftest/: the learner solved everything (S), solved it but
-        // left a GAP marker (M), and wrote a vacuous Safety for the gate (V).
+        // are four copies under .tla-out/selftest/: the learner solved everything (S), solved it but
+        // left a GAP marker (M), wrote a vacuous Safety for the gate (V), or wrote that vacuous
+        // Safety and a gate Spec whose box leaves `passed` out of its subscript (N).
         Path copies = outDir.resolve("selftest");
         recreateDir(copies);
         Map<String, Path> roots = new LinkedHashMap<>();
         roots.put("F", fixture);
-        for (String k : List.of("S", "M", "V")) {
+        for (String k : List.of("S", "M", "V", "N")) {
             Path c = copies.resolve(k);
             copyTree(fixture, c);
             deleteTree(c.resolve(".tla-out"));
@@ -4764,9 +4927,15 @@ public final class Tla {
             Path ex = c.resolve("chapters/90-selftest/exercises/01-ex1-bounded-counter/Counter.tla");
             String solved = readString(sol.resolve("exercises/01-ex1-bounded-counter/Counter.tla"));
             writeString(ex, k.equals("M") ? solved.replace("    /\\ count < Max\n", "    /\\ count < Max  \\* GAP\n") : solved);
-            if (k.equals("V")) {
+            if (k.equals("V") || k.equals("N")) {
                 Path props = c.resolve("chapters/90-selftest/gate/TurnstileProps.tla");
                 writeString(props, readString(props).replace("Safety == passed <= paid", "Safety == passed <= Limit"));
+            }
+            if (k.equals("N")) {
+                Path spec = c.resolve("chapters/90-selftest/gate/Turnstile.tla");
+                String box = "Spec == Init /\\ [][Next]_vars\n", t = readString(spec);
+                expect.accept("fixture: the Turnstile reference boxes Next with every variable", t.contains(box));
+                writeString(spec, t.replace(box, "Spec == Init /\\ [][Next]_paid\n"));
             }
             roots.put(k, c);
         }
@@ -4774,7 +4943,11 @@ public final class Tla {
         // a capstone: R0 is chapter 09's review as shipped; R has its lock order fixed and nothing
         // else, plus AI item 03-ai1 as shipped; J is the job-queue capstone as shipped, JS solved,
         // JX solved with the reference expecting another verdict on one agent log, JW solved with
-        // a Safety that leaves out the delivery bound. Skipped when the course content is absent.
+        // a Safety that leaves out the delivery bound, JR solved with a refinement mapping that
+        // never counts a run, JI solved with a mapping that counts one run too many from the
+        // start (it breaks Ref's Init) and without JobQueueProps.cfg, so that step 2 does not see
+        // the mapping and step 7 is the first step with a counterexample. Skipped when the course
+        // content is absent.
         Path review09 = toolRoot.resolve("chapters/09-eventually/review"), ai03 = toolRoot.resolve("chapters/03-meet-tlc/ai/1-type-only-safety");
         boolean haveCourse = Files.isDirectory(review09) && Files.isDirectory(ai03);
         if (haveCourse) {
@@ -4793,7 +4966,7 @@ public final class Tla {
         String cap = "job-queue-with-leases";
         boolean haveCapstone = Files.isRegularFile(toolRoot.resolve("solutions/capstones/" + cap + "/spec/Hidden.tla"));
         if (haveCapstone) {
-            for (String k : List.of("J", "JS", "JX", "JW")) {
+            for (String k : List.of("J", "JS", "JX", "JW", "JR", "JI")) {
                 Path c = copies.resolve(k);
                 for (String sub : List.of("spec", "impl")) copyTree(toolRoot.resolve("capstones/" + cap + "/" + sub), c.resolve("capstones/" + cap + "/" + sub));
                 copyTree(toolRoot.resolve("solutions/capstones/" + cap), c.resolve("solutions/capstones/" + cap));
@@ -4808,6 +4981,15 @@ public final class Tla {
                     a26.contains("@expect: trace-rejected at=6") && pr.contains(bound));
             writeString(agent26, a26.replace("@expect: trace-rejected at=6", "@expect: trace-accepted"));
             writeString(props, pr.replace(bound, ""));
+            Path mapping = roots.get("JR").resolve("capstones/" + cap + "/spec/JobQueueProps.tla");
+            String mp = readString(mapping), runsMap = "           runs <- runs\n";
+            expect.accept("fixture: the job-queue reference maps runs to runs", mp.contains(runsMap));
+            writeString(mapping, mp.replace(runsMap, "           runs <- [j \\in Jobs |-> 0]\n"));
+            Path mappingInit = roots.get("JI").resolve("capstones/" + cap + "/spec/JobQueueProps.tla");
+            writeString(mappingInit, readString(mappingInit).replace(runsMap, "           runs <- [j \\in Jobs |-> runs[j] + 1]\n"));
+            Path propsCfg = mappingInit.resolveSibling("JobQueueProps.cfg");
+            expect.accept("fixture: the job-queue capstone checks the mapping in JobQueueProps.cfg", Files.isRegularFile(propsCfg));
+            deleteTree(propsCfg);
         } else System.out.println("skip capstone cases (no solutions/capstones/" + cap + "/spec/Hidden.tla)");
         // {root, expected exit, text the output must contain (or "!text" it must not contain; or ""), command...}
         List<String[]> runs = new ArrayList<>(List.of(
@@ -4832,6 +5014,17 @@ public final class Tla {
                 new String[] {"S", "0", "goal met: pass", "check", "90-01-ex1"},
                 new String[] {"M", "1", "g1 still has its GAP marker", "check", "90-01-ex1"},
                 new String[] {"V", "1", "Mutant 1: Checks passed against Limit", "check", "--gate", "90"},
+                // A box that leaves a variable out of its subscript fails step 3 and points at 04-03;
+                // step 6 fails too (the vacuous Safety), but its lesson is not the one to start with.
+                new String[] {"N", "1", "3 hidden props   FAIL subscript of Spec leaves out passed", "check", "--gate", "90"},
+                new String[] {"N", "1", "Mutant 1: Checks passed against Limit", "check", "--gate", "90"},
+                new String[] {"N", "1", "start with step 3: a later failure may only be a consequence of it\nrevisit 04-03: ", "check", "--gate", "90"},
+                new String[] {"N", "1", "!revisit 90-01", "check", "--gate", "90"},
+                // `@subscript: all` on a plain cfg: TLC passes both specs; only the narrow box fails.
+                new String[] {"F", "1", "expected outcome not met: TLC got pass, but the subscript of Spec leaves out y", "check", "scratch/Narrow.cfg"},
+                new String[] {"F", "0", "expected outcome met: pass", "check", "scratch/Narrow.wide.cfg"},
+                // With INIT and NEXT, TLC never reads a box, so `@subscript: all` cannot be met.
+                new String[] {"F", "1", "expected outcome not met: TLC got pass, but @subscript: all checks the box of a SPECIFICATION, and this cfg uses INIT and NEXT", "check", "scratch/Narrow.initnext.cfg"},
                 new String[] {"F", "0", "20 of 20 checks passed", "check", "--all"},
                 // Folder mode skips a gate's Hidden.cfg, as --all does.
                 new String[] {"F", "0", "3 of 3 checks met", "check", "solutions/chapters/90-selftest"},
@@ -4864,7 +5057,17 @@ public final class Tla {
                 new String[] {"JS", "0", "8 trace replays  ok", "check", "--capstone", cap},
                 new String[] {"JS", "0", "{\"id\": \"capstone-" + cap + "\", \"verdict\": \"met\"", "progress"},
                 new String[] {"JX", "1", "jobqueue_agent-seed26.ndjson: your TraceSpec gives trace-rejected at=6", "check", "--capstone", cap},
-                new String[] {"JW", "1", "3 hidden props   FAIL hidden property", "check", "--capstone", cap}));
+                new String[] {"JW", "1", "3 hidden props   FAIL hidden property", "check", "--capstone", cap},
+                // A refinement step failure is named. JobQueueProps.cfg (step 2) checks the same
+                // mapping and fails first, so `trace` shows step 2's counterexample, as the report says.
+                new String[] {"JR", "1", "7 refinement     FAIL a step of your spec is not a step of Ref!Spec (its trace is in the raw log; ./tla trace shows step 2's)", "check", "--capstone", cap},
+                new String[] {"JR", "1", "start with step 2: ", "check", "--capstone", cap},
+                new String[] {"JR", "0", "!property RefSpec", "trace"},
+                // A mapping that breaks Ref's Init is named too (TLC reports it by location, "violated
+                // by the initial state"). Step 7 is the first failure with a counterexample, and that
+                // is what `trace` shows, although step 8's replays run after it.
+                new String[] {"JI", "1", "7 refinement     FAIL the initial state of your spec is not an initial state of Ref!Spec under your mapping (./tla trace shows it)", "check", "--capstone", cap},
+                new String[] {"JI", "0", "capstone-" + cap + "  property RefSpec", "trace"}));
         String vlog = "scratch/validate/impl/fixtures/";
         runs.addAll(List.of(
                 new String[] {"F", "0", "trace accepted: the spec matched all 3 entries", "validate", "--log", vlog + "tally-seed1.ndjson"},

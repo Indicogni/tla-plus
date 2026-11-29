@@ -1,0 +1,10 @@
+09-01-ex2  MCHelpDesk.silent.cfg  (Max=2)
+parse ok
+model check: temporal property EveryQuestionAnswered violated; trace of 2 states, then stuttering forever; 5 distinct states
+TLC warning: The invariant NoAnswerUnasked is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+TLC warning: The invariant AnsweredBeforeNext is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: property EveryQuestionAnswered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       asked = 0, answered = 0
+  2  PoliteAsk  asked: 0 -> 1
+     (stutter)  nothing changes from here on, forever

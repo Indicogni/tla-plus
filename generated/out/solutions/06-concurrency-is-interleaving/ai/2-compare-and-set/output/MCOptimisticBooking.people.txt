@@ -1,0 +1,12 @@
+solutions/06-concurrency-is-interleaving/ai/2-compare-and-set/output/MCOptimisticBooking.people  MCOptimisticBooking.people.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: invariant NoOverbooking violated; trace has 7 states (6 steps); 69 distinct states
+expected outcome met: violation NoOverbooking
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init            pc = (c1 :> "look" @@ c2 :> "look" @@ c3 :> "look"), sold = 0, seen = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)
+  2  Look            pc: (c1 :> "look" @@ c2 :> "look" @@ c3 :> "look") -> (c1 :> "claim" @@ c2 :> "look" @@ c3 :> "look")
+  3  MutantClaimWon  pc: (c1 :> "claim" @@ c2 :> "look" @@ c3 :> "look") -> (c1 :> "booked" @@ c2 :> "look" @@ c3 :> "look"), sold: 0 -> 1
+  4  Look            pc: (c1 :> "booked" @@ c2 :> "look" @@ c3 :> "look") -> (c1 :> "booked" @@ c2 :> "claim" @@ c3 :> "look"), seen: (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0) -> (c1 :> 0 @@ c2 :> 1 @@ c3 :> 0)
+  5  Look            pc: (c1 :> "booked" @@ c2 :> "claim" @@ c3 :> "look") -> (c1 :> "booked" @@ c2 :> "claim" @@ c3 :> "claim"), seen: (c1 :> 0 @@ c2 :> 1 @@ c3 :> 0) -> (c1 :> 0 @@ c2 :> 1 @@ c3 :> 1)
+  6  MutantClaimWon  pc: (c1 :> "booked" @@ c2 :> "claim" @@ c3 :> "claim") -> (c1 :> "booked" @@ c2 :> "booked" @@ c3 :> "claim"), sold: 1 -> 2
+  7  MutantClaimWon  pc: (c1 :> "booked" @@ c2 :> "booked" @@ c3 :> "claim") -> (c1 :> "booked" @@ c2 :> "booked" @@ c3 :> "booked")

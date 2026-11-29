@@ -65,17 +65,17 @@ Of these four options, only the proof can carry "every opening balance and every
 
 ## REASON
 
-If you picked the TLC run, you are in the habit this chapter has been building, and it is a good habit: run the model, read the numbers. This lesson adds the last question: for the claim I want to make, which kind of evidence is even able to support it?
+If you picked the TLC run, you are in the habit this chapter has been building, and it is a good habit: run the model, read the numbers. This lesson adds the last question: which kind of evidence can even support the claim I want to make?
 
 :::lying
 `HourClockProof.cfg` stops with "cannot find module TLAPS". It looks as if the proof is broken. Predict what the message really tells you before you open the fold.
 :::
 
 :::fold Write something before opening: is the proof broken?
-The message says nothing about the proof. It says the TLA+ parser bundled with TLC cannot find a module that ships with TLAPS. Install TLAPS and the module is there; whether the proof steps then go through is the prover's verdict. A tool that cannot read your evidence has not refuted it. It has not checked it either.
+The message says nothing about the proof. It says the TLA+ parser bundled with TLC cannot find a module that ships with TLAPS. Install TLAPS and the module is there; whether the proof steps then go through is the prover's verdict. A tool that cannot read your evidence has neither refuted it nor checked it.
 :::
 
-Here is the evidence table. Every `:::did-not-show` box draws on it.
+Every `:::did-not-show` box draws on this evidence table.
 
 | Method | What it covers | Bound it leaves |
 |---|---|---|
@@ -111,10 +111,10 @@ A TLAPS proof is checked step by step by back-end provers. When every step is ac
 :::
 
 <!-- lint-allow: proves reason=describes what the TLAPS row of the evidence table means (12-06, AUDIT-LOG) -->
-So a proof leaves no bound in its claim, and it costs a great deal. It proves exactly the theorem you wrote, about exactly the spec you wrote. If the spec abstracts away the bug, or the theorem is weaker than the requirement, the proof is perfect and the system is still wrong.
+So a proof leaves no bound in its claim, but it proves exactly the theorem you wrote, about exactly the spec you wrote. If the spec abstracts away the bug, or the theorem is weaker than the requirement, the proof is perfect and the system is still wrong.
 
 :::fold Write something before opening: change `Tick` to a clock that never moves, `hour' = hour`. Which of the three statements in the proof stop being true?
-None of them. The initial hour is still in range, and a step that leaves it alone keeps it in range, so both lemmas and the theorem stay true of the stopped clock. A typing theorem cannot tell a working clock from a broken one: the theorem you wrote is the whole claim, and that is what "what is stated" means in the TLAPS row. To catch the stopped clock you need a property that says the hour keeps changing, and the fairness that makes a working clock satisfy it.
+None of them. The initial hour is still in range, and a step that leaves it alone keeps it in range, so both lemmas and the theorem stay true of the stopped clock. A typing theorem cannot tell a working clock from a broken one: that is what "what is stated" means in the TLAPS row. To catch the stopped clock you need a property that says the hour keeps changing, and the fairness that makes a working clock satisfy it.
 :::
 
 :::fold Write something before opening: the Warm-up asks you to run the induction step for MoneyConserved with TLC before anyone writes a proof. Why do that first?
@@ -133,7 +133,7 @@ VARIABLES
     payee       \* the account the money in flight is going to, or "none"
 ```
 
-A bounded Apalache run on this module looks like this. `ConstInit` gives it the constants that the TLC cfg gives TLC.
+A bounded Apalache run looks like this. `ConstInit` gives it the constants that the TLC cfg gives TLC.
 
 ```sh
 apalache-mc check --cinit=ConstInit --inv=MoneyConserved --length=10 BankTransferTyped.tla

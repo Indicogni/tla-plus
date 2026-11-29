@@ -1,0 +1,10 @@
+solutions/09-eventually/exercises/01-ex2-split-the-requirement/MCHelpDesk.impatient  MCHelpDesk.impatient.cfg  (Max=3)
+parse ok
+model check: invariant AnsweredBeforeNext violated; trace has 5 states (4 steps); 5 distinct states
+expected outcome met: violation AnsweredBeforeNext
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          asked = 0, answered = 0
+  2  ImpatientAsk  asked: 0 -> 1
+  3  Answer        answered: 0 -> 1
+  4  ImpatientAsk  asked: 1 -> 2
+  5  ImpatientAsk  asked: 2 -> 3

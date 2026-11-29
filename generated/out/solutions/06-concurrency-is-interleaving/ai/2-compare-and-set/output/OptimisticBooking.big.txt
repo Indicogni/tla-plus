@@ -1,0 +1,7 @@
+solutions/06-concurrency-is-interleaving/ai/2-compare-and-set/output/OptimisticBooking.big  OptimisticBooking.big.cfg  (Clients={c1, c2, c3, c4}, Seats=3)
+parse ok
+model check: no violation found in 592 distinct states (1157 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SoldOut reached (trace of 7 states)
+witness TurnedAway reached (trace of 8 states)

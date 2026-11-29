@@ -1,7 +1,0 @@
-solutions/09-eventually/exercises/01-ex2-split-the-requirement/MCHelpDesk.eager  MCHelpDesk.eager.cfg  (Max=2)
-parse ok
-model check: invariant NoAnswerUnasked violated; trace has 2 states (1 steps); 3 distinct states
-expected outcome met: violation NoAnswerUnasked
-trace (changed variables only; ./tla trace --full shows all):
-  1  Init         asked = 0, answered = 0
-  2  EagerAnswer  answered: 0 -> 1

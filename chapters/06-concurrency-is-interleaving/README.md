@@ -38,6 +38,7 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`; 06-02 adds a Stre
 - `specs/`: `SeatReserve`, `TaskBoard` (the course's running system), `BankTransfer` and `CoarseBankTransfer`, the mutex attempts `NaiveMutex`, `FlagMutex`, `TurnMutex` and `PetersonByHand`, and `LockedTransfer` with the variants the lessons run.
 - `review/` (`06-review`): a teammate's deploy-slot mutex that passes only because deadlock checking is off.
 - `ai/1-lock-too-small/` (`06-ai1`): an agent's fix for the overbooking that adds a lock, with a message saying the race is gone.
+- `ai/2-compare-and-set/` (`06-ai2`): an agent's lock-free booking with an atomic `compareAndSet`. Decide, with evidence, whether its claim holds.
 - `gate/` (`06-gate`): two ticket sellers and a lock; `gate/twin/` (`06-gate-twin`): two warehouse pickers. The skeletons supply the interface; you write everything else.
 
 ## Run it

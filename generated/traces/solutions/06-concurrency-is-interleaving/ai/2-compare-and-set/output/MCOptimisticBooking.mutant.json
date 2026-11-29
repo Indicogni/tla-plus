@@ -1,0 +1,213 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/ai/2-compare-and-set/output/MCOptimisticBooking.mutant",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CountMatches"},
+  "vars": ["pc", "sold", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "look"
+            ],
+            [
+              {"mv": "c2"},
+              "look"
+            ],
+            [
+              {"mv": "c3"},
+              "look"
+            ]
+          ]
+        },
+        "sold": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ],
+            [
+              {"mv": "c3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"look\" @@ c2 :> \"look\" @@ c3 :> \"look\")", "sold": "0", "seen": "(c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Look",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "claim"
+            ],
+            [
+              {"mv": "c2"},
+              "look"
+            ],
+            [
+              {"mv": "c3"},
+              "look"
+            ]
+          ]
+        },
+        "sold": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ],
+            [
+              {"mv": "c3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"claim\" @@ c2 :> \"look\" @@ c3 :> \"look\")", "sold": "0", "seen": "(c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Look",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "claim"
+            ],
+            [
+              {"mv": "c2"},
+              "claim"
+            ],
+            [
+              {"mv": "c3"},
+              "look"
+            ]
+          ]
+        },
+        "sold": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ],
+            [
+              {"mv": "c3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"claim\" @@ c2 :> \"claim\" @@ c3 :> \"look\")", "sold": "0", "seen": "(c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "MutantClaimWon",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "booked"
+            ],
+            [
+              {"mv": "c2"},
+              "claim"
+            ],
+            [
+              {"mv": "c3"},
+              "look"
+            ]
+          ]
+        },
+        "sold": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ],
+            [
+              {"mv": "c3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"booked\" @@ c2 :> \"claim\" @@ c3 :> \"look\")", "sold": "1", "seen": "(c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "MutantClaimWon",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "booked"
+            ],
+            [
+              {"mv": "c2"},
+              "booked"
+            ],
+            [
+              {"mv": "c3"},
+              "look"
+            ]
+          ]
+        },
+        "sold": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ],
+            [
+              {"mv": "c3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"booked\" @@ c2 :> \"booked\" @@ c3 :> \"look\")", "sold": "1", "seen": "(c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

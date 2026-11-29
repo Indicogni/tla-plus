@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output. Verdict correct: a lock-free booking whose read and compareAndSet are separate steps, the check-then-act shape of lesson 06-01, made safe because the write re-checks atomically; the property counts booked clients, which catches the lost update a counter bound misses." }

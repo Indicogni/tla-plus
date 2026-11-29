@@ -175,6 +175,18 @@ Everything inside one label is one atomic step. The description says the platfor
 
 Rename `Acquire` to `Check`, and put a new label `Take:` in front of `busy := TRUE`. Then read the trace: what did each worker read at `Check`?
 
+### 07-ai2 hint 1
+
+07-ai1's `Acquire` read `busy` and wrote `busy` in one step. Count the shared accesses in each label here, not the statements.
+
+### 07-ai2 hint 2
+
+A check goes stale only if someone else can make it false. Which process writes `tail`? Which direction does `head` move?
+
+### 07-ai2 hint 3
+
+For g1, a classic bug in real ring buffers is publishing before writing: move the `tail` update ahead of the slot write. The slot index then needs `tail - 1`.
+
 ### 07-gate hint 1
 
 Write the submitter first and leave each worker as `await FALSE` for now. Run your cfg: the submitter alone should fill the pool and stop. Write `TypeOK` early, from the translation's `VARIABLES` line, as in `07-mx`: while it is `TRUE` it checks nothing.

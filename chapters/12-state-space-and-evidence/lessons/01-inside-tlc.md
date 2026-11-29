@@ -72,7 +72,7 @@ That loop is **breadth-first search**. Every state one step from the start is ex
 Because the states come off the queue in order of distance from the start. The first state that breaks an invariant is found while TLC is expanding the level immediately before it, so no state that breaks it can be closer. TLC also records, for each new state, the fingerprint of the state it was found from, so it can walk back to the start and rebuild the trace by re-running the steps. With several workers the levels overlap, and the course runs one worker for exactly this reason.
 :::
 
-Now the counts make sense. "States generated" is every successor TLC computed, the known ones included. "Distinct states" is the size of the fingerprint set. "Depth" is the number of levels. A fingerprint is much smaller than a state, which is why TLC can remember millions of them; the queue holds whole states, and TLC moves it to disk when it grows.
+Now the counts make sense. "States generated" is every successor TLC computed, the known ones included. "Distinct states" is the size of the fingerprint set. "Depth" is the number of levels. A fingerprint is much smaller than a state, so TLC can remember millions; the queue holds whole states, and TLC moves it to disk when it grows.
 
 <!-- lint-allow: number reason=64-bit is the width of TLC's fingerprint, not a count of states -->
 :::tlc src=chapters/12-state-space-and-evidence/specs/TwoPhaseCommit.n3.cfg
@@ -87,14 +87,14 @@ An invariant fits this loop perfectly: it is a claim about one state, so TLC che
 There is no bad state. Every state on a stuttering lasso of the starter in 12-01-ex1 is a perfectly good state; what is wrong is staying there for ever. Whether some fair behavior stays for ever depends on which states loop back to which, and on which actions are enabled around the loop. That is a property of the whole graph.
 :::
 
-So a liveness check has two phases. The first is the same breadth-first search, building the same graph, which is why the numbers in the summary line agree. While it builds the graph, TLC also records the edges. Then it combines the graph with, when the property needs one, a small automaton for the negation of the property, called a tableau, and searches the combination for a loop that is fair and never satisfies the property. That second phase is what the summary line leaves out. Your raw log shows where the final search starts: a line beginning "Checking temporal properties for the complete state space". On a model big enough to run past a progress report, TLC also searches the graph built so far at each report ("for the current state space"); this course's models finish too soon for that.
+So a liveness check has two phases. The first is the same breadth-first search, building the same graph, which is why the numbers in the summary line agree; this time TLC also records the edges. Then it combines the graph with, when the property needs one, a small automaton for the negated property, called a tableau, and searches the combination for a fair loop that never satisfies the property. The summary line leaves that second phase out. Your raw log shows where it starts: a line beginning "Checking temporal properties for the complete state space".
 
 :::lying
 The liveness run reports exactly the same distinct count, generated count and depth as the safety run. It looks as if checking `Termination` cost nothing. Before you read on, predict where the extra work went and how you would see it.
 :::
 
 :::fold Write something before opening: if the numbers are the same, what did the liveness check pay for?
-Memory for the edges, and time for the second phase, which grows with the graph times the tableau. On a model with millions of states it can be the difference between minutes and hours, and a liveness check can run out of memory where the safety check of the same model finishes. The summary counts states; the cost of liveness is in what TLC does with them afterwards.
+Memory for the edges, and time for the second phase, which grows with the graph times the tableau. On a model with millions of states, a liveness check can take hours, or run out of memory, where the safety check of the same model finishes. The summary counts states; the cost of liveness is in what TLC does with them afterwards.
 :::
 
 That cost is the practical reason for the rule you have followed since chapter 09: **safety and liveness go in separate cfgs.** The safety cfg can be fast. It can use the reductions of 12-02 and 12-03, and it reports a broken invariant without waiting for a loop search. The liveness cfg is slower, uses fewer reductions, and carries the fairness the property needs. Fairness belongs there only: in the safety cfg it changes no invariant result, only the reader's idea of what was assumed.

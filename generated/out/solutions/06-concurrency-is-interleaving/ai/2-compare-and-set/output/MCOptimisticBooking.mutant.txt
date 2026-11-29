@@ -1,0 +1,10 @@
+solutions/06-concurrency-is-interleaving/ai/2-compare-and-set/output/MCOptimisticBooking.mutant  MCOptimisticBooking.mutant.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: invariant CountMatches violated; trace has 5 states (4 steps); 27 distinct states
+expected outcome met: violation CountMatches
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init            pc = (c1 :> "look" @@ c2 :> "look" @@ c3 :> "look"), sold = 0, seen = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0)
+  2  Look            pc: (c1 :> "look" @@ c2 :> "look" @@ c3 :> "look") -> (c1 :> "claim" @@ c2 :> "look" @@ c3 :> "look")
+  3  Look            pc: (c1 :> "claim" @@ c2 :> "look" @@ c3 :> "look") -> (c1 :> "claim" @@ c2 :> "claim" @@ c3 :> "look")
+  4  MutantClaimWon  pc: (c1 :> "claim" @@ c2 :> "claim" @@ c3 :> "look") -> (c1 :> "booked" @@ c2 :> "claim" @@ c3 :> "look"), sold: 0 -> 1
+  5  MutantClaimWon  pc: (c1 :> "booked" @@ c2 :> "claim" @@ c3 :> "look") -> (c1 :> "booked" @@ c2 :> "booked" @@ c3 :> "look")

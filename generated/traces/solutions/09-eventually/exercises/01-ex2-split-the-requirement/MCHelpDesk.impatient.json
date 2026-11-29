@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/01-ex2-split-the-requirement/MCHelpDesk.impatient",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AnsweredBeforeNext"},
+  "vars": ["asked", "answered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"asked": 0, "answered": 0},
+      "text": {"asked": "0", "answered": "0"}
+    },
+    {
+      "n": 2,
+      "action": "ImpatientAsk",
+      "v": {"asked": 1, "answered": 0},
+      "text": {"asked": "1", "answered": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Answer",
+      "v": {"asked": 1, "answered": 1},
+      "text": {"asked": "1", "answered": "1"}
+    },
+    {
+      "n": 4,
+      "action": "ImpatientAsk",
+      "v": {"asked": 2, "answered": 1},
+      "text": {"asked": "2", "answered": "1"}
+    },
+    {
+      "n": 5,
+      "action": "ImpatientAsk",
+      "v": {"asked": 3, "answered": 1},
+      "text": {"asked": "3", "answered": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

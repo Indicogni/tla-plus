@@ -1,0 +1,7 @@
+06-ai2  OptimisticBooking.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: no violation found in 65 distinct states (109 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SoldOut reached (trace of 5 states)
+witness TurnedAway reached (trace of 6 states)

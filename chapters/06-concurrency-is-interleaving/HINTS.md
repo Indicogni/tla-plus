@@ -173,6 +173,18 @@ Look at the constants in `output/SeatReserve.cfg`. Take the unfixed `SeatReserve
 
 With two seats and two clients, each client books at most once, so `sold` can never pass `Seats`, lock or no lock. Change only the constants line, so that there are fewer seats than clients. Then read where `Acquire` sits in the trace relative to the two `Check` steps.
 
+### 06-ai2 hint 1
+
+A check-then-act is a race when someone else can make the check false before the act. Find the act in this spec, and ask what it checks at the moment it writes.
+
+### 06-ai2 hint 2
+
+`ClaimLost` fires where lesson 06-01's overbooking began: another client sold after this one looked. Coverage says it fires, so the dangerous interleaving is in the model. What happens next in it?
+
+### 06-ai2 hint 3
+
+For g1, picture a `compareAndSet` emulated by a client library that skips the compare: the claim wins whatever the counter holds now. Then read the trace and name the bug: you met it in 06-03.
+
 ### 06-gate hint 1
 
 Start with `Init` and `TypeOK`, then one action at a time, each guarded by its own label on `pc[s]` and moving `pc[s]` to the next label. Run your cfg after each action; a deadlock usually means some seller has a label with no way out.

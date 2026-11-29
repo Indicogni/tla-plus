@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/ai/2-compare-and-set/output/MCOptimisticBooking.counter  MCOptimisticBooking.counter.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: no violation found in 78 distinct states (122 generated, depth 7)
+expected outcome met: pass
+coverage: Look, MutantClaimWon, Finished fired
+witness Overbooked reached (trace of 7 states)
