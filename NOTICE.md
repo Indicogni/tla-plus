@@ -9,7 +9,7 @@ The course uses two licences. Every file whose format allows a comment names its
 
 | Paths | Licence |
 |---|---|
-| `*.tla`, `*.cfg`, `*.py`, `scripts/**`, `site/**/*.{mjs,js,css}`, `site/templates/**`, the shims (`tla`, `tla.ps1`, `tla.cmd`), `tools.lock`, `.devcontainer/**`, `.vscode/**`, `.github/**`, `.gitignore`, `labs/**/*.json`, `generated/**`, and data and fixture files anywhere (`*.json`, `*.ndjson`, `*.txt`, `*.dot`) | MIT ([`LICENSE`](LICENSE)) |
+| `*.tla`, `*.cfg`, `*.py`, `scripts/**`, `site/**/*.{mjs,js,css}`, `site/templates/**`, the shims (`tla`, `tla.ps1`, `tla.cmd`), `tools.lock`, `wrangler.jsonc`, `.devcontainer/**`, `.vscode/**`, `.github/**`, `.gitignore`, `labs/**/*.json`, `generated/**`, and data and fixture files anywhere (`*.json`, `*.ndjson`, `*.txt`, `*.dot`) | MIT ([`LICENSE`](LICENSE)) |
 | `*.md` (prose), lesson files, figures (`*.svg`) | CC BY-NC-SA 4.0 ([`LICENSE-TEXT`](LICENSE-TEXT)) |
 
 **Specs are yours to use.** Every TLA+ spec and cfg in this repository, including the solutions under `solutions/`, is MIT-licensed. You may reuse them commercially, under the terms of `LICENSE`. The prose that explains them is CC BY-NC-SA 4.0.
