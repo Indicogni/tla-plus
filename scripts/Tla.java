@@ -167,6 +167,7 @@ public final class Tla {
               ./tla check --gate 06 [--twin]        grade a chapter gate
               ./tla check --checkpoint 2 [--start] [--twin]
               ./tla check --drill 1 [--twin]        grade a mastery drill
+              ./tla check --capstone <name>         grade a capstone's spec/ (job-queue-with-leases, sharded-kv, agent-orchestrator)
               ./tla check --all                     everything CI checks
               ./tla trace [--json] [--full]         the last counterexample
               ./tla mutate <file.tla> [--props M] [--cfg f]
@@ -412,12 +413,14 @@ public final class Tla {
         if (Files.isDirectory(p)) {
             String id = idForFolder(p);
             List<Target> list = new ArrayList<>();
-            for (Path cfg : cfgsIn(p)) list.add(targetFor(cfg, id));
+            // A folder means its course cfgs, as check --all reads them: a gate's Hidden.cfg and
+            // hand mutants are grader input, run only through --gate (and --checkpoint, --drill, --capstone).
+            for (Path cfg : cfgsIn(p)) if (!graderOnly(cfg)) list.add(targetFor(cfg, id));
             if (list.isEmpty()) {
                 // A chapter's lessons/ or a lesson-like folder: fall back to everything below.
                 try (Stream<Path> s = Files.walk(p)) {
                     for (Path cfg : s.filter(x -> x.toString().endsWith(".cfg")).sorted().toList())
-                        if (!rel(cfg).contains("/.tla-out/")) list.add(targetFor(cfg, idForFolder(cfg.getParent())));
+                        if (!rel(cfg).contains("/.tla-out/") && !graderOnly(cfg)) list.add(targetFor(cfg, idForFolder(cfg.getParent())));
                 } catch (IOException e) { throw new UncheckedIOException(e); }
             }
             if (list.isEmpty()) throw new Setup("no .cfg files under " + r);
@@ -441,6 +444,11 @@ public final class Tla {
             return list;
         }
         return resolvePath(p.getParent());
+    }
+
+    /** A gate's Hidden.cfg, or a cfg inside a hand mutant: never a course cfg of its own. */
+    boolean graderOnly(Path cfg) {
+        return cfg.getFileName().toString().equals("Hidden.cfg") || ("/" + rel(cfg)).contains("/mutants/");
     }
 
     /** The course ID a folder belongs to, if any. */
@@ -1295,6 +1303,12 @@ public final class Tla {
         Outcome compared;
         boolean starter;
         List<String> openGaps = List.of();   // "File.tla g1" for every unfinished region
+        // For grading a run of several cfgs of one item together (gradeAgainstGoals):
+        Outcome goal;             // the cfg's @goal, or null
+        int filledGaps;           // GAP regions in this working copy with no `\* GAP` placeholder left
+        boolean distinctGoalMet;  // met a @goal that differs from the starter's @expect
+        int starterAt = -1;       // index in `lines` of a "starter state" verdict, or -1
+        int nextAt = -1;          // index of the "next: fill ..." line after it, or -1
         String key;
         String summary;           // one line for --all
         CheckResult(Target t) { this.target = t; }
@@ -1363,6 +1377,8 @@ public final class Tla {
                 regions.addAll(scanGaps(n, withoutTranslation(readLines(f))));
         }
         List<Region> open = regions.stream().filter(Region::unfinished).toList();
+        res.filledGaps = regions.size() - open.size();
+        res.goal = goal;
         boolean reviewLike = regions.isEmpty() && goal != null;
         Outcome target;
         if (committed || goal == null) target = expect;
@@ -1422,11 +1438,16 @@ public final class Tla {
 
         boolean met = matches(target, run);
         boolean authoringStrict = committed || isCourseContent(t.cfg);
+        boolean ai = isAiItem(t);
         if (res.starter) {
             if (met) {
-                res.add(Style.OK, "starter state: expected outcome met (" + target + ")");
+                res.starterAt = res.lines.size();
+                // An AI item's starter line names neither the outcome nor the goal: the learner
+                // judges the canned output from the model-check line before being told anything.
+                res.add(Style.OK, ai ? AI_STARTER : "starter state: expected outcome met (" + target + ")");
                 String ids = open.stream().map(Region::id).distinct().collect(Collectors.joining(", "));
-                res.add(Style.PLAIN, "next: fill " + ids + (goal != null ? "; the goal is: " + goal : ""));
+                res.nextAt = res.lines.size();
+                res.add(Style.PLAIN, "next: fill " + ids + (goal != null && !ai ? "; the goal is: " + goal : ""));
                 res.exit = 0;
             } else if (goal != null && matches(goal, run)) {
                 Region r0 = open.get(0);
@@ -1437,7 +1458,8 @@ public final class Tla {
                 res.exit = 1;
             }
         } else if (reviewLike && !committed && !met && matches(expect, run)) {
-            res.add(Style.OK, "starter state: the flaw is still there (" + expect + "); the goal is: " + goal);
+            res.starterAt = res.lines.size();
+            res.add(Style.OK, ai ? AI_STARTER : "starter state: the flaw is still there (" + expect + "); the goal is: " + goal);
             res.starter = true;
             res.exit = 0;
         } else if (met) {
@@ -1454,6 +1476,7 @@ public final class Tla {
                     res.lines.set(verdictAt, new Line(Style.BAD, (isGoal ? "goal not met: " : "expected outcome not met: ")
                             + "no violation found, but the coverage or witness check below failed"));
             }
+            res.distinctGoalMet = isGoal && res.exit == 0 && !goal.equals(expect);
         } else {
             res.add(Style.BAD, (goal != null && target == goal ? "goal not met: expected " : "expected outcome not met: expected ")
                     + target + ", got " + describeAgainst(target, run));
@@ -1470,6 +1493,47 @@ public final class Tla {
         return res;
     }
 
+    /**
+     * The starter line of an AI item (chapters/NN-.../ai/). It names neither the starter outcome
+     * nor the goal, so that it gives away neither the verdict nor the kind of flaw before the
+     * learner has judged the canned output (DECISIONS, chapter 15 integrity round, open question 1a).
+     */
+    static final String AI_STARTER = "starter state: the AI item as shipped; judge it from the lines above before you change anything";
+
+    static boolean isAiItem(Target t) { return t.id != null && t.id.matches("\\d\\d-ai\\d+"); }
+
+    /**
+     * Grade the cfgs of one item together. Once any of them has left its starter state (a GAP
+     * region filled, or a goal met that differs from the starter's @expect), a cfg that still
+     * reports "starter state" is graded against its @goal and counts as not met: otherwise a
+     * partial fix prints "N of N checks met their expected outcome" and exits 0 (DECISIONS,
+     * chapter 09 integrity round, open question 1a).
+     */
+    void gradeAgainstGoals(List<CheckResult> group) {
+        CheckResult moved = null;
+        for (CheckResult r : group) if (r.filledGaps > 0 || r.distinctGoalMet) { moved = r; break; }
+        if (moved == null) return;
+        String why = moved.filledGaps > 0 ? "a GAP region of this item is filled"
+                : moved.target.cfg.getFileName() + " already meets its goal";
+        for (CheckResult r : group) {
+            if (!r.starter || r.exit != 0 || r.goal == null || r.starterAt < 0 || r.run == null) continue;
+            String open = r.openGaps.stream().map(x -> x.substring(x.lastIndexOf(' ') + 1)).distinct().collect(Collectors.joining(", "));
+            Line verdict;
+            if (!open.isEmpty() && matches(r.goal, r.run))
+                verdict = new Line(Style.WARN, open + (open.contains(",") ? " still have their" : " still has its")
+                        + " GAP marker; delete it when you've written your answer.");
+            else verdict = new Line(Style.BAD, "goal not met: expected " + r.goal + ", got " + describeAgainst(r.goal, r.run));
+            Line note = new Line(Style.PLAIN, "graded against its goal, because " + why
+                    + (open.isEmpty() ? "" : " (still open here: " + open + ")"));
+            r.lines.set(r.starterAt, verdict);
+            if (r.nextAt >= 0) r.lines.set(r.nextAt, note);
+            else r.lines.add(r.starterAt + 1, note);
+            r.starter = false;
+            r.exit = 1;
+            r.summary = verdict.text;
+        }
+    }
+
     CheckResult finishParse(CheckResult res, Target t, Run sany, Outcome target, Outcome expect, Outcome goal,
                             boolean reviewLike, List<Region> open, boolean committed) {
         res.run = sany;
@@ -1481,12 +1545,16 @@ public final class Tla {
             for (Loc l : sany.locs) res.add(Style.BAD, "  " + originOf(t, l.module) + ":" + l.line + ":" + l.col + ": " + l.message);
         }
         boolean met = matches(target, sany);
+        boolean ai = isAiItem(t);
         String what = res.starter ? "starter state: expected outcome met (" : (goal != null && target == goal ? "goal met: " : "expected outcome met: ");
         if (met) {
-            res.add(Style.OK, res.starter ? what + target + ")" : what + target);
+            if (res.starter) res.starterAt = res.lines.size();
+            res.add(Style.OK, res.starter ? (ai ? AI_STARTER : what + target + ")") : what + target);
+            res.distinctGoalMet = !res.starter && goal != null && target == goal && !goal.equals(expect);
             res.exit = 0;
         } else if (reviewLike && !committed && matches(expect, sany)) {
-            res.add(Style.OK, "starter state: the flaw is still there (" + expect + "); the goal is: " + goal);
+            res.starterAt = res.lines.size();
+            res.add(Style.OK, ai ? AI_STARTER : "starter state: the flaw is still there (" + expect + "); the goal is: " + goal);
             res.starter = true;
             res.exit = 0;
         } else {
@@ -1774,7 +1842,7 @@ public final class Tla {
     // =====================================================================
 
     int check(List<String> a) {
-        if (a.isEmpty()) { out.err("usage: ./tla check <ID|path> | --gate NN [--twin] | --checkpoint N [--start] | --drill N [--twin] | --all"); return 2; }
+        if (a.isEmpty()) { out.err("usage: ./tla check <ID|path> | --gate NN [--twin] | --checkpoint N [--start] | --drill N [--twin] | --capstone <name> | --all"); return 2; }
         boolean twin = a.contains("--twin");
         int gi = a.indexOf("--gate");
         if (gi >= 0) {
@@ -1785,6 +1853,11 @@ public final class Tla {
         if (di >= 0) {
             if (di + 1 >= a.size()) throw new Setup("usage: ./tla check --drill N [--twin]");
             return gateCommand(a.get(di + 1), twin, "drill");
+        }
+        int ki = a.indexOf("--capstone");
+        if (ki >= 0) {
+            if (ki + 1 >= a.size()) throw new Setup("usage: ./tla check --capstone <name>  (" + String.join(", ", gradedCapstones()) + ")");
+            return gateCommand(a.get(ki + 1), twin, "capstone");
         }
         int ci = a.indexOf("--checkpoint");
         if (ci >= 0) {
@@ -1799,14 +1872,22 @@ public final class Tla {
         if (g.matches()) return gateCommand(g.group(1), g.group(2) != null, "gate");
         List<Target> targets = resolve(arg);
         jar();
-        int exit = 0, met = 0;
-        for (int i = 0; i < targets.size(); i++) {
-            if (i > 0) out.println("");
-            CheckResult r = checkTarget(targets.get(i), false);
-            print(r);
-            exit = Math.max(exit, r.exit);
-            if (r.exit == 0) met++;
-            recordProgress(r);
+        int exit = 0, met = 0, printed = 0;
+        // The cfgs of one item (consecutive targets with the same ID) are graded together and
+        // printed once the item is done, because a later cfg can decide how an earlier one counts.
+        for (int i = 0; i < targets.size(); ) {
+            String id = targets.get(i).id;
+            List<CheckResult> group = new ArrayList<>();
+            do group.add(checkTarget(targets.get(i++), false));
+            while (id != null && i < targets.size() && id.equals(targets.get(i).id));
+            gradeAgainstGoals(group);
+            for (CheckResult r : group) {
+                if (printed++ > 0) out.println("");
+                print(r);
+                exit = Math.max(exit, r.exit);
+                if (r.exit == 0) met++;
+            }
+            recordProgress(group);
         }
         if (targets.size() > 1) {
             out.println("");
@@ -2033,13 +2114,37 @@ public final class Tla {
 
     // ----- gate grading (AUTHORING §7.8) -----
 
-    record GateDirs(String id, Path learner, Path solution, String iface) {}
+    record GateDirs(String id, Path learner, Path solution, String iface) {
+        boolean capstone() { return id.startsWith("capstone-"); }
+    }
 
-    /** kind is "gate" (chapter NN), "checkpoint" (CPn) or "drill" (mastery drill Dn). */
+    /** The capstones graded like a gate: those whose spec/ has a reference with a Hidden.tla. */
+    List<String> gradedCapstones() {
+        List<String> names = new ArrayList<>();
+        for (Path c : listDir(courseRoot.resolve("capstones"))) {
+            String n = c.getFileName().toString();
+            if (Files.isDirectory(c.resolve("spec"))
+                    && Files.isRegularFile(courseRoot.resolve("solutions/capstones").resolve(n).resolve("spec/Hidden.tla"))) names.add(n);
+        }
+        return names;
+    }
+
+    /**
+     * kind is "gate" (chapter NN), "checkpoint" (CPn), "drill" (mastery drill Dn) or "capstone"
+     * (capstones/<n>/spec/, graded like a gate plus every cfg with a goal and the trace replays).
+     */
     GateDirs gateDirs(String n, boolean twin, String kind) {
         Path dir;
         String id;
-        if (kind.equals("drill")) {
+        if (kind.equals("capstone")) {
+            List<String> graded = gradedCapstones();
+            if (!n.matches("[a-z0-9-]+") || !graded.contains(n))
+                throw new Setup("no graded capstone '" + n + "'; graded capstones: " + (graded.isEmpty() ? "none" : String.join(", ", graded))
+                        + " (essentials and your-system are marked against their RUBRIC.md, by you)");
+            if (twin) throw new Setup("capstone " + n + " has no twin");
+            dir = courseRoot.resolve("capstones").resolve(n).resolve("spec");
+            id = "capstone-" + n;
+        } else if (kind.equals("drill")) {
             if (!n.matches("\\d+")) throw new Setup("usage: ./tla check --drill N [--twin]");
             dir = courseRoot.resolve("drills").resolve("mastery").resolve("D" + n);
             if (!Files.isDirectory(dir)) throw new Setup("no mastery drill D" + n + " under drills/mastery/");
@@ -2127,7 +2232,7 @@ public final class Tla {
         GateReport rep = new GateReport();
         String I = g.iface;
         String base = "gate__" + slug(g.id) + (reference ? "__ref" : "");
-        rep.lines.add(new Line(Style.HEAD, g.id + "  " + I + (reference ? "  (reference solution)" : "  (gate)")));
+        rep.lines.add(new Line(Style.HEAD, g.id + "  " + I + (reference ? "  (reference solution)" : g.capstone() ? "  (capstone)" : "  (gate)")));
         Path refModule = g.solution.resolve(I + ".tla");
         Path refProps = g.solution.resolve(I + "Props.tla");
         Path hiddenTla = g.solution.resolve("Hidden.tla");
@@ -2194,9 +2299,12 @@ public final class Tla {
         if (!ownOk) for (Line l : own.lines) if (l.style == Style.BAD || l.style == Style.WARN) rep.note(l.text.strip());
         // 2b. Every wrapper cfg the gate folder ships (MC*.cfg with a @goal, such as a fairness
         // ceiling) must meet its goal on the learner's spec too, so that it is graded, not only run.
+        // A capstone's deliverables are every cfg in spec/ (its README's "Done when"), so there
+        // every cfg with a @goal is graded: the properties, symmetry, proposals and trace replays.
         if (ownOk) for (Path mc : listDir(g.learner)) {
             String mn = mc.getFileName().toString();
-            if (!mn.startsWith("MC") || !mn.endsWith(".cfg") || new Cfg(mc, rel(mc)).goal() == null) continue;
+            if (!mn.endsWith(".cfg") || mn.equals(I + ".cfg") || !(g.capstone() || mn.startsWith("MC"))
+                    || new Cfg(mc, rel(mc)).goal() == null) continue;
             Path mcCfg = learnerLayers.get(learnerLayers.size() - 1).resolve(mn);
             if (!Files.isRegularFile(mcCfg)) mcCfg = mc;
             CheckResult w = checkTarget(new Target(g.id, mcCfg, learnerLayers, reference), false);
@@ -2312,13 +2420,73 @@ public final class Tla {
             saveLog(base + "__refinement", rr.log);
             rep.step(7, "refinement", rr.kind.equals("pass"), rr.kind.equals("pass") ? "your spec implements Ref!Spec" : rr.describe());
         } else rep.lines.add(new Line(Style.DIM, "7 refinement     (not required for this gate)"));
+
+        // 8. Capstones: the TraceSpec replays every committed log of the canned implementations
+        // (A, B and the agent's), each with the verdict the reference gives it.
+        if (g.capstone()) replayStep(rep, g, learnerLayers, own, base);
         return finishGate(rep, g);
     }
 
+    /**
+     * Step 8 of a capstone: every reference trace cfg with a `@log:` that has no counterpart in
+     * the learner's spec/ (those are graded in step 2) is run against the learner's modules and
+     * must give the reference's @expect. The learner's verdict is shown on a mismatch; the
+     * reference's is not, because finding it is part of the capstone.
+     */
+    void replayStep(GateReport rep, GateDirs g, List<Path> learnerLayers, CheckResult own, String base) {
+        List<Path> cfgs = new ArrayList<>();
+        for (Path c : listDir(g.solution)) {
+            String n = c.getFileName().toString();
+            if (!n.endsWith(".cfg") || n.equals("Hidden.cfg") || Files.isRegularFile(g.learner.resolve(n))) continue;
+            if (new Cfg(c, rel(c)).one("log") != null) cfgs.add(c);
+        }
+        if (cfgs.isEmpty()) { rep.lines.add(new Line(Style.DIM, "8 trace replays  (no further logs for this capstone)")); return; }
+        if (!own.openGaps.isEmpty()) {
+            rep.step(8, "trace replays", false, "skipped: GAP placeholders still open (step 2 lists them)");
+            return;
+        }
+        List<String> wrong = new ArrayList<>();
+        Path replays = outDir.resolve("gate").resolve(slug(g.id)).resolve("replays");
+        recreateDir(replays);
+        for (Path c : cfgs) {
+            String n = c.getFileName().toString();
+            Cfg rc = new Cfg(c, rel(c));
+            Outcome want = rc.expect();
+            String log = rc.one("log");
+            Path dir = replays.resolve(n.replaceFirst("\\.cfg$", "")).resolve("spec");
+            mkdirs(dir);
+            copyFile(c, dir.resolve(n));
+            Path src = null;
+            for (Path b : List.of(g.solution, g.learner)) {
+                Path p = b.resolve(log).normalize();
+                if (src == null && Files.isRegularFile(p)) src = p;
+            }
+            if (src == null) throw new Setup(rel(c) + ": @log names " + log + ", which exists neither in the capstone nor in its solution");
+            Path dst = dir.resolve(log).normalize();
+            if (!dst.startsWith(replays)) throw new Setup(rel(c) + ": @log " + log + " leaves the capstone");
+            mkdirs(dst.getParent());
+            copyFile(src, dst);
+            List<Path> layers = new ArrayList<>(learnerLayers);
+            layers.add(dir);
+            CheckResult r = checkTarget(new Target(null, dir.resolve(n), layers, true), true);
+            if (r.exit != 0) {
+                Path shown = g.learner.resolve(log).normalize();
+                wrong.add(rel(Files.isRegularFile(shown) ? shown : src) + ": your TraceSpec gives "
+                        + (r.run == null ? (r.summary == null ? "no verdict" : r.summary) : describeAgainst(want, r.run)));
+            }
+        }
+        rep.step(8, "trace replays", wrong.isEmpty(), wrong.isEmpty()
+                ? "your TraceSpec gives the reference's verdict on all " + cfgs.size() + " further logs of the implementations"
+                : "your TraceSpec and the reference disagree on " + wrong.size() + " of " + cfgs.size() + " logs of the implementations");
+        for (String w : wrong) rep.note(w);
+        if (!wrong.isEmpty()) rep.remediation.add("14-02");
+    }
+
     GateReport finishGate(GateReport rep, GateDirs g) {
-        if (rep.passed) rep.lines.add(new Line(Style.OK, "gate passed"));
+        String what = g.capstone() ? "capstone" : "gate";
+        if (rep.passed) rep.lines.add(new Line(Style.OK, what + " passed"));
         else {
-            rep.lines.add(new Line(Style.BAD, "gate not passed"));
+            rep.lines.add(new Line(Style.BAD, what + " not passed"));
             for (String l : rep.remediation) rep.lines.add(new Line(Style.PLAIN, "revisit " + l + ": " + shortUrl(l)));
             if (g.id.matches("\\d\\d-gate.*")) rep.lines.add(new Line(Style.DIM, "hints: " + shortUrl(g.id)));
         }
@@ -2909,8 +3077,7 @@ public final class Tla {
             if (!Files.isDirectory(root)) continue;
             try (Stream<Path> s = Files.walk(root)) {
                 s.filter(p -> p.toString().endsWith(".cfg") && Files.isRegularFile(p))
-                        .filter(p -> !rel(p).contains("/.tla-out/") && !rel(p).contains("/mutants/"))
-                        .filter(p -> !p.getFileName().toString().equals("Hidden.cfg"))
+                        .filter(p -> !rel(p).contains("/.tla-out/") && !graderOnly(p))
                         .forEach(list::add);
             } catch (IOException e) { throw new UncheckedIOException(e); }
         }
@@ -2937,6 +3104,7 @@ public final class Tla {
             gates.add(gateDirs(m.group(1), false, "drill"));
             if (Files.isDirectory(d.resolve("twin"))) gates.add(gateDirs(m.group(1), true, "drill"));
         }
+        for (String c : gradedCapstones()) gates.add(gateDirs(c, false, "capstone"));
         return gates;
     }
 
@@ -3539,8 +3707,18 @@ public final class Tla {
 
     // ----- progress, next, url, my-system -----
 
-    void recordProgress(CheckResult r) {
-        if (r.target.id == null) return;
+    void recordProgress(CheckResult r) { recordProgress(List.of(r)); }
+
+    /**
+     * One progress entry per item, for the cfgs of that item checked together: "not-met" if any
+     * cfg failed, else "starter" if any is in its starter state, else "met". (Recording each cfg
+     * on its own let the last cfg of a partly fixed item decide the item's verdict.)
+     */
+    void recordProgress(List<CheckResult> group) {
+        if (group.isEmpty() || group.get(0).target.id == null) return;
+        String verdict = group.stream().anyMatch(x -> x.exit != 0) ? "not-met"
+                : group.stream().anyMatch(x -> x.starter) ? "starter" : "met";
+        CheckResult r = group.get(0);
         Path f = outDir.resolve("progress.json");
         List<Object> list = new ArrayList<>();
         if (Files.isRegularFile(f)) {
@@ -3548,7 +3726,7 @@ public final class Tla {
         }
         Map<String, Object> e = new LinkedHashMap<>();
         e.put("id", r.target.id);
-        e.put("verdict", r.exit == 0 ? (r.starter ? "starter" : "met") : "not-met");
+        e.put("verdict", verdict);
         e.put("at", Instant.now().truncatedTo(ChronoUnit.SECONDS).toString());
         list.add(e);
         mkdirs(outDir);
@@ -4553,6 +4731,20 @@ public final class Tla {
                 .equals("Parsing file x/A.tla [pid] at <time> <tmp>/N.tla"));
         expect.accept("normaliser: a child JVM's private temp folder", normalise("Parsing file /tmp/tla-4711/tlc-123/Naturals.tla")
                 .equals("Parsing file <tmp>/Naturals.tla"));
+        {
+            // AGENTS.md and AUTHORING §12.6 name every kind of untrusted folder the course has.
+            String agents = Files.isRegularFile(toolRoot.resolve("AGENTS.md")) ? readString(toolRoot.resolve("AGENTS.md")) : "";
+            String authoring = Files.isRegularFile(toolRoot.resolve("AUTHORING.md")) ? readString(toolRoot.resolve("AUTHORING.md")) : "";
+            List<String> missing = new ArrayList<>();
+            for (String[] k : List.of(new String[] {"chapters", "ai"}, new String[] {"chapters", "review"},
+                    new String[] {"checkpoints", "review"}, new String[] {"capstones", "impl"})) {
+                boolean exists = listDir(toolRoot.resolve(k[0])).stream().anyMatch(d -> Files.isDirectory(d.resolve(k[1])));
+                String glob = k[0] + "/*/" + k[1] + "/";
+                if (exists && (!agents.contains("`" + glob + "`") || !authoring.contains("`" + glob + "`"))) missing.add(glob);
+            }
+            expect.accept("AGENTS.md and AUTHORING §12.6 name every untrusted folder kind" + (missing.isEmpty() ? "" : " (missing: " + String.join(", ", missing) + ")"),
+                    missing.isEmpty());
+        }
         expect.accept("exec: only a JVM gets a private temp folder", isJava(List.of("/opt/jdk/bin/java", "-version")) && isJava(List.of("C:\\jdk\\bin\\java.exe")) && !isJava(List.of("node", "x.mjs")));
 
         // Then every command, each in a child engine process. Besides the pristine fixture (F) there
@@ -4578,7 +4770,46 @@ public final class Tla {
             }
             roots.put(k, c);
         }
-        // {root, expected exit, text the output must contain (or ""), command...}
+        // Copies of real course items, for the engine behaviour that needs a review, an AI item or
+        // a capstone: R0 is chapter 09's review as shipped; R has its lock order fixed and nothing
+        // else, plus AI item 03-ai1 as shipped; J is the job-queue capstone as shipped, JS solved,
+        // JX solved with the reference expecting another verdict on one agent log, JW solved with
+        // a Safety that leaves out the delivery bound. Skipped when the course content is absent.
+        Path review09 = toolRoot.resolve("chapters/09-eventually/review"), ai03 = toolRoot.resolve("chapters/03-meet-tlc/ai/1-type-only-safety");
+        boolean haveCourse = Files.isDirectory(review09) && Files.isDirectory(ai03);
+        if (haveCourse) {
+            for (String k : List.of("R0", "R")) {
+                Path c = copies.resolve(k);
+                copyTree(review09, c.resolve("chapters/09-eventually/review"));
+                copyTree(ai03, c.resolve("chapters/03-meet-tlc/ai/1-type-only-safety"));
+                roots.put(k, c);
+            }
+            Path backup = roots.get("R").resolve("chapters/09-eventually/review/Backup.tla");
+            String lockOrder = "FirstOf(j) == IF j = \"db\" THEN \"disk\" ELSE \"net\"\nSecondOf(j) == IF j = \"db\" THEN \"net\" ELSE \"disk\"\n";
+            String b = readString(backup);
+            expect.accept("fixture: chapter 09's review still has the lock order the R copy fixes", b.contains(lockOrder));
+            writeString(backup, b.replace(lockOrder, "FirstOf(j) == \"disk\"\nSecondOf(j) == \"net\"\n"));
+        } else System.out.println("skip review and AI-item cases (chapters/09-eventually/review or 03-ai1 not in this course)");
+        String cap = "job-queue-with-leases";
+        boolean haveCapstone = Files.isRegularFile(toolRoot.resolve("solutions/capstones/" + cap + "/spec/Hidden.tla"));
+        if (haveCapstone) {
+            for (String k : List.of("J", "JS", "JX", "JW")) {
+                Path c = copies.resolve(k);
+                for (String sub : List.of("spec", "impl")) copyTree(toolRoot.resolve("capstones/" + cap + "/" + sub), c.resolve("capstones/" + cap + "/" + sub));
+                copyTree(toolRoot.resolve("solutions/capstones/" + cap), c.resolve("solutions/capstones/" + cap));
+                if (!k.equals("J")) solveLike(c.resolve("capstones/" + cap + "/spec"), toolRoot.resolve("solutions/capstones/" + cap + "/spec"));
+                roots.put(k, c);
+            }
+            Path agent26 = roots.get("JX").resolve("solutions/capstones/" + cap + "/spec/MCJobQueueTrace.agent26.cfg");
+            String a26 = readString(agent26);
+            Path props = roots.get("JW").resolve("capstones/" + cap + "/spec/JobQueueProps.tla");
+            String pr = readString(props), bound = "        /\\ receives[j] <= MaxReceives\n";
+            expect.accept("fixture: the job-queue reference rejects agent seed 26 and its Safety bounds deliveries",
+                    a26.contains("@expect: trace-rejected at=6") && pr.contains(bound));
+            writeString(agent26, a26.replace("@expect: trace-rejected at=6", "@expect: trace-accepted"));
+            writeString(props, pr.replace(bound, ""));
+        } else System.out.println("skip capstone cases (no solutions/capstones/" + cap + "/spec/Hidden.tla)");
+        // {root, expected exit, text the output must contain (or "!text" it must not contain; or ""), command...}
         List<String[]> runs = new ArrayList<>(List.of(
                 new String[] {"F", "0", "Ready.", "doctor"},
                 new String[] {"F", "0", "expected outcome met: pass", "check", "chapters/90-selftest/specs/Counter.cfg"},
@@ -4602,6 +4833,9 @@ public final class Tla {
                 new String[] {"M", "1", "g1 still has its GAP marker", "check", "90-01-ex1"},
                 new String[] {"V", "1", "Mutant 1: Checks passed against Limit", "check", "--gate", "90"},
                 new String[] {"F", "0", "20 of 20 checks passed", "check", "--all"},
+                // Folder mode skips a gate's Hidden.cfg, as --all does.
+                new String[] {"F", "0", "3 of 3 checks met", "check", "solutions/chapters/90-selftest"},
+                new String[] {"F", "0", "!Hidden.cfg", "check", "solutions/chapters/90-selftest"},
                 new String[] {"F", "0", "facts are fresh", "facts", "--check"},
                 new String[] {"F", "0", "generated files are fresh", "gen", "--check"},
                 new String[] {"F", "0", "", "notes", "90"},
@@ -4614,6 +4848,23 @@ public final class Tla {
         // Trace validation (AUTHORING §7.12) against scratch/validate/: an accepted log, the
         // depth-to-entry mapping for a rejection in the middle and at entry 1, the TraceLog module,
         // the same verdicts through `check` and @log, and the §7.12 lint refusing a folder.
+        if (haveCourse) runs.addAll(List.of(
+                new String[] {"R0", "0", "starter state: the flaw is still there (pass); the goal is: deadlock", "check", "09-review"},
+                // A partial fix: once one cfg meets a goal that differs from its starter outcome,
+                // a cfg still in its starter state is graded against its goal.
+                new String[] {"R", "1", "goal not met: expected deadlock, got pass", "check", "09-review"},
+                new String[] {"R", "0", "{\"id\": \"09-review\", \"verdict\": \"not-met\"", "progress"},
+                // An AI item's starter line names neither the outcome nor the goal.
+                new String[] {"R", "0", AI_STARTER, "check", "03-ai1"},
+                new String[] {"R", "0", "!the goal is", "check", "03-ai1"}));
+        if (haveCapstone) runs.addAll(List.of(
+                new String[] {"J", "1", "GAP placeholders still open", "check", "--capstone", cap},
+                new String[] {"J", "2", "capstone " + cap + " has no twin", "check", "--capstone", cap, "--twin"},
+                new String[] {"J", "2", "no graded capstone 'essentials'", "check", "--capstone", "essentials"},
+                new String[] {"JS", "0", "8 trace replays  ok", "check", "--capstone", cap},
+                new String[] {"JS", "0", "{\"id\": \"capstone-" + cap + "\", \"verdict\": \"met\"", "progress"},
+                new String[] {"JX", "1", "jobqueue_agent-seed26.ndjson: your TraceSpec gives trace-rejected at=6", "check", "--capstone", cap},
+                new String[] {"JW", "1", "3 hidden props   FAIL hidden property", "check", "--capstone", cap}));
         String vlog = "scratch/validate/impl/fixtures/";
         runs.addAll(List.of(
                 new String[] {"F", "0", "trace accepted: the spec matched all 3 entries", "validate", "--log", vlog + "tally-seed1.ndjson"},
@@ -4647,12 +4898,35 @@ public final class Tla {
             cmd.addAll(List.of("--root", root.toString(), "--no-color"));
             cmd.addAll(Arrays.asList(r).subList(3, r.length));
             ProcResult pr = exec(cmd, root, 600);
-            boolean ok = String.valueOf(pr.exit).equals(r[1]) && pr.output.contains(r[2]);
+            boolean negative = r[2].startsWith("!");
+            String text = negative ? r[2].substring(1) : r[2];
+            boolean ok = String.valueOf(pr.exit).equals(r[1]) && pr.output.contains(text) != negative;
             String name = "[" + r[0] + "] ./tla " + String.join(" ", Arrays.asList(r).subList(3, r.length)) + "  exits " + r[1]
-                    + (r[2].isEmpty() ? "" : ", says \"" + r[2] + "\"");
+                    + (text.isEmpty() ? "" : negative ? ", never says \"" + text + "\"" : ", says \"" + text + "\"");
             expect.accept(name, ok);
             if (!ok) System.out.println(pr.output.lines().map(l -> "       | " + l).collect(Collectors.joining("\n")));
         }
+        // The CI check of the checkpoint trace tables (scripts/ci/trace-tables.mjs): the course's
+        // tables match generated/traces/, and a copy with one wrong cell is refused.
+        Path tt = toolRoot.resolve("scripts/ci/trace-tables.mjs");
+        String croissant = "checkpoints/CP2-after-08/traces/1-last-croissant";
+        boolean haveNode;
+        try { haveNode = exec(List.of("node", "--version"), toolRoot, 10).exit == 0; } catch (Setup e) { haveNode = false; }
+        if (haveNode && Files.isRegularFile(tt) && Files.isRegularFile(toolRoot.resolve(croissant + "/TASK.md"))) {
+            ProcResult good = exec(List.of("node", tt.toString(), "--root", toolRoot.toString()), toolRoot, 60);
+            expect.accept("node scripts/ci/trace-tables.mjs: the checkpoint trace tables match generated/traces/", good.exit == 0 && good.output.contains(" 0 errors"));
+            if (good.exit != 0) System.out.println(good.output.lines().map(l -> "       | " + l).collect(Collectors.joining("\n")));
+            Path t = copies.resolve("T");
+            copyTree(toolRoot.resolve(croissant), t.resolve(croissant));
+            copyTree(toolRoot.resolve("generated/traces/" + croissant), t.resolve("generated/traces/" + croissant));
+            Path task = t.resolve(croissant + "/TASK.md");
+            String row8 = "| 8 | `\"Done\"` | `\"Unlock\"` | `1` | `1` | `-1` |";
+            String tx = readString(task);
+            writeString(task, tx.replace(row8, "| 8 | `\"Done\"` | `\"Unlock\"` | `1` | `1` | `0` |"));
+            ProcResult bad = exec(List.of("node", tt.toString(), "--root", t.toString()), toolRoot, 60);
+            expect.accept("node scripts/ci/trace-tables.mjs: refuses a table whose state 8 disagrees with the trace",
+                    tx.contains(row8) && bad.exit == 1 && bad.output.contains("state 8, column stock: the table says 0"));
+        } else System.out.println("skip node scripts/ci/trace-tables.mjs (no node on PATH, or no checkpoint trace tables)");
         if (findPython() != null)
             expect.accept("[F] ./tla validate leaves no __pycache__ in the implementation folder (AUTHORING §8.1)",
                     !Files.exists(roots.get("F").resolve("scratch/validate/impl/__pycache__"))
@@ -4660,6 +4934,28 @@ public final class Tla {
         System.out.println((failures.isEmpty() ? out.style(Style.OK, "selftest passed: ") : out.style(Style.BAD, "selftest failed: "))
                 + (count[0] - failures.size()) + " of " + count[0]);
         return failures.isEmpty() ? 0 : 1;
+    }
+
+    /**
+     * Make a capstone's spec/ look solved, as a learner would leave it: each .tla replaced by the
+     * reference, each cfg keeping its own `\* @key:` header (with @goal) over the reference's body.
+     */
+    static void solveLike(Path spec, Path solution) {
+        for (Path p : listDir(spec)) {
+            String n = p.getFileName().toString();
+            Path q = solution.resolve(n);
+            if (!Files.isRegularFile(p) || !Files.isRegularFile(q)) continue;
+            if (n.endsWith(".tla")) copyFile(q, p);
+            else if (n.endsWith(".cfg")) {
+                List<String> a = readLines(p), b = readLines(q);
+                int i = 0, j = 0;
+                while (i < a.size() && Cfg.HEADER.matcher(a.get(i)).matches()) i++;
+                while (j < b.size() && Cfg.HEADER.matcher(b.get(j)).matches()) j++;
+                List<String> outl = new ArrayList<>(a.subList(0, i));
+                outl.addAll(b.subList(j, b.size()));
+                writeString(p, String.join("\n", outl) + "\n");
+            }
+        }
     }
 
     /**

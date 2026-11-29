@@ -4,107 +4,107 @@
   "id": null,
   "jar": "fdffef24",
   "verdict": {"kind": "property", "name": "GotStep"},
-  "vars": ["outbox", "inbox", "out", "got", "sent"],
+  "vars": ["outbox", "out", "got", "sent", "inbox"],
   "states": [
     {
       "n": 1,
       "action": "Init",
       "v": {
         "outbox": {"mv": "None"},
-        "inbox": {"mv": "None"},
         "out": {"seq": []},
         "got": {"seq": []},
-        "sent": 0
+        "sent": 0,
+        "inbox": {"mv": "None"}
       },
-      "text": {"outbox": "None", "inbox": "None", "out": "<<>>", "got": "<<>>", "sent": "0"}
+      "text": {"outbox": "None", "out": "<<>>", "got": "<<>>", "sent": "0", "inbox": "None"}
     },
     {
       "n": 2,
       "action": "Send",
       "v": {
         "outbox": "a",
-        "inbox": {"mv": "None"},
         "out": {"seq": []},
         "got": {"seq": []},
-        "sent": 1
+        "sent": 1,
+        "inbox": {"mv": "None"}
       },
-      "text": {"outbox": "\"a\"", "inbox": "None", "out": "<<>>", "got": "<<>>", "sent": "1"}
+      "text": {"outbox": "\"a\"", "out": "<<>>", "got": "<<>>", "sent": "1", "inbox": "None"}
     },
     {
       "n": 3,
       "action": "Forward",
       "v": {
         "outbox": {"mv": "None"},
-        "inbox": "a",
         "out": {
           "seq": ["a"]
         },
         "got": {"seq": []},
-        "sent": 1
+        "sent": 1,
+        "inbox": "a"
       },
-      "text": {"outbox": "None", "inbox": "\"a\"", "out": "<<\"a\">>", "got": "<<>>", "sent": "1"}
+      "text": {"outbox": "None", "out": "<<\"a\">>", "got": "<<>>", "sent": "1", "inbox": "\"a\""}
     },
     {
       "n": 4,
       "action": "Send",
       "v": {
         "outbox": "b",
-        "inbox": "a",
         "out": {
           "seq": ["a"]
         },
         "got": {"seq": []},
-        "sent": 2
+        "sent": 2,
+        "inbox": "a"
       },
-      "text": {"outbox": "\"b\"", "inbox": "\"a\"", "out": "<<\"a\">>", "got": "<<>>", "sent": "2"}
+      "text": {"outbox": "\"b\"", "out": "<<\"a\">>", "got": "<<>>", "sent": "2", "inbox": "\"a\""}
     },
     {
       "n": 5,
       "action": "Receive",
       "v": {
         "outbox": "b",
-        "inbox": {"mv": "None"},
         "out": {
           "seq": ["a"]
         },
         "got": {
           "seq": ["a"]
         },
-        "sent": 2
+        "sent": 2,
+        "inbox": {"mv": "None"}
       },
-      "text": {"outbox": "\"b\"", "inbox": "None", "out": "<<\"a\">>", "got": "<<\"a\">>", "sent": "2"}
+      "text": {"outbox": "\"b\"", "out": "<<\"a\">>", "got": "<<\"a\">>", "sent": "2", "inbox": "None"}
     },
     {
       "n": 6,
       "action": "Forward",
       "v": {
         "outbox": {"mv": "None"},
-        "inbox": "b",
         "out": {
           "seq": ["a", "b"]
         },
         "got": {
           "seq": ["a"]
         },
-        "sent": 2
+        "sent": 2,
+        "inbox": "b"
       },
-      "text": {"outbox": "None", "inbox": "\"b\"", "out": "<<\"a\", \"b\">>", "got": "<<\"a\">>", "sent": "2"}
+      "text": {"outbox": "None", "out": "<<\"a\", \"b\">>", "got": "<<\"a\">>", "sent": "2", "inbox": "\"b\""}
     },
     {
       "n": 7,
       "action": "Receive",
       "v": {
         "outbox": {"mv": "None"},
-        "inbox": {"mv": "None"},
         "out": {
           "seq": ["a", "b"]
         },
         "got": {
           "seq": ["b", "a"]
         },
-        "sent": 2
+        "sent": 2,
+        "inbox": {"mv": "None"}
       },
-      "text": {"outbox": "None", "inbox": "None", "out": "<<\"a\", \"b\">>", "got": "<<\"b\", \"a\">>", "sent": "2"}
+      "text": {"outbox": "None", "out": "<<\"a\", \"b\">>", "got": "<<\"b\", \"a\">>", "sent": "2", "inbox": "None"}
     }
   ],
   "loopTo": null,

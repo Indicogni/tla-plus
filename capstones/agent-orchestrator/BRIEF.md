@@ -78,15 +78,15 @@ The simulator's runs have three tasks, two workers, a budget of five and at most
 
 ## What the grader checks
 
-The capstone grader is not yet available; `README.md` says what to do until it ships. When it does, it will run the steps below. The step about your cfg you can already run yourself with `./tla check`, and the trace step with your trace cfgs and `./tla validate`. The other steps use the course's hidden material.
+`./tla check --capstone agent-orchestrator` runs the steps below; `./tla progress` records the result. The step about your cfg you can also run yourself with `./tla check`, and the trace step with your trace cfgs and `./tla validate`. The other steps use the course's hidden material.
 
 1. **Interface:** every name in the table exists.
-2. **Your cfg:** `spec/Orchestrator.cfg` meets its goal, with every action firing and your three witnesses reached.
+2. **Your cfg:** `spec/Orchestrator.cfg` meets its goal, with every action firing and your three witnesses reached, and every other cfg in `spec/` that has a goal meets it.
 3. **Hidden properties:** a hidden set of invariants, action properties and a liveness property, each a sentence of this brief, hold on your spec.
 4. **Coverage:** every action in the table fires under the hidden checks.
 5. **Hidden witnesses:** your spec reaches states that only a working pipeline reaches. A missed one comes back as a named failure with a lesson to revisit; the list is not a checklist to aim at, and the way to pass it is a spec that does what this brief says.
 6. **Your properties:** `Safety` and `Liveness` hold on the reference spec and catch every hand-written mutant, and every systematic mutant the reference properties catch. A surviving hand mutant is named, with the lesson to revisit.
 7. **Refinement:** your spec implements `Ref!Spec`.
-8. **Trace validation:** your TraceSpec accepts the run of the correct implementation (`orch_a`) and rejects the run of the wrong one (`orch_b`) at the first record no behavior of your spec can match. You get both verdicts today, from the trace cfgs in `spec/` and from `./tla validate`.
+8. **Trace validation:** your TraceSpec accepts the run of the correct implementation (`orch_a`) and rejects the run of the wrong one (`orch_b`) at the first record no behavior of your spec can match. You get both verdicts yourself, from the trace cfgs in `spec/` and from `./tla validate`. The grader also replays the agent's committed logs, and each must get the verdict the reference gives it; a disagreement names the log and your verdict, never the reference's.
 
 It does not check that your fairness conditions are honest about the world, that your bounds are big enough, or anything about the agents' code beyond the runs that were logged. Those are what `DECISIONS.md` and `MEMO.md` are for.

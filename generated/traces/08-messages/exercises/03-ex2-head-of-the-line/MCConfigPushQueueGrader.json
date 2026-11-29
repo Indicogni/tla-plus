@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/03-ex2-head-of-the-line/MCConfigPushQueueGrader",
+  "id": "08-03-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "TakesFront"},
+  "vars": ["chan", "current", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "chan": {"seq": []},
+        "current": 0,
+        "sent": 0
+      },
+      "text": {"chan": "<<>>", "current": "0", "sent": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Push",
+      "v": {
+        "chan": {
+          "seq": [1]
+        },
+        "current": 0,
+        "sent": 1
+      },
+      "text": {"chan": "<<1>>", "current": "0", "sent": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Push",
+      "v": {
+        "chan": {
+          "seq": [1, 2]
+        },
+        "current": 0,
+        "sent": 2
+      },
+      "text": {"chan": "<<1, 2>>", "current": "0", "sent": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Apply",
+      "v": {
+        "chan": {
+          "seq": [1]
+        },
+        "current": 2,
+        "sent": 2
+      },
+      "text": {"chan": "<<1>>", "current": "2", "sent": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

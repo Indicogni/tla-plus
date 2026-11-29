@@ -12,7 +12,10 @@
    EarlyAckSpec: no crash, but the backup acks a sync as soon as it receives
    it and installs the copy one step later. There the client is told "done"
    while the backup is still behind, so a claim that states the question
-   must fail, and a claim that is weaker than the question passes. *)
+   must fail. Both copies start written, so the backup that is behind is
+   never empty, and it differs from the primary in one key only: a claim
+   that asks only for a non-empty backup, or for some key to agree, holds
+   there, and so is caught. *)
 EXTENDS ReplicatedKV
 
 \* The crash, allowed only when no ack is on its way to the client.
@@ -54,5 +57,15 @@ EarlyAckNext ==
     \/ Install
     \/ ClientAck
 
-EarlyAckSpec == Init /\ [][EarlyAckNext]_vars
+\* Both copies start as if an earlier write of the same value to every key
+\* had completed, so the backup holds something in every state.
+Seeded == [k \in Keys |-> CHOOSE v \in Vals : TRUE]
+
+EarlyAckInit ==
+    /\ primary = Seeded
+    /\ backup = Seeded
+    /\ net = {}
+    /\ busy = FALSE
+
+EarlyAckSpec == EarlyAckInit /\ [][EarlyAckNext]_vars
 =============================================================================

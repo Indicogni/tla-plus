@@ -11,7 +11,7 @@ skills: [abstraction, intent]
 
 ## RECALL
 
-One card from chapter 02 on reading `/\` and `\/` as filters, one from 03-05 on what a cfg that names only `TypeOK` has checked, and one from 03-03 on a pass with nothing in it. All three come back today: a quantifier is a filter run over a whole set.
+One card from chapter 02 on reading `/\` and `\/` as filters, one from 03-05 on what a cfg that names only `TypeOK` has checked, and one from 03-03 on a pass with nothing in it. All three come back today: `\E` and `\A` filter a whole set the way `/\` and `\/` filter states, a cfg that names only `TypeOK` returns in the state counts, and a pass with nothing in it returns in the note on `HouseFull` in a theatre with no seats.
 
 ## COMMIT
 
@@ -58,7 +58,7 @@ band: exact | Right. Each seat is free or held by exactly one of the two guests,
 band: close | Within 10 %. Count again seat by seat: what can one seat look like, and are the two seats independent?
 band: low | Under by more than half. You may have counted the pairs themselves, or only one booking at a time. A state is the whole set of pairs at one moment. | misc=elements-not-sets
 band: high | More than double. You probably counted orders of bookings as different states. Selling the aisle then the window ends in the same set as the reverse. | misc=counts-orderings
-band: other | If you said 16, you counted every set of pairs that TypeOK allows: every subset of the four possible pairs. The guard rules out the ones with a seat sold twice. Count the sets of pairs where each seat appears at most once. | misc=typeok-is-reachable-set
+band: other | Count seat by seat: each seat is free or held by one of the two guests, and the two seats are independent. If you said 16, you counted every set of pairs that TypeOK allows, every subset of the four possible pairs; the guard rules out the ones with a seat sold twice. | misc=typeok-is-reachable-set
 ```
 
 ## LAB
@@ -103,7 +103,7 @@ NoDoubleBooking ==
             (<<s, g>> \in bookings /\ <<s, h>> \in bookings) => g = h
 ```
 
-Read it as a query that must come back empty: look at every seat and every two guests; if both hold the seat, they are the same guest. `=>` is read "implies". TLC evaluates it the way you would by hand, by running through every combination. That only works because `Seats` and `Guests` are small finite sets, which is why every constant in this course comes with a comment saying how big the cfg makes it.
+Read it as a query that must come back empty: look at every seat and every two guests; if both hold the seat, they are the same guest. `=>` is read "implies". TLC evaluates it the way you would by hand, one combination at a time. That only works because `Seats` and `Guests` are small finite sets, which is why every constant in this course comes with a comment saying how big the cfg makes it.
 
 One detail repays a second look. `\A g, h \in Guests` runs over every way of picking two guests, and that includes picking the same guest twice. Nothing about two names makes them name two different things. That is why the requirement ends in `=> g = h`. Try writing "no seat is held by two guests" the obvious way instead, as `~(<<s, g>> \in bookings /\ <<s, h>> \in bookings)` under the same quantifiers. Now let `g` and `h` both be `g1`, and let `g1` hold the aisle seat. Both conjuncts now ask about the same pair, which is in the set, so the inner formula is false, and the invariant fails in a state that is perfectly fine. You would have written "no seat is ever sold", which is a claim about a theatre with no customers.
 
@@ -112,7 +112,7 @@ Over a finite set, `\E x \in S : P` is a disjunction with one disjunct per eleme
 :::
 
 :::fold Write something before opening: the fixed spec has a guard that refuses a double booking and an invariant that forbids one. Is one of them redundant?
-They do different jobs. The guard is part of the system: it says what the box office does. The invariant is part of the claim: it says what must never happen, and TLC checks it against whatever the actions do. The teammate's guard was wrong, and `NoDoubleBooking` is what caught it. Delete the invariant and a broken guard passes in silence. That is why the Core asks for both, and why the course runs your invariant against the box office from before the rule, where it has to fail.
+They do different jobs. The guard is part of the system: it says what the box office does. The invariant is part of the claim: it says what must never happen, and TLC checks it against whatever the actions do. The teammate's guard was wrong, and `NoDoubleBooking` is what caught it. Delete the invariant and a broken guard passes in silence. That is why the Core asks for both, and why the course runs your invariant against a box office with a looser rule, where it has to fail.
 :::
 
 Sets also build new sets. `{x \in S : P}` keeps the elements of `S` that satisfy `P`; it is a filter, like `WHERE`. `{e : x \in S}` computes `e` for each element; it is a map, like `SELECT e`. For example, the guests who hold some seat:
@@ -156,13 +156,13 @@ When you write a quantifier, say the query in words first, out loud or in a comm
 | how many seats are sold | `Cardinality` of that set |
 | everyone is seated | `\A g \in Guests : \E s \in Seats : <<s, g>> \in bookings` |
 
-"Some" becomes `\E`, "every" and "no" become `\A`, "the ones that" becomes a filter, and "how many" becomes `Cardinality`. Swapping `\E` and `\A` is the most common slip, and it is easy to miss on the page; reading the formula back in words catches it. Then check which variable each name is bound to. In `\A s \in Seats : \E g \in Guests : ...`, `s` and `g` exist only inside the formula. A name used outside its quantifier is an error SANY catches at once.
+"Some" becomes `\E`, "every" and "no" become `\A`, "the ones that" becomes a filter, and "how many" becomes `Cardinality`. Swapping `\E` and `\A` is easy to miss on the page (05-review is built on that slip); reading the formula back in words catches it. Then check which variable each name is bound to. In `\A s \in Seats : \E g \in Guests : ...`, `s` and `g` exist only inside the formula. A name used outside its quantifier is an error SANY catches at once.
 
 ## PRACTICE
 
 **Warm-up.** Write the set of seats that some guest holds, and TLC checks that it has as many elements as the set of pairs.
 
-**Core.** The venue adds a rule: a guest may hold only one seat at a time. Write it as a guard and as an invariant. The course checks your invariant against the box office as it was before the rule, where it must fail.
+**Core.** The venue adds a rule: a guest may hold only one seat at a time. Write it as a guard and as an invariant. The course checks your invariant against a box office that lets a guest hold two seats, where it must fail.
 
 :::exercises
 

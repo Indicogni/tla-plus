@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/exercises/02-ex2-two-shows/MCSeatChart",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["seat"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {"mv": "aisle"},
+              {"mv": "Free"}
+            ],
+            [
+              {"mv": "window"},
+              {"mv": "Free"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "(aisle :> Free @@ window :> Free)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -64,7 +64,7 @@ A TraceSpec that accepts a correct log can still be wrong: a matcher that ignore
 
 ## What the grader checks
 
-"Grade the spec" in `README.md` runs the seven numbered checks on a scratch copy.
+`./tla check --capstone job-queue-with-leases` ("Grade the spec" in `README.md`) runs the seven numbered checks on a scratch copy of `spec/`. Then it grades every cfg in `spec/` that has a goal, and last it replays every other committed log of A, B and the agent against your TraceSpec: each must get the verdict the reference gives it. A disagreement names the log and your verdict, never the reference's.
 
 1. Every name in the interface exists.
 2. Your `JobQueue.cfg` passes, with every action firing and both witnesses reached.
@@ -74,6 +74,6 @@ A TraceSpec that accepts a correct log can still be wrong: a matcher that ignore
 6. Your `Safety` and `Liveness` hold on the reference spec and catch every hand mutant, and every systematic mutant the reference properties catch. A surviving hand mutant is named, with the lesson to revisit.
 7. Your spec implements `Ref!Spec` and `Ref!Liveness`.
 
-**You run this one yourself:** `./tla check capstones/job-queue-with-leases/spec`. Every cfg in `spec/` meets its goal: your TraceSpec accepts a log of implementation A that the course has replayed against the reference spec, and rejects each calibration log at its named record.
+**You can run this one yourself, and the grader runs it too:** `./tla check capstones/job-queue-with-leases/spec`. Every cfg in `spec/` meets its goal: your TraceSpec accepts a log of implementation A that the course has replayed against the reference spec, and rejects each calibration log at its named record.
 
 Nothing checks that your fairness is the weakest that works, that your symmetry argument is sound, or that your write-up is honest; the rubric covers those, and you mark it yourself. Fairness written as `WF` or `SF` of actions that imply `Next` can always be met (the spec is machine closed: *Specifying Systems*, section 8.9.2). Any other liveness assumption in `Spec` may be one no behavior satisfies, which makes every liveness check pass vacuously, and nothing here would notice.

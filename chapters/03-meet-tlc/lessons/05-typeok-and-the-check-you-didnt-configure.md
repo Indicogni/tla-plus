@@ -130,7 +130,7 @@ At the first state four levels deep, which is three steps from the start. Like a
 {{output 03-meet-tlc/specs/MCThermostat}}
 :::
 
-Two more aids sit in the same wrapper. `ShowState`, built on `PrintT`, prints each distinct state once, when TLC first checks it, and never fails (`MCThermostat.print.cfg`). `AlarmBelowTarget`, built on `Assert`, stops TLC with an *error* quoting its message when its condition is false (`MCThermostat.assert.cfg`). `./tla`'s summary does not show either: the printed states and the quoted message are in the raw log whose path it prints. `CONCEPTS.md` sums up all three.
+Two more aids sit in the same wrapper. `ShowState`, built on `PrintT`, prints each distinct state once, when TLC first checks it, and never fails (`MCThermostat.print.cfg`). `AlarmBelowTarget`, built on `Assert`, stops TLC with an *error* quoting its message when its condition is false (`MCThermostat.assert.cfg`). `./tla`'s summary never shows the printed states. For the failed `Assert` it shows TLC's one-line error, which names the invariant but not your message, then the verdict (which repeats the message only because the cfg's `@expect` quotes it) and the trace. The printed states, and TLC's full report with the message, are in the raw log whose path it prints. `CONCEPTS.md` sums up all three.
 
 :::fold Write something before opening: the working Thermostat passes with Comfortable named. Can you now say the thermostat is correct?
 No. You can say: TLC found no violation of `TypeOK` or `Comfortable` in the model with `Target = 20` and `Band = 2`, in which every action fired and both witnesses were reached. That sentence is longer, and every word of it is true.

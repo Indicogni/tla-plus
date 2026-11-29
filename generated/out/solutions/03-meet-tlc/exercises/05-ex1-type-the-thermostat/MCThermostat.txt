@@ -1,0 +1,5 @@
+solutions/03-meet-tlc/exercises/05-ex1-type-the-thermostat/MCThermostat  MCThermostat.cfg  (Target=20, Band=2)
+parse ok
+model check: no violation found in 100 distinct states (200 generated, depth 1)
+expected outcome met: pass
+witness NegativeTemp reached (trace of 1 states)

@@ -13,7 +13,9 @@
 // learner films a behavior by choosing steps from TLC's state graph. The lab
 // compares values TLC computed; it never evaluates a spec or a property.
 //
-// Keyboard: Left/Right move between frames, Home/End jump to the ends.
+// Keyboard: Left/Right move between frames, Home/End jump to the ends, "/" focuses Find
+// (Enter goes to the next frame that matches, Shift+Enter to the previous one), and the
+// arrow keys move between the next-step choices when you film your own behavior.
 
 const MAX_FRAMES = 1000;
 const SHADOW = 'shadow_';
@@ -137,12 +139,16 @@ function build(fig, data, api) {
   const shadowCtl = h('div', { class: 'lab-ctl fs-ctl' }, h('span', { class: 'lbl', text: 'Show' }), showSeg);
   const srcB = h('button', { type: 'button', class: 'btn', hidden: !hasTrace });
   const count = h('p', { class: 'fs-count' });
-  const strip = h('ol', { class: 'fs-strip', 'aria-label': 'The behavior, one frame per state' });
+  const findIn = h('input', { type: 'search', class: 'num-in fs-find', id: `${uid}-find`, placeholder: `${nameOf(realVars[0] || '')} = `, autocomplete: 'off', spellcheck: 'false', 'aria-keyshortcuts': '/', 'aria-describedby': `${uid}-findn` });
+  const findN = h('span', { class: 'small muted', id: `${uid}-findn` });
+  const findRow = h('p', { class: 'fs-findr' }, h('label', { class: 'lbl', for: findIn.id, text: 'Find' }), findIn, findN);
+  let hits = [];             // card indexes whose shown values match Find
+  const strip = h('ol', { class: 'fs-strip', 'aria-label': 'The behavior, one frame per state. Left and right arrows move between frames, Home and End jump to the ends, slash finds a value.' });
   const next = h('div', { class: 'fs-next' });
   const live = h('div', { class: 'lab-live fs' },
     h('div', { class: 'fs-head' }, verdict, about),
     h('div', { class: 'lab-ctl' }, shadowVars.length ? modeSeg : null, srcB),
-    rateCtl, shadowCtl, count, strip, next);
+    rateCtl, shadowCtl, findRow, count, strip, next);
 
   rateB.addEventListener('click', () => { mode = 'rate'; cur = 0; render(); announce(fig, `Frame rate. ${summary()}`); });
   shadowB.addEventListener('click', () => { mode = 'shadow'; cur = 0; render(); announce(fig, `Shadow. ${summary()}`); });
@@ -238,8 +244,44 @@ function build(fig, data, api) {
     });
     if (film.tail) strip.append(tailCard(film.tail, groups));
     renderNext();
+    markHits(false);
     go(cur, false, false);
   }
+
+  /* ---------- find (AUTHORING §9.6) ---------- */
+  // A card matches when every comma-separated part of the query appears in what the card
+  // shows: "name = value" for each variable on it, its action, and "frame k".
+  function markHits(speak) {
+    const q = findIn.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    const parts = q.split(/\s*,\s*/).filter(Boolean);
+    const v = view();
+    const vars = mode === 'shadow' && !shadowOnly ? [...v.watched, ...shadowVars] : v.watched;
+    const groups = cards();
+    hits = [];
+    [...strip.querySelectorAll('.fs-frame')].forEach((li, k) => {
+      const g = groups[k];
+      const f = film.frames[g.first];
+      const s = states.get(f.id).v;
+      const text = [...vars.map((x) => `${nameOf(x)} = ${fmt(s[x])}`), f.action || '', `frame ${g.first + 1}`].join('\n').toLowerCase();
+      const hit = parts.length > 0 && parts.every((p) => text.includes(p) || text.includes(p.replace(/"/g, '')));
+      li.classList.toggle('hit', hit);
+      li.querySelector('.fs-hit')?.remove();
+      if (hit) { hits.push(k); li.prepend(h('span', { class: 'fs-hit' }, h('span', { 'aria-hidden': 'true', text: '◆ ' }), 'match')); }
+    });
+    findN.textContent = parts.length ? `${hits.length} of ${groups.length} ${groups.length === 1 ? 'frame matches' : 'frames match'}` : '';
+    if (speak) announce(fig, parts.length ? `${findN.textContent}.${hits.length ? ' Enter goes to the next one.' : ''}` : 'Find cleared.');
+  }
+  findIn.addEventListener('input', () => markHits(true));
+  findIn.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && findIn.value) { e.preventDefault(); findIn.value = ''; markHits(true); return; }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (!hits.length) { announce(fig, findIn.value.trim() ? 'No frame matches.' : 'Type a value to find, such as x = 1.'); return; }
+    const k = e.shiftKey ? [...hits].reverse().find((x) => x < cur) ?? hits[hits.length - 1] : hits.find((x) => x > cur) ?? hits[0];
+    go(k, false);
+    speakFrame(k, `Match ${hits.indexOf(k) + 1} of ${hits.length}. `);
+  });
+  api.slash(fig, findIn);
 
   function tailCard(t, groups) {
     const at = (idx) => groups.findIndex((g) => idx >= g.first && idx <= g.last) + 1;
@@ -277,9 +319,10 @@ function build(fig, data, api) {
     put(next,
       h('p', { class: 'lbl', text: `Next step after frame ${frames.length}` }),
       choices.length ? null : h('p', { class: 'small muted', text: 'No step leaves this state except stuttering.' }),
-      h('div', { class: 'fs-choices' }, buttons, stut),
+      h('div', { class: 'fs-choices', role: 'group', 'aria-label': 'Next steps. Arrow keys move between them.' }, buttons, stut),
       h('p', { class: 'small muted', text: '“Take 10 steps” takes the first listed step each time.' }),
       h('p', { class: 'tt-row' }, ten, forever, undo, restart));
+    api.rove([...buttons, stut]);
   }
 
   function take(e, redraw = true) {
@@ -348,5 +391,5 @@ function build(fig, data, api) {
   const staticTrace = fig.querySelector('.lab-trace');
   if (staticTrace) staticTrace.hidden = true;
   render();
-  announce(fig, `${mode === 'shadow' ? 'Shadow mode' : 'Frame rate mode'}. ${summary()} Left and right arrows move between frames.`);
+  announce(fig, `${mode === 'shadow' ? 'Shadow mode' : 'Frame rate mode'}. ${summary()} Left and right arrows move between frames; press / to find a value.`);
 }

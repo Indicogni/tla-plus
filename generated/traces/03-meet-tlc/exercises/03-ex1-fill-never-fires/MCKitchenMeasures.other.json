@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/03-ex1-fill-never-fires/MCKitchenMeasures.other",
+  "id": "03-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "FillWheneverMirror"},
+  "vars": ["small", "big"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"small": 0, "big": 0},
+      "text": {"small": "0", "big": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

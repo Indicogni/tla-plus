@@ -70,9 +70,9 @@ All three. Duplication: the message stays in the set. Reordering: any message in
 
 If you picked "no violation", you expected the network to misbehave only where the spec says so. A spec works the other way round. It lists what is *allowed*, and anything it does not forbid can happen. `Credit` does not take the message out of `msgs`, so the spec does not forbid taking it again. That is a duplicate.
 
-This is how real networks look from the receiving end. A sender that hears nothing resends. A broker that crashes before recording a delivery redelivers. A load balancer retries on another node. The receiver cannot tell any of these from "the network sent it twice", so one model covers them all: the message stays available.
+A sender that hears nothing resends. A broker that crashes before recording a delivery redelivers. A load balancer retries on another node. The receiver cannot tell any of these from "the network sent it twice", so one model covers them all: the message stays available.
 
-Now loss. You might expect to need an action like this one, from `specs/LossyFairLink.tla`, which the end of this lesson uses:
+Now loss. You might expect to need an action like this one, from `specs/LossyFairLink.tla`:
 
 ```tla src=chapters/08-messages/specs/LossyFairLink.tla
 Lose ==
@@ -89,7 +89,7 @@ Yes. Delete the `Lose` step and leave the message in the set. Every later step i
 Provided no action of the sender or the receiver tests that a message is absent, an invariant that mentions only the endpoints' variables has the same truth value in matching states. So if it fails in a behavior with loss, it fails at the same point in the matching behavior without loss. For every safety property that mentions only the endpoints' variables, a lost message is a message that is never taken. A spec with a set network already contains all of them.
 :::
 
-Adding `Lose` only adds states in which `msgs` is smaller. That matters for a requirement that mentions `msgs`. `FinalIsLatest` in 08-01 speaks only once every version is pushed and nothing is in flight. With an explicit `Lose`, the fixed replica can apply version 1, lose version 2, and end on version 1 with the network empty. Without `Lose`, version 2 stays in the set and the requirement never speaks. A requirement guarded by "nothing in flight" needs an explicit `Lose` to be tested against loss.
+Adding `Lose` only adds states in which `msgs` is smaller, which matters for a requirement that mentions `msgs`. `FinalIsLatest` in 08-01 speaks only once every version is pushed and nothing is in flight. With an explicit `Lose`, the fixed replica can apply version 1, lose version 2, and end on version 1 with the network empty. Without `Lose`, version 2 stays in the set and the requirement never speaks. A requirement guarded by "nothing in flight" needs an explicit `Lose` to be tested against loss.
 
 There is one place where this stops being true, and chapter 10 lives there. The question "must the message *eventually* arrive?" is not an invariant. Without any assumption, the answer is no, because the message may sit in the set forever. Chapter 10 adds *fairness*. Its simplest form, weak fairness, assumes that an action which stays enabled from some point on eventually takes a step. Under weak fairness on delivering *each* message (`\A m : WF_vars(Deliver(m))`), a message that stays in the set must eventually be taken, and loss is no longer free. Fairness on "some delivery" is not enough when delivered messages stay in the set or new ones keep arriving: some delivery is then always possible, so one message can wait forever while others are taken.
 
@@ -104,12 +104,12 @@ It would not finish. TLC explores level by level; in an infinite graph there is 
 :::
 
 :::fold Write something before opening: the app sent the top-up once, and the ledger credited it twice. Whose bug is it: the network's, the app's or the ledger's?
-The ledger's. The network did nothing a real network does not do, and the app did nothing wrong. Duplicates are part of the environment, like rain for a roofer: you do not file a bug against the weather. The receiver is the only party that sees every copy, so it is the only place where "this one again" can be recognised. That is the Core exercise, and 08-05 builds the same idea into a payment API.
+The ledger's. The network did nothing a real network does not do, and the app did nothing wrong. Duplicates are part of the environment. The receiver is the only party that sees every copy, so it is the only place where "this one again" can be recognised. That is the Core exercise, and 08-05 builds the same idea into a payment API.
 :::
 
 When should a receive step take its message out of the set, then? When something in the real system makes a second delivery impossible, and you can name it. "We use TCP" is not enough on its own: TCP stops duplicate packets inside one connection, but a client that reconnects and resends, or a server that crashes after receiving and before acting, produces a second delivery that TCP never sees.
 
-So the set network gives you three faults for the price of one variable. Removal on receive is the one switch you control: take the message out, and you have said "this channel never duplicates".
+So a set network gives you three faults from one variable. Removal on receive is the one switch you control: take the message out, and you have said "this channel never duplicates".
 
 :::did-not-show
 One top-up (`N = 1`), so nothing here shows reordering between two top-ups. No acknowledgements, retries or ledger crashes: each would add behaviors, and none can remove the double credit. Loss is free only for invariants about the endpoints. Whether a top-up is eventually credited is a liveness question this lesson does not check, and without fairness its answer is no.

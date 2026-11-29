@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/05-ex1-type-the-thermostat/MCThermostat",
+  "id": "03-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOKAsStated"},
+  "vars": ["temp", "heater"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"temp": -1, "heater": "off"},
+      "text": {"temp": "-1", "heater": "\"off\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,10 @@
+solutions/08-messages/ai/1-assumes-fifo/output/MCMailPrefs.three  MCMailPrefs.three.cfg  (MaxClicks=3)
+parse ok
+model check: action property NeverTwoSubsLeft violated; trace has 5 states (4 steps); 9 distinct states
+expected outcome met: property NeverTwoSubsLeft
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    clicks = 0, link = <<>>, subscribed = FALSE, wanted = FALSE
+  2  Toggle  clicks: 0 -> 1, link: <<>> -> <<"sub">>, wanted: FALSE -> TRUE
+  3  Toggle  clicks: 1 -> 2, link: <<"sub">> -> <<"sub", "unsub">>, wanted: TRUE -> FALSE
+  4  Toggle  clicks: 2 -> 3, link: <<"sub", "unsub">> -> <<"sub", "unsub", "sub">>, wanted: FALSE -> TRUE
+  5  Handle  link: <<"sub", "unsub", "sub">> -> <<"sub", "sub">>

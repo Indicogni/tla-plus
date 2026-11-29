@@ -51,7 +51,7 @@ The starter's `TypeOK` and `Init` still describe one chart over `Seats`, but `On
 
 ### 05-02-ex2 hint 3
 
-`TypeOK` uses `[Shows \X Seats -> ...]` and `Init` uses `[x \in Shows \X Seats |-> Free]`. `Book(sh, s, g)` checks `seat[sh, s]` is free and that `g` holds no seat `t` at show `sh`, then updates with `EXCEPT ![sh, s]`.
+All three gaps use the domain `Shows \X Seats`: a function set in `TypeOK`, a function built with `|->` in `Init`. `Book(sh, s, g)` has the same two guards as before, each now asking about show `sh`, and an update shaped like `Cancel`'s.
 
 ### 05-03-ex1 hint 1
 
@@ -63,11 +63,11 @@ TLC's message says it tried to look inside a record as if it were a set. `Seq(En
 
 ### 05-03-ex1 hint 3
 
-Keep the three field names and the three sets of values from the starter, and change each `|->` to a colon.
+Keep the starter's field names and sets of values. Only the symbol between each field and its set changes: which of the two spellings builds a set of records?
 
 ### 05-03-ex2 hint 1
 
-Read the record in the log: which rights did the guest receive, and what did they hold before? The rule is about what `v` holds after the share. Then look at the third witness: which share must still be allowed?
+Read the record in the log: which rights did the guest receive, and what did they hold before? The rule is about what `v` holds after the share. Then look at the last two witnesses: which shares must still be allowed?
 
 ### 05-03-ex2 hint 2
 
@@ -87,7 +87,7 @@ The passengers in the queue are `{queue[i] : i \in 1..Len(queue)}`. `Join` appen
 
 ### 05-03-ex3 hint 3
 
-`Join(p)` needs three guards (not queueing, not boarded, room) and leaves `boarded` unchanged. `Board` needs a nonempty queue. `NoDuplicates` compares two different positions; `BoardedLeftQueue` checks every position against `boarded`. The cfg names three invariants and turns deadlock checking off, with a comment saying why stopping is the design here.
+`Join(p)` needs three guards (not queueing, not boarded, room) and leaves `boarded` unchanged. `Board` needs a nonempty queue. `NoDuplicates` compares two different positions; `BoardedLeftQueue` checks every position against `boarded`. The cfg names three invariants and turns deadlock checking off, with a comment saying why stopping is the design here and which stop the switch would also hide.
 
 ### 05-04-ex1 hint 1
 
@@ -123,7 +123,7 @@ An `ASSUME` mentions only constants. The relation you need is "is not an element
 
 ### 05-05-ex1 hint 3
 
-Replace `TRUE` with a formula saying `Free` is not in `Guests`, using `\notin`.
+In place of `TRUE`: the constant that marks a free seat, then the TLA+ operator read "is not an element of", then the set of guests.
 
 ### 05-05-ex2 hint 1
 
@@ -159,7 +159,7 @@ Run the reviewer's cfg and read the trace: how many replicas had acknowledged wh
 
 ### 05-review hint 3
 
-The guard asks whether some majority has *some* member in `acked`. It should ask whether some majority has *every* member in `acked`. One quantifier changes.
+The guard asks whether some majority has *some* member in `acked`. It should ask whether some majority has *every* member in `acked`. The inner quantifier changes; the outer one stays. Swapping the outer one instead passes with three replicas and fails `MCQuorumCommit.four.cfg`.
 
 ### 05-ai1 hint 1
 
@@ -171,7 +171,7 @@ Predict the count before you run anything. Three flags have how many combination
 
 ### 05-ai1 hint 3
 
-Change only `NoConflict`, so that it asks whether the conflicting pair is a subset of `enabled`, and run the check. `TurnOn` has the same slip; leave it for now, because the counterexample is the goal. If `MCFeatureFlags.pair.cfg` still says the flaw is there, your `NoConflict` is about something other than the pair.
+Change only `NoConflict`, so that it asks whether the conflicting pair is a subset of `enabled`, and run the check. `TurnOn` has the same slip; leave it for now, because the counterexample is the goal. If `MCFeatureFlags.pair.cfg` or `MCFeatureFlags.third.cfg` still says the flaw is there, your `NoConflict` is about something other than the pair being on.
 
 ### 05-gate hint 1
 
@@ -199,19 +199,19 @@ Every action changes both records, or neither. Write each new value from unprime
 
 ### 05-01 check your explanation
 
-**A good answer:** "The guard `~\E t \in Seats : <<t, g>> \in bookings` refuses a guest who already holds a seat, and `OneSeatPerGuest` checks that no guest holds two different seats. The course's check showed my invariant fails on the box office without the rule, so it states the rule rather than something weaker. It relies on the guard being the only way into `bookings`; a second action that adds pairs would need the same guard. TLC checked two seats and two guests, with `HouseFull` reached; nothing about larger theatres or concurrent sales."
+**A good answer:** "The guard `~\E t \in Seats : <<t, g>> \in bookings` refuses a guest who already holds a seat, and `OneSeatPerGuest` checks that no guest holds two different seats. The course's check showed my invariant fails on a box office where a guest may hold two of three seats, so in that model it is not weaker than the rule. It relies on the guard being the only way into `bookings`; a second action that adds pairs would need the same guard. TLC checked two seats and two guests, with `HouseFull` reached; nothing about larger theatres or concurrent sales."
 
 **A weak answer:** "I added the rule and TLC passed." It does not say what the invariant claims, why a pass on the guarded spec is not enough, or what the model leaves out.
 
 ### 05-02 check your explanation
 
-**A good answer:** "The chart is now one function over pairs, `seat \in [Shows \X Seats -> Guests \cup {Free}]`, so `seat[sh, s]` is one value and a seat at one show cannot hold two guests. `Book(sh, s, g)` checks the seat is free and `g` holds no seat at that show, so the rule is per show, and `GuestAtBoth` confirms a guest can sit at both shows. It assumes shows do not share seats; a festival pass covering both shows would break the model. TLC checked two shows, two seats and two guests, from the empty house."
+**A good answer:** "The chart is now one function over pairs, `seat \in [Shows \X Seats -> Guests \cup {Free}]`, so `seat[sh, s]` is one value and a seat at one show cannot hold two guests. `Book(sh, s, g)` checks the seat is free and `g` holds no seat at that show, so the rule is per show, and `GuestAtBoth` confirms a guest can sit at both shows. It assumes a seat at one show is independent of the same seat at the other; a rule such as "a guest keeps the same seat for both shows" would need a new guard and a new invariant. TLC checked two shows, two seats and two guests, from the empty house."
 
 **A weak answer:** "I changed every `seat[s]` to `seat[sh, s]`." It describes the edit, not why the new shape is right, and names no assumption or bound.
 
 ### 05-03 check your explanation
 
-**A good answer:** "My guard refuses a share when write is in `R` and read is in neither `R` nor what `v` already holds, so `v` never ends up with write alone. All three witnesses are reached, so the fix still allows sharing write, sharing read on its own, and topping up a reader with write alone. It assumes rights only arrive through `Share`; an admin action that grants write directly would need the same check. TLC checked one owner, two guests, two rights and a log of the newest two shares."
+**A good answer:** "My guard refuses a share when write is in `R` and read is in neither `R` nor what `v` already holds, so `v` never ends up with write alone. All four witnesses are reached, so the fix still allows sharing write, sharing read on its own, topping up a reader with write alone, and giving both rights at once to a guest who has none. It assumes rights only arrive through `Share`; an admin action that grants write directly would need the same check. TLC checked one owner, two guests, two rights and a log of the newest two shares."
 
 **A weak answer:** "I stopped people sharing write." That fix would fail the `GuestWrites` witness, and the answer says nothing about what the model covers.
 

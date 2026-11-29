@@ -5,8 +5,8 @@
    releases the lock only for transfer 1. Everything else is the same as
    Transfer.tla in this folder. If transfer 1 goes first, both finish, so
    the AllDone witness is reached, NoFreeMoney holds and every action fires.
-   If transfer 2 goes first, transfer 1 waits forever. Only the deadlock
-   check sees it. *)
+   If transfer 2 goes first, transfer 1 waits forever. Only the checks for a
+   stuck transfer see it: NotStuck, and TLC's deadlock check. *)
 EXTENDS Naturals
 
 CONSTANTS
@@ -93,6 +93,19 @@ Spec == Init /\ [][Next]_vars
 \* than what was there to begin with.
 NoFreeMoney == balance + paid <= Start
 
-\* Both transfers finished, and the balance is not what arithmetic says.
-LostUpdate == AllDone /\ balance # Start - Amt1 - Amt2
+\* Once both transfers are done, each took effect exactly once: the balance
+\* is down by both amounts and both payees were paid. NoFreeMoney alone
+\* passes a fix that pays nobody, or one that drops a transfer.
+BothApplied ==
+    AllDone => /\ balance = Start - Amt1 - Amt2
+               /\ paid = Amt1 + Amt2
+
+\* No transfer is ever stuck: while some transfer is not done, a step that
+\* changes something can still happen. ENABLED A means that A can take a step
+\* from the current state, and <<Next>>_vars is a Next step that changes at
+\* least one variable; chapters 06 and 10 explain both. TLC's deadlock check
+\* asks nearly the same question, but it counts a step that changes nothing
+\* as a step. A do-nothing step that is not limited to finished states would hide
+\* a stuck transfer from the deadlock check. It cannot hide one from NotStuck.
+NotStuck == ~AllDone => ENABLED <<Next>>_vars
 =============================================================================

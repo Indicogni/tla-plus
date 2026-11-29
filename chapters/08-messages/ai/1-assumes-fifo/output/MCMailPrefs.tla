@@ -3,11 +3,15 @@
 \* Copyright (c) 2026 Indicogni LLC
 ------------------------------ MODULE MCMailPrefs ------------------------------
 (* The course's check of your change to Handle, for step 4 of the task. It
-   names one state of the system as a claim that the state never occurs.
-   Leave this file as it is. *)
+   names one state and one step of the system, each as a claim that it never
+   occurs. Leave this file as it is. *)
 EXTENDS MailPrefs
 
 \* Two clicks made, the service records "unsubscribed", and a subscribe
 \* request is still in flight.
 NoSubscribeStillPending == ~(clicks = 2 /\ link = << "sub" >> /\ ~subscribed)
+
+\* With three requests in flight, the service never handles one and leaves
+\* two subscribe requests in flight.
+NeverTwoSubsLeft == [][~(Len(link) = 3 /\ link' = << "sub", "sub" >>)]_vars
 =============================================================================

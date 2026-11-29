@@ -1,0 +1,4 @@
+11-03-ex3  MCQueue.cfg  (Tasks={t1, t2, t3}, Workers={w1, w2}, None=None)
+parse ok
+model check: TLC error: The invariant of TypeOKRejectsWrongTypes is equal to FALSE
+expected outcome met: error TypeOKRejectsWrongTypes is equal to FALSE

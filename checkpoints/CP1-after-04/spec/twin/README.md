@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 twin · The laptop lockers
 
-**Tier:** twin. **Time:** about 60 minutes. Graded by `./tla check --checkpoint 1 --twin` and by the four cfgs in this folder.
+**Tier:** twin. **Time:** about 60 minutes. Graded by `./tla check --checkpoint 1 --twin`, which also runs the nine shortcut cfgs in this folder, and by `LaptopLockersProps.cfg`.
 
 ## The requirement
 
@@ -37,16 +37,18 @@ The skeleton's first run stops with a TLC error. Read each message you meet on t
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `LaptopLockers.cfg` passes, with every action firing and `SpareLent` reached.
+2. Your own `LaptopLockers.cfg` passes, with every action firing and `SpareLent` reached, and each `MCShortcuts` cfg in this folder meets its goal.
 3. Hidden checks hold on your spec: about the laptops and the light, about which moves your actions allow and whether each one can happen whenever the requirement says it may, and that the bank never gets stuck.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: an empty bank, every laptop at the IT desk, and a student waiting at a full bank.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named with a one-line note from a teammate about what went wrong in the library, and with the lesson to revisit.
 
-The grader judges only `Safety` among your properties, so `OneAtATime` has its own cfgs, which you run on the folder:
+`OneAtATime` is graded through the shortcut cfgs, which the grader runs alongside your own cfg. Each adds one move a teammate proposed to your `Next`, and each move keeps the count right and the light honest, so a correct `Safety` holds in all nine. The comments in `MCShortcuts.tla` say what each move does.
 
-- `LaptopLockersProps.cfg`: both properties hold on your spec, with `Lockers = 2` and `Laptops = 3`.
-- `MCShortcuts.cart.cfg` and `MCShortcuts.pair.cfg`: a teammate's two shortcuts, an IT desk that stores two mended laptops in one step and two students who borrow in one step. Each keeps the count right and the light honest, so `Safety` holds, and each is expected to violate `OneAtATime`. A property that misses either one is too weak; one that catches both can still be wrong, so compare yours with the solution after you have committed.
+- `cart`, `pair`, `giveback`, `double`, `desk`, `crowd`, `recall` and `handin` each move two laptops in one step, and expect `OneAtATime` to be violated.
+- `loan` moves one laptop, from the IT desk straight to a student. The requirement has no such route, but "one at a time" says how many laptops a step moves, not which routes exist, so this cfg expects `OneAtATime` to hold. Routes are the hidden checks' business.
+
+`LaptopLockersProps.cfg` is not run by the grader. Run it on the folder: both properties must hold on your spec with `Lockers = 2` and `Laptops = 3`. Meeting every goal does not make a property right, so compare yours with the solution after you have committed.
 
 Run both from the repository root:
 
@@ -55,6 +57,6 @@ Run both from the repository root:
 ./tla check checkpoints/CP1-after-04/spec/twin
 ```
 
-Done when: the grader prints "gate passed", and the second command prints "goal met" for each of the four cfgs.
+Done when: the grader prints "gate passed", and the second command prints "goal met" for each of the eleven cfgs.
 
 If it does not pass, revisit the lessons the grader names.

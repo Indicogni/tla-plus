@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/spec/twin/MCShortcuts.loan  MCShortcuts.loan.cfg  (Lockers=2, Laptops=3)
+parse ok
+model check: no violation found in 9 distinct states (28 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SpareLent reached (trace of 2 states)

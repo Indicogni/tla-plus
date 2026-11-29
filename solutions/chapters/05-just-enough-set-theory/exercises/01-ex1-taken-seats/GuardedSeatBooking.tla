@@ -51,6 +51,9 @@ HouseFull == \A s \in Seats : \E g \in Guests : <<s, g>> \in bookings
 Taken == {s \in Seats : \E g \in Guests : <<s, g>> \in bookings}
 \* <<< GAP g1
 
+\* Taken holds seats: not pairs, and not guests.
+TakenAreSeats == Taken \subseteq Seats
+
 \* With no double booking, each sold seat is exactly one pair: the counts agree.
 \* Cardinality, from FiniteSets, is the number of elements of a finite set.
 CountsAgree == Cardinality(Taken) = Cardinality(bookings)

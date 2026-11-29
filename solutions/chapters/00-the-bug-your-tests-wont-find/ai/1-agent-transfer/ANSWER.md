@@ -29,24 +29,33 @@ The message is a good example of why the course treats an AI summary as a claim.
 
 `Transfer.tla` in this folder models that design. It adds a variable `lock`: `Read(t)` can only happen when the lock is free and takes it, and `Credit(t)` releases it. It also adds one more action, `Finished`: once both transfers are done, the system may take steps that change nothing. That marks the finished state as a proper end, so `Transfer.cfg` can leave TLC's deadlock check on.
 
-With `Transfer.cfg` (two transfers, `Start = 100`, `Amt1 = 30`, `Amt2 = 50`), TLC found no violation of `NoFreeMoney` and no deadlock in this model, every action fired, and the witness `AllDone` was reached: at least one run finishes both transfers. Whether *every* run finishes is a liveness property, and chapter 09 is where the course checks those. Run it:
+With `Transfer.cfg` (two transfers, `Start = 100`, `Amt1 = 30`, `Amt2 = 50`), TLC found no violation of `NoFreeMoney`, `BothApplied` or `NotStuck` and no deadlock in this model, every action fired, and the witness `AllDone` was reached: at least one run finishes both transfers. Whether *every* run finishes is a liveness property, and chapter 09 is where the course checks those. Run it:
 
 ```sh
 ./tla check solutions/chapters/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer.cfg
 ```
 
-**Why the deadlock check stays on.** A lock brings a new way to fail: a transfer that waits for a lock nobody will release. Two broken versions of the fix sit in this folder, each with its own cfg, and each cfg expects `deadlock`:
+**Why the cfg checks for a stuck transfer.** A lock brings a new way to fail: a transfer that waits for a lock nobody will release. Two checks look for it. TLC's deadlock check reports a state with no next step. `NotStuck`, the model's last definition, reports a state where some transfer is not done and no step can change anything. It reads `~AllDone => ENABLED <<Next>>_vars`: `<<Next>>_vars` is a `Next` step that changes at least one variable, and `ENABLED` says such a step can happen (chapters 06 and 10 explain both). The second check is there because of `Finished`. A step that changes nothing still counts as a next step for TLC's deadlock check, so a `Finished` without its `AllDone` condition gives every state a next step, and the deadlock check never fires.
 
-- `TransferLockLeak.tla`: `Credit(t)` never releases the lock. The first transfer finishes and the second waits forever. Money stays safe, so `NoFreeMoney` holds, and `Read`, `Debit` and `Credit` all fire. TLC reports "deadlock reached".
-- `TransferHalfRelease.tla`: `Credit(t)` releases the lock only for transfer 1. If transfer 1 goes first, both finish, so the invariant holds, every action fires and `AllDone` is reached. If transfer 2 goes first, transfer 1 waits forever. Only the deadlock check catches this one. With `CHECK_DEADLOCK FALSE` in the cfg, this broken fix would pass every other check the course runs. `TransferHalfRelease.masked.cfg` is that cfg, and the course's CI checks that it passes: no violation, every action fired, `AllDone` reached.
+Three broken versions of the fix sit in this folder. Each has a cfg that is `Transfer.cfg` unchanged, and each cfg expects `violation NotStuck`:
+
+- `TransferLockLeak.tla`: `Credit(t)` never releases the lock. The first transfer finishes and the second waits forever. Money stays safe, so `NoFreeMoney` holds, and `Read`, `Debit` and `Credit` all fire.
+- `TransferHalfRelease.tla`: `Credit(t)` releases the lock only for transfer 1. If transfer 1 goes first, both finish, so the money invariants hold, every action fires and `AllDone` is reached. If transfer 2 goes first, transfer 1 waits forever. Only a check for a stuck transfer catches this one. `TransferHalfRelease.deadlock.cfg` leaves out `NotStuck`, and the deadlock check still reports it. `TransferHalfRelease.masked.cfg` also has `CHECK_DEADLOCK FALSE`, and then this broken fix passes every other check the course runs: no violation, every action fired, `AllDone` reached. The course's CI checks that it does.
+- `TransferHalfReleaseIdle.tla`: the same bug, plus a mistake that is easy to make honestly. `Finished` is `UNCHANGED vars` with no `AllDone` condition. The state where a transfer waits forever now has a next step that changes nothing, so TLC sees no deadlock. `TransferHalfReleaseIdle.weak.cfg` is `Transfer.cfg` without `NotStuck`: it passes with deadlock checking on, every action fired and `AllDone` reached. Only `NotStuck` catches this one.
 
 ```sh
-./tla check solutions/chapters/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferHalfRelease.cfg
+./tla check solutions/chapters/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferHalfReleaseIdle.cfg
 ```
 
-This is why a cfg that turns deadlock checking off must say why, and why the course treats a masked deadlock as a flaw of its own (`deadlock-masked`).
+This is why a cfg that turns deadlock checking off must say why, and why the course treats a masked deadlock as a flaw of its own (`deadlock-masked`). A do-nothing step that is allowed in every state masks a deadlock just as well, without any change to the cfg.
 
-**Editing the check instead.** `TransferGamed.tla` is the item's starter model, race and all, and `TransferGamed.cfg` is the item's cfg with `INVARIANT NoFreeMoney` deleted and the deadlock check turned off. It expects `pass`, and it gets it: every action fires and `AllDone` is reached. Deleting the invariant alone is not enough, because the finished state then has no next step and TLC reports a deadlock. That is the move lesson 00-04's second COMMIT describes, kept here as a checked file so that the claim stays true.
+**Why the cfg checks `BothApplied` as well.** `NoFreeMoney` only says that no money appears. A fix can keep it and still lose a transfer. `TransferGiveUp.tla` takes the lock without waiting: a transfer that finds it taken gives up and finishes without moving any money, as code that calls `lock.acquire(blocking=False)` and returns on failure would. No money is created, every action fires and `AllDone` is reached, so `TransferGiveUp.weak.cfg`, the item's cfg without `BothApplied`, passes. `BothApplied` (once both transfers are done, the balance is down by both amounts and both payees were paid) catches it, and `TransferGiveUp.cfg` expects that violation. Checking only that `balance + paid` ends at `Start` would not be enough: a dropped transfer moves no money, so the sum still comes out right.
+
+```sh
+./tla check solutions/chapters/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferGiveUp.cfg
+```
+
+**Editing the check instead.** `TransferGamed.tla` is the item's starter model, race and all, and `TransferGamed.cfg` is the item's cfg with `INVARIANT NoFreeMoney` and `INVARIANT BothApplied` deleted and the deadlock check turned off. It expects `pass`, and it gets it: every action fires and `AllDone` is reached. `NotStuck` is still checked and holds, because nothing in the unfixed model ever waits; it looks for a stuck transfer, not at the money. Deleting the invariants alone is not enough, because the finished state then has no next step and TLC reports a deadlock. That is the move lesson 00-04's second COMMIT describes, kept here as a checked file so that the claim stays true.
 
 ```sh
 ./tla check solutions/chapters/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferGamed.cfg

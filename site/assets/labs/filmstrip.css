@@ -22,6 +22,10 @@
 .fs-frame.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .fs-frame:focus-visible { box-shadow: 0 0 0 3px var(--ink); }
 .fs-frame.stut { border-style: dashed; }
+.fs-frame.hit { border-width: 2px; border-color: var(--ink); }
+.fs-hit { display: block; margin: 0 0 .2rem; font: 600 .7rem var(--mono); color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.fs-findr { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+.fs-find { width: 12rem; max-width: 100%; font-size: 1rem; }
 .fs-frame + .fs-frame::before, .fs-frame + .fs-tail::before { content: ""; position: absolute; left: -.95rem; top: 1.15rem; width: .95rem; border-top: 2px solid var(--muted); }
 .fs-in { display: block; margin: 0 0 .3rem; font: 600 .74rem var(--mono); color: var(--accent); overflow-wrap: anywhere; }
 .fs-in.stut { color: var(--muted); font-style: italic; }

@@ -1,0 +1,8 @@
+05-review  MCQuorumCommit.four.cfg  (Replicas={r1, r2, r3, r4})
+parse ok
+model check: invariant DurableRef violated; trace has 3 states (2 steps); 9 distinct states
+expected outcome met: violation DurableRef
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    committed = FALSE, acked = {}
+  2  Ack     acked: {} -> {r1}
+  3  Commit  committed: FALSE -> TRUE

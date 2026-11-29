@@ -1,0 +1,7 @@
+solutions/checkpoints/CP1-after-04/spec/MCShortcuts.recall  MCShortcuts.recall.cfg  (Slots=3, Fleet=4)
+parse ok
+model check: action property OneAtATime violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property OneAtATime
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init           shed = 1, docked = 3, sign = "bikes", riding = 0
+  2  RecallAndRent  shed: 1 -> 2, docked: 3 -> 1, riding: 0 -> 1

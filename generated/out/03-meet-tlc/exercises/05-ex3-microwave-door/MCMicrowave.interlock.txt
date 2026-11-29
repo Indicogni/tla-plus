@@ -1,0 +1,6 @@
+03-05-ex3  MCMicrowave.interlock.cfg  (MaxTime=3)
+parse ok
+model check: invariant InterlockAsStated violated; an initial state violates it
+expected outcome met: violation InterlockAsStated
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  heating = TRUE, door = "open", timer = 1

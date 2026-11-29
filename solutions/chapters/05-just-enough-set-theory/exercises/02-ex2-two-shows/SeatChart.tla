@@ -57,4 +57,8 @@ OneSeatPerShow == \A sh \in Shows, g \in Guests : Cardinality(SeatsOf(sh, g)) <=
 \* Witnesses: both shows sell out, and some guest has a seat at both shows.
 BothShowsFull == \A sh \in Shows, s \in Seats : seat[sh, s] # Free
 GuestAtBoth == \E g \in Guests : \A sh \in Shows : SeatsOf(sh, g) # {}
+
+\* An action property, checked on every step: a sold seat is never handed to
+\* another guest. It stays with its guest or becomes free.
+NoResale == [][\A x \in Shows \X Seats : seat[x] # Free => seat'[x] \in {seat[x], Free}]_vars
 =============================================================================

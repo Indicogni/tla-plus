@@ -11,7 +11,7 @@ lesson: 05-03
 
 `TypeOK` says the audit log is a sequence of entries: `log \in Seq(Entry)`. The starter writes `Entry` with `|->`, which makes one record, not a set of them.
 
-1. Run `./tla check 05-03-ex1`. TLC stops with an error the first time a share adds a record to the log. Read the message: what did TLC try to look inside?
+1. Run `./tla check 05-03-ex1`. TLC stops with an error the first time a share adds a record to the log. Your terminal shows only "Evaluating invariant TypeOK failed."; open the file on its `raw log:` line and read the message there: what did TLC try to look inside?
 2. Fill gap g1: `Entry` is the set of every record with fields `from`, `to` and `rights`, where `from` and `to` are users and `rights` is a set of rights.
 3. Run the check.
 

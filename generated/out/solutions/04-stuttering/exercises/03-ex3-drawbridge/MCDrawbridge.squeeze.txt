@@ -1,0 +1,9 @@
+solutions/04-stuttering/exercises/03-ex3-drawbridge/MCDrawbridge.squeeze  MCDrawbridge.squeeze.cfg  (MaxBoats=2)
+parse ok
+model check: invariant TypeOK violated; trace has 4 states (3 steps); 7 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        bridge = "down", gates = "open", boats = 0
+  2  ArriveBoat  boats: 0 -> 1
+  3  ArriveBoat  boats: 1 -> 2
+  4  Squeeze     boats: 2 -> 3

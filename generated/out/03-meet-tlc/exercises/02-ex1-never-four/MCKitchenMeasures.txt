@@ -1,0 +1,6 @@
+03-02-ex1  MCKitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: invariant ClaimIsAboutFour violated; an initial state violates it
+expected outcome met: violation ClaimIsAboutFour
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  big = 4, small = 0

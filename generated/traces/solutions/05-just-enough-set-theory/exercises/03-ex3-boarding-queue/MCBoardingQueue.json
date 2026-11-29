@@ -35,12 +35,27 @@
         "queue": {
           "seq": [
             {"mv": "p1"},
+            {"mv": "p2"}
+          ]
+        },
+        "boarded": {"set": []}
+      },
+      "text": {"queue": "<<p1, p2>>", "boarded": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "DupJoin",
+      "v": {
+        "queue": {
+          "seq": [
+            {"mv": "p1"},
+            {"mv": "p2"},
             {"mv": "p1"}
           ]
         },
         "boarded": {"set": []}
       },
-      "text": {"queue": "<<p1, p1>>", "boarded": "{}"}
+      "text": {"queue": "<<p1, p2, p1>>", "boarded": "{}"}
     }
   ],
   "loopTo": null,

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 transfer · Answers
 
-Compare these with your first answers to the original prompts. The progress page shows delayed-transfer accuracy next to first-attempt accuracy; a probe you got right in the chapter and wrong here is the one to revisit. The option letters are not the original ones, so remembering a letter does not help.
+Compare these with your first answers to the original prompts, by hand; the course does not record probe answers. A probe you got right in the chapter and wrong here is the one to revisit. The option letters are not the original ones, so remembering a letter does not help.
 
 **Probe 1** re-poses 04-02 a (the glued clock checked against the hour clock). **Answer: x) No violation.**
 

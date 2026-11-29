@@ -30,16 +30,10 @@ The skeleton gives you the variables, `TypeOK`, `Init`, the witness `CompletedSa
 
 1. Every name in the table exists.
 2. Your own `VendingMachine.cfg` passes, with every action firing and `CompletedSale` reached.
-3. Hidden invariants about payment, stock and credit hold on your spec.
+3. Hidden checks hold on your spec: invariants about payment, stock and credit; a step check that every coin moves as the requirement says (a refund returns the whole credit, and `Dispense` empties it); a check that a coin is accepted whenever the credit is below `Price` and a refund is possible whenever there is credit; and a check that your `Safety` gives the same verdicts when `Price` changes, so it uses `Price` and not the number the cfg gives it.
 4. Every action fires under the hidden checks.
-5. Hidden witnesses are reached: a sale, a sold-out machine, and a partial payment that could be refunded.
+5. Hidden witnesses are reached: a sale, a sold-out machine, and a partial payment.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
-
-The grader does not check three things; read your answer against the requirement for each yourself:
-
-- that a refund returns every coin of the credit, rather than some of it;
-- that `Dispense` empties the credit (a `Dispense` that leaves it in place reaches the same states as the reference, so no state invariant can tell them apart);
-- that `Safety` uses `Price` rather than the number the grader gives it.
 
 Run it from the repository root:
 

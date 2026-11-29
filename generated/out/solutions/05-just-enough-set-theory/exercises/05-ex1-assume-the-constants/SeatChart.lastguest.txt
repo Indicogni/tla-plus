@@ -1,0 +1,5 @@
+solutions/05-just-enough-set-theory/exercises/05-ex1-assume-the-constants/SeatChart.lastguest  SeatChart.lastguest.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free=g3)
+parse ok
+model check: TLC error: Assumption line 18, col 8 to line 18, col 25 of module SeatChart is false.
+  solutions/chapters/05-just-enough-set-theory/exercises/05-ex1-assume-the-constants/SeatChart.tla:18:8: Assumption line 18, col 8 to line 18, col 25 of module SeatChart is false.
+expected outcome met: error Assumption

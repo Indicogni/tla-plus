@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/spec/twin/MCShortcuts.crowd",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OneAtATime"},
+  "vars": ["atDesk", "stored", "light", "lent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"atDesk": 1, "stored": 2, "light": "green", "lent": 0},
+      "text": {"atDesk": "1", "stored": "2", "light": "\"green\"", "lent": "0"}
+    },
+    {
+      "n": 2,
+      "action": "CrowdBorrow",
+      "v": {"atDesk": 0, "stored": 1, "light": "green", "lent": 2},
+      "text": {"atDesk": "0", "stored": "1", "light": "\"green\"", "lent": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

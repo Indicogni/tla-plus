@@ -1,0 +1,7 @@
+solutions/02-actions-are-formulas/exercises/01-ex2-swap-the-cups/TeaCupsGuarded.four  TeaCupsGuarded.four.cfg
+parse ok
+model check: invariant CanSwap violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: violation CanSwap
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  left = 1, right = 3
+  2  Swap  left: 1 -> 3, right: 3 -> 1

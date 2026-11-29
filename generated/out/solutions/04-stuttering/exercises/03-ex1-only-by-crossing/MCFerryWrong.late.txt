@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/03-ex1-only-by-crossing/MCFerryWrong.late  MCFerryWrong.late.cfg  (Capacity=2)
+parse ok
+model check: no violation found in 6 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness FullSouth reached (trace of 3 states)

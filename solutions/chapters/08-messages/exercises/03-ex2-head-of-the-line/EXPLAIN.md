@@ -1,2 +1,4 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 `Apply(i)` now requires `i = 1` and a non-empty `chan`, so the replica takes only the version at the front. The teammate's sequence let `i` be any position, which reorders as freely as a set; a sequence is a queue only if it is read from the front. With that change `FinalIsLatest` holds without touching the replica, and both witnesses are reached. The pass depends on an assumption about the real network, that it keeps order, and TLC cannot check that assumption: it only checks its consequences.
+
+`MCConfigPushQueueGrader.cfg` checks `TakesFront` with three versions: every step that shortens the channel leaves `Tail(chan)` and makes the replica hold `Head(chan)`. It is there because the 08-01-ex2 fix, a replica that ignores versions older than the one it holds, also makes `FinalIsLatest` pass while `Apply` still takes any position. That model is correct, but it is not a queue, and the pull request claimed a queue.

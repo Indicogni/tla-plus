@@ -70,9 +70,15 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* The requirements: no bin over capacity, and the books match the shelves.
+\* The requirements: no bin over capacity, the books match the shelves, and
+\* every delivery puts at least one unit on the shelf, so the driver never
+\* carries back a whole offer (a full bin is not offered one).
 WithinCapacity == \A b \in Bins : qty[b] <= Cap
 LedgerMatches == ledger = Total(Bins)
+NeverAllBack == last = 0 \/ back < last
+\* An offer is at least one unit, so last reads 0 only before the first
+\* delivery: no step sets it back to 0.
+NoEmptyOffer == [][last' = 0 => last = 0]_vars
 
 \* Witness: an offer of a single unit.
 SmallDelivery == last = 1

@@ -1,0 +1,6 @@
+solutions/05-just-enough-set-theory/exercises/02-ex2-two-shows/MCSeatChart  MCSeatChart.cfg  (Shows={matinee, evening}, Seats={aisle, window}, Guests={g1, g2}, Free=Free)
+parse ok
+model check: invariant TypeOK violated; an initial state violates it
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  seat = (aisle :> Free @@ window :> Free)

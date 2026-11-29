@@ -45,14 +45,14 @@
             },
             {
               "seq": [
-                {"mv": "window"},
+                {"mv": "middle"},
                 {"mv": "g1"}
               ]
             }
           ]
         }
       },
-      "text": {"bookings": "{<<aisle, g1>>, <<window, g1>>}"}
+      "text": {"bookings": "{<<aisle, g1>>, <<middle, g1>>}"}
     }
   ],
   "loopTo": null,

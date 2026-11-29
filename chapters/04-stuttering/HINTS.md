@@ -39,7 +39,7 @@ Read TLC's error to the end: it names the action and the variable that action le
 
 ### 04-02-ex1 hint 3
 
-`UNCHANGED` takes a tuple, and the module already defines the tuple of all the ferry's variables. `MCFerryWait.cfg` fails if a `Wait` step changes anything at all. Then compare the distinct count with the 04-01-ex1 solution: `[Next]_vars` allowed these steps all along.
+`UNCHANGED` takes a tuple, and the module already defines the tuple of all the ferry's variables. `MCFerryWait.cfg` starts the ferry in every state it can be in, and fails if a `Wait` step changes anything there. Then compare the distinct count with the 04-01-ex1 solution: `[Next]_vars` allowed these steps all along.
 
 ### 04-02-ex2 hint 1
 
@@ -71,11 +71,11 @@ A property of the form `[][A]_v` has two choices in it: the action `A` that may 
 
 ### 04-03-ex2 hint 2
 
-Two buttons change the channel. Steps that leave the channel alone are none of this rule's business, whatever they do to power or volume.
+Two buttons change the channel, and the rule names both. A step that keeps the channel where it was has nothing to answer for, whatever it does to power or volume.
 
 ### 04-03-ex2 hint 3
 
-The box holds the two channel actions joined by "or", and the subscript is the one variable the product manager named. With `vars` as the subscript, `Television.cfg` fails on the first press of the power button. A box that says only "power and volume stay put" fails `MCTelevision.guide.cfg`, where a guide button jumps two channels.
+The subscript lists only the variables whose changes the product manager restricts. With `vars` as the subscript, `Television.cfg` fails on the first press of the power button. A box that says only "power and volume stay put" fails `MCTelevision.guide.cfg`, where a guide button jumps two channels.
 
 ### 04-03-ex3 hint 1
 
@@ -115,7 +115,7 @@ Write `half'` with `IF` on the old `hr`: in one branch the flip the starter alre
 
 ### 04-review hint 1
 
-Run all three cfgs and compare the two that check the league's rule with the one that does not. They differ by one line. What does that line ask TLC to check?
+Run all four cfgs. Compare `Scoreboard.cfg`, the teammate's, which does not check the league's rule, with `Scoreboard.fixed.cfg`. They differ by one line. What does that line ask TLC to check?
 
 ### 04-review hint 2
 
@@ -147,7 +147,7 @@ Write `PressStartStop` and `Tick` first, then `Next` and `Spec` in the shape of 
 
 ### 04-gate hint 3
 
-`Safety` is about `lap` and the steps that change it. A step that leaves `lap` alone is none of this rule's business, whatever it does to `elapsed` or `running`. If you write the rule with your own `PressLap`, a bug inside `PressLap` passes it; the hidden checks look at `PressLap` itself.
+A tick or a Start/Stop press must pass your `Safety`, whatever it does to `elapsed` or `running`. A lap display that changes in any step that is not a Lap/Reset press must fail it, including a press of some other button. If you write the rule with your own `PressLap`, a bug inside `PressLap` passes it; the hidden checks look at `PressLap` itself.
 
 ### 04-gate-twin hint 1
 
@@ -159,7 +159,7 @@ Write `TurnKey` and `Drive` first, then `Next` and `Spec` in the shape of every 
 
 ### 04-gate-twin hint 3
 
-`Safety` is about `total` and the steps that change it. A step that leaves `total` alone is none of this rule's business, whatever it does to `trip` or `ignition`. If you write the rule with your own `Drive`, a bug inside `Drive` passes it; the hidden checks look at `Drive` itself.
+A key turn or a trip reset must pass your `Safety`, whatever it does to `ignition` or `trip`. An odometer that changes in any step that is not a `Drive` step must fail it, even with the engine on. If you write the rule with your own `Drive`, a bug inside `Drive` passes it; the hidden checks look at `Drive` itself.
 
 ### 04-01 check your explanation
 
@@ -175,12 +175,12 @@ Write `TurnKey` and `Drive` first, then `Next` and `Spec` in the shape of every 
 
 ### 04-03 check your explanation
 
-**A good answer:** "`ChannelRule` says the channel changes only by `ChannelUp` or `ChannelDown`; its subscript is `channel`, so power and volume steps are stuttering steps for it. It passes on the real set and fails on all three course sets, where the channel jumps without a channel button. It assumes the two channel buttons are the only legitimate way to change the channel; a 'last channel' button would need adding. TLC checked models with three and four channels. Because the rule is written with the spec's own `ChannelUp` and `ChannelDown`, a bug inside those actions would pass it, and it does not require that anyone ever presses a button."
+**A good answer:** "`ChannelRule` says the channel changes only by `ChannelUp` or `ChannelDown`; its subscript is `channel`, so power and volume steps are stuttering steps for it. It passes on the real television and on the one with a sleep timer, and fails on the three with firmware bugs, where the channel jumps without a channel button. It assumes the two channel buttons are the only legitimate way to change the channel; a 'last channel' button would need adding. TLC checked models with three and four channels. Because the rule is written with the spec's own `ChannelUp` and `ChannelDown`, a bug inside those actions would pass it, and it does not require that anyone ever presses a button."
 
-**A weak answer:** "I wrote `[][ChannelUp \/ ChannelDown]_channel` and all four checks passed." It names the formula without explaining the subscript or what the course sets tested.
+**A weak answer:** "I wrote `[][ChannelUp \/ ChannelDown]_channel` and all five cfgs met their goals." It names the formula without explaining the subscript or what the course's televisions tested.
 
 ### 04-04 check your explanation
 
-**A good answer:** "`TickSecond` moves only `sec`, and `TickHour` now waits for both other hands to reach 59 and resets `sec`. To `HourSteps` and `MinuteSteps` a second tick is a stuttering step, so adding a hand did not break them: that is stuttering invariance. The guards matter: without `sec = 59` in `TickHour`, the hour could move early, which `MinuteOnTheMinute` catches and `HourSteps` alone would not, since each early move is still one hour forward. TLC explored one model starting at `12:00:00`; a step is one move of a hand, not a second of real time."
+**A good answer:** "`TickSecond` moves only `sec`, and `TickHour` now waits for both other hands to reach 59 and resets `sec`. A second tick leaves `hr` and `min` alone, so it is a stuttering step for the subscripts of `HourSteps` and `MinuteSteps`, and adding a hand did not break them, for the same reason a minute tick is invisible to the hour clock. The guards matter: without `sec = 59` in `TickHour`, the hour could move early, which `MinuteOnTheMinute` catches and `HourSteps` alone would not, since each early move is still one hour forward. TLC explored one model starting at `12:00:00`; a step is one move of a hand, not a second of real time."
 
 **A weak answer:** "I copied `TickMinute` and it passed." It does not say why the coarser properties still hold, or which check would catch a wrong guard.

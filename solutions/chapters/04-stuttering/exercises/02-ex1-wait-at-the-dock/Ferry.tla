@@ -2,8 +2,8 @@
 \* Copyright (c) 2026 Indicogni LLC
 --------------------------------- MODULE Ferry ---------------------------------
 (* A small car ferry that shuttles across a river. Cars board one at a time,
-   the ferry crosses with at least one car aboard, and every car drives off at
-   the far side together. A teammate added Wait, "so the ferry may stay at
+   the ferry crosses with at least one car aboard, and the cars aboard drive
+   off together. A teammate added Wait, "so the ferry may stay at
    the dock". It abstracts away tides, tickets and timetables. *)
 EXTENDS Naturals
 

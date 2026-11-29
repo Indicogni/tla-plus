@@ -46,7 +46,16 @@ OneKeyEach == \A p \in Staff : Cardinality({k \in Keys : holder[k] = p}) <= 1
 \* carrying it. Checked on every step that changes holder.
 HolderReturns == [][\A p \in Staff, k \in Keys : Return(p, k) => holder[k] = p]_holder
 
-\* Witness: every key is out at once. That needs both Takes; whether keys
-\* come back is a matter for coverage and the deadlock check.
+\* Witness: every key is out at once. That needs both Takes.
 AllOut == \A k \in Keys : holder[k] # Hook
+
+\* Checked by the course's cfg. Coverage counts an action as fired even when
+\* its steps change nothing, and a Return that changes nothing also keeps
+\* the deadlock check quiet, since TLC treats it as a step. So: whenever
+\* Return(p, k) can happen, it can hang key k back on its hook and leave
+\* every other key where it is.
+ReturnHangsKey ==
+    \A p \in Staff, k \in Keys :
+        ENABLED Return(p, k) =>
+            ENABLED (Return(p, k) /\ holder' = [holder EXCEPT ![k] = Hook])
 =============================================================================

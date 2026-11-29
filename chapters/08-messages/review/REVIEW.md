@@ -19,7 +19,7 @@ A *state constraint*, written `CONSTRAINT P` in a cfg, tells TLC not to explore 
 3. Decide what the constraint removed. Is the PR's sentence "this does not remove any interesting behavior" true?
 4. Fix `OrderTracking.tla` so that both cfgs pass with every action firing and the witness reached. Then delete the constraint from the teammate's cfg.
 
-   The run also checks `MCOrderTracking.cfg`, which the course wrote: it judges the display by `shown` itself rather than by the observer variable `best`, and its witness `TwoInFlight` needs two events on the bus at once. A fix that passes the teammate's two cfgs by changing `best`, or by keeping the bus to one event, fails there. Leave the two `MCOrderTracking` files as they are. No cfg can tell whether you deleted the constraint from the teammate's cfg; that part is on you.
+   The run also checks `MCOrderTracking.cfg`, which the course wrote. It judges the display by `shown` itself rather than by the observer variable `best`, and it has two witnesses: `TwoInFlight` needs two events on the bus at once, and `StaleInFlight` needs an older status still on the bus while a newer one is shown. A fix that passes the teammate's two cfgs by changing `best`, by keeping the bus to one event, or by having the storefront take only the oldest event on the bus, fails there. Leave the two `MCOrderTracking` files as they are. No cfg can tell whether you deleted the constraint from the teammate's cfg; that part is on you.
 5. Write a three-sentence review comment: what is wrong, how you found it, and what the teammate should change. Write it for the teammate, not for TLC.
 
 Hints: `HINTS.md`, under "08-review hint 1" to "hint 3". The answer is in `solutions/chapters/08-messages/review/`.

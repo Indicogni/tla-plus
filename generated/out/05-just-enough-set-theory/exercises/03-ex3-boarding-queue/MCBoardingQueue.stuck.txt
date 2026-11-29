@@ -1,0 +1,6 @@
+05-03-ex3  MCBoardingQueue.stuck.cfg  (Passengers={p1, p2, p3}, MaxQueue=2)
+parse ok
+model check: TLC error: In computing initial states, the right side of \IN is not enumerable.
+  chapters/05-just-enough-set-theory/exercises/03-ex3-boarding-queue/BoardingQueue.tla:27:8: In computing initial states, the right side of \IN is not enumerable.
+  chapters/05-just-enough-set-theory/exercises/03-ex3-boarding-queue/BoardingQueue.tla:27:5: In computing initial states, the right side of \IN is not enumerable.
+expected outcome met: error not enumerable

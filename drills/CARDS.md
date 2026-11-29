@@ -209,7 +209,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **04-04-a** What is stuttering invariance, and which piece of syntax makes every TLA formula have it?
 
-> Adding or removing steps that leave a formula's variables unchanged never changes whether the formula is true. The subscript in [A]_v, since the box always allows those steps; and TLA has no "next state" operator that could count them.
+> Adding or removing steps that leave a formula's variables unchanged never changes whether the formula is true. The subscript in [A]_v, since the box always allows those steps; and TLA has no temporal "next" operator that could count them: a primed variable may appear only inside an action.
 
 **04-04-b** The minute clock satisfies the hour clock's spec. What exactly was checked?
 
@@ -263,7 +263,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **05-05-b** How does an ASSUME differ from an invariant that mentions only constants?
 
-> It must be constant-level, and TLC checks it once, before computing any state. A failure means the cfg is wrong, not the system.
+> The ASSUME is part of the module, so TLC checks it under every cfg; the invariant is checked only when a cfg names it. A failed ASSUME means the cfg is wrong, not the system.
 
 ## 06-01 · Productive failure
 

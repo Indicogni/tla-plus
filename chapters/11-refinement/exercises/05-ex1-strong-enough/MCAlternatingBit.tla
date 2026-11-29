@@ -17,4 +17,15 @@ ChanLiveness == Chan!Liveness
 
 \* Witness on the shadow: the abstract channel delivers everything.
 ShadowDone == Chan!AllDelivered
+
+\* A broken receiver for the course's second check of your Fairness: it takes
+\* each message off the data channel and neither delivers nor acks it.
+\* MCAlternatingBit.deaf.cfg puts it in place of RcvData, in Next and in your
+\* Fairness alike. No fairness on the receiver makes that protocol deliver,
+\* so ChanLiveness must fail there; a Fairness that assumes delivery, or an
+\* ack, outright excludes every behavior that fails, and passes.
+DeafRcvData ==
+    /\ dataCh # << >>
+    /\ dataCh' = Tail(dataCh)
+    /\ UNCHANGED << sent, busy, sbit, rbit, out, ackCh >>
 =============================================================================

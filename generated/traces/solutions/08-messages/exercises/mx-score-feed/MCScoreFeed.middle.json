@@ -4,65 +4,65 @@
   "id": null,
   "jar": "fdffef24",
   "verdict": {"kind": "violation", "name": "NeverMiddleFirst"},
-  "vars": ["showing", "inFlight", "sent"],
+  "vars": ["inFlight", "showing", "sent"],
   "states": [
     {
       "n": 1,
       "action": "Init",
       "v": {
-        "showing": 0,
         "inFlight": {"set": []},
+        "showing": 0,
         "sent": 0
       },
-      "text": {"showing": "0", "inFlight": "{}", "sent": "0"}
+      "text": {"inFlight": "{}", "showing": "0", "sent": "0"}
     },
     {
       "n": 2,
       "action": "SendUpdate",
       "v": {
-        "showing": 0,
         "inFlight": {
           "set": [1]
         },
+        "showing": 0,
         "sent": 1
       },
-      "text": {"showing": "0", "inFlight": "{1}", "sent": "1"}
+      "text": {"inFlight": "{1}", "showing": "0", "sent": "1"}
     },
     {
       "n": 3,
       "action": "SendUpdate",
       "v": {
-        "showing": 0,
         "inFlight": {
           "set": [1, 2]
         },
+        "showing": 0,
         "sent": 2
       },
-      "text": {"showing": "0", "inFlight": "{1, 2}", "sent": "2"}
+      "text": {"inFlight": "{1, 2}", "showing": "0", "sent": "2"}
     },
     {
       "n": 4,
       "action": "SendUpdate",
       "v": {
-        "showing": 0,
         "inFlight": {
           "set": [1, 2, 3]
         },
+        "showing": 0,
         "sent": 3
       },
-      "text": {"showing": "0", "inFlight": "{1, 2, 3}", "sent": "3"}
+      "text": {"inFlight": "{1, 2, 3}", "showing": "0", "sent": "3"}
     },
     {
       "n": 5,
       "action": "Show",
       "v": {
-        "showing": 2,
         "inFlight": {
           "set": [1, 3]
         },
+        "showing": 2,
         "sent": 3
       },
-      "text": {"showing": "2", "inFlight": "{1, 3}", "sent": "3"}
+      "text": {"inFlight": "{1, 3}", "showing": "2", "sent": "3"}
     }
   ],
   "loopTo": null,

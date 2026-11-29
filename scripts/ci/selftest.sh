@@ -48,6 +48,12 @@ printf '<!doctype html><html><head><script>alert(1)</script></head><body></body>
 # labs-data-check: a trace step that is not an edge.
 printf '{"lab":"scheduler","key":"k","variant":"base","jar":"00000000","vars":["x"],"init":[1],"states":[{"id":1,"v":{"x":0}},{"id":2,"v":{"x":1}}],"edges":[],"trace":[1,2]}\n' > "$t/labs/data/scheduler/k/k.json"
 
+# trace-tables: a checkpoint trace table whose last state disagrees with the generated trace.
+mkdir -p "$t/checkpoints/CP9-selftest/traces/1-x" "$t/generated/traces/checkpoints/CP9-selftest/traces/1-x"
+printf '| State | `x` |\n|---|---|\n| 1 | `0` |\n| 2 | `2` |\n' > "$t/checkpoints/CP9-selftest/traces/1-x/TASK.md"
+printf '{"v":1,"vars":["x"],"loopTo":null,"stutter":false,"states":[{"n":1,"v":{"x":0},"text":{"x":"0"}},{"n":2,"v":{"x":1},"text":{"x":"1"}}]}\n' \
+  > "$t/generated/traces/checkpoints/CP9-selftest/traces/1-x/X.json"
+
 (cd "$t" && git init -q . && git add -A >/dev/null 2>&1) || { echo "selftest: git init failed" >&2; exit 2; }
 
 fail=0
@@ -73,4 +79,5 @@ expect gap-check       'differs from the starter outside'    node "$here/gap-che
 expect workflow-lint   'not pinned to a full commit SHA'     node "$here/workflow-lint.mjs"
 expect html-scan       'inline <script> body'                node "$here/html-scan.mjs" --dist "$t/dist"
 expect labs-data-check 'no edge 1 -> 2'             node "$here/labs-data-check.mjs"
+expect trace-tables    'state 2, column x: the table says 2' node "$here/trace-tables.mjs"
 exit "$fail"

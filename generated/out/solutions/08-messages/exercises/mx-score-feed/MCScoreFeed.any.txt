@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/mx-score-feed/MCScoreFeed.any  MCScoreFeed.any.cfg  (Updates=3)
+parse ok
+model check: no violation found in 21 distinct states (32 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ThreeInFlight reached (trace of 4 states)
+witness FinalShown reached (trace of 5 states)

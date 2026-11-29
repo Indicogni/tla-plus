@@ -69,4 +69,14 @@ HourSteps == [][Hour!Next]_hr
 \* hour clock's spec cannot say this, since a Mute that moved the hour on by
 \* one would be an hour clock step.
 MuteKeepsHour == [][Mute => UNCHANGED hr]_vars
+
+\* The mute button's other job takes two formulas. First, every Mute step
+\* that changes anything leaves the radio silent: a Mute that could also
+\* turn the volume up, or only lower it, fails here.
+MuteGoesSilent == [][Mute => volume' = 0]_vars
+
+\* Second, as an invariant: whenever the radio plays, a Mute step can
+\* silence it. A property in a box could not say this: a Mute that changed
+\* nothing would be a stuttering step, which every box allows.
+MuteSilences == volume > 0 => ENABLED (Mute /\ volume' = 0)
 =============================================================================

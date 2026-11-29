@@ -1,0 +1,7 @@
+solutions/checkpoints/CP1-after-04/spec/twin/MCShortcuts.recall  MCShortcuts.recall.cfg  (Lockers=2, Laptops=3)
+parse ok
+model check: action property OneAtATime violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property OneAtATime
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init             atDesk = 1, stored = 2, light = "green", lent = 0
+  2  RecallAndBorrow  atDesk: 1 -> 2, stored: 2 -> 0, light: "green" -> "red", lent: 0 -> 1

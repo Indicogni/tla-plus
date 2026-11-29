@@ -1,0 +1,7 @@
+solutions/11-refinement/exercises/05-ex2-remember-the-flags/MCHistoryFlagClient.keep  MCHistoryFlagClient.keep.cfg  (Values={on, off}, Unset=Unset)
+parse ok
+model check: no violation found in 21 distinct states (63 generated, depth 7)
+TLC warning: The formula StartsAsFlagClient is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula StartsAsFlagClient holds in all states of every behavior, use INVARIANT StartsAsFlagClient instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula StartsAsFlagClient changes it into a temporal formula, asserting that StartsAsFlagClient holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ShadowBothPublished reached (trace of 3 states)

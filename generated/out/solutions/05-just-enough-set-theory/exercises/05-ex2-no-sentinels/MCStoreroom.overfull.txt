@@ -1,0 +1,9 @@
+solutions/05-just-enough-set-theory/exercises/05-ex2-no-sentinels/MCStoreroom.overfull  MCStoreroom.overfull.cfg  (Bins={left, right}, Cap=2)
+parse ok
+model check: invariant TypeOK violated; trace has 4 states (3 steps); 7 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init             qty = (left :> 0 @@ right :> 0)
+  2  OverfullReceive  qty: (left :> 0 @@ right :> 0) -> (left :> 1 @@ right :> 0)
+  3  OverfullReceive  qty: (left :> 1 @@ right :> 0) -> (left :> 2 @@ right :> 0)
+  4  OverfullReceive  qty: (left :> 2 @@ right :> 0) -> (left :> 3 @@ right :> 0)

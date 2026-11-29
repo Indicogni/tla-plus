@@ -1,0 +1,8 @@
+solutions/05-just-enough-set-theory/ai/1-in-vs-subseteq/output/MCFeatureFlags.third  MCFeatureFlags.third.cfg  (Flags={darkMode, legacyTheme, betaSearch}, Conflicting={darkMode, legacyTheme})
+parse ok
+model check: invariant NoConflict violated; trace has 3 states (2 steps); 4 distinct states
+expected outcome met: violation NoConflict
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    enabled = {betaSearch}
+  2  TurnOn  enabled: {betaSearch} -> {darkMode, betaSearch}
+  3  TurnOn  enabled: {darkMode, betaSearch} -> {darkMode, legacyTheme, betaSearch}

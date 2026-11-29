@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/02-ex2-mute-the-radio/ClockRadioDeafMute.invariant  ClockRadioDeafMute.invariant.cfg  (Loudest=3)
+parse ok
+model check: invariant DeafMuteSilences violated; an initial state violates it
+expected outcome met: violation DeafMuteSilences
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  volume = 1, hr = 12

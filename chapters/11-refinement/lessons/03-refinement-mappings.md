@@ -78,7 +78,7 @@ None. The sender is idle only before the first message or after an ack for the l
 No. The receiver flips `rbit` when it delivers. While its expected bit still equals the bit the sender attaches, the current message, `Input[sent]`, has been handed over and not delivered: exactly one message in transit. Once the receiver delivers and flips, `rbit # sbit`, and `q` is empty again, although the sender still waits for its ack.
 :::
 
-Laid out as the table this lesson recommends, the cases are:
+As a table, the cases are:
 
 | Protocol state | Has the receiver delivered `Input[sent]`? | `q` |
 |---|---|---|
@@ -105,7 +105,7 @@ A refinement mapping substitutes an expression over the implementation's variabl
 ```
 
 :::fold Write something before opening: what does the protocol's out mean, and what does ReliableChannel's out mean?
-Read the protocol's variable list. Its `out` is the relay's log of what it forwarded; what the receiver delivered is `got`. `INSTANCE` matched the names and never asked what they mean, so the check judged the relay and never looked at the receiver. `specs/MCLoggedRelay.got.cfg` writes the mapping the intent means, `out <- got`, with `q` covering both slots, and TLC reports `GotStep` violated after a trace of {{fact 11-refinement/specs/MCLoggedRelay.got trace_states}} states: the receiver puts each new message in front of the old ones. The default read the wrong variable, and TLC prints no warning for it.
+Read the protocol's variable list. Its `out` is the relay's log of what it forwarded; what the receiver delivered is `got`. `INSTANCE` matched the names and never asked what they mean, so the check judged the relay and never looked at the receiver. `specs/MCLoggedRelay.got.cfg` writes the mapping the intent means, `out <- got`, with `q` read off the relay's log and the outbox, and TLC reports `GotStep` violated after a trace of {{fact 11-refinement/specs/MCLoggedRelay.got trace_states}} states: the receiver puts each new message in front of the old ones. The default read the wrong variable, and TLC prints no warning for it.
 :::
 
 The second COMMIT has a quieter surprise: the refinement check reports exactly as many distinct states as the protocol alone, although you added a second specification. TLC is not skipping `ReliableChannel`. In this check `ReliableChannel` has no state of its own: each of its variables is an expression over the protocol's state. TLC explores the protocol exactly as before, and at each step it evaluates `Chan!Next` on the old and new shadow. Checking a refinement costs time per step, not extra states. The abstract spec is a judge that sits beside the search, not a second search.

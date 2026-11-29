@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Scheduler Game (AUTHORING.md §9.3-§9.6). Loaded by assets/labs/scheduler.js. Every colour is a course token. */
 
+.sg [hidden] { display: none !important; }
 .lab .sg-h { margin: 1.1rem 0 .3rem; font: 600 .78rem/1.6 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .lab .sg-h:first-child { margin-top: 0; }
 
@@ -61,6 +62,8 @@
 .sg-step .sg-a { font-weight: 700; color: var(--accent); }
 .sg-steps .btn.primary .sg-a { color: inherit; }
 .sg-stop { border-style: dashed; }
+.sg-findr { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .6rem 0 0; }
+.sg-find { width: 12rem; max-width: 100%; font-size: 1rem; }
 .sg-judge { margin-top: .5rem; outline: none; }
 .sg-judge:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .sg-judge .verdict { margin: 0 0 .4rem; }

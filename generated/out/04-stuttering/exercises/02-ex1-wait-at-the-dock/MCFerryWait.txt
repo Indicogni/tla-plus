@@ -3,5 +3,5 @@ parse ok
 model check: TLC error: Successor state is not completely specified by the next-state action. The following variable is not defined: cars.
 expected outcome met: error not completely specified
 trace (changed variables only; ./tla trace --full shows all):
-  1  Init  side = "north", cars = 2
-  2  Wait  cars: 2 -> null
+  1  Init  side = "north", cars = 0
+  2  Wait  cars: 0 -> null

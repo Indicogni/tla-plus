@@ -66,7 +66,7 @@ Copy again after each edit; `spec/` stays the version you hand in. Once the Trac
 
 `./tla validate` finds your TraceSpec through the `@validates` line of `spec/MCOrchestratorTrace.cfg`. Run implementations, and anything an agent wrote, inside the dev container.
 
-The capstone grader, `./tla check --capstone agent-orchestrator`, is not yet available. Until it ships, the hidden checks in `BRIEF.md` are not run for you, and the evidence that your properties are strong enough is yours to produce (see "Done when"). Nothing run for you today checks the sentences of "The system" that are not owner's requirements: a `Cancel` that drops its two reasons, or a `Dispatch` to a worker that already has a task, passes every cfg in `spec/`.
+The capstone grader, `./tla check --capstone agent-orchestrator`, runs the steps in `BRIEF.md` with the course's hidden material, grades every cfg in `spec/` that has a goal, and replays the agent's committed logs against your TraceSpec, each of which must get the verdict the reference gives it. `./tla progress` records the result. The cfgs in `spec/` alone do not check the sentences of "The system" that are not owner's requirements: a `Cancel` that drops its two reasons, or a `Dispatch` to a worker that already has a task, passes every one of them, and only the grader's hidden properties catch it.
 
 ## The AI handoff
 
@@ -85,6 +85,6 @@ For a real system, follow lesson 00-04's checklist before you hand a contract to
 
 ## Done when
 
-`./tla check capstones/agent-orchestrator/spec` prints "goal met" for every cfg; for each row of your `PROPERTIES.md` you have watched the property reject a mutant of your own (a one-line change checked against a cfg that names only that property, or a line of `./tla mutate` output); and `MEMO.md` answers the four questions above in your own words. When the capstone grader ships, passing every step of it joins this list.
+`./tla check capstones/agent-orchestrator/spec` prints "goal met" for every cfg; for each row of your `PROPERTIES.md` you have watched the property reject a mutant of your own (a one-line change checked against a cfg that names only that property, or a line of `./tla mutate` output); and `MEMO.md` answers the four questions above in your own words. `./tla check --capstone agent-orchestrator` says "capstone passed".
 
 Solutions, a model memo and a model contract are in `solutions/capstones/agent-orchestrator/`. Open them after your own attempt, never instead of it.

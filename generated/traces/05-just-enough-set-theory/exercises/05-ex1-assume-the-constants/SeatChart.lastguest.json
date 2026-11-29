@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/exercises/05-ex1-assume-the-constants/SeatChart.lastguest",
+  "id": "05-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOneSeat"},
+  "vars": ["seat"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {"mv": "aisle"},
+              {"mv": "g3"}
+            ],
+            [
+              {"mv": "middle"},
+              {"mv": "g3"}
+            ],
+            [
+              {"mv": "window"},
+              {"mv": "g3"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "(aisle :> g3 @@ middle :> g3 @@ window :> g3)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -43,4 +43,9 @@ Held == holder # None
 \* The course's check that your intent is tight enough: the lock never passes
 \* straight from one client to another without being free in between.
 NoSteal == [][holder = None \/ holder' = None \/ holder' = holder]_vars
+
+\* The course's check of your Init: nobody holds the lock at the start. As a
+\* PROPERTY, a formula with no prime and no temporal operator is checked on
+\* the initial states only.
+StartsFree == holder = None
 =============================================================================

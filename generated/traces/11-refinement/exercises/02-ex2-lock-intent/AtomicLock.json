@@ -3,7 +3,7 @@
   "key": "11-refinement/exercises/02-ex2-lock-intent/AtomicLock",
   "id": "11-02-ex2",
   "jar": "fdffef24",
-  "verdict": {"kind": "deadlock", "name": null},
+  "verdict": {"kind": "property", "name": "StartsFree"},
   "vars": ["holder"],
   "states": [
     {

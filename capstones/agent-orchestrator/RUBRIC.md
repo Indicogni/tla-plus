@@ -3,9 +3,9 @@
 
 This is the capstone's scoring guide, written by the course. It is not a fixture.
 
-Two kinds of evidence count. The tools grade what they can: the cfgs in `spec/`, the trace verdicts, and, once it ships, the grader's steps in `BRIEF.md`. You grade the rest yourself against the descriptions below, and the course says plainly that this part is self-graded. Score each skill 0 to 3.
+Two kinds of evidence count. The tools grade what they can: the cfgs in `spec/`, the trace verdicts, and the grader's steps in `BRIEF.md`. You grade the rest yourself against the descriptions below, and the course says plainly that this part is self-graded. Score each skill 0 to 3.
 
-The capstone grader (`./tla check --capstone agent-orchestrator`) is not yet available. Until it is, a capstone counts toward mastery when every cfg in `spec/` prints "goal met", each property in your `PROPERTIES.md` rejects a mutant of your own (README, "Done when"), and no skill scores below 2. Once the grader ships, passing every step of it is added to that bar.
+A capstone counts toward mastery when `./tla check --capstone agent-orchestrator` says "capstone passed", every cfg in `spec/` prints "goal met", each property in your `PROPERTIES.md` rejects a mutant of your own (README, "Done when"), and no skill scores below 2.
 
 | Skill | 1: started | 2: solid | 3: what a reviewer would trust |
 |---|---|---|---|

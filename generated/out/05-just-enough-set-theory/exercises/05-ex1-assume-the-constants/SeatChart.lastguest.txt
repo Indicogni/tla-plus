@@ -1,0 +1,6 @@
+05-05-ex1  SeatChart.lastguest.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free=g3)
+parse ok
+model check: invariant AtMostOneSeat violated; an initial state violates it
+expected outcome met: violation AtMostOneSeat
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  seat = (aisle :> g3 @@ middle :> g3 @@ window :> g3)

@@ -1,0 +1,10 @@
+solutions/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferGiveUp  TransferGiveUp.cfg  (Start=100, Amt1=30, Amt2=50)
+parse ok
+model check: invariant BothApplied violated; trace has 5 states (4 steps); 13 distinct states
+expected outcome met: violation BothApplied
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    balance = 100, paid = 0, pc = <<"read", "read">>, seen = <<0, 0>>, lock = 0
+  2  Read    pc: <<"read", "read">> -> <<"debit", "read">>, seen: <<0, 0>> -> <<100, 0>>, lock: 0 -> 1
+  3  Debit   balance: 100 -> 70, pc: <<"debit", "read">> -> <<"credit", "read">>
+  4  Read    pc: <<"credit", "read">> -> <<"credit", "done">>
+  5  Credit  paid: 0 -> 30, pc: <<"credit", "done">> -> <<"done", "done">>, lock: 1 -> 0

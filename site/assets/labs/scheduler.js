@@ -395,7 +395,11 @@ function build(fig, data, variants, api) {
 
   /* ---------- play ---------- */
   const nowCard = h('div', { class: 'sg-now' });
-  const stepsBox = h('div', { class: 'sg-steps', role: 'group', 'aria-label': 'Steps you can take from here' });
+  const stepsBox = h('div', { class: 'sg-steps', role: 'group', 'aria-label': 'Steps you can take from here. Arrow keys move between them, Home and End jump to the ends, slash finds a step.' });
+  const findIn = h('input', { type: 'search', class: 'num-in sg-find', id: `${uid}-find`, placeholder: labels[0] || 'Next', autocomplete: 'off', spellcheck: 'false', 'aria-keyshortcuts': '/', 'aria-describedby': `${uid}-findn` });
+  const findN = h('span', { class: 'small muted', id: `${uid}-findn` });
+  const findRow = h('p', { class: 'sg-findr' }, h('label', { class: 'lbl', for: findIn.id, text: 'Find a step' }), findIn, findN);
+  let shownAt = null;      // the state whose steps the list shows; a new state clears Find
   const undoB = h('button', { type: 'button', class: 'btn', text: 'Undo' });
   const restartB = h('button', { type: 'button', class: 'btn', text: 'Start over' });
   const judgeBox = h('div', { class: 'sg-judge', 'aria-live': 'polite' });
@@ -455,11 +459,33 @@ function build(fig, data, variants, api) {
     focusFirstStep();
   });
   restartB.addEventListener('click', () => { path = [{ id: data.init[0], via: null }]; loop = null; backVia = null; refresh(`Start over in state ${data.init[0]}.`); focusFirstStep(); });
-  function focusFirstStep() { const b = stepsBox.querySelector('button:not([disabled])'); if (b) b.focus(); }
+  function focusFirstStep() { const b = [...stepsBox.querySelectorAll('button')].find((x) => !x.disabled && !x.hidden); if (b) b.focus(); }
+
+  /* ---------- find a step, and arrow keys over the list (AUTHORING §9.6) ---------- */
+  // Find narrows the action steps by their text (action, target state, values). "Close the loop"
+  // and "Stop here" are not steps out of the state, so they always stay in the list.
+  function filterSteps(speak) {
+    const q = findIn.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    const all = [...stepsBox.querySelectorAll('.sg-step')];
+    let n = 0;
+    for (const b of all) { const hit = !q || b.textContent.toLowerCase().replace(/\s+/g, ' ').includes(q); b.hidden = !hit; if (hit) n++; }
+    findN.textContent = q ? `${n} of ${all.length} ${all.length === 1 ? 'step matches' : 'steps match'}` : '';
+    const usable = [...stepsBox.querySelectorAll('button')].filter((x) => !x.hidden && !x.disabled);
+    stepsBox.querySelectorAll('button').forEach((x) => { x.tabIndex = x === usable[0] ? 0 : -1; });
+    if (speak) announce(fig, q ? `${findN.textContent}.${n ? ' Enter or Down arrow goes to the first.' : ''}` : 'Find cleared. Every step is listed.');
+  }
+  findIn.addEventListener('input', () => filterSteps(true));
+  findIn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); focusFirstStep(); }
+    if (e.key === 'Escape' && findIn.value) { e.preventDefault(); findIn.value = ''; filterSteps(true); }
+  });
+  api.slash(fig, () => (loop !== null ? 'The loop is closed, so there are no steps to find. Undo opens it again.' : findIn));
 
   function renderNow() {
     const cur = path[path.length - 1].id;
     const enabled = labels.filter((l) => en.get(cur).has(l));
+    if (shownAt !== cur || loop !== null) { findIn.value = ''; shownAt = loop !== null ? null : cur; }
+    findRow.hidden = loop !== null;
     nowCard.replaceChildren(
       h('p', { class: 'lbl', text: loop === null ? `Now · state ${cur} · step ${path.length}` : 'Your lasso is closed' }),
       h('p', { class: 'sg-vals', text: stateLine(cur) }),
@@ -483,6 +509,8 @@ function build(fig, data, variants, api) {
     const st = h('button', { type: 'button', class: 'btn sg-stop', text: 'Stop here: stutter for ever' });
     st.addEventListener('click', stutter);
     stepsBox.append(st);
+    api.rove([...stepsBox.querySelectorAll('button')]);
+    filterSteps(false);
   }
 
   function renderJudge() {
@@ -599,12 +627,12 @@ function build(fig, data, variants, api) {
         h('h3', { class: 'sg-h', text: 'Fair components' }),
         h('p', { class: 'small muted', text: 'Hatched: where a behavior these rules allow can stay for ever. Pick an action to refuse, and the hatching shows where you can stay for ever without taking it again.' }),
         refuseBox, compList),
-      h('div', { class: 'sg-right' }, h('h3', { class: 'sg-h', text: 'You are the scheduler' }), nowCard, stepsBox, h('p', { class: 'tt-row' }, undoB, restartB), judgeBox)),
+      h('div', { class: 'sg-right' }, h('h3', { class: 'sg-h', text: 'You are the scheduler' }), nowCard, findRow, stepsBox, h('p', { class: 'tt-row' }, undoB, restartB), judgeBox)),
     h('h3', { class: 'sg-h', text: 'Timeline: enabled bands along your path' }),
     h('div', { class: 'sg-scroll' }, timeline));
 
   if (big || narrow()) { graphBox.hidden = true; graphToggle.setAttribute('aria-expanded', 'false'); graphToggle.textContent = 'Show the graph'; } else drawGraph();
   refresh();
   fig.querySelector('.lab-static').replaceWith(live);
-  announce(fig, `You are the scheduler, in state ${data.init[0]}. Choose each step from the list. ${describeComps()}`);
+  announce(fig, `You are the scheduler, in state ${data.init[0]}. Choose each step from the list: arrow keys move between steps, and / finds one. ${describeComps()}`);
 }

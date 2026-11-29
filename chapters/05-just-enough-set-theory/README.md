@@ -10,7 +10,7 @@ gate: true
 
 A box office double-books a seat. The teammate who modelled it stored the sales as a set of `<<seat, guest>>` pairs, and wrote a guard that looked right. TLC finds the double booking in a trace you can read at a glance. What should the seats have been?
 
-This chapter teaches the data side of TLA+, one failure at a time: sets and quantifiers as queries, functions as total maps, records, sequences and `SUBSET`, `CHOOSE` and recursion, and the constants and model values a cfg supplies. None of it is there for its own sake. Each piece arrives because a model went wrong without it, and each lesson ends with a check that shows the difference.
+This chapter teaches the data side of TLA+, one failure at a time: sets and quantifiers as queries, functions as total maps, records, sequences and `SUBSET`, `CHOOSE` and recursion, and the constants and model values a cfg supplies. Each piece arrives because a model went wrong without it, and a TLC run shows the difference.
 
 ## Before you start
 
@@ -36,7 +36,7 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`. 05-03 adds a Stre
 
 - `specs/`: `SeatBooking`, `SeatChart`, `Permissions`, `InventoryLedger`, and the small variants each lesson runs.
 - `review/` (`05-review`): a teammate's quorum commit that passes on their cfg.
-- `ai/1-in-vs-subseteq/` (`05-ai1`): an AI-written feature-flag service, and a message that says its refusal works.
+- `ai/1-in-vs-subseteq/` (`05-ai1`): a feature-flag service and a message that says its refusal works, curated in the style of assistant output.
 - `gate/` (`05-gate`): meeting-room booking; `gate/twin/` (`05-gate-twin`): library loans. The skeletons supply the interface, and you write everything else.
 
 ## Run it
@@ -56,6 +56,7 @@ From the repository root:
 ## Elsewhere
 
 - Web version: https://indicogni.com/learn/tla-plus/05-just-enough-set-theory/
+- Read the lessons rendered, on the web page. In the repository their numbers and output blocks are placeholders that `./tla` fills in.
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/05-just-enough-set-theory/`, including the gate references and their mutants.
 - Further reading: the set theory TLA+ uses, and the standard modules `FiniteSets` and `Sequences`, are defined in *Specifying Systems*, free from [Lamport's TLA+ site](https://lamport.azurewebsites.net/tla/book.html).

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/02-ex1-never-four/MCKitchenMeasures",
+  "id": "03-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ClaimIsAboutFour"},
+  "vars": ["big", "small"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"big": 4, "small": 0},
+      "text": {"big": "4", "small": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

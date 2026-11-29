@@ -1,0 +1,6 @@
+solutions/08-messages/exercises/02-ex2-credit-once/MCDepositLinkGrader  MCDepositLinkGrader.cfg  (N=3)
+parse ok
+model check: no violation found in 15 distinct states (42 generated, depth 7)
+expected outcome met: pass
+coverage: Send, Credit, IgnoreDuplicate fired
+witness AllCredited reached (trace of 7 states)

@@ -22,7 +22,7 @@ Some of the eight are fine. Some contain a line that reads like TLA+ and is not.
    ./tla check 02-ai1
    ```
 
-   For each block, compare the verdict with your note. A `starter state: the flaw is still there` line means the snippet is flawed and its error is the expected one. `expected outcome met: pass`, with coverage and a witness, is the evidence that TLC found no flaw in this snippet's model: no violation, every action fired, the witness reached. It does not show that the spec models the right system.
+   For each block, compare the `parse` and `model check:` lines with your note. A `starter state:` line marks a snippet that does not meet its goal yet: it needs a fix. `expected outcome met: pass`, with coverage and a witness, is the evidence that TLC found no flaw in this snippet's model: no violation, every action fired, the witness reached. It does not show that the spec models the right system.
 3. Fix each flawed snippet with the smallest edit that makes it mean what the message says it means. Do not change any cfg, and do not delete actions or invariants to make an error go away: a check you weakened has stopped telling you anything. A fix that narrows what a spec means can still meet its goal, so compare each fix with what the message says the spec means. If an assistant helps you here, read its diff before running it. It must not touch any cfg (see `AGENTS.md`). Check anything it says about `./tla` output against the raw log. The full checklist is in 00-04.
 4. In `NOTES.md`, write one sentence on the message: which of its claims did the tools refute, and which did they confirm?
 

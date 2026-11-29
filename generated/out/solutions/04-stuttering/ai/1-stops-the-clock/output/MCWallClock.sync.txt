@@ -1,0 +1,6 @@
+solutions/04-stuttering/ai/1-stops-the-clock/output/MCWallClock.sync  MCWallClock.sync.cfg
+parse ok
+model check: no violation found in 1440 distinct states (2857 generated, depth 1440)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LastMinute reached (trace of 1440 states)

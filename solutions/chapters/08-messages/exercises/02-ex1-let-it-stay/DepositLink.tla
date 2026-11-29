@@ -57,6 +57,9 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
+\* Only top-ups the app has sent are ever in flight.
+OnlySent == msgs \subseteq 1..sent
+
 \* The requirement: no top-up is credited more than once.
 NoDoubleCredit == \A d \in 1..N : credits[d] <= 1
 

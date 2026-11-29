@@ -3,9 +3,9 @@
 ------------------------- MODULE TransferLockLeak --------------------------
 (* A broken version of the fix, kept to show which check catches it: Credit
    pays the payee but never releases the lock. Everything else is the same
-   as Transfer.tla in this folder. The second transfer waits forever, so TLC
-   reports a deadlock. NoFreeMoney still holds, and Read, Debit and Credit
-   all fire. The deadlock check catches it; so would the AllDone witness. *)
+   as Transfer.tla in this folder. The second transfer waits forever.
+   NoFreeMoney still holds, and Read, Debit and Credit all fire. NotStuck
+   catches it, and so would TLC's deadlock check or the AllDone witness. *)
 EXTENDS Naturals
 
 CONSTANTS
@@ -91,6 +91,19 @@ Spec == Init /\ [][Next]_vars
 \* than what was there to begin with.
 NoFreeMoney == balance + paid <= Start
 
-\* Both transfers finished, and the balance is not what arithmetic says.
-LostUpdate == AllDone /\ balance # Start - Amt1 - Amt2
+\* Once both transfers are done, each took effect exactly once: the balance
+\* is down by both amounts and both payees were paid. NoFreeMoney alone
+\* passes a fix that pays nobody, or one that drops a transfer.
+BothApplied ==
+    AllDone => /\ balance = Start - Amt1 - Amt2
+               /\ paid = Amt1 + Amt2
+
+\* No transfer is ever stuck: while some transfer is not done, a step that
+\* changes something can still happen. ENABLED A means that A can take a step
+\* from the current state, and <<Next>>_vars is a Next step that changes at
+\* least one variable; chapters 06 and 10 explain both. TLC's deadlock check
+\* asks nearly the same question, but it counts a step that changes nothing
+\* as a step. A do-nothing step that is not limited to finished states would hide
+\* a stuck transfer from the deadlock check. It cannot hide one from NotStuck.
+NotStuck == ~AllDone => ENABLED <<Next>>_vars
 =============================================================================

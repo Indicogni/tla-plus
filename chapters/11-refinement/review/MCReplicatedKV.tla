@@ -20,4 +20,10 @@ KVStep == [][KV!Next]_KV!vars
 \* Witness on the shadow: the abstract store really fills up, so KVSpec is
 \* not passing because the shadow never moves.
 ShadowFull == KV!AllWritten
+
+\* The course's check that a fix keeps Failover a promotion: the backup's map
+\* becomes the primary's. A Failover that keeps the guard backup # Empty and
+\* only empties the backup is the action BackupCrash, and it fails here. Under
+\* the guard backup = primary, promoting and keeping the primary are one step.
+FailoverPromotes == [][Failover => primary' = backup]_vars
 =============================================================================

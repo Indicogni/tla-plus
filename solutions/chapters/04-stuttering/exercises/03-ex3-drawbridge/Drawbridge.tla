@@ -31,14 +31,14 @@ Init ==
     /\ boats = 0
 \* <<< GAP g2
 
-\* >>> GAP g3 (stretch): a boat arrives and waits, if there is room.
+\* >>> GAP g3 (stretch): a boat arrives and waits, at any time there is room.
 ArriveBoat ==
     /\ boats < MaxBoats
     /\ boats' = boats + 1
     /\ UNCHANGED << bridge, gates >>
 \* <<< GAP g3
 
-\* >>> GAP g4 (stretch): the gates close. They close only across a lowered bridge's road.
+\* >>> GAP g4 (stretch): the gates close, at any time they are open.
 CloseGates ==
     /\ gates = "open"
     /\ gates' = "closed"

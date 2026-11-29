@@ -16,7 +16,7 @@ The cfg checks five action properties the course wrote: each hand on its own sti
 1. Run `./tla check 04-04-ex2`. Why can nothing happen in the very first state?
 2. Fill gap g1: the second hand moves on one second, and the other two hands stay where they are. Run the check. TLC now stops with an error in `TickHour`. Read which variable it names.
 3. Fill gap g2: at the end of an hour, all three hands move. Use `TickMinute` as your model.
-4. Run the check until it passes. A clock with a second hand has a lot of states, so give it a few seconds.
+4. Run the check until it passes. A clock with a second hand has a lot of states, so give it a few seconds. If an action property fails, the trace can run to thousands of lines of `TickSecond`: the evidence is the last two states, the bad step.
 
 Before you open the solution, say in one sentence why adding a whole new hand did not break the hour clock's property: what does a `TickSecond` step look like to `HourSteps`?
 

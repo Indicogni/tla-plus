@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Indicogni LLC
 //
 // AI-fixture lint (AUTHORING §12.6, §7.10, BUILDER-NOTES rule 10). Fixtures must stay inert data.
-// Scope: chapters/*/ai/**, chapters/*/review/**, capstones/*/impl/**.
+// Scope: chapters/*/ai/**, chapters/*/review/**, checkpoints/*/review/**, capstones/*/impl/**.
 //
 //   node scripts/ci/ai-fixture-lint.mjs
 //

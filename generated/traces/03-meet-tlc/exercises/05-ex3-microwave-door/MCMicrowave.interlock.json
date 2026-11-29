@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/05-ex3-microwave-door/MCMicrowave.interlock",
+  "id": "03-05-ex3",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "InterlockAsStated"},
+  "vars": ["heating", "door", "timer"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"heating": true, "door": "open", "timer": 1},
+      "text": {"heating": "TRUE", "door": "\"open\"", "timer": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

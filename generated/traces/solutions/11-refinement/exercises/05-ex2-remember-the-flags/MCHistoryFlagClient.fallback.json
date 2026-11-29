@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/11-refinement/exercises/05-ex2-remember-the-flags/MCHistoryFlagClient.fallback",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "RStep"},
+  "vars": ["everPublished", "cache", "active", "server"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "everPublished": {
+          "set": [
+            {"mv": "Unset"}
+          ]
+        },
+        "cache": {"mv": "Unset"},
+        "active": {"mv": "Unset"},
+        "server": {"mv": "Unset"}
+      },
+      "text": {"everPublished": "{Unset}", "cache": "Unset", "active": "Unset", "server": "Unset"}
+    },
+    {
+      "n": 2,
+      "action": "HFallback",
+      "v": {
+        "everPublished": {
+          "set": [
+            {"mv": "Unset"}
+          ]
+        },
+        "cache": {"mv": "Unset"},
+        "active": {"mv": "on"},
+        "server": {"mv": "Unset"}
+      },
+      "text": {"everPublished": "{Unset}", "cache": "Unset", "active": "on", "server": "Unset"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

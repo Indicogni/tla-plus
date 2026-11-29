@@ -87,7 +87,7 @@ When the variable you care about is one that did not change. Here both jugs chan
 :::
 
 :::fold Write something before opening: TLC found this recipe. Is there a shorter one?
-No. TLC searches *breadth-first*: first every state one move from the start, then every state two moves away, and so on. It checks the invariant in each state as it finds it. The first state with five cups that it meets is therefore at the smallest possible number of moves. Any shorter recipe would have ended in a state TLC had already checked.
+No. TLC searches *breadth-first*: first every state one move from the start, then every state two moves away, and so on. It checks the invariant in each state as it finds it. The first state with five cups that it meets is therefore at the smallest possible number of moves. Any shorter recipe would have ended in a state TLC had already checked, and none of those held five cups.
 :::
 
 That fold depends on one detail of how the course runs TLC. `./tla` always passes `-workers 1`: one thread does all the exploring, taking states strictly in the order it found them.

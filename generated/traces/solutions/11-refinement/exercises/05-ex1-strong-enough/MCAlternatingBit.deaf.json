@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "solutions/11-refinement/exercises/05-ex1-strong-enough/MCAlternatingBit.deaf",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ChanLiveness"},
+  "vars": ["busy", "rbit", "sbit", "sent", "dataCh", "out", "ackCh"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "busy": false,
+        "rbit": 0,
+        "sbit": 0,
+        "sent": 0,
+        "dataCh": {"seq": []},
+        "out": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"busy": "FALSE", "rbit": "0", "sbit": "0", "sent": "0", "dataCh": "<<>>", "out": "<<>>", "ackCh": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Accept",
+      "v": {
+        "busy": true,
+        "rbit": 0,
+        "sbit": 0,
+        "sent": 1,
+        "dataCh": {"seq": []},
+        "out": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "dataCh": "<<>>", "out": "<<>>", "ackCh": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "SendData",
+      "v": {
+        "busy": true,
+        "rbit": 0,
+        "sbit": 0,
+        "sent": 1,
+        "dataCh": {
+          "seq": [
+            {
+              "seq": [0, "a"]
+            }
+          ]
+        },
+        "out": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "dataCh": "<<<<0, \"a\">>>>", "out": "<<>>", "ackCh": "<<>>"}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "DeafRcvData",
+  "stutter": false
+}

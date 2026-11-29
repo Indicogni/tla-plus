@@ -73,7 +73,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**00-04 b.** Another agent is told to make `./tla check 00-ai1` pass. It deletes `INVARIANT NoFreeMoney` from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
+**00-04 b.** Another agent is told to make `./tla check 00-ai1` pass. It deletes the two invariants about money, `NoFreeMoney` and `BothApplied`, from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
 
 - x) The agent failed the task: it made the check pass by removing what the check was for.
 - y) Still fine: the cfg still checks `TypeOK`, so the model is still being checked.

@@ -479,6 +479,7 @@ async function initProgress() {
     const noHelp = new Set(passed(/^\d\d-gate(-twin)?$/).filter((r) => !(st.hints[r.id]?.levels || []).includes(3)).map((r) => r.id.slice(0, 2)));
     const cps = new Set(passed(/^CP\d(-twin)?$/i).map((r) => r.id.slice(0, 3).toUpperCase()));
     const drills = new Set(passed(/^D[12](-twin)?$/).map((r) => r.id.slice(0, 2)));
+    const caps = new Set(passed(/^capstone-(job-queue-with-leases|sharded-kv|agent-orchestrator)$/).map((r) => r.id));
     const item = (ok, text) => h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'g', 'aria-hidden': 'true', text: ok ? '✓' : '○' }), h('span', {}, text, h('span', { class: 'vh', text: ok ? ' (met)' : ' (not yet)' })));
     const exIds = course.exercises.map((e) => e.id);
     const imported = exIds.filter((id) => latestImport(st, id) && verdictOk(latestImport(st, id).verdict)).length;
@@ -497,9 +498,9 @@ async function initProgress() {
       h('ul', { class: 'checklist' },
         item(gates.size >= 14 && noHelp.size >= 14, `All 14 chapter gates passed (${gates.size} so far), each once, primary or twin, without opening its level-3 hint here (${noHelp.size} of 14)`),
         item(cps.size >= 4, `Checkpoint specs CP1–CP4 graded, primary or twin, including the timed CP4 (${cps.size} of 4); mark the other parts of each checkpoint yourself`),
-        item(false, 'A capstone whose CI-checkable deliverables pass: not tracked here yet, because ./tla has no capstone grader'),
+        item(caps.size >= 1, `A capstone graded by ./tla check --capstone (${caps.size} passed); mark its write-up yourself against its RUBRIC.md`),
         item(drills.size >= 2, `Two timed mastery drills passed, primary or twin (${drills.size} of 2)`)),
-      h('p', { class: 'muted small', text: `Gates, checkpoint specs and drills count only when imported from ./tla progress. Hints are an honour system, and only hints opened on these pages are seen: ${hintsL3} exercise${hintsL3 === 1 ? '' : 's'} or gate${hintsL3 === 1 ? '' : 's'} with a level-3 hint opened; a gate passed after that is "passed with help".` }),
+      h('p', { class: 'muted small', text: `Gates, checkpoint specs, capstones and drills count only when imported from ./tla progress. Hints are an honour system, and only hints opened on these pages are seen: ${hintsL3} exercise${hintsL3 === 1 ? '' : 's'} or gate${hintsL3 === 1 ? '' : 's'} with a level-3 hint opened; a gate passed after that is "passed with help".` }),
       h('h3', { text: 'Calibration' }),
       calRows.length ? h('ul', { class: 'checklist' }, calRows) : h('p', { class: 'muted', text: 'Calibration appears once you commit predictions in the final third of the course. It is shown, never gated.' }),
       h('h3', { text: 'Imports' }),

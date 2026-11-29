@@ -82,7 +82,7 @@ Now check the loose clock against the requirement:
 
 ## REASON
 
-If you picked "whatever it was before", you assumed what every programmer assumes: a line of code that does not touch a variable leaves it alone. In a program that is true, because a program is a list of changes and everything not on the list stays put. An action is not a list of changes. It is a claim about a pair of states, and it constrains only what it says.
+If you picked "whatever it was before", you carried over a rule from code: a line of code that does not touch a variable leaves it alone. In a program that is true, because a program is a list of changes and everything not on the list stays put. An action is not a list of changes. It is a claim about a pair of states, and it constrains only what it says.
 
 Check that with pairs, as in 02-01. Here is the forgetful `Tick` judged on three steps out of the state where the hour is twelve:
 
@@ -99,10 +99,10 @@ The second row is the bug, stated as mathematics: a tick past 12 that starts the
 A conjunct that ties the new alarm to the old one: `alarm' = alarm`. That is exactly what `UNCHANGED alarm` means. For several variables, `UNCHANGED << b, c, open >>` says each of them keeps its value, as `DialLock`'s actions do in 02-03.
 :::
 
-The conjuncts that say which variables an action leaves alone are called its *frame condition*, or its *frame* for short. Most of the time, most actions leave most variables alone, and TLA+ makes you say so, line by line. In return, every action states its whole effect on the world. Nothing happens off the page.
+The conjuncts that say which variables an action leaves alone are called its *frame condition*, or its *frame* for short. An action that changes one variable still has to say, for each of the others, that it keeps its value. In return, every action states its whole effect on the world. Nothing happens off the page.
 
 :::fold Write something before opening: a language could have made "unchanged" the default for anything an action does not mention. Why might TLA+ refuse to?
-Because an action is a formula, and a formula means what it says and nothing more. A default would be a hidden conjunct. It would also get in the way later. In chapter 06, two processes share one spec, and `Next` is "the first process takes a step, or the second one does". Each process's action must say that it leaves the *other* process's variables alone, and a reader can check that by looking at the action. With a hidden default, the most important fact about the step, what it does not touch, would be the one fact you cannot see.
+Because an action is a formula, and a formula means what it says and nothing more. A default would be a hidden conjunct. It would also get in the way later. In chapter 06, two processes share one spec, and `Next` is "the first process takes a step, or the second one does". Each process's action must say that it leaves the *other* process's variables alone, and a reader can check that by looking at the action. With a hidden default, what the step does not touch would be the one fact about it you cannot see.
 :::
 
 :::math src=chapters/02-actions-are-formulas/specs/LooseAlarm.tla

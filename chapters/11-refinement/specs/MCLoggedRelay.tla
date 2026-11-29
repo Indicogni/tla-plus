@@ -8,8 +8,9 @@
    and never looks at the receiver.
 
    ChanGot says what the intent means: out is what the receiver delivered,
-   got, and q is every message handed over and not yet delivered, the older
-   one (at the receiver) first. *)
+   got, and q is every message handed over and not yet delivered, oldest
+   first: what the relay logged beyond the first Len(got) entries, then the
+   message still in the outbox. *)
 EXTENDS LoggedRelay
 
 Opt(slot) == IF slot = None THEN << >> ELSE << slot >>
@@ -20,7 +21,9 @@ ChanInit == Chan!Init
 ChanStep == [][Chan!Next]_Chan!vars
 ShadowDone == Chan!AllDelivered
 
-ChanGot == INSTANCE ReliableChannel WITH q <- Opt(inbox) \o Opt(outbox), out <- got
+ChanGot == INSTANCE ReliableChannel
+               WITH q <- SubSeq(out, Len(got) + 1, Len(out)) \o Opt(outbox),
+                    out <- got
 
 GotInit == ChanGot!Init
 GotStep == [][ChanGot!Next]_ChanGot!vars

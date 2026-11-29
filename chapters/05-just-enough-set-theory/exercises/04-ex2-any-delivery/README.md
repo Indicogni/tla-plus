@@ -11,7 +11,7 @@ lesson: 05-04
 
 The teammate's storeroom from the lesson, now with the ledger and two variables that remember the most recent delivery: `last`, the size the driver offered, and `back`, the units the driver carried back. `Deliver` still picks its size with `CHOOSE`, and still guards on room for one unit.
 
-The storeroom has a new rule, which the lesson's `AnyDelivery` does not follow: a driver may offer any size from 1 to `MaxDelivery`, and when an offer does not all fit, the bin takes what fits and the driver carries the rest back. A full bin takes nothing.
+The storeroom has a new rule, which the lesson's `AnyDelivery` does not follow: a driver may offer any size from 1 to `MaxDelivery`, and when an offer does not all fit, the bin takes what fits and the driver carries the rest back. A full bin is not offered anything: `Deliver` is not enabled there. The cfg checks that with `NeverAllBack`: no delivery sends the whole offer back. `NoEmptyOffer` checks that no offer is of zero units.
 
 1. Run `./tla check 05-04-ex2`. All three cfgs pass, and nothing is over capacity. That is the trap from the lesson.
 2. Change `Deliver` (gap g1) so that every offer size can arrive. Run the check and read the trace.

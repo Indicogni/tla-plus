@@ -1,0 +1,5 @@
+solutions/03-meet-tlc/exercises/02-ex1-never-four/MCKitchenMeasures  MCKitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: no violation found in 32 distinct states (64 generated, depth 1)
+expected outcome met: pass
+witness FourCups reached (trace of 1 states)

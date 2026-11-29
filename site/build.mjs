@@ -563,7 +563,7 @@ function buildIndex() {
 function buildCapstoneTeaser() {
   const have = cfg.capstones.filter((c) => existsSync(join(ROOT, 'capstones', c, 'README.md')));
   if (!have.length) return '';
-  return `<section class="sec"><h2 class="label">Capstones</h2><div class="body"><p><a href="${url('capstone')}">${have.length} capstone options</a>. <code>./tla check</code> runs each capstone’s cfgs; there is no capstone grader yet, so each README says what a pass does and does not show.</p></div></section>`;
+  return `<section class="sec"><h2 class="label">Capstones</h2><div class="body"><p><a href="${url('capstone')}">${have.length} capstone options</a>. <code>./tla check --capstone &lt;name&gt;</code> grades job-queue-with-leases, sharded-kv and agent-orchestrator; each README says what a pass does and does not show, and you mark the write-up against its rubric.</p></div></section>`;
 }
 
 function buildChapter(c) {

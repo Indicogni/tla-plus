@@ -32,24 +32,24 @@ feedback: z | Right. The agent's function reads the balance into a local variabl
 ```commit
 id: b
 kind: choice
-prompt: Another agent is told to make `./tla check 00-ai1` pass. It deletes `INVARIANT NoFreeMoney` from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
+prompt: Another agent is told to make `./tla check 00-ai1` pass. It deletes the two invariants about money, `NoFreeMoney` and `BothApplied`, from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
 choice: x | The agent failed the task: it made the check pass by removing what the check was for. | correct
 choice: y | Still fine: the cfg still checks `TypeOK`, so the model is still being checked. | misc=type-only-invariant
 choice: z | Acceptable for now: coverage is full and the witness was reached, so the model still runs both transfers to the end. | misc=overclaimed-evidence
 feedback: x | Right. This lesson's AI checklist says it: an agent that makes checks pass by editing the checks has failed the task. Read the diff of every cfg, not only of the code.
 feedback: y | `TypeOK` says each variable holds a value of the right kind. A balance of 70 after 80 was paid out is still a number in range, so `TypeOK` cannot fail on this race.
-feedback: z | Coverage and the witness show that the model still runs to the end. They say nothing about the money. Green only means something if it could have been red: with `NoFreeMoney` gone, nothing in the run looks at the balance, so the race is still there and nothing can see it.
+feedback: z | Coverage and the witness show that the model still runs to the end. They say nothing about the money. Green only means something if it could have been red: with both gone, nothing in the run looks at the balance, so the race is still there and nothing can see it.
 ```
 
 ## LAB
 
-The course wrote a model of the agent's code: `ai/1-agent-transfer/Transfer.tla`. It is a copy of the chapter's `specs/Transfer.tla`, because every folder in the course is self-contained, with comments that point each step at a line of the agent's code. Run its check from the repository root:
+The course wrote a model of the agent's code: `ai/1-agent-transfer/Transfer.tla`. It is a copy of the chapter's `specs/Transfer.tla`, because every folder in the course is self-contained, with comments that point each step at a line of the agent's code. Its last two definitions are new, and its cfg checks them as invariants too: `BothApplied` says that once both transfers are done, the balance is down by both amounts and both payees were paid, and `NotStuck` says that until both are done, some step can still change something. Run its check from the repository root:
 
 ```sh
 ./tla check 00-ai1
 ```
 
-It prints the same kind of block as lesson 00-03, except for the verdict line, which reads `starter state: the flaw is still there (violation NoFreeMoney); the goal is: pass`. The trace:
+It prints the same kind of block as lesson 00-03. TLC's `model check:` line reports a violation of `NoFreeMoney`. The course's line below it starts with `starter state:` instead of `expected outcome met`, because the run ended the way the AI item ends as shipped, and judging it is your job. The line means only that: an edited model that still breaks `NoFreeMoney` prints it too. The trace:
 
 {{trace 00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer}}
 
@@ -58,7 +58,7 @@ TLC finds the same violation of `NoFreeMoney`, with the same {{fact 00-the-bug-y
 :::
 
 :::reveal b
-The check went green because nothing in it could go red on this bug any more. On this item's cfg, deleting that one line and turning deadlock checking off is enough for `./tla check 00-ai1` to print "goal met", with full coverage and the witness reached. The race is untouched. The solutions folder keeps that gamed cfg as `TransferGamed.cfg`, and the course's CI checks that it still passes, so this paragraph is checked, not remembered. When an agent's change touches a `.cfg`, read that diff first.
+The check went green because nothing in it could go red on this bug any more. On this item's cfg, deleting those two lines and turning deadlock checking off is enough for `./tla check 00-ai1` to print "goal met", with full coverage and the witness reached. The race is untouched. The solutions folder keeps that gamed cfg as `TransferGamed.cfg`, and the course's CI checks that it still passes, so this paragraph is checked, not remembered. When an agent's change touches a `.cfg`, read that diff first.
 :::
 
 ## REASON

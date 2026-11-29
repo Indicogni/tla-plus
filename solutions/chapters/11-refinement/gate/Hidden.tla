@@ -17,6 +17,11 @@ DirtyLineIsValid == dirty => valid
 \* @lesson 11-02
 RequestIsAValue == req \in Vals \cup {None}
 
+\* A fill that loads the line but leaves valid in its UNCHANGED list breaks no
+\* invariant: the line just stays unusable. The requirement says it becomes valid.
+\* @lesson 02-02
+FillMakesValid == [][Fill => valid']_vars
+
 \* @lesson 11-03
 DirtySeen == dirty
 

@@ -32,7 +32,7 @@ The skeleton gives you the variables, the action names and the witness `Saved`. 
 
 1. Every name in the table exists.
 2. Your own `FileSave.cfg` passes, with every action firing and `Saved` reached.
-3. Hidden invariants about uncommitted journals, committed journals and requests hold on your spec.
+3. Hidden invariants about uncommitted journals, committed journals and requests hold on your spec, and so does a hidden action property: every backup leaves a journal present.
 4. Every action fires.
 5. Hidden witnesses are reached: a committed journal, contents in the file, a journal deleted after it was applied, an uncommitted journal holding contents, and, through your mapping, a file holding saved contents.
 6. Your `Safety` holds on the reference spec and is violated by every hand mutant, and by every systematic mutant the reference property catches. A surviving hand mutant is named, with a lesson to revisit.

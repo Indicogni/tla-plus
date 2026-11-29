@@ -1,0 +1,7 @@
+solutions/02-actions-are-formulas/exercises/01-ex2-swap-the-cups/TeaCupsByThree  TeaCupsByThree.cfg
+parse ok
+model check: invariant NoneLostOfFour violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: violation NoneLostOfFour
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  left = 1, right = 3
+  2  Swap  left: 1 -> 3, right: 3 -> 0

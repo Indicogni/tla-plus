@@ -7,7 +7,7 @@ A queue that hands out jobs on leases can go wrong in three ways. A job runs twi
 
 You will specify a queue with leases, visibility timeouts and a dead-letter queue, check it against the owner's requirements and an abstract spec, and then do what the spec is for: hold two implementations to it, and a third one that a coding agent wrote from a contract.
 
-**Tier:** capstone; "Grade the spec" says how it is graded today. **Time:** about ten hours, in sittings that end at natural stops: the brief and the spec (about two and a half hours), properties to grading (about two and a half), validating the implementations (about two), the AI handoff (about an hour and a half) and the write-up (about an hour and a half).
+**Tier:** capstone, graded by `./tla check --capstone job-queue-with-leases` (see "Grade the spec"). **Time:** about ten hours, in sittings that end at natural stops: the brief and the spec (about two and a half hours), properties to grading (about two and a half), validating the implementations (about two), the AI handoff (about an hour and a half) and the write-up (about an hour and a half).
 
 ## Before you start
 
@@ -39,17 +39,7 @@ You will specify a queue with leases, visibility timeouts and a dead-letter queu
 2. **The spec.** Fill every gap in `spec/JobQueue.tla` and `spec/JobQueue.cfg`. Run `./tla check capstones/job-queue-with-leases/spec/JobQueue.cfg` until it says "goal met: pass" with every action fired and both witnesses reached.
 3. **Properties and refinement.** Fill `spec/JobQueueProps.tla`. Run `JobQueueProps.cfg` (`Safety`, `AckRule` and `Ref!Spec`) and `JobQueueProps.live.cfg` (`Liveness` and `Ref!Liveness`) the same way. For each property, break your spec on purpose and watch it fail: that is the mutant column of `PROPERTIES.md`.
 4. **Symmetry.** Run `JobQueueProps.symmetry.cfg` and compare its distinct-state count with `JobQueueProps.cfg`. Argue in `DECISIONS.md` why renaming workers is sound for your spec and properties, why renaming jobs is not, and what could go wrong if you were mistaken.
-5. **Grade the spec.** The grader is not in `./tla` yet (`./tla check --capstone job-queue-with-leases` is planned), and CI does not grade this capstone. Until it is, this runs the seven numbered checks of "What the grader checks" in `BRIEF.md` on a scratch copy laid out as a gate:
-
-   ```sh
-   G=$(mktemp -d)
-   mkdir -p "$G/chapters/90-capstone-jq" "$G/solutions/chapters/90-capstone-jq"
-   cp -r capstones/job-queue-with-leases/spec "$G/chapters/90-capstone-jq/gate"
-   cp -r solutions/capstones/job-queue-with-leases/spec "$G/solutions/chapters/90-capstone-jq/gate"
-   ./tla --root "$G" check --gate 90
-   ```
-
-   It names a failing check, a surviving mutant or a hidden property, and a lesson to revisit. Ignore its `hints:` line: this capstone's hints are in `HINTS.md`. Nothing records the result yet, so it is evidence for you, not a mark.
+5. **Grade the spec.** Run `./tla check --capstone job-queue-with-leases`. It runs the seven numbered checks of "What the grader checks" in `BRIEF.md` on a scratch copy, also grades every cfg in `spec/` that has a goal, and last replays the other committed logs of A, B and the agent against your TraceSpec, each of which must get the verdict the reference gives it. It names a failing check, a surviving mutant, a hidden property or a log it disagrees on (never the reference's verdict on that log), and a lesson to revisit. `./tla progress` records the result; CI grades the reference solution the same way in `./tla check --all`.
 6. **Validate the implementations.** Fill `spec/MCJobQueueTrace.tla` until `MCJobQueueTrace.cfg` says "goal met: trace-accepted" and every calibration cfg, `MCJobQueueTrace.<name>.cfg`, meets its goal: each replays a course-edited log that your TraceSpec must reject at the record named in its header. Then validate every log in `impl/fixtures/`, for example `./tla validate --log capstones/job-queue-with-leases/impl/fixtures/jobqueue_b-seed11.ndjson`, and with Python, new seeds: `./tla validate jobqueue_a --seed 5`. Decide which implementation is wrong, at which record, and which line of Python causes it. Then say why the other one is not proved right.
 7. **The AI handoff.** Write `templates/CONTRACT.md`: scope, interface, properties, logging plan and acceptance, as in lesson 14-05. The agent in `impl/agent-handoff/` was given `GIVEN-CONTRACT.md`. Read its `MESSAGE.md` as a claim, not a fact. Validate both of its logs with `./tla validate --log` and the file's path. With Python, inside the dev container, run its code on other seeds by its path (a bare name finds only A and B): `./tla validate capstones/job-queue-with-leases/impl/agent-handoff/jobqueue_agent.py --seed 13`. The message suggests a change to `Holds`: try it on a scratch copy, replay seed 26, then run the calibration cfgs, and decide whether the message was right. Find where the code drifts, and whether it breaks `GIVEN-CONTRACT.md` or slips through a gap in it. Record in `MEMO.md` what your spec caught, what it could not catch, and what you would tighten in the contract.
 8. **The write-up.** Fill `PROPERTIES.md`, `DECISIONS.md` and `MEMO.md`, then mark yourself against `RUBRIC.md`.
@@ -58,4 +48,4 @@ You will specify a queue with leases, visibility timeouts and a dead-letter queu
 
 **A real agent instead of the canned one** is optional. If you hand a contract to one, for this capstone or for your own system, follow the safe-AI checklist in [how this course works](../../chapters/00-the-bug-your-tests-wont-find/lessons/04-how-this-course-works.md), run its code only inside the dev container, and judge its output with `./tla validate --log`, never by its own report.
 
-Done when: the grading run says "gate passed", `./tla check capstones/job-queue-with-leases/spec` meets every goal, and your `MEMO.md` names the wrong implementation, the agent's drift, and one thing no check here can see.
+Done when: `./tla check --capstone job-queue-with-leases` says "capstone passed", `./tla check capstones/job-queue-with-leases/spec` meets every goal, and your `MEMO.md` names the wrong implementation, the agent's drift, and one thing no check here can see.

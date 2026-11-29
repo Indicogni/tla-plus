@@ -7,9 +7,10 @@
    CarefulSpec: the printer skips a job it has already printed. That printer
    keeps the rule, so a claim that states the rule must pass.
 
-   HalfCarefulSpec: the printer skips duplicates of every order but one.
-   That printer breaks the rule for one order only, so a claim that states
-   the rule for every order must fail. *)
+   HalfCarefulSpec and OtherHalfCarefulSpec: the printer skips duplicates
+   of every order but one, a different one in each. That printer breaks the
+   rule for one order only, so a claim that states the rule for every order
+   must fail on both, and a claim about one order passes on one of them. *)
 EXTENDS ReceiptPrinter
 
 CarefulPrint(o) ==
@@ -23,17 +24,20 @@ CarefulNext ==
 
 CarefulSpec == Init /\ [][CarefulNext]_vars
 
-\* The one order whose duplicates this printer does not skip.
+\* The order whose duplicates this printer does not skip, in each variant.
 Unlucky == CHOOSE o \in Orders : TRUE
+OtherUnlucky == CHOOSE o \in Orders : o # Unlucky
 
-HalfCarefulPrint(o) ==
-    /\ copies[o] = 0 \/ o = Unlucky
+HalfCarefulPrint(o, u) ==
+    /\ copies[o] = 0 \/ o = u
     /\ Print(o)
 
-HalfCarefulNext ==
+HalfCarefulNext(u) ==
     \/ \E o \in Orders : Send(o)
-    \/ \E o \in Orders : HalfCarefulPrint(o)
+    \/ \E o \in Orders : HalfCarefulPrint(o, u)
     \/ Idle
 
-HalfCarefulSpec == Init /\ [][HalfCarefulNext]_vars
+HalfCarefulSpec == Init /\ [][HalfCarefulNext(Unlucky)]_vars
+
+OtherHalfCarefulSpec == Init /\ [][HalfCarefulNext(OtherUnlucky)]_vars
 =============================================================================

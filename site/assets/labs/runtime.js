@@ -38,27 +38,57 @@ export function announce(fig, msg) {
   if (s) s.textContent = msg;
 }
 
-/** Arrow-key walking over a list of focusable items (roving tabindex). */
+/** Arrow-key walking over a list of focusable items (roving tabindex). Hidden or disabled items are skipped. */
 export function rove(items, onMove) {
+  const usable = (x) => x.isConnected && !x.disabled && !x.closest('[hidden]');
   items.forEach((el, k) => {
     el.tabIndex = k === 0 ? 0 : -1;
     el.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const vis = items.filter(usable);
+      const at = vis.indexOf(el);
+      if (at < 0) return;
       const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       let j = null;
-      if (n) j = Math.max(0, Math.min(items.length - 1, k + n));
+      if (n) j = Math.max(0, Math.min(vis.length - 1, at + n));
       if (e.key === 'Home') j = 0;
-      if (e.key === 'End') j = items.length - 1;
+      if (e.key === 'End') j = vis.length - 1;
       if (j === null) return;
       e.preventDefault();
       items.forEach((x) => { x.tabIndex = -1; });
-      items[j].tabIndex = 0;
-      items[j].focus();
-      if (onMove) onMove(j);
+      vis[j].tabIndex = 0;
+      vis[j].focus();
+      if (onMove) onMove(items.indexOf(vis[j]));
     });
   });
 }
 
-export const api = { h, fmt, formatValue, parseValue, parseState, announce, rove, reduced, narrow, BASE };
+/** True when a key press on `t` types text, so "/" must reach the field rather than jump. */
+export function typing(t) {
+  if (!t || !t.tagName) return false;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT') return true;
+  return t.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|range|file|color|image)$/i.test(t.type || 'text');
+}
+
+/**
+ * "/" focuses the lab's find or filter control (AUTHORING §9.6), as in Trace Theater: from
+ * anywhere in the figure, but never while the learner is typing or holds a modifier, and never
+ * twice (a handler deeper in the lab that already took the key wins). `target` is the control,
+ * or a function that returns it, or returns a sentence to announce when this view has nothing
+ * to search.
+ */
+export function slash(fig, target) {
+  fig.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
+    const el = typeof target === 'function' ? target() : target;
+    if (typeof el === 'string') { e.preventDefault(); announce(fig, el); return; }
+    if (!el || !el.isConnected || el.disabled || el.closest('[hidden]')) return;
+    e.preventDefault();
+    el.focus();
+  });
+}
+
+export const api = { h, fmt, formatValue, parseValue, parseState, announce, rove, slash, typing, reduced, narrow, BASE };
 
 /* ---------------- generic Tier A viewer ---------------- */
 

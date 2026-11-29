@@ -64,13 +64,18 @@ Spec == Init /\ [][Next]_vars
 NeverDry == power = "on" => water > 0
 
 \* The course's check that the water level goes down only by one cup at a
-\* time, and only with the power and the temperature left as they were. It
-\* is a property of steps, not of states; chapter 04 explains the brackets.
-\* You do not need to change it.
+\* time, only while the kettle is switched off, and only with the power and
+\* the temperature left as they were. It is a property of steps, not of
+\* states; chapter 04 explains the brackets. You do not need to change it.
 PourOneCup ==
-    [][water' < water => (water' = water - 1 /\ UNCHANGED << power, temp >>)]_vars
+    [][water' < water =>
+         (power = "off" /\ water' = water - 1 /\ UNCHANGED << power, temp >>)]_vars
 
 \* Witness: hot water poured to the last drop. Filling makes the water cold,
 \* so only pouring empties a kettle of hot water.
 PouredItAll == water = 0 /\ temp = "hot"
+
+\* The course's check, in Kettle.pour.cfg, that whenever the kettle is off
+\* and holds water, some step pours out one cup. You do not need to change it.
+CanPour == power = "off" /\ water > 0 => ENABLED (Next /\ water' = water - 1)
 =============================================================================

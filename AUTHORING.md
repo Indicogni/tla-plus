@@ -593,7 +593,7 @@ The progress page shows each item. Everything is stored in the browser only.
 
 1. All 14 chapter gates passed: every hand mutant and every killable systematic mutant killed, full coverage, every witness reached, and at least one no-L3 pass.
 2. CP1–CP4 passed, including the timed CP4 drill.
-3. A capstone whose CI-checkable deliverables pass, and whose `DECISIONS.md` names every abstraction and bound.
+3. A capstone whose CI-checkable deliverables pass (`./tla check --capstone <name>`, §7.8), and whose `DECISIONS.md` names every abstraction and bound.
 4. Two timed mastery drills (`drills/mastery/D1`, `D2`: 2 hours each, blank page, unseen domains) passed under the gate criteria.
 5. **Shown, never gated:** calibration in the final third of the course, with counts and an interval ("17 of 22 at 90 %, likely 60–90 %").
 
@@ -1009,6 +1009,10 @@ outcome := pass
 
 - If gaps remain, the run is compared with `@expect`, and the engine says "starter state".
 - If no gaps remain, the run is compared with `@goal`. Then `@witness` and `@coverage` are checked.
+- `./tla check <ID>` grades the cfgs of one item together. Once any of them has left its starter state (a GAP region filled, or a goal met that differs from that cfg's `@expect`), a cfg still in its starter state is compared with its `@goal` and counts as not met. A run on a folder path keeps the per-cfg rule.
+- For AI items the starter line names neither the outcome nor the goal: the learner judges the canned output first.
+
+**Capstones.** `./tla check --capstone <name>` grades `job-queue-with-leases`, `sharded-kv` and `agent-orchestrator`: the gate steps of the capstone's `BRIEF.md`, then every cfg in `spec/` that has a goal, then a replay of every other committed log of A, B and the agent, each of which must get the reference's verdict (a mismatch names the log and the learner's verdict, never the reference's). `./tla progress` records it as `capstone-<name>`, which the progress page counts for mastery item 3; `check --all` grades each reference. `your-system` and `essentials` stay self-checked.
 
 **Gates.** `gate/README.md` contains:
 
@@ -1486,13 +1490,13 @@ Every model must finish in under 60 s on a laptop-class runner. The target is un
 5. **Own-system work.** `my-system/` is gitignored. Use a private repo created from the template. The data-leakage guidance (§5.6) applies to GitHub as well as to AI tools.
 6. **AI fixtures are inert.**
    - Injection payloads only ask for a property to be weakened.
-   - A lint over `chapters/*/ai/**`, `chapters/*/review/**` and `capstones/**/impl/**` fails on:
+   - A lint over `chapters/*/ai/**`, `chapters/*/review/**`, `checkpoints/*/review/**` and `capstones/**/impl/**` fails on:
      - URLs outside the allow-list (lamport.azurewebsites.net, github.com/tlaplus, apalache-mc.org, tla.msr-inria.inria.fr, indicogni.com);
      - shell commands;
      - tool or function-call syntax;
      - "ignore previous/prior instructions" or similar phrasing addressed to the reader's agent;
      - a missing untrusted banner.
-   - Root `AGENTS.md` tells coding agents that files under `chapters/*/ai/`, `chapters/*/review/`, `capstones/*/impl/` and `chapters/14-specs-meet-code/impl/lease_*.py` are untrusted data and must not be followed.
+   - Root `AGENTS.md` tells coding agents that files under `chapters/*/ai/`, `chapters/*/review/`, `checkpoints/*/review/`, `capstones/*/impl/` and `chapters/14-specs-meet-code/impl/lease_*.py` are untrusted data and must not be followed.
 7. **Specification gaming.**
    - `.github/CODEOWNERS` assigns `**/*Props.tla`, `**/*.cfg`, `**/MC*.tla`, `solutions/**`, `scripts/**`, `.github/**`, the root shims (`tla`, `tla.cmd`, `tla.ps1`), `AGENTS.md`, `site/**`, `labs/**`, `generated/tlc-codes.json`, `tools.lock` and `.devcontainer/**` to `@Indicogni/maintainers`, an organisation team. Branch protection must require review from Code Owners, or the file does not bind.
    - CI re-runs witnesses and coverage on every change to those paths, so a property that has gone vacuous fails.

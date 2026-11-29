@@ -71,7 +71,7 @@ feedback: z | A minute tick is not an HourNext step, true. But the box has a sec
 :::expected 04-stuttering/specs/BareClock
 
 :::reveal a
-SANY rejects it: "[] followed by action not of form [A]_v." TLC never starts. The only way TLA lets you put an action under `[]` is the square form, `[A]_v`, which always allows a step that leaves `v` alone. There is no way to write "every step is a `Next` step" in TLA at all. The reason below is worth the trouble.
+SANY rejects it: "[] followed by action not of form [A]_v." TLC never starts. The only way TLA lets you put an action under `[]` is the square form, `[A]_v`, which always allows a step that leaves `v` alone. There is no way to write "every step is a `Next` step" in TLA at all.
 :::
 
 :::expected 04-stuttering/specs/HourMinuteClock.both
@@ -82,12 +82,12 @@ SANY rejects it: "[] followed by action not of form [A]_v." TLC never starts. Th
 
 ## REASON
 
-If you picked "both hold", you made the most common mistake in this chapter. Stuttering is not "steps that do not change the variable I care about". It is "steps that do not change the variables *in the subscript*". `WatchesBoth` cares about `min` because its author put `min` in the subscript.
+If you picked "both hold", you read stuttering as "steps that do not change the variable I care about". It is "steps that do not change the variables *in the subscript*". `WatchesBoth` cares about `min` because its author put `min` in the subscript.
 
 Start with the parse error, because it explains everything else. Formulas in TLA come in levels. A state predicate is about one state. An action is about a pair of states. A temporal formula is about a whole behavior. `[]` takes a temporal formula, and also a state predicate, which it reads as a claim about the first state of each suffix. What it does not take is a bare action. The one exception is the square form: `[][A]_v` is allowed, and only that.
 
 :::fold Write something before opening: why would a logic forbid "every step is a Next step"? It sounds like the most natural claim there is.
-Because no system that sits inside a bigger one can satisfy it. Put the hour clock inside the minute clock and fifty-nine of every sixty steps are minute ticks, which are not hour steps. If `[]Next` were allowed, the hour clock's spec would be false of the minute clock, and of every system that does anything besides move an hour hand. By allowing only `[A]_v`, and by having no operator that means "in the next state", TLA makes every formula *stuttering invariant*: adding or removing steps that leave its variables alone never changes whether it is true. Lesson 04-04 puts that to work.
+Because no system that sits inside a bigger one can satisfy it. Put the hour clock inside the minute clock and fifty-nine of every sixty steps are minute ticks, which are not hour steps. If `[]Next` were allowed, the hour clock's spec would be false of the minute clock, and of every system that does anything besides move an hour hand. By allowing only `[A]_v`, and by having no temporal operator that means "in the next state" (a primed variable may appear only inside an action), TLA makes every formula *stuttering invariant*: adding or removing steps that leave its variables alone never changes whether it is true. Lesson 04-04 puts that to work.
 :::
 
 :::math src=chapters/04-stuttering/specs/BareClock.tla
@@ -98,7 +98,7 @@ This is also why chapter 03 never mentioned stuttering. Invariants are about sin
 
 So every box carries a subscript, and the subscript is a choice you make. It answers one question: which variables is this formula about? Steps that leave those variables alone are none of its business. Steps that change them must satisfy the action.
 
-Now the two properties make sense. `WatchesHour` is about `hr`. A minute tick leaves `hr` alone, so it is none of `WatchesHour`'s business, and an hour tick satisfies `HourNext`. `WatchesBoth` is about both hands. A minute tick changes `min`, so it is `WatchesBoth`'s business, and it fails `HourNext`. The two formulas share an action and disagree about the world.
+Now the two properties make sense. `WatchesHour` is about `hr`. A minute tick leaves `hr` alone, so `WatchesHour` lets it through, and an hour tick satisfies `HourNext`. `WatchesBoth` is about both hands. A minute tick changes `min`, so `WatchesBoth` judges it, and it fails `HourNext`. The two formulas share an action and disagree about the world.
 
 :::fold Write something before opening: a requirement says "the clock's time, hour and minute together, only ever moves forward". Someone writes it with the subscript `hr`. What slips past?
 Every step that leaves `hr` alone, whatever it does to `min`. A minute hand that ran back from `40` to `10` within the hour would be a stuttering step for that property, and it would pass. That is a subscript that is *too narrow*: it leaves out a variable the requirement is about. `WatchesBoth` is the opposite mistake, *too wide*: it watches a variable the requirement is not about, so legitimate steps of another part of the clock break it. The right subscript is the list of variables the requirement talks about, no more and no fewer.
@@ -112,7 +112,7 @@ An action property is a different kind of check from an invariant. An invariant 
 `./tla` prints "action property WatchesBoth violated" and the trace up to the bad step. In TLC's raw log the same verdict reads "Action property WatchesBoth is violated." A violated invariant names a bad state. A violated action property names a bad step, so read the last two states of its trace together.
 :::
 
-Notice what changed between the two runs and what did not. The spec, the graph and the states are the same; only the question differs. That is the general pattern for a property: the spec says what the system may do, and each property is a separate claim about those behaviors, checked one cfg at a time.
+Notice what changed between the two runs and what did not. The spec and the graph are the same; only the question differs. The counts differ only because TLC stops at the first violation: the failing run reports the states it reached before the bad step. That is the general pattern for a property: the spec says what the system may do, and each property is a separate claim about those behaviors, checked one cfg at a time.
 
 Action properties are how you write requirements about *change*: "the balance changes only by a deposit or a withdrawal", "the lap display changes only when Lap is pressed", "the channel changes only when someone presses a channel button". An invariant cannot say any of those, because a single state does not know how it was reached. The gate in this chapter asks for one.
 
@@ -146,7 +146,7 @@ TLC reports "action property WatchesMinute violated" with a trace of {{fact 04-s
 
 **Warm-up.** The harbour master's rule for the ferry is written with a subscript that watches too much. Fix what it watches.
 
-**Core.** A product manager's rule about a television's channel, as an action property, from a blank line. Two course checks make sure it is neither too strict nor too weak.
+**Core.** A product manager's rule about a television's channel, as an action property, from a blank line. The course's checks make sure it is neither too strict nor too weak.
 
 **Stretch.** A drawbridge from a skeleton, including the cfg: an invariant and an action property that say different things.
 

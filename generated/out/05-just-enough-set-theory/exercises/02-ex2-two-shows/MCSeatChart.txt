@@ -1,0 +1,4 @@
+05-02-ex2  MCSeatChart.cfg  (Shows={matinee, evening}, Seats={aisle, window}, Guests={g1, g2}, Free=Free)
+parse ok
+model check: no violation found in 1 distinct states (2 generated, depth 1)
+expected outcome met: pass

@@ -19,7 +19,7 @@ Keep the same two sides of the equation and swap them, so that `left'` is on the
 
 ### 02-01-ex2 hint 1
 
-In the trace, the cups hold four lumps after `Swap`. Ask which value the second line of `Swap` copied: the right cup's old value, or something else?
+In the first block's trace, the cups hold four lumps after `Swap`. Ask which value the second line of `Swap` copied: the right cup's old value, or something else?
 
 ### 02-01-ex2 hint 2
 
@@ -43,7 +43,7 @@ Replace the `TRUE` placeholder with one `UNCHANGED` line naming the bolt, the wa
 
 ### 02-02-ex2 hint 1
 
-Start from the comment above `Pour`. It names two conditions for pouring and one change. Everything else in the kettle stays as it is.
+Start from the comment above `Pour`. It names one condition outright (the kettle is switched off) and implies a second (there must be a cup to pour), and it names one change. Everything else in the kettle stays as it is.
 
 ### 02-02-ex2 hint 2
 
@@ -51,7 +51,7 @@ Write the guards first (the kettle is off; there is a cup to pour), then the cha
 
 ### 02-02-ex2 hint 3
 
-`Pour` has four conjuncts, shaped like `SwitchOn`: two guards (`power` is "off", `water` is above zero), `water'` one less than `water`, and `UNCHANGED` of the two variables that are neither guarded nor changed.
+`Pour` has four conjuncts, shaped like `SwitchOn`: two guards (`power` is "off", `water` is above zero), `water'` one less than `water`, and `UNCHANGED` of the two variables it does not change, `power` and `temp`. A guard on `power` reads its old value; it does not say what `power'` is.
 
 ### 02-03-ex1 hint 1
 
@@ -139,7 +139,7 @@ The six flaws are a misspelt module name, an undefined operator, an assignment s
 
 ### 02-01 check your explanation
 
-**Good answer.** "My `Swap` gives each cup's new value from the other cup's old value, and nothing on a right-hand side is primed. It is correct because an action is one claim about a pair of states, so both lines read the same old state; TLC finds no violation of `NoneLost` or of the course's step check `SwapsOrMoves`, both actions fire, and `AllLeft` is reached, which needs at least one swap. It breaks if the second line copies `left'` instead of `left`, as the starter's did: both cups then hold the right cup's old count. TLC checked one tray with three lumps starting at one and two; it did not check other totals or other starting splits."
+**Good answer.** "My `Swap` gives each cup's new value from the other cup's old value, and nothing on a right-hand side is primed. It is correct because an action is one claim about a pair of states, so both lines read the same old state; TLC finds no violation of `NoneLost`, the course's step check `SwapsOrMoves` or its `CanSwap`, both actions fire, and `AllLeft` is reached, which needs at least one swap. It breaks if the second line copies `left'` instead of `left`, as the starter's did: both cups then hold the right cup's old count. TLC checked a tray of three lumps starting at one and two, and one of four starting at one and three; it did not check other totals or other starting splits."
 
 **Weak answer.** "I fixed the swap and TLC passed."
 
@@ -147,7 +147,7 @@ The six flaws are a misspelt module name, an undefined operator, an assignment s
 
 ### 02-02 check your explanation
 
-**Good answer.** "`Pour` needs the kettle off and at least one cup in it, takes a cup out, and leaves `power` and `temp` unchanged. Each variable gets exactly one line fixing its new value, so TLC can compute every next state; TLC finds no violation of `TypeOK`, `NeverDry` or the course's step check `PourOneCup`, every action fires, and `PouredItAll` is reached. If the guard on `power` were missing, you could pour the last cup from a heating kettle and `NeverDry` would fail. TLC checked a two-cup kettle with two temperatures; it did not model spills, temperatures in between, or the mains."
+**Good answer.** "`Pour` needs the kettle off and at least one cup in it, takes a cup out, and leaves `power` and `temp` unchanged. Each variable gets exactly one line fixing its new value, so TLC can compute every next state; TLC finds no violation of `TypeOK`, `NeverDry`, the course's step check `PourOneCup` or its `CanPour`, every action fires, and `PouredItAll` is reached. If the guard on `power` were missing, you could pour the last cup from a heating kettle and `NeverDry` would fail. TLC checked a two-cup kettle with two temperatures; it did not model spills, temperatures in between, or the mains."
 
 **Weak answer.** "I added `UNCHANGED` so TLC would stop complaining."
 

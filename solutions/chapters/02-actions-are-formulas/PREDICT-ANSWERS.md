@@ -10,7 +10,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 **02-01 a.** In TLA+, what is hour' = hour + 1?
 
 - x) An instruction, run once per step: compute hour + 1 from the current value, then store the result in hour.
-  - Most languages you have programmed in taught you to read = with a variable on the left as "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
+  - In C, Python or Java, = with a variable on the left means "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
 - y) A claim about a pair of states, an old one and a new one: true when the new hour is one more than the old. **(correct)**
 - z) A contradiction, false in every state: no number equals itself plus one, so nothing can ever satisfy it.
   - You read hour' as hour. They are different values: hour is the hour now, hour' is the hour after the step. 3 = 3 + 1 is false, but "the new hour is 4 and the old one was 3" is true.

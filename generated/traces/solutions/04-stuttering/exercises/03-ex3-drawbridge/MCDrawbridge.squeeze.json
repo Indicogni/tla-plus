@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/04-stuttering/exercises/03-ex3-drawbridge/MCDrawbridge.squeeze",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["bridge", "gates", "boats"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"bridge": "down", "gates": "open", "boats": 0},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "0"}
+    },
+    {
+      "n": 2,
+      "action": "ArriveBoat",
+      "v": {"bridge": "down", "gates": "open", "boats": 1},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "1"}
+    },
+    {
+      "n": 3,
+      "action": "ArriveBoat",
+      "v": {"bridge": "down", "gates": "open", "boats": 2},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Squeeze",
+      "v": {"bridge": "down", "gates": "open", "boats": 3},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

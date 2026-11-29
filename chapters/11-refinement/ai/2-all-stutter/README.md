@@ -33,6 +33,6 @@ This time every sentence of the message about TLC's output is true. TLC finds no
 
 Hints: `HINTS.md`, under "11-ai2 hint 1" to "hint 3". The answer is in `solutions/chapters/11-refinement/ai/2-all-stutter/`.
 
-Both cfgs must meet their goals: "goal met: pass" for `MCReplicatedKV.cfg`, with every witness reached, and "goal met: violation ShadowNeverMixed" for `ShadowCheck.cfg`. While `ShadowCheck.cfg` still passes, `./tla` reports "the flaw is still there".
+Both cfgs must meet their goals: "goal met: pass" for `MCReplicatedKV.cfg`, with every witness reached, and "goal met: violation ShadowNeverMixed" for `ShadowCheck.cfg`. While `ShadowCheck.cfg` still passes, it prints a `starter state:` line and the run still ends "2 of 2 checks met their expected outcome", exactly as the item does when shipped. You are done when both "goal met" lines appear.
 
-Done when: `./tla check 11-ai2` prints "2 of 2 checks met their expected outcome".
+Done when: `./tla check 11-ai2` prints "goal met: violation ShadowNeverMixed".

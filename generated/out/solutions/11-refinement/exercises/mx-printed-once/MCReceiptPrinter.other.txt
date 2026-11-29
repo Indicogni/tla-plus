@@ -1,0 +1,9 @@
+solutions/11-refinement/exercises/mx-printed-once/MCReceiptPrinter.other  MCReceiptPrinter.other.cfg  (Orders={o1, o2})
+parse ok
+model check: invariant PrintedOnce violated; trace has 4 states (3 steps); 9 distinct states
+expected outcome met: violation PrintedOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init              copies = (o1 :> 0 @@ o2 :> 0), net = {}
+  2  Send              net: {} -> {o2}
+  3  HalfCarefulPrint  copies: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 0 @@ o2 :> 1)
+  4  HalfCarefulPrint  copies: (o1 :> 0 @@ o2 :> 1) -> (o1 :> 0 @@ o2 :> 2)

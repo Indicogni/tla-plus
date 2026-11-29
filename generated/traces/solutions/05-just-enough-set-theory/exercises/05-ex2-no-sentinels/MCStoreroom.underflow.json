@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/exercises/05-ex2-no-sentinels/MCStoreroom.underflow",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["qty"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              0
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> 0 @@ right :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "UnderflowShip",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              -1
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> -1 @@ right :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -21,6 +21,30 @@ LapValues == [][(running /\ lap' = elapsed) \/ (~running /\ lap' = 0 /\ elapsed'
 \* @lesson 04-02
 StartStopAlone == [][elapsed' = elapsed /\ lap' = lap]_running
 
+\* Each button does its job whenever the requirement says it can. Written
+\* with ENABLED because the property boxes above allow a step without
+\* requiring one, and a missing case reaches the same states.
+\* @lesson 02-03
+StartStopAlwaysWorks ==
+    ENABLED (Next /\ running' = ~running /\ elapsed' = elapsed /\ lap' = lap)
+
+\* @lesson 02-03
+TickWorks ==
+    (running /\ elapsed < MaxTime) =>
+        ENABLED (Next /\ running' = running /\ elapsed' = elapsed + 1 /\ lap' = lap)
+
+\* The antecedents skip a lap or reset that would change nothing: that step
+\* is a stuttering step, which the spec allows whether Next has it or not.
+\* @lesson 02-03
+LapWorksWhileRunning ==
+    (running /\ lap # elapsed) =>
+        ENABLED (Next /\ running' = running /\ elapsed' = elapsed /\ lap' = elapsed)
+
+\* @lesson 02-03
+ResetWorksWhenStopped ==
+    (~running /\ (elapsed # 0 \/ lap # 0)) =>
+        ENABLED (Next /\ running' = running /\ elapsed' = 0 /\ lap' = 0)
+
 \* @lesson 04-01
 LapRecordedSeen == lap > 0
 

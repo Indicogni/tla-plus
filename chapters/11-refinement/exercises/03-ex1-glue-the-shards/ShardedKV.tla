@@ -7,9 +7,9 @@
    messages, resharding and failures. *)
 
 CONSTANTS
-    KeysA,  \* keys owned by shard A; the cfg uses one model value
-    KeysB,  \* keys owned by shard B; the cfg uses another, so the two
-            \* shards together hold two keys
+    KeysA,  \* keys owned by shard A; the cfg uses two model values, so a
+            \* mapping must read each key of a shard, not one value per shard
+    KeysB,  \* keys owned by shard B; the cfg uses one more model value
     Vals,   \* the values a client may write; the cfg uses two model values
     NoVal   \* a model value meaning "never written"
 

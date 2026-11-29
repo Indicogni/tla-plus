@@ -7,8 +7,8 @@
    is checked against this one. *)
 
 CONSTANTS
-    Keys,   \* the keys; the cfgs use two model values, so a write to one key
-            \* can be told apart from a change to both
+    Keys,   \* the keys; this exercise's cfg uses three model values, so a
+            \* write to one key can be told apart from a change to two
     Vals,   \* the values a client may write; the cfgs use two model values,
             \* so a key can be overwritten with a different value
     NoVal   \* a model value meaning "never written"

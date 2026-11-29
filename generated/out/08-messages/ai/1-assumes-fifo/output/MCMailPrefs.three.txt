@@ -1,0 +1,7 @@
+08-ai1  MCMailPrefs.three.cfg  (MaxClicks=3)
+parse ok
+model check: no violation found in 10 distinct states (14 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Subscribed reached (trace of 3 states)
+witness ChangedMind reached (trace of 5 states)

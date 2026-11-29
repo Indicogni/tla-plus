@@ -1,0 +1,5 @@
+solutions/03-meet-tlc/exercises/05-ex3-microwave-door/MCMicrowave.interlock  MCMicrowave.interlock.cfg  (MaxTime=3)
+parse ok
+model check: no violation found in 12 distinct states (24 generated, depth 1)
+expected outcome met: pass
+witness HeatingWithDoorOpen reached (trace of 1 states)

@@ -2,7 +2,8 @@
 # Copyright (c) 2026 Indicogni LLC
 #
 # Integrity (AUTHORING §10, §12): workflow lint, secret and PII scans, licence headers, prose,
-# AI fixtures, Python, GAP regions, front matter and directives. No Java needed; fast.
+# AI fixtures, Python, GAP regions, front matter and directives, checkpoint trace tables. No Java
+# needed; fast.
 # Required status check: "integrity".
 name: integrity
 
@@ -105,6 +106,10 @@ jobs:
       - name: Front matter, directives and substitutions (§7.3, §7.4, §7.10)
         if: ${{ !cancelled() }}
         run: node scripts/ci/front-matter.mjs
+
+      - name: Checkpoint trace tables match generated/traces/ (BUILDER-NOTES rule 1)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/trace-tables.mjs
 
       - name: Lint self-test (each lint still catches what it exists for)
         if: ${{ !cancelled() }}

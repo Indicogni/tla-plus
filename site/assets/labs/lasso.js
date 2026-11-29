@@ -204,7 +204,7 @@ function build(fig, data, api) {
 
   /* ---------- controls ---------- */
   const verdict = h('p', { class: 'verdict ls-tlc' });
-  const srcSel = h('select', { class: 'btn ls-src', id: `${uid}-src` });
+  const srcSel = h('select', { class: 'btn ls-src', id: `${uid}-src`, 'aria-keyshortcuts': '/' });
   if (tlcTrace.length) srcSel.append(h('option', { value: 'tlc', text: tlcLoop === null ? 'TLC’s trace (no loop)' : 'TLC’s lasso' }));
   FIXTURES.forEach((fx) => srcSel.append(h('option', { value: `fx:${fx.id}`, text: `Example: ${fx.title}` })));
   srcSel.append(h('option', { value: 'blank', text: 'A blank lasso of four states' }));
@@ -216,7 +216,7 @@ function build(fig, data, api) {
   // Fill a row from a variable's value in TLC's states (a lookup, not an evaluation).
   const allStates = tlcTrace.map((id) => byId.get(id).v);
   const pathList = tlcTrace.length ? paths(data.vars || [], allStates, fmt) : [];
-  const pathSel = h('select', { class: 'btn', id: `${uid}-path` }, pathList.map((p, k) => h('option', { value: String(k), text: p.label })));
+  const pathSel = h('select', { class: 'btn', id: `${uid}-path`, 'aria-keyshortcuts': '/' }, pathList.map((p, k) => h('option', { value: String(k), text: p.label })));
   const valSel = h('select', { class: 'btn', id: `${uid}-val`, 'aria-label': 'Value' });
   const fillP = h('button', { type: 'button', class: 'btn', text: 'Paint P there' });
   const fillQ = h('button', { type: 'button', class: 'btn', text: 'Paint Q there' });
@@ -229,7 +229,7 @@ function build(fig, data, api) {
   const loopSel = h('select', { class: 'btn', id: `${uid}-loop` });
   const clearB = h('button', { type: 'button', class: 'btn', text: 'Clear P and Q' });
 
-  const strip = h('div', { class: 'ls-strip', role: 'group', 'aria-label': 'The lasso, one card per state. Left and right arrows move between states, up and down between P and Q; Space toggles; the P and Q keys toggle the focused state.' });
+  const strip = h('div', { class: 'ls-strip', role: 'group', 'aria-label': 'The lasso, one card per state. Left and right arrows move between states, up and down between P and Q; Space toggles; the P and Q keys toggle the focused state; slash finds states by a variable’s value.' });
   const opsBody = h('tbody');
   const opsHeadRow = h('tr');
   const opsTable = h('table', { class: 'ls-ops' }, h('caption', { text: 'Each formula on this lasso. Make your call, then judge.' }), h('thead', {}, opsHeadRow), opsBody);
@@ -245,6 +245,7 @@ function build(fig, data, api) {
   /* ---------- rendering ---------- */
   const posName = (i) => `state ${i + 1}`;
   const isStutter = () => L.loop === L.p.length - 1;
+  const toggleName = (row, i) => ` in ${posName(i)}${row === 'p' && names.p !== 'P' ? ` (${names.p})` : ''}${row === 'q' && names.q !== 'Q' ? ` (${names.q})` : ''}`;
   const valueLine = (st) => (data.vars || []).map((v) => `${v} = ${fmt(st.v[v])}`).join(', ');
 
   function renderSource() {
@@ -277,7 +278,7 @@ function build(fig, data, api) {
       const btn = (row) => {
         const on = L[row][i];
         const b = h('button', { type: 'button', class: `ls-t ls-${row}${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', 'data-row': row, 'data-i': String(i), tabindex: '-1' },
-          h('span', { class: 'ls-g', 'aria-hidden': 'true', text: on ? '●' : '○' }), h('span', { text: ` ${row.toUpperCase()}` }), h('span', { class: 'vh', text: ` in ${posName(i)}${row === 'p' && names.p !== 'P' ? ` (${names.p})` : ''}${row === 'q' && names.q !== 'Q' ? ` (${names.q})` : ''}` }));
+          h('span', { class: 'ls-g', 'aria-hidden': 'true', text: on ? '●' : '○' }), h('span', { text: ` ${row.toUpperCase()}` }), h('span', { class: 'vh', text: toggleName(row, i) }));
         b.addEventListener('click', () => toggle(row, i));
         return b;
       };
@@ -449,7 +450,9 @@ function build(fig, data, api) {
     names = { p: nameP.value.trim() || 'P', q: nameQ.value.trim() || 'Q' };
     fillP.textContent = `Paint ${names.p === 'P' ? 'P' : `P (${names.p})`} there`;
     fillQ.textContent = `Paint ${names.q === 'Q' ? 'Q' : `Q (${names.q})`} there`;
-    renderStrip();
+    // Relabel in place: a change event fires as focus leaves the field, and re-rendering the
+    // strip then would drop the focus that is arriving on a toggle.
+    strip.querySelectorAll('.ls-t').forEach((b) => { b.querySelector('.vh').textContent = toggleName(b.dataset.row, Number(b.dataset.i)); });
   };
   nameP.addEventListener('change', rename);
   nameQ.addEventListener('change', rename);
@@ -488,6 +491,10 @@ function build(fig, data, api) {
     announce(fig, `The judge sees ${k} state${k === 1 ? '' : 's'}: ${OPS.map((o) => `${o.f} ${VERB[j[o.id]]}`).join(', ')}.`);
   });
 
+  // "/" (AUTHORING §9.6): find TLC's states by a variable's value ("Where … ="). An example or
+  // edited lasso has no values to look up, so "/" goes to the lasso picker instead.
+  api.slash(fig, () => (!fill.hidden && pathList.length ? pathSel : srcSel));
+
   /* ---------- assemble ---------- */
   const live = h('div', { class: 'lab-live ls' },
     h('div', { class: 'ls-head' }, verdict, h('span', { class: 'ls-f' }, h('label', { class: 'lbl', for: srcSel.id, text: 'Lasso' }), srcSel)),
@@ -517,6 +524,6 @@ function build(fig, data, api) {
   update();
   fig.querySelector('.lab-static').replaceWith(live);
   announce(fig, tlcTrace.length
-    ? `TLC’s lasso: ${L.p.length} states, ${isStutter() ? 'then it stutters for ever' : `then back to state ${L.loop + 1}`}. Paint P and Q on the cards, make your calls, then judge.`
-    : 'An example lasso. Paint P and Q on the cards, make your calls, then judge.');
+    ? `TLC’s lasso: ${L.p.length} states, ${isStutter() ? 'then it stutters for ever' : `then back to state ${L.loop + 1}`}. Paint P and Q on the cards (arrow keys move, Space toggles), make your calls, then judge. Press / to find states by a variable’s value.`
+    : 'An example lasso. Paint P and Q on the cards (arrow keys move, Space toggles), make your calls, then judge. Press / to choose another lasso.');
 }

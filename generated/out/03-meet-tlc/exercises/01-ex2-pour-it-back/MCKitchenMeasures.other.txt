@@ -1,0 +1,7 @@
+03-01-ex2  MCKitchenMeasures.other.cfg  (Small=4, Big=9)
+parse ok
+model check: invariant PourWheneverMirror violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: violation PourWheneverMirror
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     small = 0, big = 0
+  2  FillBig  big: 0 -> 9

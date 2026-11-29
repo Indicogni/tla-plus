@@ -5,3 +5,4 @@ expected outcome met: pass
 coverage: all 3 actions fired
 witness ShowsDelivered reached (trace of 5 states)
 witness TwoInFlight reached (trace of 3 states)
+witness StaleInFlight reached (trace of 4 states)

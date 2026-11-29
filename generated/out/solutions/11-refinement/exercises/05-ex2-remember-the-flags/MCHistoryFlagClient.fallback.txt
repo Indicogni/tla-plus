@@ -1,0 +1,8 @@
+solutions/11-refinement/exercises/05-ex2-remember-the-flags/MCHistoryFlagClient.fallback  MCHistoryFlagClient.fallback.cfg  (Values={on, off}, Unset=Unset)
+parse ok
+model check: action property RStep violated; trace has 2 states (1 steps); 4 distinct states
+TLC warning: The formula RInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula RInit holds in all states of every behavior, use INVARIANT RInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula RInit changes it into a temporal formula, asserting that RInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property RStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       everPublished = {Unset}, cache = Unset, active = Unset, server = Unset
+  2  HFallback  active: Unset -> on

@@ -7,9 +7,15 @@
    - MutantSpec: the consumer with a test you change in gap g1, to one you
      expect to break deduplication.
    - ReorderSpec: the transport that "When this breaks" describes, which you
-     write in gap g2.
+     write in gap g2. EveryTakeConsumed checks that it only reorders: each
+     step that takes an event removes exactly that event, and nothing else
+     leaves the channel. AnyEventCanArrive checks that it reorders as freely
+     as "several connections" would: any event in flight can be the next one
+     taken, not only the oldest or only the newest.
    As delivered, both gaps hold the agent's own behavior, so both variants
-   pass. Change only what is inside the gaps. *)
+   pass their own properties, and AnyEventCanArrive fails: the agent's
+   consumer takes only the oldest event. Change only what is inside the
+   gaps. *)
 EXTENDS EventFeed
 
 \* The queue without its i-th item.
@@ -62,4 +68,17 @@ ReorderNext ==
 
 MutantSpec == Init /\ [][MutantNext]_vars
 ReorderSpec == Init /\ [][ReorderNext]_vars
+
+\* In every state, each event in flight can be the next one the consumer
+\* takes, and taking it removes exactly that event.
+AnyEventCanArrive ==
+    \A i \in 1..Len(chan) : ENABLED (ConsumeAt(i) /\ chan' = Drop(chan, i))
+
+\* A step that shortens the channel or consumes an event removes one event
+\* from some position i, and if it applies an event, that event is chan[i].
+EveryTakeConsumed ==
+    [][(Len(chan') < Len(chan) \/ applied' # applied \/ dropped' # dropped) =>
+        \E i \in 1..Len(chan) :
+            /\ chan' = Drop(chan, i)
+            /\ applied' # applied => applied' = [applied EXCEPT ![chan[i]] = @ + 1]]_vars
 =============================================================================

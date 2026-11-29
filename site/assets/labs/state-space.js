@@ -227,7 +227,37 @@ function build(fig, runs, api) {
   const body = h('div', { class: 'ss-body' });
   const live = h('div', { class: 'lab-live ss' }, modes.length > 1 ? h('div', { class: 'lab-ctl' }, h('span', { class: 'lbl', text: 'Mode' }), seg) : null, intro, body);
 
+  /* ---------- find (AUTHORING §9.6): "/" focuses it in count, fold and induct ---------- */
+  // A state matches when every comma-separated part of the query appears in "name = value"
+  // for its variables or in "state <id>". Each mode keeps its own query.
+  const query = { count: '', fold: '', induct: '' };
+  let findEl = null, findMsg = '';
+  const norm = (t) => t.trim().toLowerCase().replace(/\s+/g, ' ');
+  const matches = (q, hay) => {
+    const parts = norm(q).split(/\s*,\s*/).filter(Boolean);
+    const t = hay.toLowerCase();
+    return parts.every((x) => t.includes(x) || t.includes(x.replace(/"/g, '')));
+  };
+  const hay = (d, s) => `${d.vars.map((v) => `${v} = ${fmt(s.v[v])}`).join('\n')}\nstate ${s.id}`;
+  function finder(m, placeholder, rerender) {
+    const id = `${uid}-q-${m}`;
+    const q = h('input', { type: 'search', class: 'num-in ss-q', id, placeholder, autocomplete: 'off', spellcheck: 'false', 'aria-keyshortcuts': '/' });
+    q.value = query[m];
+    const redo = () => {
+      rerender();
+      const nq = document.getElementById(id);
+      if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); }
+      announce(fig, query[m].trim() ? findMsg : 'Find cleared.');
+    };
+    q.addEventListener('input', () => { query[m] = q.value; redo(); });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); query[m] = ''; redo(); } });
+    findEl = q;
+    return h('span', { class: 'ss-qf' }, h('label', { class: 'lbl', for: id, text: 'Find' }), q);
+  }
+  api.slash(fig, () => (mode === 'grow' ? 'Grow mode has nothing to search: its table has one row per TLC run.' : findEl));
+
   function render() {
+    findEl = null;
     segB.forEach(([m, b]) => b.setAttribute('aria-pressed', String(m === mode)));
     ({ count: renderCount, grow: renderGrow, fold: renderFold, induct: renderInduct })[mode]();
   }
@@ -277,8 +307,13 @@ function build(fig, runs, api) {
       groups = [...m].map(([k, ids]) => ({ title: `${countBy} = ${k}`, ids }));
     }
     const byId = new Map(data.states.map((s) => [s.id, s]));
+    if (query.count.trim()) groups = groups.map((g) => ({ ...g, ids: g.ids.filter((id) => matches(query.count, hay(data, byId.get(id)))) })).filter((g) => g.ids.length);
+    const nShown = groups.reduce((a, g) => a + g.ids.length, 0);
+    // Before TLC's count is shown, Find does not give the total away.
+    findMsg = countShown ? `${nShown} of ${data.states.length} states match.` : `${plural(nShown, 'state matches', 'states match')}.`;
+    const findBox = finder('count', `${data.vars[0] || 'x'} = `, renderCount);
     const chips = [];
-    const box = h('div', { class: 'ss-groups' }, groups.map((g) => h('section', { class: 'ss-group', 'aria-label': g.title },
+    const box = h('div', { class: 'ss-groups' }, nShown ? null : h('p', { class: 'small muted', text: 'No state matches Find.' }), groups.map((g) => h('section', { class: 'ss-group', 'aria-label': g.title },
       h('p', { class: 'ss-gh' }, h('span', { class: 'lbl', text: g.title }), countShown ? h('span', { class: 'ss-n', text: plural(g.ids.length, 'state', 'states') }) : null),
       h('ul', { class: 'ss-chips' }, g.ids.map((id) => {
         const s = byId.get(id);
@@ -304,7 +339,7 @@ function build(fig, runs, api) {
     put(body,
       countShown ? h('p', { class: 'ss-total' }, h('strong', { text: `TLC reached ${plural(data.states.length, 'distinct state', 'distinct states')}` }), ` and ${plural(data.edges.length, 'step', 'steps')} between them, from ${plural(data.init.length, 'initial state', 'initial states')}.`)
         : guess('How many distinct states did TLC reach?', data.states.length, () => { countShown = true; renderCount(); }),
-      h('div', { class: 'lab-ctl' }, h('label', { class: 'lbl', for: by.id, text: 'Group by' }), by, clear), tally, box);
+      h('div', { class: 'lab-ctl' }, h('label', { class: 'lbl', for: by.id, text: 'Group by' }), by, clear, findBox), tally, box);
   }
 
   /* ---------- grow ---------- */
@@ -347,7 +382,11 @@ function build(fig, runs, api) {
     intro.textContent = `Two TLC runs of one model. Without symmetry: ${big.states.length} distinct states. With SYMMETRY: ${small.states.length}. The lab grouped the first run’s states by renaming ${family.join(', ')}, and each group lands on a state TLC kept.`;
     const sb = new Map(big.states.map((s) => [s.id, s]));
     const ss = new Map(small.states.map((s) => [s.id, s]));
-    const list = [...groups].sort((a, b) => b[1].length - a[1].length || a[0] - b[0]);
+    const all = [...groups].sort((a, b) => b[1].length - a[1].length || a[0] - b[0]);
+    // A card matches on the state TLC kept or on any state it stands for.
+    const list = query.fold.trim() ? all.filter(([rep, ids]) => matches(query.fold, [hay(small, ss.get(rep)), ...ids.map((id) => hay(big, sb.get(id)))].join('\n'))) : all;
+    findMsg = `${list.length} of ${all.length} ${all.length === 1 ? 'card matches' : 'cards match'}.`;
+    const findBox = finder('fold', `${small.vars[0] || 'x'} = `, renderFold);
     const cards = list.map(([rep, ids]) => {
       const b = h('button', { type: 'button', class: 'ss-fold', 'aria-expanded': String(openGroup === rep), 'aria-label': `${text(small, ss.get(rep))}. Stands for ${plural(ids.length, 'state', 'states')}.` },
         h('span', { class: 'ss-dots', 'aria-hidden': 'true' }, ids.map(() => h('span', { class: 'ss-dot' }))),
@@ -364,6 +403,8 @@ function build(fig, runs, api) {
     api.rove(cards.map((c) => c.querySelector('button')));
     put(body,
       h('p', { class: 'ss-total' }, h('strong', { text: `${big.states.length} → ${small.states.length}` }), ` (${nameOf(big)} → ${nameOf(small)}). Each dot is a state of the run without symmetry; each card is one state TLC kept. Open a card to see the renaming.`),
+      h('div', { class: 'lab-ctl' }, findBox),
+      list.length ? null : h('p', { class: 'small muted', text: 'No card matches Find.' }),
       h('ul', { class: 'ss-folds' }, cards));
   }
 
@@ -384,17 +425,19 @@ function build(fig, runs, api) {
       b.addEventListener('click', () => { filter = k; shown = PAGE; renderInduct(); announce(fig, `${t}: ${data.states.filter((s) => F[k][1](s.id)).length} states.`); });
       return b;
     }));
-    const q = h('input', { type: 'search', class: 'num-in ss-q', id: `${uid}-q`, placeholder: 'pc = ', autocomplete: 'off', spellcheck: 'false' });
-    q.value = queryText;
-    q.addEventListener('input', () => { queryText = q.value; shown = PAGE; renderInduct(); const nq = document.getElementById(`${uid}-q`); nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); });
-    const ids = data.states.filter((s) => F[filter][1](s.id) && (!queryText.trim() || text(data, s).toLowerCase().includes(queryText.trim().toLowerCase().replace(/\s+/g, ' ')))).map((s) => s.id);
+    const ids = data.states.filter((s) => F[filter][1](s.id) && (!query.induct.trim() || matches(query.induct, hay(data, s)))).map((s) => s.id);
+    findMsg = `${ids.length} of ${data.states.length} states match.`;
+    const findBox = finder('induct', `${data.vars[0] || 'pc'} = `, () => { shown = PAGE; renderInduct(); });
+    const rowBs = [];
     const rows = ids.slice(0, shown).map((id) => {
       const b = h('button', { type: 'button', class: 'ss-row', 'aria-pressed': String(id === pick), text: String(id), 'aria-label': `State ${id}` });
+      rowBs.push(b);
       b.addEventListener('click', () => { pick = id; renderInduct(); document.getElementById(`${uid}-ph`)?.focus(); announce(fig, describe(id)); });
       return h('tr', { class: id === pick ? 'sel' : '' }, h('th', { scope: 'row' }, b),
         h('td', {}, h('code', { text: compactState(data.vars, byId.get(id)) })),
         h('td', {}, verdictOf(id)), h('td', { text: init.has(id) ? 'yes' : 'no' }), h('td', { text: String((outs.get(id) || []).length) }));
     });
+    api.rove(rowBs);
     const more = ids.length > shown ? h('button', { type: 'button', class: 'btn', text: `Show ${Math.min(PAGE, ids.length - shown)} more (${ids.length - shown} not shown)` }) : null;
     if (more) more.addEventListener('click', () => { shown += PAGE; renderInduct(); });
     function describe(id) {
@@ -420,19 +463,18 @@ function build(fig, runs, api) {
         breaks ? h('p', { class: 'ss-cti' }, h('span', { 'aria-hidden': 'true', text: '! ' }), `${mark} is true here, and TLC found a step to a state where it is false. A state like this is why ${mark} on its own is not inductive.`) : null);
     }
     put(body,
-      h('div', { class: 'lab-ctl' }, fseg, h('span', { class: 'ss-qf' }, h('label', { class: 'lbl', for: q.id, text: 'Find' }), q)),
+      h('div', { class: 'lab-ctl' }, fseg, findBox),
       marks.length > 1 ? h('p', { class: 'small muted', text: `This run carries several marks: ${marks.join(', ')}. The lab shows ${mark}.` }) : null,
       h('div', { class: 'ss-ind' },
         h('div', {}, h('div', { class: 'table-wrap ss-tw' }, h('table', { class: 'state-table ss-table' },
-          h('caption', { text: `${ids.length} of ${data.states.length} states` }),
+          h('caption', { text: `${ids.length} of ${data.states.length} states. Up and down arrows move between the state buttons.` }),
           h('thead', {}, h('tr', {}, ['State', data.vars.join(' · '), `${mark} (TLC)`, 'Initial', 'Steps out'].map((t) => h('th', { scope: 'col', text: t })))),
           h('tbody', {}, rows))), more ? h('p', {}, more) : null),
         panel));
   }
-  let queryText = '';
 
   fig.querySelector('.lab-static').replaceWith(live);
   for (const el of fig.querySelectorAll('.lab-trace')) el.hidden = true;
   render();
-  announce(fig, `${LABEL[mode]} mode. ${intro.textContent}`);
+  announce(fig, `${LABEL[mode]} mode. ${intro.textContent}${mode === 'grow' ? '' : ' Arrow keys move between items; press / to find a state.'}`);
 }

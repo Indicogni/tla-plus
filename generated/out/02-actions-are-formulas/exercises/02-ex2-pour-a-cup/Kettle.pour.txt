@@ -1,0 +1,7 @@
+02-02-ex2  Kettle.pour.cfg
+parse ok
+model check: invariant CanPour violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation CanPour
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  power = "off", water = 0, temp = "cold"
+  2  Fill  water: 0 -> 1

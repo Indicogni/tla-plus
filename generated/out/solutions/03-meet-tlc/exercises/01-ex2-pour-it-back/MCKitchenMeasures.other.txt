@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/exercises/01-ex2-pour-it-back/MCKitchenMeasures.other  MCKitchenMeasures.other.cfg  (Small=4, Big=9)
+parse ok
+model check: no violation found in 26 distinct states (99 generated, depth 13)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness FiveCups reached (trace of 3 states)

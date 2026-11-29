@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/01-ex2-ring-and-rest/MCEggTimer.bell  MCEggTimer.bell.cfg  (Start=3)
+parse ok
+model check: no violation found in 5 distinct states (6 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Rung reached (trace of 5 states)

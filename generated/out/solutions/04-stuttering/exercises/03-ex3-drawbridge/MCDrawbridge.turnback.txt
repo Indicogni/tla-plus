@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/03-ex3-drawbridge/MCDrawbridge.turnback  MCDrawbridge.turnback.cfg  (MaxBoats=2)
+parse ok
+model check: no violation found in 9 distinct states (26 generated, depth 5)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness BoatUnder reached (trace of 4 states)

@@ -159,7 +159,7 @@ In the mutation report, look for a survivor whose description is a lift you woul
 
 ### 03-ai1 hint 3
 
-`DoorSafe` relates two variables, `moving` and `door`, and says nothing about a lift that stands still. Add it to the module and an `INVARIANT DoorSafe` line to the cfg; `MCLiftDoor.cfg` then tells you whether it is too strict.
+`DoorSafe` relates two variables, `moving` and `door`, and says nothing about a lift that stands still. Add it to the module and an `INVARIANT DoorSafe` line to the cfg; `MCLiftDoor.cfg` and `MCLiftDoor.states.cfg` then tell you whether it is too strict or too weak.
 
 ### 03-ai2 hint 1
 

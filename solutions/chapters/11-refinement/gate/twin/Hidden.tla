@@ -17,6 +17,11 @@ CommittedJournalExists == committed => present
 \* @lesson 11-02
 SaveIsContents == save \in Contents \cup {None}
 
+\* A backup that writes the journal but leaves present in its UNCHANGED list breaks
+\* no invariant: the file just never appears. The requirement says it creates one.
+\* @lesson 02-02
+BackupCreates == [][Backup => present']_vars
+
 \* @lesson 11-03
 CommittedSeen == committed
 

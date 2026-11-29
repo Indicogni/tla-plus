@@ -3,7 +3,7 @@ parse ok
 model check: invariant AckMeansCopied violated; trace has 4 states (3 steps); 10 distinct states
 expected outcome met: violation AckMeansCopied
 trace (changed variables only; ./tla trace --full shows all):
-  1  Init          net = {}, primary = (k1 :> NoVal @@ k2 :> NoVal), backup = (k1 :> NoVal @@ k2 :> NoVal), busy = FALSE
-  2  ClientPut     net: {} -> {[type |-> "put", key |-> k1, val |-> v1]}, busy: FALSE -> TRUE
-  3  PrimaryApply  net: {[type |-> "put", key |-> k1, val |-> v1]} -> {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]}, primary: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal)
-  4  EarlyAck      net: {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]} -> {[type |-> "ack"], [type |-> "install", map |-> (k1 :> v1 @@ k2 :> NoVal)]}
+  1  Init          net = {}, primary = (k1 :> v1 @@ k2 :> v1), backup = (k1 :> v1 @@ k2 :> v1), busy = FALSE
+  2  ClientPut     net: {} -> {[type |-> "put", key |-> k1, val |-> v2]}, busy: FALSE -> TRUE
+  3  PrimaryApply  net: {[type |-> "put", key |-> k1, val |-> v2]} -> {[type |-> "sync", map |-> (k1 :> v2 @@ k2 :> v1)]}, primary: (k1 :> v1 @@ k2 :> v1) -> (k1 :> v2 @@ k2 :> v1)
+  4  EarlyAck      net: {[type |-> "sync", map |-> (k1 :> v2 @@ k2 :> v1)]} -> {[type |-> "ack"], [type |-> "install", map |-> (k1 :> v2 @@ k2 :> v1)]}

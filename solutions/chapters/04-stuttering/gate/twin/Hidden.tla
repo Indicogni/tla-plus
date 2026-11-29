@@ -21,6 +21,25 @@ TripValues == [][ignition /\ ((trip' = trip + 1 /\ total' = total + 1) \/ (trip'
 \* @lesson 04-02
 KeyAlone == [][total' = total /\ trip' = trip]_ignition
 
+\* Each control does its job whenever the requirement says it can. Written
+\* with ENABLED because the property boxes above allow a step without
+\* requiring one, and a missing case reaches the same states.
+\* @lesson 02-03
+KeyAlwaysWorks ==
+    ENABLED (Next /\ ignition' = ~ignition /\ total' = total /\ trip' = trip)
+
+\* @lesson 02-03
+DriveWorks ==
+    (ignition /\ total < MaxKm) =>
+        ENABLED (Next /\ ignition' = ignition /\ total' = total + 1 /\ trip' = trip + 1)
+
+\* The antecedent skips a reset that would change nothing: that step is a
+\* stuttering step, which the spec allows whether Next has it or not.
+\* @lesson 02-03
+TripResetWorks ==
+    (ignition /\ trip # 0) =>
+        ENABLED (Next /\ ignition' = ignition /\ total' = total /\ trip' = 0)
+
 \* @lesson 04-01
 TripBehindSeen == trip < total
 

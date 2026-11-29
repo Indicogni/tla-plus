@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/02-ex2-pour-a-cup/KettleHotOnly",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CanPour"},
+  "vars": ["power", "water", "temp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"power": "off", "water": 0, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "0", "temp": "\"cold\""}
+    },
+    {
+      "n": 2,
+      "action": "Fill",
+      "v": {"power": "off", "water": 1, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "1", "temp": "\"cold\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

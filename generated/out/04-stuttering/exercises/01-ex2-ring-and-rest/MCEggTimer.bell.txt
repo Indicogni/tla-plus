@@ -1,0 +1,10 @@
+04-01-ex2  MCEggTimer.bell.cfg  (Start=3)
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 5 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  left = 3, rung = FALSE
+  2  Tick  left: 3 -> 2
+  3  Tick  left: 2 -> 1
+  4  Tick  left: 1 -> 0
+  5  Ring  rung: FALSE -> TRUE

@@ -1,0 +1,5 @@
+solutions/03-meet-tlc/ai/1-type-only-safety/output/MCLiftDoor.states  MCLiftDoor.states.cfg  (Floors=3, Claim<-DoorSafe)
+parse ok
+model check: no violation found in 12 distinct states (24 generated, depth 1)
+expected outcome met: pass
+witness MovingWithDoorOpen reached (trace of 1 states)

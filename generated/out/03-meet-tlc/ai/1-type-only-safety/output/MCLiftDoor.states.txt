@@ -1,0 +1,4 @@
+03-ai1  MCLiftDoor.states.cfg  (Floors=3, Claim<-DoorSafe)
+parse ok
+model check: TLC error: The configuration file substitutes for Claim with the undefined identifier DoorSafe.
+expected outcome met: error DoorSafe

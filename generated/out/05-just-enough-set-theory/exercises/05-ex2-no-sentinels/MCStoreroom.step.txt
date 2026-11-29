@@ -1,0 +1,8 @@
+05-05-ex2  MCStoreroom.step.cfg  (Bins={left, right}, Cap=2)
+parse ok
+model check: TLC error: Evaluating action property OneUnitAtATime failed.
+expected outcome met: error Evaluating action property OneUnitAtATime failed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     qty = (left :> 0 @@ right :> 0)
+  2  Receive  qty: (left :> 0 @@ right :> 0) -> (left :> 1 @@ right :> 0)
+  3  Ship     qty: (left :> 1 @@ right :> 0) -> (left :> "empty" @@ right :> 0)

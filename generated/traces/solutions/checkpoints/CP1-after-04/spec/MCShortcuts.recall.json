@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/spec/MCShortcuts.recall",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OneAtATime"},
+  "vars": ["shed", "docked", "sign", "riding"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"shed": 1, "docked": 3, "sign": "bikes", "riding": 0},
+      "text": {"shed": "1", "docked": "3", "sign": "\"bikes\"", "riding": "0"}
+    },
+    {
+      "n": 2,
+      "action": "RecallAndRent",
+      "v": {"shed": 2, "docked": 1, "sign": "bikes", "riding": 1},
+      "text": {"shed": "2", "docked": "1", "sign": "\"bikes\"", "riding": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

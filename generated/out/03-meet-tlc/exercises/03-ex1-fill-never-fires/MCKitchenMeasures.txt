@@ -1,0 +1,6 @@
+03-03-ex1  MCKitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: invariant FillWheneverMirror violated; an initial state violates it
+expected outcome met: violation FillWheneverMirror
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  small = 0, big = 0

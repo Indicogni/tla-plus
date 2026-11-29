@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/classify/ClassifyTransfers",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["first", "second"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"first": "pending", "second": "pending"},
+      "text": {"first": "\"pending\"", "second": "\"pending\""}
+    },
+    {
+      "n": 2,
+      "action": "FinishFirst",
+      "v": {"first": "done", "second": "pending"},
+      "text": {"first": "\"done\"", "second": "\"pending\""}
+    },
+    {
+      "n": 3,
+      "action": "FinishSecond",
+      "v": {"first": "done", "second": "done"},
+      "text": {"first": "\"done\"", "second": "\"done\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

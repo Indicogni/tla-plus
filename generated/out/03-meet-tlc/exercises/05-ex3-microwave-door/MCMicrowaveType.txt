@@ -1,0 +1,6 @@
+03-05-ex3  MCMicrowaveType.cfg  (MaxTime=3, NotABool=NotABool)
+parse ok
+model check: invariant TypeOKAsStated violated; an initial state violates it
+expected outcome met: violation TypeOKAsStated
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  door = "open", heating = NotABool, timer = -1

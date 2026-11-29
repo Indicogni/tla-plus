@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Lasso Lab (AUTHORING.md §9.3-§9.6). Loaded by assets/labs/lasso.js. Every colour is a course token. */
 
+.ls [hidden] { display: none !important; }
 .ls-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .ls-head .verdict { margin: 0; }
 .ls-f { display: inline-flex; align-items: center; gap: .5rem; }

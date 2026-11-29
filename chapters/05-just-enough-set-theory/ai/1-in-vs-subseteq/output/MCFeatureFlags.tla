@@ -11,7 +11,10 @@
    with one extra rule: at most two flags are ever on. The conflicting pair
    is still reachable, so a NoConflict that states the requirement must fail
    there; one that passes there is about something other than the pair.
-   Leave this file as it is. *)
+   MCFeatureFlags.third.cfg starts with every flag outside the pair on, and
+   only the pair's flags are ever switched off, so the pair is only ever on
+   beside a third flag: a NoConflict that forbids only the bare pair passes there,
+   and must not. Leave this file as it is. *)
 EXTENDS FeatureFlags
 
 SafeTurnOn(f) ==
@@ -35,4 +38,13 @@ CappedNext ==
     \/ \E f \in Flags : TurnOff(f)
 
 CappedSpec == Init /\ [][CappedNext]_vars
+
+\* The flags outside the pair start on and stay on.
+ThirdInit == enabled = Flags \ Conflicting
+
+ThirdNext ==
+    \/ \E f \in Flags : TurnOn(f)
+    \/ \E f \in Conflicting : TurnOff(f)
+
+ThirdSpec == ThirdInit /\ [][ThirdNext]_vars
 =============================================================================

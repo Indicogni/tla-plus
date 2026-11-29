@@ -14,7 +14,7 @@ A blank page, almost. `Drawbridge.tla` names the variables, the actions, the req
 The bridge:
 
 - The road bridge is down (cars cross) or up (boats pass). Road gates on both banks are open or closed.
-- Boats arrive and wait, up to `MaxBoats` of them.
+- Boats arrive one at a time and wait, at any time there is room: up to `MaxBoats` of them.
 - The gates may close at any time they are open. They may open only while the bridge is down.
 - The bridge lifts only with the gates closed and a boat waiting. Under a lifted bridge, boats pass one at a time. The bridge comes down on its own step: nothing else happens in that step.
 - `RoadSafe`, an invariant: whenever the bridge is up, the gates are closed.
@@ -23,14 +23,14 @@ The bridge:
 Steps:
 
 1. Run `./tla check 04-03-ex3`. Read the starter error: what does TLC say about a `Spec` that is `FALSE`?
-2. Fill gaps g1 to g11 in `Drawbridge.tla`, then gap g1 in `Drawbridge.cfg`: the spec, `MaxBoats = 2`, both invariants and the action property.
-3. Run the check until it passes with full coverage and the witness. The run also checks `MCDrawbridge.cfg` and `MCDrawbridge.raise.cfg`, which the course wrote: your drawbridge plus a hurried operator, who lowers the bridge and opens the gates in one step (`LowerAndOpen`), or closes the gates and lifts the bridge in one step. Your `BridgeBehindGates` must fail on both. Leave the `MCDrawbridge` files as they are.
+2. Fill gaps g1 to g11 in `Drawbridge.tla`, then gap g12 in `Drawbridge.cfg`: the spec, `MaxBoats = 2`, both invariants and the action property.
+3. Run the check until it passes with every action firing and the witness reached. The run also checks six cfgs the course wrote. Five run your `Init` and `Next` with one extra step. In `MCDrawbridge.cfg` and `MCDrawbridge.raise.cfg` a hurried operator lowers the bridge and opens the gates in one step (`LowerAndOpen`), or closes the gates and lifts the bridge in one step: your `BridgeBehindGates` must fail on both. In `MCDrawbridge.open.cfg` the bridge lifts with the gates open, and your `RoadSafe` must fail. In `MCDrawbridge.squeeze.cfg` a boat joins a full queue, and your `TypeOK` must fail. In `MCDrawbridge.turnback.cfg` a waiting boat turns back, which breaks no rule, so `TypeOK`, `RoadSafe` and `BridgeBehindGates` must all hold. The sixth, `MCDrawbridge.rules.cfg`, adds no step: it checks your `Init` and actions against the rules above, one formula per rule, and must pass. Leave the `MCDrawbridge` files as they are.
 4. Now the question this exercise is about. Would `RoadSafe` catch `LowerAndOpen`? Predict, then find out: in a copy, add `LowerAndOpen` to your own `Next` and run your own cfg. Why can the invariant not see it?
 
 Hints: `HINTS.md`, under "04-03-ex3 hint 1" to "hint 3". The solution is in `solutions/chapters/04-stuttering/exercises/03-ex3-drawbridge/`; open it after you have a passing answer of your own.
 
 If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
 
-All three cfgs must meet their goals: "goal met: pass" for `Drawbridge.cfg`, and "goal met: property BridgeBehindGates" for the two `MCDrawbridge` cfgs.
+All seven cfgs must meet their goals: "goal met: pass" for `Drawbridge.cfg`, `MCDrawbridge.turnback.cfg` and `MCDrawbridge.rules.cfg`, "goal met: property BridgeBehindGates" for `MCDrawbridge.cfg` and `MCDrawbridge.raise.cfg`, "goal met: violation RoadSafe" for `MCDrawbridge.open.cfg`, and "goal met: violation TypeOK" for `MCDrawbridge.squeeze.cfg`.
 
 Done when: `./tla check 04-03-ex3` prints "goal met: pass".

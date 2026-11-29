@@ -38,7 +38,7 @@ choice: x | Yes. A step that leaves hr where it was is allowed between moves. | 
 choice: y | No. Next says the hand moves, and Spec says every step is a Next step. | misc=box-forces-steps
 choice: z | Only in TLA, the logic. TLA+, the language TLC reads, does not allow it. | misc=tla-vs-tlaplus
 feedback: y | Read the box again: [Next]_vars, not Next. The subscript adds a second way to take a step. Pull the formula apart below and find it.
-feedback: z | TLA+ is TLA plus the mathematics to write states and actions in. It does not change what [][Next]_vars means, and TLC checks the formula as written.
+feedback: z | TLA+ is TLA plus the mathematics to write states and actions in. It does not change what [][Next]_vars means.
 ```
 
 A teammate has made a copy, `specs/RestingClock.tla`. It is identical except for one more action in `Next`, "so the clock is allowed to wait between hours":
@@ -83,7 +83,7 @@ Yes. Every step of that behavior is either an `Advance` step or a step where `hr
 
 ## REASON
 
-If you said no, you read `[][Next]_vars` as "every step is a `Next` step". Nearly everyone does at first, because the box looks like a loop and `Next` looks like its body. It is neither. It is a formula, and we can take it apart one symbol at a time.
+If you said no, you read `[][Next]_vars` as "every step is a `Next` step". It is an easy reading, because the box looks like a loop and `Next` looks like its body. It is neither. It is a formula, and we can take it apart one symbol at a time.
 
 Start with the outside. `Spec` is true or false of a whole behavior. `Init` is a state predicate: TLA reads it as a claim about the first state. `/\` (read "and") joins two claims about the same behavior. That leaves `[][Next]_vars`.
 
@@ -132,14 +132,14 @@ Nothing visible. `./tla` counts an action as fired when TLC generated at least o
 One more pair of names, because you will meet both, and the third choice in the first prediction mixed them up.
 
 :::math src=chapters/04-stuttering/specs/HourClock.tla
-*TLA*, the Temporal Logic of Actions, is the logic: state predicates, actions, `[]`, `[A]_v` and `<<A>>_v`, and what they mean for behaviors. *TLA+* is the language built on it: modules, `EXTENDS`, `CONSTANTS`, `VARIABLES`, definitions with `==`, and ordinary mathematics (numbers, sets, functions, `IF THEN ELSE`) to write the predicates and actions in. Label the parts of `Spec == Init /\ [][Next]_vars` in `HourClock.tla`. TLA: the `/\` that joins two claims about the behavior, the box `[]`, and the square brackets with their subscript. TLA+: the module around them, the `==` that names `Spec`, and the definitions behind `Init`, `Next` and `vars`, down to the `IF THEN ELSE` in `Advance`. TLA+ adds a way to write states and actions down; it adds nothing to what the formula means. SANY parses all of it, and TLC checks the formula as written, stuttering steps included.
+*TLA*, the Temporal Logic of Actions, is the logic: state predicates, actions, `[]`, `[A]_v` and `<<A>>_v`, and what they mean for behaviors. *TLA+* is the language built on it: modules, `EXTENDS`, `CONSTANTS`, `VARIABLES`, definitions with `==`, and ordinary mathematics (numbers, sets, functions, `IF THEN ELSE`) to write the predicates and actions in. Label the parts of `Spec == Init /\ [][Next]_vars` in `HourClock.tla`. TLA: the `/\` that joins two claims about the behavior, the box `[]`, and the square brackets with their subscript. TLA+: the module around them, the `==` that names `Spec`, and the definitions behind `Init`, `Next` and `vars`, down to the `IF THEN ELSE` in `Advance`. TLA+ adds a way to write states and actions down; it adds nothing to what the formula means. SANY parses all of it, and TLC reads `Init` and the box out of it.
 :::
 
 :::tlc src=chapters/04-stuttering/specs/HourClock.cfg
 `SPECIFICATION Spec` tells TLC to take the first state from `Init` and the steps from the box. TLC builds the state graph from `Next`. For invariants and action properties it never needs the stuttering steps: they lead back to the state they started from, so they can never reach a new state or break an invariant. For liveness, in chapter 09, they matter, and TLC will show you a behavior that stutters for ever.
 :::
 
-That is why the stuttering steps went unnoticed for three chapters. They were always in `Spec`. Every check so far was an invariant, and to an invariant a step that goes nowhere new is invisible. Next lesson asks what they leave unchanged, and the answer is less than you think.
+That is why stuttering, which chapter 01 named, never changed a verdict in chapter 03, though the steps were always in `Spec`. Every check there was an invariant, and to an invariant a step that goes nowhere new is invisible. Next lesson asks what they leave unchanged, and the answer is less than you think.
 
 :::did-not-show
 TLC explored the reachable states of each clock and checked `TypeOK` in every one. It does not list behaviors, so it never showed you the behavior that stutters at `12` for ever, though `Spec` allows it. It says nothing about real time: a step here is one move of the hand, not an hour. And coverage said `Rest` fired without saying that it changed nothing.

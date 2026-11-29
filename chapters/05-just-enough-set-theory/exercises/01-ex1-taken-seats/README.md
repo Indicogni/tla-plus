@@ -15,7 +15,7 @@ The fixed box office from the lesson, with one new claim. With no double booking
 2. Fill gap g1 in `GuardedSeatBooking.tla`: `Taken` is the set of seats that some guest holds. Write it as a filter, `{s \in Seats : ...}`, with a quantifier inside.
 3. Run the check again.
 
-A set of *guests* who hold a seat is a different set, with a different size: a guest may hold both seats here. If your answer filters `Guests`, TLC will show you a state where the counts disagree.
+The cfg also checks `TakenAreSeats`: `Taken` must hold seats. The set of *guests* who hold a seat is a different set, with a different size, since a guest may hold both seats here; and `bookings` itself has the right size but holds pairs. Either answer fails `TakenAreSeats`.
 
 Hints: `HINTS.md`, under "05-01-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/05-just-enough-set-theory/exercises/01-ex1-taken-seats/`; open it after you have a passing answer of your own.
 

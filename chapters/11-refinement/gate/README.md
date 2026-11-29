@@ -32,7 +32,7 @@ The skeleton gives you the variables, the action names and the witness `WrittenB
 
 1. Every name in the table exists.
 2. Your own `CachedRegister.cfg` passes, with every action firing and `WrittenBack` reached.
-3. Hidden invariants about clean lines, dirty lines and requests hold on your spec.
+3. Hidden invariants about clean lines, dirty lines and requests hold on your spec, and so does a hidden action property: every fill leaves the line valid.
 4. Every action fires.
 5. Hidden witnesses are reached: a dirty line, a value in memory, a line evicted after a write-back, a clean valid line holding a value, and, through your mapping, a register holding a stored value.
 6. Your `Safety` holds on the reference spec and is violated by every hand mutant, and by every systematic mutant the reference property catches. A surviving hand mutant is named, with a lesson to revisit.

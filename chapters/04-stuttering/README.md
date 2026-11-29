@@ -12,8 +12,6 @@ A clock with only an hour hand moves on one hour at a time. Now add a minute han
 
 Your intuition says yes. A careless formula says no. This chapter is about the piece of syntax that makes your intuition right: the subscript in `[][Next]_vars`. You take the shape of every spec apart, meet the steps that change nothing, find out what "nothing" means, and check one spec's behaviors as the shadow of another's, an idea chapter 11 calls refinement.
 
-The goals: read `Init /\ [][Next]_vars` symbol by symbol, use `[A]_v` and `<<A>>_v`, say what a stuttering step leaves unchanged, write action properties with the right subscript, and check one spec as a property of another.
-
 ## Before you start
 
 - Chapter 03: SANY, the cfg, invariants, witnesses and coverage.
@@ -38,7 +36,7 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`; 04-03 adds a Stre
 - `specs/`: `HourClock`, `HourMinuteClock`, and one small module per way a clock can surprise you.
 - `review/` (`04-review`): a teammate's scoreboard, and a rule that was written down but never checked.
 - `ai/1-stops-the-clock/` (`04-ai1`): an AI's argument that its wall clock's hours display behaves like an hour clock.
-- `gate/` (`04-gate`): a stopwatch with laps; `gate/twin/` (`04-gate-twin`): an odometer with a trip meter. The skeletons supply the variables, `TypeOK`, `Init` and the action names.
+- `gate/` (`04-gate`): a stopwatch with laps; `gate/twin/` (`04-gate-twin`): an odometer with a trip meter.
 
 ## Run it
 
@@ -59,4 +57,4 @@ From the repository root:
 - Web version: https://indicogni.com/learn/tla-plus/04-stuttering/
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/04-stuttering/`, including the gate references and their mutants.
-- Further reading and credit: the hour clock, with its spec `HourClock` and its variable `hr`, is the first example in Leslie Lamport's *Specifying Systems*. The chapter's argument for stuttering, that an hour-minute clock should still count as an hour clock, and its picture of a behavior as a film in which a faster camera adds frames that change nothing, are also Lamport's, from his page ["Stuttering Steps"](https://lamport.azurewebsites.net/tla/stuttering.html). The other clocks in this chapter (the glued, travel and radio clocks among them), their failure modes and the exercises are the course's own.
+- Further reading and credit: the hour clock, with its spec `HourClock` and its variable `hr`, is the first example in Leslie Lamport's *Specifying Systems*. The argument that an hour-minute clock should still count as an hour clock, and the picture of a faster camera adding frames that change nothing, are also Lamport's, from his page ["Stuttering Steps"](https://lamport.azurewebsites.net/tla/stuttering.html). The other clocks, their failure modes and the exercises are the course's own.

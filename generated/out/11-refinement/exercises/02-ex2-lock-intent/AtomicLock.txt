@@ -1,6 +1,7 @@
 11-02-ex2  AtomicLock.cfg  (Clients={c1, c2}, None=None)
 parse ok
-model check: deadlock reached; an initial state violates it; 2 distinct states
-expected outcome met: deadlock
+model check: property StartsFree violated; an initial state violates it
+TLC warning: The formula StartsFree is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula StartsFree holds in all states of every behavior, use INVARIANT StartsFree instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula StartsFree changes it into a temporal formula, asserting that StartsFree holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property StartsFree
 trace (changed variables only; ./tla trace --full shows all):
   1  Init  holder = c1

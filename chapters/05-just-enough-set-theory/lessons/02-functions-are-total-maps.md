@@ -35,7 +35,7 @@ prompt: How many functions are there in [Seats -> Guests \cup {Free}], with thre
 answer: {{fact 05-just-enough-set-theory/specs/MCSeatChart distinct}}
 band: exact | Right. Four choices for each of three seats, made independently.
 band: close | Within 10 %. Recount: how many values can one seat take, and does the choice for one seat limit the next?
-band: low | Under by more than half. You probably multiplied seats by values. That counts the arrows you could draw from a seat to a value; a function picks one arrow for every seat at once. | misc=function-count-product
+band: low | Under by more than half. You probably multiplied seats by values, which counts the arrows you could draw from a seat to a value, while a function picks one arrow for every seat at once. Or you forgot that Free is a value too, and raised three to the third. | misc=function-count-product
 band: high | More than double. You may have counted every set of seat-value pairs, including ones that give a seat two values or none. A function gives each seat exactly one. | misc=elements-not-sets
 band: other | If you said 81, you raised the wrong number to the wrong power: three to the fourth instead of four to the third. There are four values to choose from, and you choose three times, once per seat. | misc=function-count-product
 ```
@@ -78,7 +78,7 @@ Or in the terminal. The first command counts the charts `TypeOK` allows, with a 
 
 ## REASON
 
-If you said 12, you multiplied: three seats times four values. That counts the possible arrows from a seat to a value. A chart is not a set of arrows. It is one arrow per seat, chosen all at once.
+If you said 12, you counted arrows from a seat to a value, but a chart is not a set of arrows: it is one arrow per seat, chosen all at once. If you said 27, you had the right method and left out `Free`, which a seat can hold like any guest.
 
 <!-- lint-allow: number reason=derived from the constants Seats and Guests; reveal a prints the fact it must equal -->
 Choose the aisle seat's value: four options. For each, choose the middle seat's: four again. Then the window's. That is 4 × 4 × 4 = 64, the count in reveal a. In general there are |T| to the power |S| functions from `S` to `T`, which is why `[S -> T]` grows so fast: each seat you add to the cfg multiplies the ceiling by |T|, and each guest you add raises the number being multiplied.
@@ -103,7 +103,7 @@ AtMostOneSeat == \A g \in Guests : Cardinality(SeatsOf(g)) <= 1
 
 Two arrows, two meanings, and they are easy to swap. `[Seats -> T]`, with the plain arrow, is a set: every chart there is. `[s \in Seats |-> Free]`, with the bar, is one function: the empty house. So `TypeOK` says `seat \in [Seats -> ...]`, membership in the set, and `Init` says `seat = [s \in Seats |-> Free]`, equality with one chart. Write `Init == seat \in [Seats -> Guests \cup {Free}]` by mistake and the box office opens with every chart at once, including charts where one guest already holds all three seats. SANY has nothing to object to, because it is a well-formed spec. It is a different spec. `MCSeatChart.tla` is that spec on purpose, as a counting device.
 
-That is the gap between the two counts: {{fact 05-just-enough-set-theory/specs/MCSeatChart distinct}} charts are functions, and {{fact 05-just-enough-set-theory/specs/SeatChart distinct}} of them are reachable. `TypeOK` says what kind of value `seat` is; the actions decide which values happen.
+That is the gap between the two counts: {{fact 05-just-enough-set-theory/specs/MCSeatChart distinct}} charts are functions, and {{fact 05-just-enough-set-theory/specs/SeatChart distinct}} of them are reachable: the gap between `TypeOK` and the actions from 05-01, now with functions.
 
 TLC prints a function as a list of pairs joined together. Here is the break-it-on-purpose check from 03-03, claiming the house never sells out (`SeatChart.neverfull.cfg`):
 
@@ -137,7 +137,11 @@ The wrapper that counts every chart `TypeOK` allows:
 
 {{output 05-just-enough-set-theory/specs/MCSeatChart}}
 
-When a function value in a trace is long, read it seat by seat, not as a line. Better still, compare two consecutive states and find the one seat that changed: an action built with `EXCEPT` changes exactly the entries it names, so a step that changes two seats points at an action that names two, or at a mistake. And remember that equal functions print equally: if two states in a trace look the same, they are the same chart, and the step between them changed some other variable or nothing at all. And when `TypeOK` uses `[S -> T]`, work out |T| to the power |S| before you add a constant to the cfg. That number is a ceiling on what TLC may have to store.
+Three habits help with functions in traces and cfgs:
+
+- Read a long function value seat by seat, not as a line. Better, compare two consecutive states and find the one seat that changed: an action built with `EXCEPT` changes exactly the entries it names, so a step that changes two seats points at an action that names two, or at a mistake.
+- Equal functions print equally. If two states in a trace look the same, they are the same chart, and the step between them changed some other variable or nothing at all.
+- When `TypeOK` uses `[S -> T]`, work out |T| to the power |S| before you add a constant to the cfg. That number is a ceiling on what TLC may have to store.
 
 One more piece of `EXCEPT` you will meet in the next two lessons. Inside the brackets, `@` stands for the old value at the point being changed: `[qty EXCEPT ![b] = @ + 1]` is read "qty, except that b now maps to its old value plus one". It saves writing `qty[b]` twice, and it makes a step that adds one unit look like one.
 

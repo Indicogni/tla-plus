@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Capstone · A sharded store that moves keys
 
-**Tier:** capstone, to be CI-graded (the grader is not in `./tla` yet; see "How it is graded"). **Time:** about two working days. No AI for the spec, the properties or the mapping: they are the graded part. From the AI handoff on, an agent is part of the workflow, inside a process where you own the spec.
+**Tier:** capstone, graded by `./tla check --capstone sharded-kv` (see "How it is graded"). **Time:** about two working days. No AI for the spec, the properties or the mapping: they are the graded part. From the AI handoff on, an agent is part of the workflow, inside a process where you own the spec.
 
 A store that rebalances keys while clients use them has to move each key without losing a write. The move looks like three lines of code: stop serving, send the value, start serving. The bugs live between the lines, in the copy that arrives twice and the copy that arrives late. You will write the spec that catches them, then point it at code: two implementations from two teams, and one from a coding agent that was handed a contract much like yours.
 
@@ -36,7 +36,7 @@ A store that rebalances keys while clients use them has to move each key without
 
 ## How it is graded
 
-The planned grader, `./tla check --capstone sharded-kv`, is not yet available: today that command stops with a setup problem. When it ships, it checks your spec the way it checks a gate, with hidden properties, hidden witnesses and hand-written mutants, and then your mapping and the trace replay. `BRIEF.md` lists every step. Until then, what you can run locally is the nine cfgs in `spec/` (which include the refinement, `FollowsAtomicKV` and `AtomicLiveness`, the three proposals and the two replays), `./tla validate`, and, if you want more mutants to argue about, `./tla mutate` as `templates/PROPERTIES.md` shows. They do not cover every hidden check. The documents in `templates/` are scored by you, against `RUBRIC.md`.
+The grader, `./tla check --capstone sharded-kv`, checks your spec the way it checks a gate, with hidden properties, hidden witnesses and hand-written mutants, and then your mapping, every cfg in `spec/` that has a goal, and the trace replays: besides the two logs of A that `spec/` replays, every other committed log of A, B and the agent must get the verdict the reference gives it. `BRIEF.md` lists the gate steps. `./tla progress` records the result. While you work, the nine cfgs in `spec/` (which include the refinement, `FollowsAtomicKV` and `AtomicLiveness`, the three proposals and the two replays), `./tla validate`, and, if you want more mutants to argue about, `./tla mutate` as `templates/PROPERTIES.md` shows, are faster; they do not cover every hidden check. The documents in `templates/` are scored by you, against `RUBRIC.md`.
 
 ## Where each part was taught
 
@@ -48,6 +48,6 @@ The planned grader, `./tla check --capstone sharded-kv`, is not yet available: t
 | versions that make a stale copy harmless | 13-03 (terms), 16-05 (fencing tokens) |
 | trace validation and the contract | chapter 14 |
 
-Done when: `./tla check capstones/sharded-kv/spec` prints "goal met" for all nine cfgs (the four you fill in, plus the five supplied ones, which have no coverage or witness requirement), and your memo names each log that diverges, its first divergent entry, and the cause. These goals do not show that your properties are complete: a `Safety` that lacks a clause none of the proposals needs still meets them, and only the grader's hand mutants would find the gap.
+Done when: `./tla check capstones/sharded-kv/spec` prints "goal met" for all nine cfgs (the four you fill in, plus the five supplied ones, which have no coverage or witness requirement), and your memo names each log that diverges, its first divergent entry, and the cause. These goals do not show that your properties are complete: a `Safety` that lacks a clause none of the proposals needs still meets them, and only the grader's hand mutants find the gap, so run `./tla check --capstone sharded-kv` too.
 
 Skills: intent, abstraction, hostile-env, evidence, counterexamples, acceptance. Solutions: `solutions/capstones/sharded-kv/`. Open them after your memo is written, not before.

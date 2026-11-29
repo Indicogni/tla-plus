@@ -1,0 +1,6 @@
+05-02-ex2  MCSeatChart.range.cfg  (Shows={matinee, evening}, Seats={aisle, window}, Guests={g1, g2}, Free=Free)
+parse ok
+model check: invariant TypeOK violated; an initial state violates it
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  seat = ( <<matinee, aisle>> :> aisle @@ <<matinee, window>> :> aisle @@ <<evening, aisle>> :> aisle @@ <<evening, window>> :> aisle )

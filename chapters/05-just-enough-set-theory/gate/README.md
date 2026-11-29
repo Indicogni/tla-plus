@@ -32,12 +32,10 @@ A function of a room and a slot is a function whose domain is a set of pairs, `R
 
 1. Every name in the table exists.
 2. Your own `MeetingRooms.cfg` passes, with every action firing and `QuotaUsed` reached.
-3. Hidden invariants about the shape of both calendars, their agreement, clashes and the quota hold on your spec.
+3. Hidden checks hold on your spec: invariants about the shape of both calendars, their agreement, clashes and the quota; an action property that only the person holding a booking cancels it; and two checks that your `TypeOK` rejects a chart holding the wrong kind of value.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: a person at their quota, a room booked all day, and two different people in two rooms in the same slot.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
-
-The grader does not check who cancels, except through the calendars: a `Cancel` that lets anyone free a room shows up only because the two calendars stop agreeing.
 
 Run it from the repository root:
 

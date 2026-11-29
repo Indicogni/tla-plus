@@ -1,0 +1,6 @@
+solutions/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferHalfReleaseIdle.weak  TransferHalfReleaseIdle.weak.cfg  (Start=100, Amt1=30, Amt2=50)
+parse ok
+model check: no violation found in 10 distinct states (20 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllDone reached (trace of 7 states)

@@ -23,7 +23,7 @@ Answer: **9**
 - close: Within 10 %. Count again seat by seat: what can one seat look like, and are the two seats independent?
 - low: Under by more than half. You may have counted the pairs themselves, or only one booking at a time. A state is the whole set of pairs at one moment.
 - high: More than double. You probably counted orders of bookings as different states. Selling the aisle then the window ends in the same set as the reverse.
-- other: If you said 16, you counted every set of pairs that TypeOK allows: every subset of the four possible pairs. The guard rules out the ones with a seat sold twice. Count the sets of pairs where each seat appears at most once.
+- other: Count seat by seat: each seat is free or held by one of the two guests, and the two seats are independent. If you said 16, you counted every set of pairs that TypeOK allows, every subset of the four possible pairs; the guard rules out the ones with a seat sold twice.
 
 ## 05-02 · Functions are total maps
 
@@ -33,7 +33,7 @@ Answer: **64**
 
 - exact: Right. Four choices for each of three seats, made independently.
 - close: Within 10 %. Recount: how many values can one seat take, and does the choice for one seat limit the next?
-- low: Under by more than half. You probably multiplied seats by values. That counts the arrows you could draw from a seat to a value; a function picks one arrow for every seat at once.
+- low: Under by more than half. You probably multiplied seats by values, which counts the arrows you could draw from a seat to a value, while a function picks one arrow for every seat at once. Or you forgot that Free is a value too, and raised three to the third.
 - high: More than double. You may have counted every set of seat-value pairs, including ones that give a seat two values or none. A function gives each seat exactly one.
 - other: If you said 81, you raised the wrong number to the wrong power: three to the fourth instead of four to the third. There are four values to choose from, and you choose three times, once per seat.
 

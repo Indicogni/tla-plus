@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/ai/1-in-vs-subseteq/output/MCFeatureFlags.third",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoConflict"},
+  "vars": ["enabled"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "enabled": {
+          "set": [
+            {"mv": "betaSearch"}
+          ]
+        }
+      },
+      "text": {"enabled": "{betaSearch}"}
+    },
+    {
+      "n": 2,
+      "action": "TurnOn",
+      "v": {
+        "enabled": {
+          "set": [
+            {"mv": "darkMode"},
+            {"mv": "betaSearch"}
+          ]
+        }
+      },
+      "text": {"enabled": "{darkMode, betaSearch}"}
+    },
+    {
+      "n": 3,
+      "action": "TurnOn",
+      "v": {
+        "enabled": {
+          "set": [
+            {"mv": "darkMode"},
+            {"mv": "legacyTheme"},
+            {"mv": "betaSearch"}
+          ]
+        }
+      },
+      "text": {"enabled": "{darkMode, legacyTheme, betaSearch}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

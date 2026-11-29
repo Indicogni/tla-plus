@@ -147,11 +147,11 @@ To let any update be taken, the receive step needs "there exists an update in fl
 
 ### 08-mx hint 3
 
-Replace the `LET ... CHOOSE` line with an existential quantifier over `inFlight`, and keep the two indented conjuncts under it. A different `CHOOSE` condition is still one fixed choice per set, and the course's two cfgs say so.
+Replace the `LET ... CHOOSE` line with an existential quantifier over `inFlight`, and keep the two indented conjuncts under it. A different `CHOOSE` condition, or a choice between two `CHOOSE`s, still leaves some update in flight that can never be taken next, and `MCScoreFeed.any.cfg` says so.
 
 ### 08-review hint 1
 
-Run both cfgs and compare them. They differ by one line. Which states does that line stop TLC from visiting?
+Compare the teammate's two cfgs. They differ by one line. Which states does that line stop TLC from visiting?
 
 ### 08-review hint 2
 

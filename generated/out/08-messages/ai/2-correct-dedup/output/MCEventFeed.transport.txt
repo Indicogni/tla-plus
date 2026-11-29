@@ -1,0 +1,8 @@
+08-ai2  MCEventFeed.transport.cfg  (N=3, Cap=2, MaxReplays=1)
+parse ok
+model check: invariant AnyEventCanArrive violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: violation AnyEventCanArrive
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  last = 0, chan = <<>>, applied = <<0, 0, 0>>, dropped = 0, sent = 0, replays = 0
+  2  Send  chan: <<>> -> <<1>>, sent: 0 -> 1
+  3  Send  chan: <<1>> -> <<1, 2>>, sent: 1 -> 2

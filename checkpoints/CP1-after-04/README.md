@@ -38,7 +38,7 @@ From the repository root:
 ./tla check checkpoints/CP1-after-04/spec
 ```
 
-The spec is graded like a chapter gate: interface, your own cfg, hidden checks, coverage, witnesses, and your `Safety` against hand-written and systematic mutants. Your second property, `OneAtATime`, is checked by the cfgs in the spec folder. A grader pass records `CP1` in your local progress (`./tla progress`). If it fails, take the twin, `./tla check --checkpoint 1 --twin`, at least a day later.
+The spec is graded like a chapter gate: interface, your own cfg, hidden checks, coverage, witnesses, and your `Safety` against hand-written and systematic mutants. The grader also runs the spec folder's shortcut cfgs, which grade your second property, `OneAtATime`. A grader pass records `CP1` in your local progress (`./tla progress`). If it fails, take the twin, `./tla check --checkpoint 1 --twin`, at least a day later.
 
 ## You have passed CP1 when
 
@@ -47,7 +47,7 @@ The spec is graded like a chapter gate: interface, your own cfg, hidden checks, 
 - in both traces you named the breaking step and the action that fired correctly;
 - the review's cfg prints "goal met: pass" with the line you added, and your comment scores at least two of three on the rubric in the review answer.
 
-The probes are not part of the pass. They measure what stayed with you, and the progress page shows them as delayed-transfer accuracy.
+The probes are not part of the pass. They measure what stayed with you; the course does not record them, so compare them with your first answers by hand.
 
 ## Solutions
 

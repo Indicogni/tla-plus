@@ -1,0 +1,8 @@
+solutions/checkpoints/CP1-after-04/spec/twin/MCShortcuts.handin  MCShortcuts.handin.cfg  (Lockers=2, Laptops=3)
+parse ok
+model check: action property OneAtATime violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: property OneAtATime
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init             atDesk = 1, stored = 2, light = "green", lent = 0
+  2  Borrow           stored: 2 -> 1, lent: 0 -> 1
+  3  RecallAndHandIn  atDesk: 1 -> 3, stored: 1 -> 0, light: "green" -> "red", lent: 1 -> 0

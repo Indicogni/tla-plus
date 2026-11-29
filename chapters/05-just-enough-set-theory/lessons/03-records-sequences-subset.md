@@ -96,7 +96,7 @@ Now read the log value. `[from |-> owner, to |-> g1, rights |-> {"write"}]` is a
 A record is a function whose domain is a set of field names: `[from |-> u, to |-> v, rights |-> R]` maps `"from"` to `u`, and so on, and `r.from` means `r["from"]`. `[from: Users, to: Users, rights: SUBSET Rights]` is the set of all records with those three fields and values from those sets, the record version of `[S -> T]`.
 :::
 
-And the log itself is a sequence, written `<< >>` when empty. The standard module `Sequences` gives `Append(s, e)`, `Len(s)` and `Tail(s)`, all but the first element; `s[i]` is the element at position `i`, counting from 1. A sequence is a function too: its domain is `1..Len(s)`. That is why `log[i].rights` works, one application after another. CONCEPTS lists the rest of the module.
+And the log itself is a sequence, written `<< >>` when empty. The standard module `Sequences` gives `Append(s, e)`, `Len(s)` and `Tail(s)` (all but the first element); `s[i]` is the element at position `i`, counting from 1. A sequence is a function too: its domain is `1..Len(s)`. That is why `log[i].rights` works, one application after another. CONCEPTS lists the rest of the module.
 
 :::math src=https://lamport.azurewebsites.net/tla/book.html
 In TLA+, a sequence of length n is a function with domain `1..n`, and a tuple `<<a, b>>` is the sequence of length 2. `Seq(S)` is the set of all finite sequences with elements in `S`. It is infinite for every nonempty `S`. *Specifying Systems* covers tuples as functions in section 5.4 and defines `Seq` in chapter 18, on the standard modules; the book is free to download from that page.
@@ -138,7 +138,7 @@ The violating run, with the record in the log:
 
 {{output 05-just-enough-set-theory/specs/Permissions}}
 
-Before you pick a shape for new data, ask three questions. Does order matter? Then it is a sequence, like the log or a queue. Does every key need exactly one value? Then it is a function, like the seating chart. Is it a collection where only membership matters? Then it is a set, like a user's rights. A record is the right shape for one thing with a few named parts, such as one log entry. Most modelling mistakes in this chapter came from a shape that allowed a state the system cannot be in, or forbade one it can.
+Before you pick a shape for new data, ask three questions. Does order matter? Then it is a sequence, like the log or a queue. Does every key need exactly one value? Then it is a function, like the seating chart. Is it a collection where only membership matters? Then it is a set, like a user's rights. A record is the right shape for one thing with a few named parts, such as one log entry. The 05-01 double booking came from a shape that allowed a state the box office cannot be in.
 
 TLC may print a record's fields in a different order from the one you wrote. When a log entry looks wrong, read it field by field, and remember that `rights` holds a set: `{"write"}` and `"write"` are different values.
 
@@ -148,7 +148,7 @@ The `\in` versus `\subseteq` slip from REASON also turns up in AI output, writte
 
 **Warm-up.** Write `Entry` as the set of every possible log record, so that `TypeOK` can say what the log holds.
 
-**Core.** Change `Share` so that it refuses any combination that would leave the receiver able to write but not read. Three witnesses must still be reached: a guest who writes, a guest who only reads, and write alone shared with someone who already reads.
+**Core.** Change `Share` so that it refuses any combination that would leave the receiver able to write but not read. Four witnesses must still be reached: a guest who writes, a guest who only reads, write alone shared with someone who already reads, and both rights shared at once with a guest who has none.
 
 **Stretch.** A boarding queue as a sequence, from a skeleton, including the cfg.
 

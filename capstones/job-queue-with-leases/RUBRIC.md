@@ -3,7 +3,7 @@
 
 This is task text, not a fixture. The grader checks the spec, the properties and the refinement, and the calibration cfgs check the TraceSpec. It cannot read prose, so the write-up is marked here, by you, against the course's six durable skills. Be the sceptical teammate your memo is addressed to.
 
-Score each row 0, 1 or 2. A 2 needs every point in its column. Mastery item 3 needs a capstone whose grader checks pass and whose `DECISIONS.md` names every abstraction and bound. For now that is your own run of "Grade the spec" in `README.md`; the scores below are for you, not for a certificate.
+Score each row 0, 1 or 2. A 2 needs every point in its column. Mastery item 3 needs a capstone whose grader checks pass and whose `DECISIONS.md` names every abstraction and bound. That is `./tla check --capstone job-queue-with-leases` saying "capstone passed" ("Grade the spec" in `README.md`), which `./tla progress` records; the scores below are for you, not for a certificate.
 
 | Skill | 0 | 1 | 2 |
 |---|---|---|---|

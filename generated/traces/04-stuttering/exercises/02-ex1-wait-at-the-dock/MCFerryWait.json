@@ -9,8 +9,8 @@
     {
       "n": 1,
       "action": "Init",
-      "v": {"side": "north", "cars": 2},
-      "text": {"side": "\"north\"", "cars": "2"}
+      "v": {"side": "north", "cars": 0},
+      "text": {"side": "\"north\"", "cars": "0"}
     },
     {
       "n": 2,

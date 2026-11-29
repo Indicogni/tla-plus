@@ -32,12 +32,10 @@ A function of a copy and a title is a function whose domain is a set of pairs, `
 
 1. Every name in the table exists.
 2. Your own `LibraryLoans.cfg` passes, with every action firing and `LimitReached` reached.
-3. Hidden invariants about the shape of both records, their agreement, duplicate titles and the limit hold on your spec.
+3. Hidden checks hold on your spec: invariants about the shape of both records, their agreement, duplicate titles and the limit; an action property that only the member who has a copy returns it; and two checks that your `TypeOK` rejects records holding the wrong kind of value.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: a member at the limit, every title with a copy out, and both copies of one title out at once.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
-
-The grader does not check who returns a copy, except through the records: a `Return` that lets anyone shelve a copy shows up only because the shelf and the cards stop agreeing.
 
 Run it from the repository root:
 

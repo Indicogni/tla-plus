@@ -16,7 +16,7 @@ A teammate opened the pull request in `PR.md`. It adds a primary failure to `Rep
    `ReplicatedKV.cfg` is the teammate's check. `MCReplicatedKV.cfg` is the chapter's refinement check against `AtomicKV`, unchanged from lesson 11-02. One passes and one does not.
 3. Read the failing trace as in lesson 11-04: write the shadow, the primary's map, next to every state, and find the first step `AtomicKV` cannot explain. Which value did the store lose, and had the client been told it was written?
 4. Now read `Failover`. Find the single flaw. Is it the design, the mapping or the intent that is wrong?
-5. Fix `ReplicatedKV.tla` so that both cfgs pass, with every action firing and both witnesses reached. Do not change the mapping or `AtomicKV`, and keep `Failover` a promotion of the backup: a `Failover` that only empties the backup is the same action as `BackupCrash`, and it passes both cfgs too.
+5. Fix `ReplicatedKV.tla` so that both cfgs pass, with every action firing and both witnesses reached. Do not change the mapping or `AtomicKV`, and keep `Failover` a promotion of the backup. `MCReplicatedKV.cfg` also checks the course's `FailoverPromotes`, so a fix that keeps the teammate's guard and lets `Failover` only empty the backup, which is `BackupCrash` under another name, fails. Once the guard is `backup = primary`, promoting the backup and keeping the primary are the same step.
 6. Write a three-sentence review comment: what is wrong, how you found it, and what the teammate should change. Write it for the teammate.
 
 Hints: `HINTS.md`, under "11-review hint 1" to "hint 3". The answer is in `solutions/chapters/11-refinement/review/`.

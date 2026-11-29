@@ -13,7 +13,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - y) No. Next says the hand moves, and Spec says every step is a Next step.
   - Read the box again: [Next]_vars, not Next. The subscript adds a second way to take a step. Pull the formula apart below and find it.
 - z) Only in TLA, the logic. TLA+, the language TLC reads, does not allow it.
-  - TLA+ is TLA plus the mathematics to write states and actions in. It does not change what [][Next]_vars means, and TLC checks the formula as written.
+  - TLA+ is TLA plus the mathematics to write states and actions in. It does not change what [][Next]_vars means.
 
 **04-01 b.** How many distinct states will TLC report for RestingClock?
 
@@ -68,8 +68,8 @@ Answer: **12**
 - x) No violation. **(correct)**
 - y) A violation on the first minute tick, which leaves hr where it was.
   - Unpack the box. A step that leaves hr where it was satisfies one of its two disjuncts. Which one?
-- z) A parse error: hr' # hr is not an action.
-  - hr' # hr mentions a primed variable, so it is an action, and [A]_v with an action A is exactly the form SANY accepts.
+- z) A violation on the first TickHour, which changes min as well as hr.
+  - The subscript is hr, so the property never looks at min. A TickHour step changes hr, and hr' # hr is true of it.
 
 **04-04 b.** How many states will the trace of TravelClock.cfg have, counting the first state?
 
@@ -79,4 +79,4 @@ Answer: **2**
 - close: Close. Find the first state in which a bad step is possible, and count the states up to the end of that step.
 - low: Under. A trace always starts with the first state, and a violated action property needs at least one step after it.
 - high: Over. The buttons do not wait for the minute hand, and TLC prints a shortest trace. Which button press breaks the rule, and how soon can it happen?
-- other: If you said 1, you counted the bad step instead of the states: a trace of one step has two states. If you said 3, ask whether the hand has to move forward before it can go back.
+- other: If you said 1, you counted the bad step instead of the states: a trace of one step has two states. If you said 3 or 4, ask whether anything has to happen before the hand can go back.

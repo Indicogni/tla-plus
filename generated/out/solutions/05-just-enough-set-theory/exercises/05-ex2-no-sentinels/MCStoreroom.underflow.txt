@@ -1,0 +1,7 @@
+solutions/05-just-enough-set-theory/exercises/05-ex2-no-sentinels/MCStoreroom.underflow  MCStoreroom.underflow.cfg  (Bins={left, right}, Cap=2)
+parse ok
+model check: invariant TypeOK violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init           qty = (left :> 0 @@ right :> 0)
+  2  UnderflowShip  qty: (left :> 0 @@ right :> 0) -> (left :> -1 @@ right :> 0)

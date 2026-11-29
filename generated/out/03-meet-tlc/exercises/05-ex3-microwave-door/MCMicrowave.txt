@@ -1,0 +1,4 @@
+03-05-ex3  MCMicrowave.cfg  (MaxTime=3)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

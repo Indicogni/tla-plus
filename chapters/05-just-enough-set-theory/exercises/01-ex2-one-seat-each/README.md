@@ -16,7 +16,7 @@ The fixed box office from the lesson works: no seat is ever sold twice. Now the 
 3. Change `Book` (gap g1) so that it refuses a guest who already holds a seat. Delete the `\* GAP` marker on its first line when you are done.
 4. Run the check.
 
-The check also runs `MCGuardedSeatBooking.cfg`, the course's test of your invariant: the box office as it was before the rule, where one guest can buy both seats. There your `OneSeatPerGuest` must fail. An invariant that passes there does not state the rule. Leave the two `MC` files as they are.
+The check also runs `MCGuardedSeatBooking.cfg`, the course's test of your invariant: a box office with three seats whose rule is looser than the venue's, so a guest can hold two seats but never all three. There your `OneSeatPerGuest` must fail. An invariant that passes there, such as "no guest holds every seat", says less than the rule. Leave the two `MC` files as they are.
 
 Hints: `HINTS.md`, under "05-01-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/05-just-enough-set-theory/exercises/01-ex2-one-seat-each/`; open it after you have a passing answer of your own.
 

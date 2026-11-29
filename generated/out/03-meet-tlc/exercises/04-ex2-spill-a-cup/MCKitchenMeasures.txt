@@ -1,0 +1,7 @@
+03-04-ex2  MCKitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: invariant SpillWheneverBigHasWater violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: violation SpillWheneverBigHasWater
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     big = 0, small = 0
+  2  FillBig  big: 0 -> 7

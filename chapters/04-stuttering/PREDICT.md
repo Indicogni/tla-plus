@@ -65,7 +65,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) No violation.
 - y) A violation on the first minute tick, which leaves hr where it was.
-- z) A parse error: hr' # hr is not an action.
+- z) A violation on the first TickHour, which changes min as well as hr.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 

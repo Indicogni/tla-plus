@@ -1,0 +1,6 @@
+solutions/08-messages/exercises/03-ex3-lossy-fifo-channel/MCLossyFifoChannel.cap3  MCLossyFifoChannel.cap3.cfg  (N=3, Cap=3, MaxDups=1)
+parse ok
+model check: no violation found in 125 distinct states (299 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness LostBehind reached (trace of 4 states)

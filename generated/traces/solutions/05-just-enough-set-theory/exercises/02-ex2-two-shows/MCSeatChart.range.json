@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/exercises/02-ex2-two-shows/MCSeatChart.range",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["seat"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {
+                "seq": [
+                  {"mv": "matinee"},
+                  {"mv": "aisle"}
+                ]
+              },
+              {"mv": "aisle"}
+            ],
+            [
+              {
+                "seq": [
+                  {"mv": "matinee"},
+                  {"mv": "window"}
+                ]
+              },
+              {"mv": "aisle"}
+            ],
+            [
+              {
+                "seq": [
+                  {"mv": "evening"},
+                  {"mv": "aisle"}
+                ]
+              },
+              {"mv": "aisle"}
+            ],
+            [
+              {
+                "seq": [
+                  {"mv": "evening"},
+                  {"mv": "window"}
+                ]
+              },
+              {"mv": "aisle"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "( <<matinee, aisle>> :> aisle @@ <<matinee, window>> :> aisle @@ <<evening, aisle>> :> aisle @@ <<evening, window>> :> aisle )"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

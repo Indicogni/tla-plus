@@ -1,0 +1,6 @@
+02-01-ex2  TeaCups.four.cfg
+parse ok
+model check: invariant CanSwap violated; an initial state violates it
+expected outcome met: violation CanSwap
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  left = 1, right = 3

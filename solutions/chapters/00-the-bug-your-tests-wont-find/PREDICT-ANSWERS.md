@@ -80,11 +80,11 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - z) No. It has the same race as the transfer() from lesson 00-01. **(correct)**
   - Right. The agent's function reads the balance into a local variable, checks it, and writes back a value computed from that copy: the same three steps, with the same gap.
 
-**00-04 b.** Another agent is told to make `./tla check 00-ai1` pass. It deletes `INVARIANT NoFreeMoney` from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
+**00-04 b.** Another agent is told to make `./tla check 00-ai1` pass. It deletes the two invariants about money, `NoFreeMoney` and `BothApplied`, from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
 
 - x) The agent failed the task: it made the check pass by removing what the check was for. **(correct)**
   - Right. This lesson's AI checklist says it: an agent that makes checks pass by editing the checks has failed the task. Read the diff of every cfg, not only of the code.
 - y) Still fine: the cfg still checks `TypeOK`, so the model is still being checked.
   - `TypeOK` says each variable holds a value of the right kind. A balance of 70 after 80 was paid out is still a number in range, so `TypeOK` cannot fail on this race.
 - z) Acceptable for now: coverage is full and the witness was reached, so the model still runs both transfers to the end.
-  - Coverage and the witness show that the model still runs to the end. They say nothing about the money. Green only means something if it could have been red: with `NoFreeMoney` gone, nothing in the run looks at the balance, so the race is still there and nothing can see it.
+  - Coverage and the witness show that the model still runs to the end. They say nothing about the money. Green only means something if it could have been red: with both gone, nothing in the run looks at the balance, so the race is still there and nothing can see it.

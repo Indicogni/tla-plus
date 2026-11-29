@@ -72,7 +72,7 @@ The last command prints every variable of the most recent trace, the backup chec
 
 ## REASON
 
-If you picked "at the first sync", you judged the step by what the code did: the backup threw away its map and installed a new one. A refinement check never asks what the code did. It asks one question per step: read the shadow off the state before and the state after, and is that pair a step of the abstract spec? Work it state by state, on paper, from the `./tla trace --full` output.
+If you picked "at the first sync", you judged the step by what the code did: the backup threw away its map and installed a new one. A refinement check never asks what the code did. It asks one question per step: read the shadow off the state before and the state after, and is that pair a step of the abstract spec? Work it state by state from the `./tla trace --full` output.
 
 :::fold Write something before opening: write the shadow, the backup's map, next to each state of the trace. Which step is the first one AtomicKV cannot explain?
 The put leaves the backup alone: stutter. The primary applies the put, and the backup is still alone: stutter. The sync installs a map that differs from the backup's in one key, which became a written value: that is `Write(k, v)`. The crash takes the shadow from one written key back to `Empty`, every key at `NoVal`. `AtomicKV`'s only action sets a key to a value in `Vals`, and `NoVal` is not in `Vals`. Nothing explains it.
@@ -84,14 +84,14 @@ Now check your column against the lab:
 :::
 
 :::lying
-The sync copies the primary's entire map, every key, in one step. TLC accepted that step as a single one-key write without a murmur. Is TLC being sloppy about what "one key" means? Predict before you open the next fold.
+The sync copies the primary's entire map, every key, in one step. TLC accepted that step as a single one-key write. Is TLC being sloppy about what "one key" means? Predict before you open the next fold.
 :::
 
 :::fold Write something before opening: why does TLC accept a whole-map copy as a one-key write?
 Because, seen through the mapping, it is one. Before the sync the backup was empty; after it, one key holds a value and the other still holds `NoVal`. The pair of shadows is exactly a `Write`. Copy a map that differs in two keys and the same code would fail. The check judges shadows, not mechanisms: an intent cannot know how a design does its work.
 :::
 
-So the backup is the wrong variable, and the trace says why in one step: the backup can lose a written key, and the intent never takes a written key back to `NoVal`. You found that without reading the protocol: one abstract value per state, then the first jump the abstract spec forbids. That is how every refinement counterexample is read.
+So the backup is the wrong variable, and one step says why: the backup can lose a written key, and the intent never takes a written key back to `NoVal`. You found that without reading the protocol: one abstract value per state, then the first jump the abstract spec forbids. That is how every refinement counterexample is read.
 
 :::fold Write something before opening: so store <- primary is right. Would it still be right in a store where the primary can fail too?
 Only if a failure never loses what the primary held. When a primary fails and a backup takes over, the store a client sees is the new primary's map, so the shadow jumps from one map to another in one step. That jump is an `AtomicKV` step only if the two maps agree, or differ in one key by a value someone wrote. The mapping stays the same; the design has to earn it. The chapter review is a teammate's failover that does not.
@@ -109,7 +109,7 @@ No. Under a clock that moves on every implementation step, the abstract spec has
 A formula is *stuttering invariant* when adding or removing steps that leave its variables unchanged never changes whether it is true. Every TLA formula is. TLA has no next-state operator: an action can appear only as `[A]_v` or `<<A>>_v` (inside `[]`, `<>`, `WF` and `SF`), and the hiding operator `\EE` of lesson 11-05 is defined so that it keeps the property. Neither form can tell a step that leaves `v` unchanged from no step at all. That is what lets refinement be plain implication: the implementation's internal steps become abstract stutters. A mapping that forces an abstract variable to change on every implementation step takes those stutters away.
 :::
 
-The clock was never the problem. Making it move on every step was: the Warm-up keeps `ClockedKV` and `beat <- clock`, and passes once the clock swings only on writes. The same mistake can look like mapping an abstract counter, round or event log to an implementation variable that also changes on internal steps. The intent may count its own steps. The mapping must make that count move only on steps the intent can explain, and stutter the rest of the time.
+The clock was never the problem. Making it move on every step was: the Warm-up keeps `ClockedKV` and `beat <- clock`, and passes once the clock swings only on writes. The same mistake appears as mapping an abstract counter, round or event log to an implementation variable that also changes on internal steps. The intent may count its own steps. The mapping must make that count move only on steps the intent can explain, and stutter the rest of the time.
 
 :::tlc src=chapters/11-refinement/specs/BackupShadowKV.cfg
 A refinement failure is an action property violation: TLC names `KVStep` and prints a trace of the implementation only. To read it, compute the shadow per state, by hand or with an `ALIAS` that adds it to every state, as `BackupShadowKV.film.cfg` does for the lab.

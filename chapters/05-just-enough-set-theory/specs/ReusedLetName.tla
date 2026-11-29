@@ -1,10 +1,10 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
 -------------------------- MODULE ReusedLetName -----------------------------
-(* InventoryLedger.tla with one change: Receive names the bin's new count
-   with LET, and calls it qty, a name the module already declares. A LET
-   name is visible only after IN, but it must still be new: SANY rejects
-   the module before TLC starts. Used in lesson 05-04. *)
+(* A cut-down InventoryLedger.tla whose Receive names the units it receives
+   with LET and calls them qty, a name the module already declares as a
+   variable. A LET name is visible only after IN, but it must still be new:
+   SANY rejects the module before TLC starts. Used in lesson 05-04. *)
 EXTENDS Naturals
 
 CONSTANTS

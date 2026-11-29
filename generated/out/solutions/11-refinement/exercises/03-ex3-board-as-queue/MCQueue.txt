@@ -1,0 +1,7 @@
+solutions/11-refinement/exercises/03-ex3-board-as-queue/MCQueue  MCQueue.cfg  (Tasks={t1, t2, t3}, Workers={w1, w2}, None=None)
+parse ok
+model check: no violation found in 58 distinct states (154 generated, depth 6)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TwoWaiting reached (trace of 3 states)
+witness TwoHeld reached (trace of 5 states)

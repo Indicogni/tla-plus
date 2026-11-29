@@ -9,9 +9,9 @@ lesson: 05-05
 
 **Tier:** mixed. **Time:** about 20 minutes. Off the core clock: this is on the mastery path.
 
-The key cabinet at a site office. Staff take a key from its hook and hang it back later, and nobody carries two keys. A teammate's model passes: no invariant fails, every action fires, the witness is reached, and the action property `HolderReturns` holds. Their cfg ends with one line they added "because TLC kept complaining".
+The key cabinet at a site office. Staff take a key from its hook and hang it back later, and nobody carries two keys. A teammate's model passes: no invariant fails, `./tla` reports every action fired (it counts steps that change nothing), the witness is reached, and the action property `HolderReturns` holds. Their cfg ends with one line they added "because TLC kept complaining".
 
-1. Run `./tla check 05-mx`. The teammate's cfg passes. The course's cfg, `KeyCabinet.grader.cfg`, has the same checks without that last line, and reports something else. Read its trace.
+1. Run `./tla check 05-mx`. The teammate's cfg passes. The course's cfg, `KeyCabinet.grader.cfg`, has the same checks without that last line, plus `ReturnHangsKey`, and reports something else. Read its trace.
 2. Decide whether the teammate's line is a reason about the cabinet. Fill gap g1 in `KeyCabinet.cfg` accordingly.
 3. Fill gap g1 in `KeyCabinet.tla`: only the person carrying key `k` can hang it back.
 4. Run the check until both cfgs pass.

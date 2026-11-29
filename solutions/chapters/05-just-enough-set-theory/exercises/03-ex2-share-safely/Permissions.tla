@@ -66,9 +66,12 @@ Spec == Init /\ [][Next]_vars
 \* The product's rule: nobody can write a document they cannot read.
 WriteNeedsRead == \A u \in Users : "write" \in access[u] => "read" \in access[u]
 
-\* Witnesses: a guest can write, a guest can only read, and the log holds a
-\* share of write alone, given to someone who could already read.
+\* Witnesses: a guest can write, a guest can only read, the log holds a
+\* share of write alone, given to someone who could already read, and the
+\* very first share gives a guest both rights at once. Guests start with no
+\* rights and only shares are logged, so a log of one entry is that share.
 GuestWrites == \E g \in Guests : "write" \in access[g]
 GuestReadsOnly == \E g \in Guests : access[g] = {"read"}
 WriteTopUp == \E i \in DOMAIN log : log[i].rights = {"write"}
+FirstShareBoth == Len(log) = 1 /\ log[1].rights = Rights
 =============================================================================

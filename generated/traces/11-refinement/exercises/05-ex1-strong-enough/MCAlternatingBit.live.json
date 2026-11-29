@@ -4,7 +4,7 @@
   "id": "11-05-ex1",
   "jar": "fdffef24",
   "verdict": {"kind": "property", "name": "ChanLiveness"},
-  "vars": ["busy", "rbit", "sbit", "sent", "out", "dataCh", "ackCh"],
+  "vars": ["busy", "rbit", "sbit", "sent", "dataCh", "out", "ackCh"],
   "states": [
     {
       "n": 1,
@@ -14,11 +14,11 @@
         "rbit": 0,
         "sbit": 0,
         "sent": 0,
-        "out": {"seq": []},
         "dataCh": {"seq": []},
+        "out": {"seq": []},
         "ackCh": {"seq": []}
       },
-      "text": {"busy": "FALSE", "rbit": "0", "sbit": "0", "sent": "0", "out": "<<>>", "dataCh": "<<>>", "ackCh": "<<>>"}
+      "text": {"busy": "FALSE", "rbit": "0", "sbit": "0", "sent": "0", "dataCh": "<<>>", "out": "<<>>", "ackCh": "<<>>"}
     },
     {
       "n": 2,
@@ -28,11 +28,11 @@
         "rbit": 0,
         "sbit": 0,
         "sent": 1,
-        "out": {"seq": []},
         "dataCh": {"seq": []},
+        "out": {"seq": []},
         "ackCh": {"seq": []}
       },
-      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "out": "<<>>", "dataCh": "<<>>", "ackCh": "<<>>"}
+      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "dataCh": "<<>>", "out": "<<>>", "ackCh": "<<>>"}
     },
     {
       "n": 3,
@@ -42,7 +42,6 @@
         "rbit": 0,
         "sbit": 0,
         "sent": 1,
-        "out": {"seq": []},
         "dataCh": {
           "seq": [
             {
@@ -50,9 +49,10 @@
             }
           ]
         },
+        "out": {"seq": []},
         "ackCh": {"seq": []}
       },
-      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "out": "<<>>", "dataCh": "<<<<0, \"a\">>>>", "ackCh": "<<>>"}
+      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "dataCh": "<<<<0, \"a\">>>>", "out": "<<>>", "ackCh": "<<>>"}
     }
   ],
   "loopTo": 2,

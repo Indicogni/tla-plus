@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/04-ex2-spill-a-cup/MCKitchenMeasures",
+  "id": "03-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "SpillWheneverBigHasWater"},
+  "vars": ["big", "small"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"big": 0, "small": 0},
+      "text": {"big": "0", "small": "0"}
+    },
+    {
+      "n": 2,
+      "action": "FillBig",
+      "v": {"big": 7, "small": 0},
+      "text": {"big": "7", "small": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

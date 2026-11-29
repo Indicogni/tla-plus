@@ -35,7 +35,7 @@ Expect this; do not fix it. In this model `Redeliver` never changes the state: t
 
 1. Every name in the table exists.
 2. Your own `Notifier.cfg` passes, with every action firing and `AllShown` reached.
-3. Hidden invariants about display, acknowledgement and resending hold on your spec.
+3. Hidden invariants about display, acknowledgement and resending hold on your spec, among them the reference's own type invariant, a check that every run starts as the requirement says, a check that the phone displays only notifications that were sent, and a check that your `TypeOK` rejects a value of the wrong kind in each variable (a count below zero included).
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: everything displayed and acknowledged, a notification displayed but not yet acknowledged, and two notifications in flight before either is displayed.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.

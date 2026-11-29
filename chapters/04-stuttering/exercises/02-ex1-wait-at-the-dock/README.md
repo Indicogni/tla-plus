@@ -13,7 +13,7 @@ The ferry again. A teammate added an action `Wait`, "so the ferry may stay at th
 
 1. Run `./tla check 04-02-ex1` and read the error. Which variable does TLC say is not defined, and in which action?
 2. Fill gap g1: make `Wait` a step in which nothing about the ferry changes.
-3. Run the check again. The run also checks `MCFerryWait.cfg`, which the course wrote: a ferry with a full deck that takes `Wait` steps and nothing else. If nothing about the ferry changes, the deck stays full. Leave the two `MCFerryWait` files as they are. Compare the distinct count of `Ferry.cfg` with the solved ferry of 04-01-ex1 in the solutions folder. Then answer for yourself: did the ferry need `Wait` at all?
+3. Run the check again. The run also checks `MCFerryWait.cfg`, which the course wrote: a ferry that starts in every state `TypeOK` allows and takes `Wait` steps and nothing else. If nothing about the ferry changes in a `Wait` step, no step of that model changes anything, and that is what it checks. Leave the two `MCFerryWait` files as they are. Compare the distinct count of `Ferry.cfg` with the solved ferry of 04-01-ex1 in the solutions folder. Then answer for yourself: did the ferry need `Wait` at all?
 
 `UNCHANGED side` is a stuttering step for the subscript `side`. The ferry's subscript is `vars`.
 

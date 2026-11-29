@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/02-ex2-credit-once/MCDepositLinkGrader",
+  "id": "08-02-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoDoubleCredit"},
+  "vars": ["msgs", "credits", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "msgs": {"set": []},
+        "credits": {
+          "seq": [0, 0, 0]
+        },
+        "sent": 0
+      },
+      "text": {"msgs": "{}", "credits": "<<0, 0, 0>>", "sent": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "msgs": {
+          "set": [1]
+        },
+        "credits": {
+          "seq": [0, 0, 0]
+        },
+        "sent": 1
+      },
+      "text": {"msgs": "{1}", "credits": "<<0, 0, 0>>", "sent": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Credit",
+      "v": {
+        "msgs": {
+          "set": [1]
+        },
+        "credits": {
+          "seq": [1, 0, 0]
+        },
+        "sent": 1
+      },
+      "text": {"msgs": "{1}", "credits": "<<1, 0, 0>>", "sent": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Credit",
+      "v": {
+        "msgs": {
+          "set": [1]
+        },
+        "credits": {
+          "seq": [2, 0, 0]
+        },
+        "sent": 1
+      },
+      "text": {"msgs": "{1}", "credits": "<<2, 0, 0>>", "sent": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

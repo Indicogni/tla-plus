@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/01-ex2-swap-the-cups/TeaCups.four",
+  "id": "02-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CanSwap"},
+  "vars": ["left", "right"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"left": 1, "right": 3},
+      "text": {"left": "1", "right": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

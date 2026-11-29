@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/05-ex3-microwave-door/MCMicrowaveType",
+  "id": "03-05-ex3",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOKAsStated"},
+  "vars": ["door", "heating", "timer"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "door": "open",
+        "heating": {"mv": "NotABool"},
+        "timer": -1
+      },
+      "text": {"door": "\"open\"", "heating": "NotABool", "timer": "-1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

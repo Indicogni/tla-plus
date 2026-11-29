@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/ai/1-assumes-fifo/output/MCMailPrefs.three",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NeverTwoSubsLeft"},
+  "vars": ["clicks", "link", "subscribed", "wanted"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "clicks": 0,
+        "link": {"seq": []},
+        "subscribed": false,
+        "wanted": false
+      },
+      "text": {"clicks": "0", "link": "<<>>", "subscribed": "FALSE", "wanted": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Toggle",
+      "v": {
+        "clicks": 1,
+        "link": {
+          "seq": ["sub"]
+        },
+        "subscribed": false,
+        "wanted": true
+      },
+      "text": {"clicks": "1", "link": "<<\"sub\">>", "subscribed": "FALSE", "wanted": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "Toggle",
+      "v": {
+        "clicks": 2,
+        "link": {
+          "seq": ["sub", "unsub"]
+        },
+        "subscribed": false,
+        "wanted": false
+      },
+      "text": {"clicks": "2", "link": "<<\"sub\", \"unsub\">>", "subscribed": "FALSE", "wanted": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Toggle",
+      "v": {
+        "clicks": 3,
+        "link": {
+          "seq": ["sub", "unsub", "sub"]
+        },
+        "subscribed": false,
+        "wanted": true
+      },
+      "text": {"clicks": "3", "link": "<<\"sub\", \"unsub\", \"sub\">>", "subscribed": "FALSE", "wanted": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Handle",
+      "v": {
+        "clicks": 3,
+        "link": {
+          "seq": ["sub", "sub"]
+        },
+        "subscribed": false,
+        "wanted": true
+      },
+      "text": {"clicks": "3", "link": "<<\"sub\", \"sub\">>", "subscribed": "FALSE", "wanted": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

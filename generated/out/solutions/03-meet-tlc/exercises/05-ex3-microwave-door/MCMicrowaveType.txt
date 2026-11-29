@@ -1,0 +1,7 @@
+solutions/03-meet-tlc/exercises/05-ex3-microwave-door/MCMicrowaveType  MCMicrowaveType.cfg  (MaxTime=3, NotABool=NotABool)
+parse ok
+model check: no violation found in 54 distinct states (108 generated, depth 1)
+expected outcome met: pass
+witness DoorAjar reached (trace of 1 states)
+witness NotHeatingValue reached (trace of 1 states)
+witness TimerPastMax reached (trace of 1 states)

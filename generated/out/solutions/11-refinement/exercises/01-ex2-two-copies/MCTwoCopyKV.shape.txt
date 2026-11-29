@@ -1,0 +1,6 @@
+solutions/11-refinement/exercises/01-ex2-two-copies/MCTwoCopyKV.shape  MCTwoCopyKV.shape.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 49 distinct states (277 generated, depth 6)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BackupFull reached (trace of 4 states)

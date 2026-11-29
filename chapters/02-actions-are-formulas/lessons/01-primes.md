@@ -31,7 +31,7 @@ prompt: In TLA+, what is hour' = hour + 1?
 choice: x | An instruction, run once per step: compute hour + 1 from the current value, then store the result in hour. | misc=action-is-assignment
 choice: y | A claim about a pair of states, an old one and a new one: true when the new hour is one more than the old. | correct
 choice: z | A contradiction, false in every state: no number equals itself plus one, so nothing can ever satisfy it. | misc=prime-means-same-state
-feedback: x | Most languages you have programmed in taught you to read = with a variable on the left as "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
+feedback: x | In C, Python or Java, = with a variable on the left means "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
 feedback: z | You read hour' as hour. They are different values: hour is the hour now, hour' is the hour after the step. 3 = 3 + 1 is false, but "the new hour is 4 and the old one was 3" is true.
 ```
 
@@ -85,7 +85,7 @@ SANY said "parse ok". Then TLC computed the initial state, tried the first tick,
 
 ## REASON
 
-If you picked "an instruction", you read `=` the way most mainstream languages taught you to: the thing on the left receives the value on the right. That habit will cost you in TLA+, so take it apart slowly. Habits from code can also put `:=` or `!=` into a spec, whether a person or a language model wrote it. TLA+ formulas give neither a meaning: `:=` is a spare operator symbol that no standard module defines, and `!=` is not TLA+ at all (not-equal is `#`). `02-ai1` has both.
+If you picked "an instruction", you read `=` the way C, Python or Java use it: the thing on the left receives the value on the right. That habit will cost you in TLA+, so take it apart slowly. Habits from code can also put `:=` or `!=` into a spec, whether a person or a language model wrote it. TLA+ formulas give neither a meaning: `:=` is a spare operator symbol that no standard module defines, and `!=` is not TLA+ at all (not-equal is `#`). `02-ai1` has both.
 
 Start from chapter 01. A *state* gives every variable a value. In `HourClock` there is one variable, so a state is one number: `hour = 3`, say. A *step* is a pair of states, an old one and a new one. To write a claim about a step, you need names for the variable's value in both states. TLA+ uses `hour` for the old state and `hour'` for the new one.
 
@@ -123,7 +123,7 @@ TLC was not evaluating `hour`; it was evaluating `hour'`, the new state's value,
 
 So both of your instincts were half right. The mathematician who said "same clock" was right about the meaning. The programmer who said "the prime goes on the left" was right about TLC. Keep both: write the meaning you intend, in the order TLC can compute. Lesson 02-04 comes back to this with filters.
 
-A worked example of reading pairs. Take the action `hour' = hour`, with no `IF` and no `+ 1`. Which pairs is it true of? Every pair where the hour does not change: 3 to 3, 12 to 12. It describes a step in which nothing happens. That is a perfectly good action, and chapter 04 shows that every TLA+ spec allows such steps on purpose.
+A worked example of reading pairs. Take the action `hour' = hour`, with no `IF` and no `+ 1`. Which pairs is it true of? Every pair where the hour does not change: 3 to 3, 12 to 12. It describes a step in which nothing happens. It is a valid action, and chapter 04 shows that every TLA+ spec allows such steps on purpose.
 
 :::did-not-show
 TLC explored every state of one tiny model, a clock with one variable and twelve values. It checked that every reachable state satisfies `TypeOK` and that no reachable state is a dead end (a deadlock). It says nothing about the code of any real clock, nothing about minutes, about how long a tick takes, or about a clock that stops: a behavior that ticks forever and one that stops after a while are both allowed by this spec, and chapter 04 explains why.

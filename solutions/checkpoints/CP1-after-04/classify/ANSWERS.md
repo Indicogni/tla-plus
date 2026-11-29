@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 classify · Answers
 
-Mark an item right only if your reason holds up as well as your label. Items 1, 3, 4, 5, 6 and 10 name a cfg in this folder that shows what TLC or SANY does: run `./tla check solutions/checkpoints/CP1-after-04/classify` to see every one. Each item ends with the likeliest wrong answer and the lessons to reread if you gave it.
+Mark an item right only if your reason holds up as well as your label. Items 1 to 6 and 10 name a cfg in this folder that shows what TLC or SANY does: run `./tla check solutions/checkpoints/CP1-after-04/classify` to see every one. Each item ends with the likeliest wrong answer and the lessons to reread if you gave it.
 
 **1. An action. Not on an `INVARIANT` line.** It mentions primed variables, so it is true or false of a pair of states, a step, not of one state. An invariant is checked one state at a time, so TLC refuses the cfg before exploring anything: "The invariant Rise is not a state predicate" (`ClassifyLift.action.cfg`).
 If you said "a state predicate, since there is no `[]` in it": the primes are what make it an action. `floor'` is the floor after the step, so the formula needs two states to be true or false. *Reread 02-01, 04-03.*
 
-**2. Infinite.** A behavior never ends. When nothing more can happen, the last state repeats forever through stuttering steps, steps that change no variable. TLC will report that state as a deadlock unless the cfg turns deadlock checking off; that is a report about the model, and whether it is a bug depends on whether something should still be able to happen.
+**2. Infinite.** A behavior never ends. When nothing more can happen, the last state repeats forever through stuttering steps, steps that change no variable. TLC reports that state as a deadlock unless the cfg turns deadlock checking off (`ClassifyTransfers.cfg`, then `ClassifyTransfers.nodeadlock.cfg` with `CHECK_DEADLOCK FALSE`). That is a report about the model, and whether it is a bug depends on whether something should still be able to happen.
 If you said "finite, it ends when the transfers finish": that is how a log looks, not a behavior. A system that stops is a system whose state stops changing. *Reread 01-03, 03-05.*
 
 **3. A temporal formula, on a `PROPERTY` line.** The leading `[]` (read "always") makes it a claim about whole behaviors: every step either starts with the doors shut or leaves `floor` unchanged. It is an action property. Put it on an `INVARIANT` line and TLC refuses it with the same message as item 1 (`ClassifyLift.box.cfg`); on a `PROPERTY` line it is checked (`ClassifyLift.cfg`).

@@ -2,5 +2,5 @@ solutions/04-stuttering/exercises/03-ex3-drawbridge/Drawbridge  Drawbridge.cfg  
 parse ok
 model check: no violation found in 9 distinct states (20 generated, depth 5)
 expected outcome met: pass
-coverage: all 6 actions fired
+coverage: ArriveBoat, CloseGates, OpenGates, Raise, PassBoat, Lower fired
 witness BoatUnder reached (trace of 4 states)
