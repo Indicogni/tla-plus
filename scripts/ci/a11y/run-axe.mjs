@@ -142,16 +142,28 @@ for (const theme of THEMES) {
     await send('Runtime.evaluate', { expression: `document.documentElement.setAttribute('data-theme', ${JSON.stringify(theme)})` }, sessionId);
     await send('Runtime.evaluate', { expression: axeSource }, sessionId);
     const expr = `axe.run(document, { runOnly: { type: 'tag', values: ${JSON.stringify(TAGS)} }, resultTypes: ['violations'] })
-      .then((r) => JSON.stringify(r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, n: v.nodes.length, target: (v.nodes[0] && v.nodes[0].target || []).join(' ') }))))`;
+      .then((r) => JSON.stringify(r.violations.map((v) => {
+        const n0 = v.nodes[0] || {};
+        const el = n0.target && n0.target.length === 1 ? document.querySelector(n0.target[0]) : null;
+        const b = el ? el.getBoundingClientRect() : null;
+        return { id: v.id, impact: v.impact, help: v.help, n: v.nodes.length, target: (n0.target || []).join(' '),
+          why: (n0.failureSummary || '').split(String.fromCharCode(10)).join(' ').slice(0, 300),
+          box: b ? Math.round(b.left) + ',' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' scrollY=' + Math.round(scrollY) : '' };
+      })))`;
     // Two views are gated: the page as loaded (labs still static), and, on pages with labs, the page
     // after every lab has been scrolled into view, which is what makes the runtime mount it.
     const views = [['', null]];
     const hasLabs = await send('Runtime.evaluate', { expression: `document.querySelectorAll('[data-lab]').length`, returnByValue: true }, sessionId);
     if (hasLabs.result && hasLabs.result.value > 0) views.push([' (labs mounted)', `new Promise((done) => {
-        document.querySelectorAll('[data-lab]').forEach((f) => f.scrollIntoView());
+        document.querySelectorAll('[data-lab]').forEach((f) => f.scrollIntoView({ behavior: 'instant' }));
         const t0 = Date.now();
+        // Scrolls are instant: the page sets scroll-behavior: smooth, and an animated scroll would let
+        // axe measure targets mid-motion (seen in CI as random "partially obscured" target-size
+        // results). Once every lab has mounted, return to the top: the labs stay mounted, and the
+        // result no longer depends on what the last scrollIntoView left under the sticky header.
+        const finish = () => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelectorAll('[data-lab] .lab-static').length))); };
         const tick = () => (!document.querySelector('[data-lab] .lab-static') || Date.now() - t0 > 5000)
-          ? done(document.querySelectorAll('[data-lab] .lab-static').length) : setTimeout(tick, 100);
+          ? finish() : setTimeout(tick, 100);
         tick();
       })`]);
     for (const [label, prepare] of views) {
@@ -164,7 +176,7 @@ for (const theme of THEMES) {
       const violations = JSON.parse(r.result.value);
       for (const v of violations) {
         failures++;
-        const line = `${path} [${theme}]${label}  ${v.id} (${v.impact}, ${v.n} node${v.n === 1 ? '' : 's'}): ${v.help}; first: ${v.target}`;
+        const line = `${path} [${theme}]${label}  ${v.id} (${v.impact}, ${v.n} node${v.n === 1 ? '' : 's'}): ${v.help}; first: ${v.target}${v.box ? ` [box ${v.box}]` : ''}${v.why ? ` | ${v.why}` : ''}`;
         console.log(`error    ${line}`);
         if (gha && failures <= 50) console.log(`::error title=axe ${v.id}::${line}`);
       }
