@@ -1,0 +1,6 @@
+02-ai1  WallClock.cfg
+parse ok
+model check: no violation found in 12 distinct states (13 generated, depth 12)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness Eleven reached (trace of 12 states)

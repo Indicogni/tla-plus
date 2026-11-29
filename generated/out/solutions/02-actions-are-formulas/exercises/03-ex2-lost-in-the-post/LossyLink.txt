@@ -1,0 +1,7 @@
+solutions/02-actions-are-formulas/exercises/03-ex2-lost-in-the-post/LossyLink  LossyLink.cfg
+parse ok
+model check: no violation found in 10 distinct states (17 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AllDelivered reached (trace of 4 states)
+witness AllLost reached (trace of 4 states)

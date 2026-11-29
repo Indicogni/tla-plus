@@ -1,0 +1,7 @@
+drills/reps/03-type-a-function/BikeRacks.grader  BikeRacks.grader.cfg  (Platforms={east, west}, Slots=2, Riders=5)
+parse ok
+model check: no violation found in 9 distinct states (25 generated, depth 5)
+TLC warning: The invariant TypeOK is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+coverage: all 2 actions fired
+witness SomeRackFull reached (trace of 3 states)

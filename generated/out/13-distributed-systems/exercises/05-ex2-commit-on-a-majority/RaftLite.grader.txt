@@ -1,0 +1,4 @@
+13-05-ex2  RaftLite.grader.cfg  (Servers={s1, s2, s3}, MaxTerm=4, MaxLog=2)
+parse ok
+model check: no violation found in 9562 distinct states (37306 generated, depth 11)
+expected outcome met: coverage-gap Commit

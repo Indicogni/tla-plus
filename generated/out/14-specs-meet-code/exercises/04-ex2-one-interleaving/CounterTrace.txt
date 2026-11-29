@@ -1,0 +1,5 @@
+14-04-ex2  CounterTrace.cfg
+parse ok
+model check: TLC error: The constant parameter Workers is not assigned a value by the configuration file.
+trace validation: no verdict: error: The constant parameter Workers is not assigned a value by the configuration file.
+expected outcome met: error Workers is not assigned a value

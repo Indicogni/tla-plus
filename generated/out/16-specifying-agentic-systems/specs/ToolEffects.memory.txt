@@ -1,0 +1,6 @@
+16-specifying-agentic-systems/specs/ToolEffects.memory  ToolEffects.memory.cfg  (MaxAttempts=2, KeyStore="memory", AgentCrashes=FALSE, ServiceDedupes=TRUE)
+parse ok
+model check: no violation found in 18 distinct states (31 generated, depth 7)
+expected outcome met: pass
+coverage: Send, Timeout, Serve, Receive, GiveUp, Halt fired
+witness ChargedAfterRetry reached (trace of 6 states)

@@ -1,0 +1,7 @@
+solutions/checkpoints/CP3-after-12/traces/2-name-cart/MCNameCart.fixed  MCNameCart.fixed.cfg  (Customers={c1, c2}, Nobody=Nobody)
+parse ok
+model check: no violation found in 5 distinct states (7 generated, depth 3)
+TLC warning: The formula RegistryInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula RegistryInit holds in all states of every behavior, use INVARIANT RegistryInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula RegistryInit changes it into a temporal formula, asserting that RegistryInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: AddToCart, Pay, CartExpire fired
+witness Owned reached (trace of 3 states)

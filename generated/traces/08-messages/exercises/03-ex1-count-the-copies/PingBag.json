@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/03-ex1-count-the-copies/PingBag",
+  "id": "08-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoVanishing"},
+  "vars": ["sent", "msgs", "received"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": 0,
+        "msgs": {"seq": []},
+        "received": 0
+      },
+      "text": {"sent": "0", "msgs": "<<>>", "received": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "sent": 1,
+        "msgs": {
+          "rec": {"ping": 1}
+        },
+        "received": 0
+      },
+      "text": {"sent": "1", "msgs": "[ping |-> 1]", "received": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Receive",
+      "v": {
+        "sent": 1,
+        "msgs": {
+          "rec": {"ping": 1}
+        },
+        "received": 1
+      },
+      "text": {"sent": "1", "msgs": "[ping |-> 1]", "received": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

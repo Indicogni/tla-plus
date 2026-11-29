@@ -1,0 +1,3 @@
+07-02-ex1  LabelRoll.cfg  (Stations={s1, s2}, RollSize=3)
+parse error: PlusCal: -- Missing label at the following location: line 22, column 10.
+expected outcome met: parse-error Missing label

@@ -1,0 +1,6 @@
+09-03-ex2  GarageDoor.live.cfg
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 4)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Opening reached (trace of 3 states)

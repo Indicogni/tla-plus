@@ -1,0 +1,6 @@
+solutions/11-refinement/review/ReplicatedKV  ReplicatedKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 137 distinct states (326 generated, depth 11)
+expected outcome met: pass
+coverage: ClientPut, PrimaryApply, BackupApply, ClientAck, BackupCrash, Failover fired
+witness BackupFull reached (trace of 8 states)

@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/traces/2-name-cart/MCNameCart.frozen  MCNameCart.frozen.cfg  (Customers={c1, c2}, Nobody=Nobody)
+parse ok
+model check: no violation found in 5 distinct states (9 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Owned reached (trace of 3 states)

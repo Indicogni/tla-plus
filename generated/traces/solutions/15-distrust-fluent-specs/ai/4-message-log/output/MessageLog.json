@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/4-message-log/output/MessageLog",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoLostMessage"},
+  "vars": ["appended", "log", "consumed", "delivered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "appended": {"set": []},
+        "log": {"set": []},
+        "consumed": {"set": []},
+        "delivered": {"set": []}
+      },
+      "text": {"appended": "{}", "log": "{}", "consumed": "{}", "delivered": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Append",
+      "v": {
+        "appended": {
+          "set": [
+            {"mv": "m1"}
+          ]
+        },
+        "log": {
+          "set": [
+            {"mv": "m1"}
+          ]
+        },
+        "consumed": {"set": []},
+        "delivered": {"set": []}
+      },
+      "text": {"appended": "{m1}", "log": "{m1}", "consumed": "{}", "delivered": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Compact",
+      "v": {
+        "appended": {
+          "set": [
+            {"mv": "m1"}
+          ]
+        },
+        "log": {"set": []},
+        "consumed": {"set": []},
+        "delivered": {"set": []}
+      },
+      "text": {"appended": "{m1}", "log": "{}", "consumed": "{}", "delivered": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

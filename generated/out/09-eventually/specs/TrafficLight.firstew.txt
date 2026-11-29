@@ -1,0 +1,10 @@
+09-eventually/specs/TrafficLight.firstew  TrafficLight.firstew.cfg
+parse ok
+model check: invariant NeverEWGreen violated; trace has 5 states (4 steps); 5 distinct states
+expected outcome met: violation NeverEWGreen
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  light = [NS |-> "red", EW |-> "red"], turn = "NS"
+  2  Go    light: [NS |-> "red", EW |-> "red"] -> [NS |-> "green", EW |-> "red"]
+  3  Slow  light: [NS |-> "green", EW |-> "red"] -> [NS |-> "yellow", EW |-> "red"]
+  4  Stop  light: [NS |-> "yellow", EW |-> "red"] -> [NS |-> "red", EW |-> "red"], turn: "NS" -> "EW"
+  5  Go    light: [NS |-> "red", EW |-> "red"] -> [NS |-> "red", EW |-> "green"]

@@ -1,0 +1,6 @@
+12-review  TimeoutCommit.fixed.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 99 distinct states (305 generated, depth 8)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllCommitted reached (trace of 8 states)

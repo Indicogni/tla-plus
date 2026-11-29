@@ -1,0 +1,6 @@
+12-state-space-and-evidence/specs/TwoPhaseCommit.n4  TwoPhaseCommit.n4.cfg  (Participants={p1, p2, p3, p4})
+parse ok
+model check: no violation found in 353 distinct states (1373 generated, depth 10)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllCommitted reached (trace of 10 states)

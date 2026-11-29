@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "key": "07-pluscal/specs/BoundedBufferNoWait",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["out", "next", "buf", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "out": {"seq": []},
+        "next": 1,
+        "buf": {"seq": []},
+        "pc": {
+          "rec": {"producer": "Put", "consumer": "Take"}
+        }
+      },
+      "text": {"out": "<<>>", "next": "1", "buf": "<<>>", "pc": "[producer |-> \"Put\", consumer |-> \"Take\"]"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

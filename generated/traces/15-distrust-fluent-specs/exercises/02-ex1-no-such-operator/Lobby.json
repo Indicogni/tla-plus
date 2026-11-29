@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/exercises/02-ex1-no-such-operator/Lobby",
+  "id": "15-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["seen", "inside", "outside"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "seen": {"set": []},
+        "inside": {"set": []},
+        "outside": {
+          "set": [
+            {"mv": "p1"},
+            {"mv": "p2"},
+            {"mv": "p3"}
+          ]
+        }
+      },
+      "text": {"seen": "{}", "inside": "{}", "outside": "{p1, p2, p3}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

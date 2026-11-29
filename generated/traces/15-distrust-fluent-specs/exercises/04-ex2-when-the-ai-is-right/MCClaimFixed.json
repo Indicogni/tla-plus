@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/exercises/04-ex2-when-the-ai-is-right/MCClaimFixed",
+  "id": "15-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ClaimRunsOut"},
+  "vars": ["step", "inside", "count"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "inside": {"set": []},
+        "count": 0
+      },
+      "text": {"step": "1", "inside": "{}", "count": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

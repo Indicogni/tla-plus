@@ -1,0 +1,133 @@
+{
+  "v": 1,
+  "key": "capstones/essentials/example/MCKeepOldLinks",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneLiveLink"},
+  "vars": ["issued", "link", "inbox", "tab", "pick", "changes", "raced"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "issued": 0,
+        "link": {
+          "seq": ["unissued", "unissued"]
+        },
+        "inbox": {"set": []},
+        "tab": {
+          "fn": [
+            [
+              {"mv": "a"},
+              "idle"
+            ],
+            [
+              {"mv": "b"},
+              "idle"
+            ]
+          ]
+        },
+        "pick": {
+          "fn": [
+            [
+              {"mv": "a"},
+              0
+            ],
+            [
+              {"mv": "b"},
+              0
+            ]
+          ]
+        },
+        "changes": {
+          "seq": [0, 0]
+        },
+        "raced": {"set": []}
+      },
+      "text": {"issued": "0", "link": "<<\"unissued\", \"unissued\">>", "inbox": "{}", "tab": "(a :> \"idle\" @@ b :> \"idle\")", "pick": "(a :> 0 @@ b :> 0)", "changes": "<<0, 0>>", "raced": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "issued": 1,
+        "link": {
+          "seq": ["live", "unissued"]
+        },
+        "inbox": {"set": []},
+        "tab": {
+          "fn": [
+            [
+              {"mv": "a"},
+              "idle"
+            ],
+            [
+              {"mv": "b"},
+              "idle"
+            ]
+          ]
+        },
+        "pick": {
+          "fn": [
+            [
+              {"mv": "a"},
+              0
+            ],
+            [
+              {"mv": "b"},
+              0
+            ]
+          ]
+        },
+        "changes": {
+          "seq": [0, 0]
+        },
+        "raced": {"set": []}
+      },
+      "text": {"issued": "1", "link": "<<\"live\", \"unissued\">>", "inbox": "{}", "tab": "(a :> \"idle\" @@ b :> \"idle\")", "pick": "(a :> 0 @@ b :> 0)", "changes": "<<0, 0>>", "raced": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "issued": 2,
+        "link": {
+          "seq": ["live", "live"]
+        },
+        "inbox": {"set": []},
+        "tab": {
+          "fn": [
+            [
+              {"mv": "a"},
+              "idle"
+            ],
+            [
+              {"mv": "b"},
+              "idle"
+            ]
+          ]
+        },
+        "pick": {
+          "fn": [
+            [
+              {"mv": "a"},
+              0
+            ],
+            [
+              {"mv": "b"},
+              0
+            ]
+          ]
+        },
+        "changes": {
+          "seq": [0, 0]
+        },
+        "raced": {"set": []}
+      },
+      "text": {"issued": "2", "link": "<<\"live\", \"live\">>", "inbox": "{}", "tab": "(a :> \"idle\" @@ b :> \"idle\")", "pick": "(a :> 0 @@ b :> 0)", "changes": "<<0, 0>>", "raced": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

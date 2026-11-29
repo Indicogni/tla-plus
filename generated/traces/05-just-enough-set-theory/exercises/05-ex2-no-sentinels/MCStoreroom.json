@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/exercises/05-ex2-no-sentinels/MCStoreroom",
+  "id": "05-05-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["qty"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              0
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> 0 @@ right :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Receive",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              1
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> 1 @@ right :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "SentinelShip",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              "empty"
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> \"empty\" @@ right :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

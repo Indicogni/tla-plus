@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/review/MCPriceCacheBound.five  MCPriceCacheBound.five.cfg  (Readers={r1}, Prices={1, 2}, MaxSteps=5)
+parse ok
+model check: no violation found in 24 distinct states (41 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness NewPriceCached reached (trace of 5 states)

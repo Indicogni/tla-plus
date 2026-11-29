@@ -1,0 +1,7 @@
+solutions/11-refinement/gate/twin/MCFileSave  MCFileSave.cfg  (Contents={c1, c2}, None=None)
+parse ok
+model check: no violation found in 36 distinct states (85 generated, depth 7)
+TLC warning: The formula RefInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula RefInit holds in all states of every behavior, use INVARIANT RefInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula RefInit changes it into a temporal formula, asserting that RefInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 5 actions fired
+witness RefHasContents reached (trace of 3 states)

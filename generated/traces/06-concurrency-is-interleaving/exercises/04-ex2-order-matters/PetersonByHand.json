@@ -1,0 +1,237 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/exercises/04-ex2-order-matters/PetersonByHand",
+  "id": "06-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "MutualExclusion"},
+  "vars": ["flag", "turn", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "turn": "p1", "pc": "(p1 :> \"idle\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Announce",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "turn": {"mv": "p2"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "settle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "turn": "p2", "pc": "(p1 :> \"settle\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Announce",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "settle"
+            ],
+            [
+              {"mv": "p2"},
+              "settle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "turn": "p1", "pc": "(p1 :> \"settle\" @@ p2 :> \"settle\")"}
+    },
+    {
+      "n": 4,
+      "action": "Settle",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "settle"
+            ],
+            [
+              {"mv": "p2"},
+              "wait"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> TRUE)", "turn": "p1", "pc": "(p1 :> \"settle\" @@ p2 :> \"wait\")"}
+    },
+    {
+      "n": 5,
+      "action": "Enter",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "settle"
+            ],
+            [
+              {"mv": "p2"},
+              "inside"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> TRUE)", "turn": "p1", "pc": "(p1 :> \"settle\" @@ p2 :> \"inside\")"}
+    },
+    {
+      "n": 6,
+      "action": "Settle",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              true
+            ],
+            [
+              {"mv": "p2"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "wait"
+            ],
+            [
+              {"mv": "p2"},
+              "inside"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> TRUE @@ p2 :> TRUE)", "turn": "p1", "pc": "(p1 :> \"wait\" @@ p2 :> \"inside\")"}
+    },
+    {
+      "n": 7,
+      "action": "Enter",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              true
+            ],
+            [
+              {"mv": "p2"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "inside"
+            ],
+            [
+              {"mv": "p2"},
+              "inside"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> TRUE @@ p2 :> TRUE)", "turn": "p1", "pc": "(p1 :> \"inside\" @@ p2 :> \"inside\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

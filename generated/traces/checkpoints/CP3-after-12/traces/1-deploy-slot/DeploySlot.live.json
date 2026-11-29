@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP3-after-12/traces/1-deploy-slot/DeploySlot.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NightlyDeploys"},
+  "vars": ["pc", "slot"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"nightly": "idle", "hotfix": "idle"}
+        },
+        "slot": "none"
+      },
+      "text": {"pc": "[nightly |-> \"idle\", hotfix |-> \"idle\"]", "slot": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "Queue",
+      "v": {
+        "pc": {
+          "rec": {"nightly": "queued", "hotfix": "idle"}
+        },
+        "slot": "none"
+      },
+      "text": {"pc": "[nightly |-> \"queued\", hotfix |-> \"idle\"]", "slot": "\"none\""}
+    },
+    {
+      "n": 3,
+      "action": "Queue",
+      "v": {
+        "pc": {
+          "rec": {"nightly": "queued", "hotfix": "queued"}
+        },
+        "slot": "none"
+      },
+      "text": {"pc": "[nightly |-> \"queued\", hotfix |-> \"queued\"]", "slot": "\"none\""}
+    },
+    {
+      "n": 4,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "rec": {"nightly": "queued", "hotfix": "deploying"}
+        },
+        "slot": "hotfix"
+      },
+      "text": {"pc": "[nightly |-> \"queued\", hotfix |-> \"deploying\"]", "slot": "\"hotfix\""}
+    },
+    {
+      "n": 5,
+      "action": "Finish",
+      "v": {
+        "pc": {
+          "rec": {"nightly": "queued", "hotfix": "idle"}
+        },
+        "slot": "none"
+      },
+      "text": {"pc": "[nightly |-> \"queued\", hotfix |-> \"idle\"]", "slot": "\"none\""}
+    },
+    {
+      "n": 6,
+      "action": "Queue",
+      "v": {
+        "pc": {
+          "rec": {"nightly": "queued", "hotfix": "queued"}
+        },
+        "slot": "none"
+      },
+      "text": {"pc": "[nightly |-> \"queued\", hotfix |-> \"queued\"]", "slot": "\"none\""}
+    }
+  ],
+  "loopTo": 4,
+  "loopAction": "Take(\"hotfix\")",
+  "stutter": false
+}

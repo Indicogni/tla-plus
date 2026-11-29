@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/exercises/mx-lease-starvation/FairLease.grader",
+  "id": "13-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryClientGetsATurn"},
+  "vars": ["holder", "left"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"holder": "none", "left": 0},
+      "text": {"holder": "\"none\"", "left": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {
+        "holder": {"mv": "c2"},
+        "left": 2
+      },
+      "text": {"holder": "c2", "left": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {
+        "holder": {"mv": "c2"},
+        "left": 1
+      },
+      "text": {"holder": "c2", "left": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Tick",
+      "v": {
+        "holder": {"mv": "c2"},
+        "left": 0
+      },
+      "text": {"holder": "c2", "left": "0"}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "Acquire(c2)",
+  "stutter": false
+}

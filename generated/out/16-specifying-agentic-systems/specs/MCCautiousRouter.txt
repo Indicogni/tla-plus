@@ -1,0 +1,6 @@
+16-specifying-agentic-systems/specs/MCCautiousRouter  MCCautiousRouter.cfg
+parse ok
+model check: no violation found in 92 distinct states (383 generated, depth 12)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ApprovedWebCommand reached (trace of 5 states)

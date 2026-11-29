@@ -1,0 +1,9 @@
+drills/reps/09-weak-is-not-enough/RobotDock  RobotDock.cfg
+parse ok
+model check: temporal property EventuallyDocked violated; lasso of 3 states, looping back to state 2; 6 distinct states
+expected outcome met: property EventuallyDocked
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   robot = "cleaning", beacon = TRUE
+  2  Home   robot: "cleaning" -> "homing"
+  3  Blink  beacon: TRUE -> FALSE
+     Blink  back to state 2

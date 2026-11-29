@@ -1,0 +1,8 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifyTieBreak.modelvalues  ClassifyTieBreak.modelvalues.cfg  (Servers={s1, s2, s3})
+parse ok
+model check: TLC error: The first argument of <= should be an integer, but instead it is:
+  solutions/checkpoints/CP4-after-14/classify/ClassifyTieBreak.tla:28:5: The first argument of <= should be an integer, but instead it is:
+expected outcome met: error first argument of <= should be an integer
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   hands = {}, leader = {}
+  2  Raise  hands: {} -> {s1}

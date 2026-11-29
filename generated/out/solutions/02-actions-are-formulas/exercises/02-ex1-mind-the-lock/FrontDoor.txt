@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/02-ex1-mind-the-lock/FrontDoor  FrontDoor.cfg
+parse ok
+model check: no violation found in 3 distinct states (5 generated, depth 2)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness DoorOpen reached (trace of 2 states)

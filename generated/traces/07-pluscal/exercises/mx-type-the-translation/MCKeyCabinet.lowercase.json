@@ -1,0 +1,201 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/mx-type-the-translation/MCKeyCabinet.lowercase",
+  "id": "07-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "cabinet", "key"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "HandOut"
+            ],
+            [
+              {"mv": "c2"},
+              "HandOut"
+            ]
+          ]
+        },
+        "cabinet": {
+          "set": [
+            {"mv": "k1"},
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoKey"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"HandOut\" @@ c2 :> \"HandOut\")", "cabinet": "{k1, k2, k3}", "key": "(c1 :> NoKey @@ c2 :> NoKey)"}
+    },
+    {
+      "n": 2,
+      "action": "HandOut",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "PutBack"
+            ],
+            [
+              {"mv": "c2"},
+              "HandOut"
+            ]
+          ]
+        },
+        "cabinet": {
+          "set": [
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "k1"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"PutBack\" @@ c2 :> \"HandOut\")", "cabinet": "{k2, k3}", "key": "(c1 :> k1 @@ c2 :> NoKey)"}
+    },
+    {
+      "n": 3,
+      "action": "LowercaseDone",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "HandOut"
+            ]
+          ]
+        },
+        "cabinet": {
+          "set": [
+            {"mv": "k1"},
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoKey"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"done\" @@ c2 :> \"HandOut\")", "cabinet": "{k1, k2, k3}", "key": "(c1 :> NoKey @@ c2 :> NoKey)"}
+    },
+    {
+      "n": 4,
+      "action": "HandOut",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "PutBack"
+            ]
+          ]
+        },
+        "cabinet": {
+          "set": [
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoKey"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "k1"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"done\" @@ c2 :> \"PutBack\")", "cabinet": "{k2, k3}", "key": "(c1 :> NoKey @@ c2 :> k1)"}
+    },
+    {
+      "n": 5,
+      "action": "LowercaseDone",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "done"
+            ]
+          ]
+        },
+        "cabinet": {
+          "set": [
+            {"mv": "k1"},
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoKey"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"done\" @@ c2 :> \"done\")", "cabinet": "{k1, k2, k3}", "key": "(c1 :> NoKey @@ c2 :> NoKey)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,9 @@
+07-01-ex1  PettyCash.cfg  (Clerks={c1, c2}, Start=10, Bill=4)
+PlusCal translated (translation up to date)
+parse ok
+model check: action property StepsMatchHand violated; trace has 3 states (2 steps); 4 distinct states
+expected outcome met: property StepsMatchHand
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (c1 :> "Count" @@ c2 :> "Count"), cash = 10, paid = 0, seen = (c1 :> 0 @@ c2 :> 0)
+  2  Count  pc: (c1 :> "Count" @@ c2 :> "Count") -> (c1 :> "Pay" @@ c2 :> "Count"), seen: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 10 @@ c2 :> 0)
+  3  Pay    pc: (c1 :> "Pay" @@ c2 :> "Count") -> (c1 :> "Done" @@ c2 :> "Count")

@@ -1,0 +1,12 @@
+solutions/10-fairness/exercises/01-ex1-name-the-starvation/FairLock  FairLock.cfg  (A=A, B=B)
+parse ok
+model check: temporal property NoStarvation violated; lasso of 6 states, looping back to state 4; 8 distinct states
+expected outcome met: property NoStarvation
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (A :> "idle" @@ B :> "idle"), lock = FALSE
+  2  Request  pc: (A :> "idle" @@ B :> "idle") -> (A :> "waiting" @@ B :> "idle")
+  3  Request  pc: (A :> "waiting" @@ B :> "idle") -> (A :> "waiting" @@ B :> "waiting")
+  4  Acquire  pc: (A :> "waiting" @@ B :> "waiting") -> (A :> "waiting" @@ B :> "cs"), lock: FALSE -> TRUE
+  5  Release  pc: (A :> "waiting" @@ B :> "cs") -> (A :> "waiting" @@ B :> "idle"), lock: TRUE -> FALSE
+  6  Request  pc: (A :> "waiting" @@ B :> "idle") -> (A :> "waiting" @@ B :> "waiting")
+     Acquire(B)  back to state 4

@@ -1,0 +1,6 @@
+01-states-steps-behaviors/specs/DialLock.real  DialLock.real.cfg  (Digits=10)
+parse ok
+model check: no violation found in 2000 distinct states (7002 generated, depth 32)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness OpenOffCode reached (trace of 6 states)

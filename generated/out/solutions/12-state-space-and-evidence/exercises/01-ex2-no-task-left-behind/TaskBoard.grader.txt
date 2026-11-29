@@ -1,0 +1,10 @@
+solutions/12-state-space-and-evidence/exercises/01-ex2-no-task-left-behind/TaskBoard.grader  TaskBoard.grader.cfg  (Workers={w1, w2, w3}, Tasks={t1, t2, t3}, Nobody=Nobody)
+parse ok
+model check: temporal property NoTaskStuck violated; trace of 3 states, then stuttering forever; 86 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 62, col 1 to line 62, col 29 of module TaskBoard. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property NoTaskStuck
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   status = (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "todo"), owner = (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody)
+  2  Claim  status: (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "todo") -> (t1 :> "doing" @@ t2 :> "todo" @@ t3 :> "todo"), owner: (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody) -> (t1 :> w3 @@ t2 :> Nobody @@ t3 :> Nobody)
+  3  Claim  status: (t1 :> "doing" @@ t2 :> "todo" @@ t3 :> "todo") -> (t1 :> "doing" @@ t2 :> "doing" @@ t3 :> "todo"), owner: (t1 :> w3 @@ t2 :> Nobody @@ t3 :> Nobody) -> (t1 :> w3 @@ t2 :> w2 @@ t3 :> Nobody)
+     (stutter)  nothing changes from here on, forever

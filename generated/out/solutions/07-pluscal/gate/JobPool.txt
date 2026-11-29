@@ -1,0 +1,7 @@
+solutions/07-pluscal/gate/JobPool  JobPool.cfg  (Jobs={j1, j2, j3}, Workers={w1, w2}, Capacity=2, NoJob=NoJob)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 193 distinct states (566 generated, depth 14)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness AllDone reached (trace of 10 states)

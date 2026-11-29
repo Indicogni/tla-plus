@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/exercises/02-ex1-stop-at-the-budget/MCAgentToolLoop",
+  "id": "16-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["phase", "calls", "pending", "grant", "audit"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "phase": "model",
+        "calls": 0,
+        "pending": "none",
+        "grant": 0,
+        "audit": {"seq": []}
+      },
+      "text": {"phase": "\"model\"", "calls": "0", "pending": "\"none\"", "grant": "0", "audit": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "CallModel",
+      "v": {
+        "phase": "tool",
+        "calls": 1,
+        "pending": "search",
+        "grant": 0,
+        "audit": {"seq": []}
+      },
+      "text": {"phase": "\"tool\"", "calls": "1", "pending": "\"search\"", "grant": "0", "audit": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "RunTool",
+      "v": {
+        "phase": "model",
+        "calls": 1,
+        "pending": "none",
+        "grant": 0,
+        "audit": {
+          "seq": [
+            {
+              "rec": {"grant": 0, "tool": "search", "call": 1}
+            }
+          ]
+        }
+      },
+      "text": {"phase": "\"model\"", "calls": "1", "pending": "\"none\"", "grant": "0", "audit": "<<[grant |-> 0, tool |-> \"search\", call |-> 1]>>"}
+    },
+    {
+      "n": 4,
+      "action": "CallModel",
+      "v": {
+        "phase": "tool",
+        "calls": 2,
+        "pending": "search",
+        "grant": 0,
+        "audit": {
+          "seq": [
+            {
+              "rec": {"grant": 0, "tool": "search", "call": 1}
+            }
+          ]
+        }
+      },
+      "text": {"phase": "\"tool\"", "calls": "2", "pending": "\"search\"", "grant": "0", "audit": "<<[grant |-> 0, tool |-> \"search\", call |-> 1]>>"}
+    },
+    {
+      "n": 5,
+      "action": "RunTool",
+      "v": {
+        "phase": "model",
+        "calls": 2,
+        "pending": "none",
+        "grant": 0,
+        "audit": {
+          "seq": [
+            {
+              "rec": {"grant": 0, "tool": "search", "call": 1}
+            },
+            {
+              "rec": {"grant": 0, "tool": "search", "call": 2}
+            }
+          ]
+        }
+      },
+      "text": {"phase": "\"model\"", "calls": "2", "pending": "\"none\"", "grant": "0", "audit": "<< [grant |-> 0, tool |-> \"search\", call |-> 1], [grant |-> 0, tool |-> \"search\", call |-> 2] >>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

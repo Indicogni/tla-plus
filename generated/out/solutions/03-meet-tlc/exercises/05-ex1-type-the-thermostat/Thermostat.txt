@@ -1,0 +1,14 @@
+solutions/03-meet-tlc/exercises/05-ex1-type-the-thermostat/Thermostat  Thermostat.cfg  (Target=20, Band=2)
+parse ok
+model check: invariant TypeOK violated; trace has 9 states (8 steps); 9 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init       temp = 20, heater = "off"
+   2  Cool       temp: 20 -> 19
+   3  Cool       temp: 19 -> 18
+   4  SwitchOn   heater: "off" -> "on"
+   5  Warm       temp: 18 -> 19
+   6  Warm       temp: 19 -> 20
+   7  Warm       temp: 20 -> 21
+   8  Warm       temp: 21 -> 22
+   9  SwitchOff  heater: "on" -> "of"

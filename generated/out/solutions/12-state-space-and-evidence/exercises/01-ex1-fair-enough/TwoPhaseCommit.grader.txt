@@ -1,0 +1,6 @@
+solutions/12-state-space-and-evidence/exercises/01-ex1-fair-enough/TwoPhaseCommit.grader  TwoPhaseCommit.grader.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 99 distinct states (297 generated, depth 8)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllCommitted reached (trace of 8 states)

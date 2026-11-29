@@ -1,0 +1,8 @@
+06-concurrency-is-interleaving/specs/PetersonByHand  PetersonByHand.cfg  (Procs={p1, p2})
+parse ok
+model check: no violation found in 34 distinct states (66 generated, depth 6)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness BothWaiting reached (trace of 5 states)
+witness Contended reached (trace of 6 states)
+witness AloneInside reached (trace of 5 states)

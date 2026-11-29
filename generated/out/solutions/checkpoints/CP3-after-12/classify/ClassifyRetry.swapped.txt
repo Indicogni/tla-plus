@@ -1,0 +1,9 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyRetry.swapped  ClassifyRetry.swapped.cfg
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+  solutions/checkpoints/CP3-after-12/classify/ClassifyRetry.tla:48:36: TLC threw an unexpected exception.
+  solutions/checkpoints/CP3-after-12/classify/ClassifyRetry.tla:48:18: TLC threw an unexpected exception.
+expected outcome met: error identifier phase is either undefined
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   phase = "waiting", retries = 0
+  2  Reply  phase: "waiting" -> "done"

@@ -1,0 +1,6 @@
+solutions/04-stuttering/review/ScoreboardGuarded  ScoreboardGuarded.cfg  (MaxScore=2)
+parse ok
+model check: no violation found in 36 distinct states (62 generated, depth 8)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness HomeLeadsLate reached (trace of 4 states)

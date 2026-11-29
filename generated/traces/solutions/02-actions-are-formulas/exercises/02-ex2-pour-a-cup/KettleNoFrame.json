@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/02-ex2-pour-a-cup/KettleNoFrame",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["temp", "water", "power"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"temp": "cold", "water": 0, "power": "off"},
+      "text": {"temp": "\"cold\"", "water": "0", "power": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Fill",
+      "v": {"temp": "cold", "water": 1, "power": "off"},
+      "text": {"temp": "\"cold\"", "water": "1", "power": "\"off\""}
+    },
+    {
+      "n": 3,
+      "action": "Pour",
+      "v": {
+        "temp": {"mv": "null"},
+        "water": 0,
+        "power": {"mv": "null"}
+      },
+      "text": {"temp": "null", "water": "0", "power": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

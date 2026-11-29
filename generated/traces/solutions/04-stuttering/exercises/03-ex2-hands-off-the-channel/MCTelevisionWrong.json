@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/04-stuttering/exercises/03-ex2-hands-off-the-channel/MCTelevisionWrong",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "WideRule"},
+  "vars": ["power", "channel", "volume"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"power": false, "channel": 1, "volume": 1},
+      "text": {"power": "FALSE", "channel": "1", "volume": "1"}
+    },
+    {
+      "n": 2,
+      "action": "PowerOn",
+      "v": {"power": true, "channel": 1, "volume": 1},
+      "text": {"power": "TRUE", "channel": "1", "volume": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

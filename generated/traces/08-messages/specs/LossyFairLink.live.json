@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "key": "08-messages/specs/LossyFairLink.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Arrives"},
+  "vars": ["sent", "msgs", "got"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": false,
+        "msgs": {"set": []},
+        "got": false
+      },
+      "text": {"sent": "FALSE", "msgs": "{}", "got": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "sent": true,
+        "msgs": {
+          "set": ["hello"]
+        },
+        "got": false
+      },
+      "text": {"sent": "TRUE", "msgs": "{\"hello\"}", "got": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Lose",
+      "v": {
+        "sent": true,
+        "msgs": {"set": []},
+        "got": false
+      },
+      "text": {"sent": "TRUE", "msgs": "{}", "got": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

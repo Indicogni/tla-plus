@@ -1,0 +1,4 @@
+11-gate  MCCachedRegister.cfg  (Vals={v1, v2}, None=None)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

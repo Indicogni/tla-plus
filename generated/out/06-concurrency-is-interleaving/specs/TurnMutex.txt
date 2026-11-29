@@ -1,0 +1,8 @@
+06-concurrency-is-interleaving/specs/TurnMutex  TurnMutex.cfg  (Procs={p1, p2})
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 22 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   turn = p1, pc = (p1 :> "idle" @@ p2 :> "idle")
+  2  Leave  pc: (p1 :> "idle" @@ p2 :> "idle") -> (p1 :> "gone" @@ p2 :> "idle")
+  3  Want   pc: (p1 :> "gone" @@ p2 :> "idle") -> (p1 :> "gone" @@ p2 :> "wait")

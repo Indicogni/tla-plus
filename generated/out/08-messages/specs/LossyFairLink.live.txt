@@ -1,0 +1,9 @@
+08-messages/specs/LossyFairLink.live  LossyFairLink.live.cfg
+parse ok
+model check: temporal property Arrives violated; trace of 3 states, then stuttering forever; 4 distinct states
+expected outcome met: property Arrives
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  sent = FALSE, msgs = {}, got = FALSE
+  2  Send  sent: FALSE -> TRUE, msgs: {} -> {"hello"}
+  3  Lose  msgs: {"hello"} -> {}
+     (stutter)  nothing changes from here on, forever

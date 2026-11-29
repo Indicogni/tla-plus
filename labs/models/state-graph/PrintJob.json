@@ -1,0 +1,61 @@
+{
+  "_comment": "Tier B model for the state-graph builder (AUTHORING 7.11). Its reachable set must equal TLC's for the twin named below. Schema: DECISIONS.md, chapter 01 builder.",
+  "schema": "state-graph-model/1",
+  "id": "PrintJob",
+  "title": "Print job",
+  "description": "One job on a printer that jams. Clearing a jam puts the job back in the queue. Nothing leads out of done.",
+  "twin": "01-states-steps-behaviors/specs/PrintJob",
+  "vars": [
+    {
+      "name": "status",
+      "domain": {
+        "values": [
+          "queued",
+          "printing",
+          "jammed",
+          "done"
+        ]
+      },
+      "init": "queued",
+      "note": "where the job is"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Start",
+      "guard": "status = \"queued\"",
+      "updates": {
+        "status": {
+          "eq": "\"printing\""
+        }
+      }
+    },
+    {
+      "name": "Finish",
+      "guard": "status = \"printing\"",
+      "updates": {
+        "status": {
+          "eq": "\"done\""
+        }
+      }
+    },
+    {
+      "name": "Jam",
+      "guard": "status = \"printing\"",
+      "updates": {
+        "status": {
+          "eq": "\"jammed\""
+        }
+      }
+    },
+    {
+      "name": "Clear",
+      "guard": "status = \"jammed\"",
+      "updates": {
+        "status": {
+          "eq": "\"queued\""
+        }
+      }
+    }
+  ]
+}

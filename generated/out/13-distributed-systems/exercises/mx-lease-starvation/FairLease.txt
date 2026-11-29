@@ -1,0 +1,8 @@
+13-mx  FairLease.cfg  (Clients={c1, c2}, Duration=2, Releasers={c1, c2})
+parse ok
+model check: temporal property EveryClientGetsATurn violated; lasso of 2 states, looping back to state 1; 7 distinct states
+expected outcome met: property EveryClientGetsATurn
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     holder = "none", left = 0
+  2  Acquire  holder: "none" -> c2, left: 0 -> 2
+     Release(c2)  back to state 1

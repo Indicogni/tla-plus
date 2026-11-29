@@ -1,0 +1,11 @@
+09-04-ex1  Kettle.live.cfg  (Boil=3)
+parse ok
+model check: temporal property OnLeadsToBoil violated; trace of 4 states, then stuttering forever; 8 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 58, col 1 to line 58, col 29 of module Kettle. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property OnLeadsToBoil
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      power = "off", temp = 0
+  2  SwitchOn  power: "off" -> "on"
+  3  Heat      temp: 0 -> 1
+  4  Heat      temp: 1 -> 2
+     (stutter)  nothing changes from here on, forever

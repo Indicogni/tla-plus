@@ -1,0 +1,9 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M3-ref  MCMutants.M3-ref.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Call<-CallM3)
+parse ok
+model check: action property RefStep violated; trace has 4 states (3 steps); 33 distinct states
+expected outcome met: property RefStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      status = (t1 :> "queued" @@ t2 :> "queued"), approved = {}, spent = 0, wire = {}, key = (t1 :> 0 @@ t2 :> 0), owner = (t1 :> "none" @@ t2 :> "none"), seen = {}, effects = (t1 :> 0 @@ t2 :> 0), crashes = 0
+  2  Dispatch  status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> w1 @@ t2 :> "none")
+  3  CallM3    spent: 0 -> 1, wire: {} -> {<<t1, 1>>}, key: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+  4  Execute   wire: {<<t1, 1>>} -> {}, seen: {} -> {1}, effects: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)

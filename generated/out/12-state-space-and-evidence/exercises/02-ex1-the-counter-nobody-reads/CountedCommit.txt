@@ -1,0 +1,4 @@
+12-02-ex1  CountedCommit.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 49 distinct states (198 generated, depth 4)
+expected outcome met: coverage-gap LearnCommit

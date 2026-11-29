@@ -1,0 +1,10 @@
+04-review  Scoreboard.fixed.cfg  (MaxScore=2)
+parse ok
+model check: action property ScoreRule violated; trace has 5 states (4 steps); 13 distinct states
+expected outcome met: property ScoreRule
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        home = 0, away = 0, half = 1, clock = "stopped"
+  2  StartClock  clock: "stopped" -> "running"
+  3  HomeGoal    home: 0 -> 1
+  4  StopClock   clock: "running" -> "stopped"
+  5  EndHalf     home: 1 -> 0, half: 1 -> 2

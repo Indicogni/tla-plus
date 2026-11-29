@@ -1,0 +1,6 @@
+solutions/08-messages/exercises/05-ex2-one-task-per-claim/TaskBoard  TaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2, t3}, None=None)
+parse ok
+model check: no violation found in 52 distinct states (147 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllBusy reached (trace of 7 states)

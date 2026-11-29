@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/exercises/mx-fair-to-the-network/Retransmit.live",
+  "id": "15-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyDelivered"},
+  "vars": ["inFlight", "delivered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"inFlight": false, "delivered": false},
+      "text": {"inFlight": "FALSE", "delivered": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {"inFlight": true, "delivered": false},
+      "text": {"inFlight": "TRUE", "delivered": "FALSE"}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "Lose",
+  "stutter": false
+}

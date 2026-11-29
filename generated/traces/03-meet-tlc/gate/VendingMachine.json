@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/gate/VendingMachine",
+  "id": "03-gate",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["credit", "box", "sales", "stock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"credit": 0, "box": 0, "sales": 0, "stock": 2},
+      "text": {"credit": "0", "box": "0", "sales": "0", "stock": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

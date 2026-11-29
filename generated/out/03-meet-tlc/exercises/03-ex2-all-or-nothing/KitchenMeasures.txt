@@ -1,0 +1,6 @@
+03-03-ex2  KitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: no violation found in 8 distinct states (27 generated, depth 6)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness BothFull reached (trace of 3 states)

@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/ai/1-assumes-fifo/output/MailPrefs",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ServiceAgrees"},
+  "vars": ["clicks", "wanted", "link", "subscribed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "clicks": 0,
+        "wanted": false,
+        "link": {"seq": []},
+        "subscribed": false
+      },
+      "text": {"clicks": "0", "wanted": "FALSE", "link": "<<>>", "subscribed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Toggle",
+      "v": {
+        "clicks": 1,
+        "wanted": true,
+        "link": {
+          "seq": ["sub"]
+        },
+        "subscribed": false
+      },
+      "text": {"clicks": "1", "wanted": "TRUE", "link": "<<\"sub\">>", "subscribed": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Toggle",
+      "v": {
+        "clicks": 2,
+        "wanted": false,
+        "link": {
+          "seq": ["sub", "unsub"]
+        },
+        "subscribed": false
+      },
+      "text": {"clicks": "2", "wanted": "FALSE", "link": "<<\"sub\", \"unsub\">>", "subscribed": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Handle",
+      "v": {
+        "clicks": 2,
+        "wanted": false,
+        "link": {
+          "seq": ["sub"]
+        },
+        "subscribed": false
+      },
+      "text": {"clicks": "2", "wanted": "FALSE", "link": "<<\"sub\">>", "subscribed": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "Handle",
+      "v": {
+        "clicks": 2,
+        "wanted": false,
+        "link": {"seq": []},
+        "subscribed": true
+      },
+      "text": {"clicks": "2", "wanted": "FALSE", "link": "<<>>", "subscribed": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

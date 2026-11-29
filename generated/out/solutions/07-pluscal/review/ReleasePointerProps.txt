@@ -1,0 +1,8 @@
+solutions/07-pluscal/review/ReleasePointerProps  ReleasePointerProps.cfg
+parse ok
+model check: no violation found in 11 distinct states (16 generated, depth 5)
+expected outcome met: pass
+coverage: Point, Upload, Resolve, Fetch fired
+witness GotOld reached (trace of 3 states)
+witness GotNew reached (trace of 5 states)
+witness HalfPublished reached (trace of 2 states)

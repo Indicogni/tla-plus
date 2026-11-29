@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`CheckIn(c, h)` is enabled when coat `c` has no stub (`stub[c] = 0`) and hook `h` is free, and it changes one entry in each function: `hook' = [hook EXCEPT ![h] = c]` and `stub' = [stub EXCEPT ![c] = h]`. Both variables get a value, so no `UNCHANGED` is needed. Without the guard on the hook, two coats could share a hook and `StubsMatch` fails; without the guard on the stub, one coat could be checked in twice. The pass covers two coats and two hooks; a lost stub is outside the model.

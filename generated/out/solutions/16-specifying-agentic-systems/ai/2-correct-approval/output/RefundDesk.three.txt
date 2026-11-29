@@ -1,0 +1,8 @@
+solutions/16-specifying-agentic-systems/ai/2-correct-approval/output/RefundDesk.three  RefundDesk.three.cfg  (Requests={r1, r2, r3})
+parse ok
+model check: no violation found in 343 distinct states (910 generated, depth 10)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness LargePaid reached (trace of 4 states)
+witness LargeDenied reached (trace of 3 states)
+witness SmallPaid reached (trace of 3 states)

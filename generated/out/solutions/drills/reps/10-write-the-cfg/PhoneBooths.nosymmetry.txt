@@ -1,0 +1,6 @@
+solutions/drills/reps/10-write-the-cfg/PhoneBooths.nosymmetry  PhoneBooths.nosymmetry.cfg  (Staff={ada, bo, cy}, Booths={north, south}, Free=Free)
+parse ok
+model check: no violation found in 13 distinct states (37 generated, depth 3)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AllBusy reached (trace of 3 states)

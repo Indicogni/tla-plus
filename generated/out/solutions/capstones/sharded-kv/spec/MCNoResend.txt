@@ -1,0 +1,9 @@
+solutions/capstones/sharded-kv/spec/MCNoResend  MCNoResend.cfg  (Keys={k1, k2}, Nodes={n1, n2}, Vals={1, 2}, Clients={c1}, MaxMoves=1, None=None)
+parse ok
+model check: temporal property ProposalLiveness violated; trace of 3 states, then stuttering forever; 6804 distinct states
+expected outcome met: property ProposalLiveness
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     owner = (k1 :> n1 @@ k2 :> n1), version = 0, data = (n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0)), serving = (n1 :> {k1, k2} @@ n2 :> {}), installed = (n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0)), net = {}, pending = (c1 :> None), reply = (c1 :> None)
+  2  KV!Next  pending: (c1 :> None) -> (c1 :> [key |-> k2, val |-> 2, op |-> "put"])
+  3  KV!Next  owner: (k1 :> n1 @@ k2 :> n1) -> (k1 :> n1 @@ k2 :> n2), version: 0 -> 1, serving: (n1 :> {k1, k2} @@ n2 :> {}) -> (n1 :> {k1} @@ n2 :> {}), net: {} -> {[ver |-> 1, to |-> n2, key |-> k2, val |-> 0, from |-> n1]}
+     (stutter)  nothing changes from here on, forever

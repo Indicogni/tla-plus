@@ -1,0 +1,12 @@
+06-concurrency-is-interleaving/specs/NaiveMutex  NaiveMutex.cfg  (Procs={p1, p2})
+parse ok
+model check: invariant MutualExclusion violated; trace has 7 states (6 steps); 25 distinct states
+expected outcome met: violation MutualExclusion
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   flag = (p1 :> FALSE @@ p2 :> FALSE), pc = (p1 :> "idle" @@ p2 :> "idle")
+  2  Want   pc: (p1 :> "idle" @@ p2 :> "idle") -> (p1 :> "check" @@ p2 :> "idle")
+  3  Check  pc: (p1 :> "check" @@ p2 :> "idle") -> (p1 :> "set" @@ p2 :> "idle")
+  4  Want   pc: (p1 :> "set" @@ p2 :> "idle") -> (p1 :> "set" @@ p2 :> "check")
+  5  Check  pc: (p1 :> "set" @@ p2 :> "check") -> (p1 :> "set" @@ p2 :> "set")
+  6  Set    flag: (p1 :> FALSE @@ p2 :> FALSE) -> (p1 :> TRUE @@ p2 :> FALSE), pc: (p1 :> "set" @@ p2 :> "set") -> (p1 :> "inside" @@ p2 :> "set")
+  7  Set    flag: (p1 :> TRUE @@ p2 :> FALSE) -> (p1 :> TRUE @@ p2 :> TRUE), pc: (p1 :> "inside" @@ p2 :> "set") -> (p1 :> "inside" @@ p2 :> "inside")

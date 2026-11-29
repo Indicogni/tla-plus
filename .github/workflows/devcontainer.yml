@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Dev container (AUTHORING §10, §12.8, §12.9): build the container from .devcontainer/ exactly as
+# Codespaces would (base image pinned by digest, tools from scripts/get-tools.sh in
+# postCreateCommand), then run `./tla doctor` and `./tla check --all` inside it.
+# Runs on changes to .devcontainer/** and weekly, so base-image or download drift shows up.
+name: devcontainer
+
+on:
+  pull_request:
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+      - 'scripts/get-tools.sh'
+      - 'tools.lock'
+  push:
+    branches: [main]
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+      - 'scripts/get-tools.sh'
+      - 'tools.lock'
+  schedule:
+    - cron: '41 4 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devcontainer-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  devcontainer:
+    name: devcontainer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the dev container and run the course checks inside it
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          noCache: true
+          runCmd: |
+            set -eu
+            ./tla doctor
+            TLA_JOBS=4 ./tla check --all

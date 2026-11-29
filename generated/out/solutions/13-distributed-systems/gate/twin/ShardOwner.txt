@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/gate/twin/ShardOwner  ShardOwner.cfg  (Servers={srv1, srv2}, Span=2, MaxFailures=1)
+parse ok
+model check: no violation found in 32 distinct states (103 generated, depth 6)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ServedAfterFailure reached (trace of 3 states)

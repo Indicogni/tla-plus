@@ -1,0 +1,12 @@
+06-concurrency-is-interleaving/specs/BankTransfer  BankTransfer.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: invariant Conserved violated; trace has 7 states (6 steps); 25 distinct states
+expected outcome met: violation Conserved
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       acct = [a |-> 10, b |-> 10], tmp = <<0, 0>>, pc = <<"readFrom", "readFrom">>
+  2  ReadFrom   tmp: <<0, 0>> -> <<10, 0>>, pc: <<"readFrom", "readFrom">> -> <<"writeFrom", "readFrom">>
+  3  WriteFrom  acct: [a |-> 10, b |-> 10] -> [a |-> 7, b |-> 10], pc: <<"writeFrom", "readFrom">> -> <<"readTo", "readFrom">>
+  4  ReadTo     pc: <<"readTo", "readFrom">> -> <<"writeTo", "readFrom">>
+  5  ReadFrom   tmp: <<10, 0>> -> <<10, 10>>, pc: <<"writeTo", "readFrom">> -> <<"writeTo", "writeFrom">>
+  6  WriteTo    acct: [a |-> 7, b |-> 10] -> [a |-> 7, b |-> 13], pc: <<"writeTo", "writeFrom">> -> <<"done", "writeFrom">>
+  7  WriteFrom  acct: [a |-> 7, b |-> 13] -> [a |-> 7, b |-> 6], pc: <<"done", "writeFrom">> -> <<"done", "readTo">>

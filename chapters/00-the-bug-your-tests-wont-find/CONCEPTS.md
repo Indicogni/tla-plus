@@ -1,0 +1,77 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Concepts: 00 · The bug your tests won't find
+
+A recap of each lesson in plain words, for when you come back later. It is not a replacement for the lessons: they have the predictions, the labs and the derivations.
+
+## 00-01 · Predict the balance
+
+**The idea.** A line of code that looks like one action is often several. `transfer()` reads the balance into a local variable, checks it, and later writes back a value computed from that copy. Between the read and the write, another thread can change the balance. When that happens, the write is based on old information, and it erases the other thread's work. This is called a *lost update*. Nothing raises an error. The funds check passes, because both threads saw enough money.
+
+A test can only report on the situations it creates. A test that calls `transfer()` and waits for it to return never has two calls in flight, so it can never create the overlap the bug needs. That is true however many such tests you write: two hundred sequential tests explore one situation two hundred times, with different numbers.
+
+**A worked example (not from the exercises).** A shared counter of page views starts at 7. Two requests each run `views = counter.get(); counter.set(views + 1)`. Request A reads 7. Request B reads 7. A writes 8. B writes 8. Two views happened and the counter went up by one. The same shape appears in stock levels, seat bookings and rate limits: read, compute, write, with a gap in the middle.
+
+**Real mistakes.**
+
+- *Treating a function as one event.* If you reason "one transfer happens, then the other", you will get 20 every time and you will be wrong. Reason about the steps inside the function. TLC, which has no such picture, says `model check: invariant NoFreeMoney violated; trace has {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_states}} states ({{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_steps}} steps)`.
+- *Counting tests instead of situations.* A large suite feels thorough. Ask how many of its tests create the situation in question. For concurrency, the honest answer is often none. Here, 200 passing tests said nothing about the race, and the first check that could fail on it, `./tla check 00-03`, said `expected outcome met: violation NoFreeMoney`.
+- *Assuming stress tests settle it.* They catch some races. This one needs the other thread to read inside a very short window, so a stress run may or may not land in it, and a test that fails now and then tends to be retried until it passes.
+
+**Read more.** Lamport made this idea precise for multiprocessors in his 1979 paper defining sequential consistency, listed on his [publications page](https://lamport.azurewebsites.net/pubs/pubs.html).
+
+## 00-02 · Every interleaving
+
+**The idea.** An *interleaving* is one complete run of a concurrent program, written as one order of all its steps. Each thread's own steps keep their order; the threads' steps are shuffled together like two halves of a deck of cards. To reason about a concurrent program, you reason about all of its interleavings.
+
+<!-- lint-allow: number reason=combinatorial derivation from the code's structure, cross-checked against the lab's TLC-generated tree -->
+Two transfers of three steps each have twenty interleavings, because a run is fixed by choosing which three of six positions belong to the first transfer. The balance comes out wrong exactly when both reads happen before either debit, and more than half of the interleavings satisfy that. Yet the bug is rare in practice. Counting interleavings is not measuring how often each one happens: a real scheduler usually lets a short function run to the end before switching threads, so the bad interleavings are common in the count and rare in time. A model checker does not wait for the scheduler to be unlucky. It visits every reachable state, and so covers every interleaving of its model.
+
+Three words to keep apart. A *state* is a snapshot: a value for every variable. A *step* is a move from one state to the next. An interleaving is one order of all the steps; running it passes through a sequence of states, which chapter 01 calls a *behavior*. Different interleavings can pass through the same state, so a model checker that stores each state once can cover every interleaving while storing far fewer states than there are paths.
+
+**A worked example.** Two threads each run `x = x + 1` as a read then a write, starting from `x = 0`. There are six interleavings (choose which two of four positions are the first thread's). The final value is 2 only when one thread's write comes before the other thread's read; that happens in two of the six. In the other four, both threads read 0 and `x` ends at 1.
+
+**Real mistakes.**
+
+- *Picturing a race as one unlucky order.* Usually it is a condition that many orders meet: here, two reads before either debit.
+- *Confusing "possible" with "likely".* A model checker answers the first question, not the second.
+- *Counting paths as states.* The interleavings lab draws a tree with a leaf per interleaving, but TLC reports `no violation found in {{fact 00-the-bug-your-tests-wont-find/specs/Transfer.explore distinct}} distinct states ({{fact 00-the-bug-your-tests-wont-find/specs/Transfer.explore generated}} generated, depth {{fact 00-the-bug-your-tests-wont-find/specs/Transfer.explore depth}})`, because many paths meet at the same state and TLC keeps each state once.
+- *Reading a passing run as "no bug".* That same explore run passes because its configuration checks only `TypeOK`. Add `NoFreeMoney` and TLC says `invariant NoFreeMoney violated; trace has {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_states}} states`. A pass is only as strong as the claims the configuration asks for.
+
+**Read more.** Interleaving is how TLA+ itself describes concurrency. See the introductory material on [Leslie Lamport's TLA+ home page](https://lamport.azurewebsites.net/tla/tla.html).
+
+## 00-03 · Your first TLC run
+
+**The idea.** TLC is a model checker for specifications written in TLA+. You give it a spec (what states the system starts in and what steps it may take) and a configuration file (constants, and which claims to check). An *invariant* is a claim that must hold in every reachable state. TLC visits the reachable states one by one, checking the invariant in each, and stops at the first state where it is false. States it never got to were not checked. It then prints a *trace*: the run from the starting state to the bad one.
+
+Every `./tla` output reads top to bottom: which model and constants, whether the spec parsed, TLC's verdict, the course's verdict, then the trace. The course's verdict compares the result with the `@expect` line at the top of the configuration file, so a red result can be exactly what was expected. For `specs/Transfer.cfg` the course says `expected outcome met: violation NoFreeMoney`.
+
+Traces number their states from 1, and the first state comes before any step. So a trace of k states has k − 1 steps, the way a fence has one more post than rails. TLC searches breadth-first. With one worker thread, which the course always uses, the first violating state it reaches is at the smallest possible depth, so no shorter trace to a violation exists in this model.
+
+**A worked example.** In the transfer trace, the action names repeat: "Read" appears twice. To see which transfer acted, look at which slot of `pc` changed. `<<"read", "read">>` becoming `<<"debit", "read">>` means the first transfer read. The trace prints only the variables that changed; `./tla trace --full` prints all of them.
+
+**Real mistakes.**
+
+- *Expecting TLC to run things in order, like a test.* It follows every choice the spec allows.
+- *Confusing an error with a violation.* In this course, a violation means a claim is false in a reachable state (or TLC reached a deadlock), and it comes with a trace: here, `expected outcome met: violation NoFreeMoney`. An error means TLC could not evaluate, parse or configure something, so there is no verdict at all. TLC's raw log prints both after the word "Error:"; the distinction is the course's.
+- *Mixing up states and steps.* The output says `trace has {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_states}} states ({{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_steps}} steps)`. Say which one you mean, and say both when you describe a trace.
+
+**Read more.** The TLC model checker and its options are documented in the [TLA+ tools repository](https://github.com/tlaplus/tlaplus).
+
+## 00-04 · How this course works
+
+**The idea.** One question runs through the whole course: *could this check have failed?* A check that cannot fail on the bug you care about tells you nothing about it. A sequential test cannot fail on a race. A test named `test_concurrent_transfers` that calls `transfer()` in a loop cannot either. TLC, covering every interleaving of the model, can.
+
+Each lesson follows the same loop: recall, commit to a prediction with a confidence, run, read the reasoning, practise, explain. Confidence is recorded so that you can see, over time, whether your 90 % is really 90 %. Hints come in three levels, notes are self-graded against examples in `HINTS.md`, and solutions sit in `solutions/`.
+
+AI tools are allowed for explanations and for Warm-up and Core practice. They are not allowed for gate specs, gate properties, checkpoints or mastery drills. Every piece of "AI output" in the course is a committed file. When you use AI tools, read every diff before running it, run AI-written code inside the dev container or a Codespace rather than on your own machine, count an agent that makes checks pass by editing the checks as having failed the task, treat an AI summary of TLC output as a claim to check against the raw log, strip identifiers before pasting a spec anywhere, keep proprietary or unreleased material out of third-party tools unless your organisation approves, and prefer local models for sensitive work. Keep your own-system work in a private repository made from the template, never in a public fork.
+
+**A worked example.** The agent's message for `00-ai1` contains a true fact ("each dictionary operation is atomic in CPython") used to support a false conclusion ("so the function is safe under concurrency"). Each operation is atomic; the read and the write are still two operations with a gap between them. `./tla check 00-ai1` prints `starter state: the flaw is still there (violation NoFreeMoney); the goal is: pass`.
+
+**Real mistakes.**
+
+- *Trusting a test's name.* Read its body.
+- *Trusting a fluent summary.* Check it against the raw output.
+- *Calling a fix done because the invariant passes.* A fix that stops everything also passes. The solution to `00-ai1` keeps TLC's deadlock check on and checks a witness, `AllDone`, to show that at least one run completes. Its folder holds two broken fixes whose cfgs expect `deadlock`: in one of them the invariant passes, every action fires and `AllDone` is reached, and only the deadlock check catches it.
+- *Taking green for evidence.* Delete `INVARIANT NoFreeMoney` from the item's cfg and turn deadlock checking off, and the check prints "goal met" with nothing fixed. Read the diff of every cfg.
+
+**Read more.** The checklist in this lesson follows the course's own policy, written for this course. For TLA+ itself, start at [Leslie Lamport's TLA+ home page](https://lamport.azurewebsites.net/tla/tla.html).

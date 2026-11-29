@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/ai/10-relax-nodoublespend/fixed/WalletProps  WalletProps.cfg  (MaxAttempts=2)
+parse ok
+model check: no violation found in 37 distinct states (76 generated, depth 9)
+expected outcome met: pass
+coverage: all 10 actions fired
+witness RetryServed reached (trace of 6 states)
+witness DuplicateAbsorbed reached (trace of 6 states)

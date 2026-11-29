@@ -1,0 +1,5 @@
+solutions/14-specs-meet-code/ai/1-overclaimed-validation/LeaseKVTrace.yours  LeaseKVTrace.yours.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=12, Vals={1, 2})
+parse ok
+model check: no violation found in 13 distinct states (14 generated, depth 13)
+trace validation: the spec followed entries 1 to 12; entry 13 of 23 is the first it cannot match (trace-rejected at=13)
+expected outcome met: trace-rejected at=13

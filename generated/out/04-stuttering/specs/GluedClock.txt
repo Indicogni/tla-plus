@@ -1,0 +1,5 @@
+04-stuttering/specs/GluedClock  GluedClock.cfg
+parse ok
+model check: no violation found in 1 distinct states (2 generated, depth 1)
+expected outcome met: pass
+coverage: all 1 actions fired

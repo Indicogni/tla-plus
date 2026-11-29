@@ -1,0 +1,6 @@
+15-05-ex1  GiftCardProps.cfg  (Tills={t1, t2}, Balance=1)
+parse ok
+model check: no violation found in 10 distinct states (15 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Spent reached (trace of 3 states)

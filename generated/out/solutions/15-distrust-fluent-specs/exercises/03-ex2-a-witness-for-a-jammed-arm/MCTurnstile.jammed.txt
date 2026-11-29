@@ -1,0 +1,4 @@
+solutions/15-distrust-fluent-specs/exercises/03-ex2-a-witness-for-a-jammed-arm/MCTurnstile.jammed  MCTurnstile.jammed.cfg  (MaxCoins=2)
+parse ok
+model check: no violation found in 3 distinct states (3 generated, depth 3)
+expected outcome met: pass

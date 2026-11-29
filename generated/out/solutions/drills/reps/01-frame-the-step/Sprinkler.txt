@@ -1,0 +1,6 @@
+solutions/drills/reps/01-frame-the-step/Sprinkler  Sprinkler.cfg  (Zones=3)
+parse ok
+model check: no violation found in 36 distinct states (61 generated, depth 11)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllWatered reached (trace of 8 states)

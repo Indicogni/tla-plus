@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`inside` is a set, and `Len` measures sequences, so TLC stops when it first evaluates the guard: "The argument of Len should be a sequence". SANY accepted the spec because `Len` exists and takes one argument; it does not check what kind of value it will get, since TLA+ has no types. `Cardinality(inside) < Capacity` measures what `inside` really is, and `FiniteSets` is already extended. The waiting room then passes with every action firing and `FullWithQueue` reached, which shows the capacity guard actually bites.

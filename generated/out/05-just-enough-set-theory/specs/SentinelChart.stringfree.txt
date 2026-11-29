@@ -1,0 +1,9 @@
+05-just-enough-set-theory/specs/SentinelChart.stringfree  SentinelChart.stringfree.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free="free")
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+  chapters/05-just-enough-set-theory/specs/SentinelChart.tla:29:5: TLC threw an unexpected exception.
+expected outcome met: error Attempted to check equality
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    seat = (aisle :> "free" @@ middle :> "free" @@ window :> "free")
+  2  Book    seat: (aisle :> "free" @@ middle :> "free" @@ window :> "free") -> (aisle :> g1 @@ middle :> "free" @@ window :> "free")
+  3  Cancel  seat: (aisle :> g1 @@ middle :> "free" @@ window :> "free") -> (aisle :> 0 @@ middle :> "free" @@ window :> "free")

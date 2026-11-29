@@ -1,0 +1,7 @@
+02-03-ex2  LossyLink.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by action Send of the next-state relation. The following variable is not defined: delivered.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  sent = 0, lost = 0, delivered = 0
+  2  Send  sent: 0 -> 1, lost: 0 -> 1, delivered: 0 -> null

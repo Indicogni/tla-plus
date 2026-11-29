@@ -1,0 +1,7 @@
+solutions/02-actions-are-formulas/review/TrafficLight  TrafficLight.cfg
+parse ok
+model check: no violation found in 5 distinct states (7 generated, depth 3)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness NorthSouthGreen reached (trace of 2 states)
+witness EastWestGreen reached (trace of 2 states)

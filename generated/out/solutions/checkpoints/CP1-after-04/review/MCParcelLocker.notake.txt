@@ -1,0 +1,5 @@
+solutions/checkpoints/CP1-after-04/review/MCParcelLocker.notake  MCParcelLocker.notake.cfg
+parse ok
+model check: no violation found in 7 distinct states (9 generated, depth 6)
+expected outcome met: pass
+coverage: CourierOpens, Drop, CustomerOpens, Shut fired

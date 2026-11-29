@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/05-ex3-take-a-ticket/TicketLock  TicketLock.cfg  (A=A, B=B, Size=3)
+parse ok
+model check: no violation found in 64 distinct states (117 generated, depth 19)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness OneWaits reached (trace of 4 states)

@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/mx-type-the-translation/MCKeyCabinet  MCKeyCabinet.cfg  (Clerks={c1, c2}, Keys={k1, k2, k3}, NoKey=NoKey)
+parse ok
+model check: no violation found in 22 distinct states (50 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TwoKeysOut reached (trace of 3 states)
+witness AllBack reached (trace of 5 states)

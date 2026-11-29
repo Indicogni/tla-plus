@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/review/TeammateLight",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneRoadRed"},
+  "vars": ["ns", "ew"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"ns": "red", "ew": "red"},
+      "text": {"ns": "\"red\"", "ew": "\"red\""}
+    },
+    {
+      "n": 2,
+      "action": "NSGo",
+      "v": {"ns": "green", "ew": "red"},
+      "text": {"ns": "\"green\"", "ew": "\"red\""}
+    },
+    {
+      "n": 3,
+      "action": "EWGo",
+      "v": {"ns": "green", "ew": "green"},
+      "text": {"ns": "\"green\"", "ew": "\"green\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

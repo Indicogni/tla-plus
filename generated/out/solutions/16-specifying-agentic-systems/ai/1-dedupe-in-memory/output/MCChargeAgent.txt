@@ -1,0 +1,6 @@
+solutions/16-specifying-agentic-systems/ai/1-dedupe-in-memory/output/MCChargeAgent  MCChargeAgent.cfg  (MaxTries=2)
+parse ok
+model check: no violation found in 44 distinct states (101 generated, depth 7)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness ConfirmedAfterCrash reached (trace of 5 states)

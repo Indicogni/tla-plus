@@ -1,0 +1,7 @@
+04-stuttering/specs/HourMinuteClock.min  HourMinuteClock.min.cfg
+parse ok
+model check: action property WatchesMinute violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: property WatchesMinute
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        hr = 12, min = 0
+  2  TickMinute  min: 0 -> 1

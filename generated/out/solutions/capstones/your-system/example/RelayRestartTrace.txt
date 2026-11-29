@@ -1,0 +1,5 @@
+solutions/capstones/your-system/example/RelayRestartTrace  RelayRestartTrace.cfg  (Events={"o1", "o2"}, DurableSeen=TRUE)
+parse ok
+model check: no violation found in 8 distinct states (8 generated, depth 8)
+trace validation: the spec followed entries 1 to 7; entry 8 of 9 is the first it cannot match (trace-rejected at=8)
+expected outcome met: trace-rejected at=8

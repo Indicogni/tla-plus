@@ -1,0 +1,5 @@
+14-01-ex2  KVTrace.grader.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: no violation found in 3 distinct states (3 generated, depth 3)
+trace validation: the spec followed entries 1 to 2; entry 3 of 4 is the first it cannot match (trace-rejected at=3)
+expected outcome met: trace-rejected at=3

@@ -1,0 +1,7 @@
+solutions/12-state-space-and-evidence/exercises/03-ex1-not-every-worker-is-alike/MCTaskBoardRoles  MCTaskBoardRoles.cfg  (Workers={w1, w2, w3}, Tasks={t1, t2, t3}, Nobody=Nobody, Release=t1, Juniors={w3})
+parse ok
+model check: invariant ReleaseBySenior violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: violation ReleaseBySenior
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   status = (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "todo"), owner = (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody)
+  2  Claim  status: (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "todo") -> (t1 :> "doing" @@ t2 :> "todo" @@ t3 :> "todo"), owner: (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody) -> (t1 :> w3 @@ t2 :> Nobody @@ t3 :> Nobody)

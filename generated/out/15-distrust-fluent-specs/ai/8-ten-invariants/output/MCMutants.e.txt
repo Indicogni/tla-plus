@@ -1,0 +1,4 @@
+15-ai8  MCMutants.e.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: TLC error: The invariant Kept specified in the configuration file
+expected outcome met: error Kept

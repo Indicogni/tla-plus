@@ -1,0 +1,169 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/04-ex2-numbers-not-bits/AlternatingBitOverSet",
+  "id": "08-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "InOrder"},
+  "vars": ["next", "sbit", "rbit", "delivered", "dataNet", "ackNet"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 0,
+        "delivered": {"seq": []},
+        "dataNet": {"set": []},
+        "ackNet": {"set": []}
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "0", "delivered": "<<>>", "dataNet": "{}", "ackNet": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 0,
+        "delivered": {"seq": []},
+        "dataNet": {
+          "set": [
+            {
+              "seq": [1, 0]
+            }
+          ]
+        },
+        "ackNet": {"set": []}
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "0", "delivered": "<<>>", "dataNet": "{<<1, 0>>}", "ackNet": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Receive",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataNet": {
+          "set": [
+            {
+              "seq": [1, 0]
+            }
+          ]
+        },
+        "ackNet": {
+          "set": [0]
+        }
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "1", "delivered": "<<1>>", "dataNet": "{<<1, 0>>}", "ackNet": "{0}"}
+    },
+    {
+      "n": 4,
+      "action": "GetAck",
+      "v": {
+        "next": 2,
+        "sbit": 1,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataNet": {
+          "set": [
+            {
+              "seq": [1, 0]
+            }
+          ]
+        },
+        "ackNet": {
+          "set": [0]
+        }
+      },
+      "text": {"next": "2", "sbit": "1", "rbit": "1", "delivered": "<<1>>", "dataNet": "{<<1, 0>>}", "ackNet": "{0}"}
+    },
+    {
+      "n": 5,
+      "action": "Send",
+      "v": {
+        "next": 2,
+        "sbit": 1,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataNet": {
+          "set": [
+            {
+              "seq": [1, 0]
+            },
+            {
+              "seq": [2, 1]
+            }
+          ]
+        },
+        "ackNet": {
+          "set": [0]
+        }
+      },
+      "text": {"next": "2", "sbit": "1", "rbit": "1", "delivered": "<<1>>", "dataNet": "{<<1, 0>>, <<2, 1>>}", "ackNet": "{0}"}
+    },
+    {
+      "n": 6,
+      "action": "Receive",
+      "v": {
+        "next": 2,
+        "sbit": 1,
+        "rbit": 0,
+        "delivered": {
+          "seq": [1, 2]
+        },
+        "dataNet": {
+          "set": [
+            {
+              "seq": [1, 0]
+            },
+            {
+              "seq": [2, 1]
+            }
+          ]
+        },
+        "ackNet": {
+          "set": [0, 1]
+        }
+      },
+      "text": {"next": "2", "sbit": "1", "rbit": "0", "delivered": "<<1, 2>>", "dataNet": "{<<1, 0>>, <<2, 1>>}", "ackNet": "{0, 1}"}
+    },
+    {
+      "n": 7,
+      "action": "Receive",
+      "v": {
+        "next": 2,
+        "sbit": 1,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1, 2, 1]
+        },
+        "dataNet": {
+          "set": [
+            {
+              "seq": [1, 0]
+            },
+            {
+              "seq": [2, 1]
+            }
+          ]
+        },
+        "ackNet": {
+          "set": [0, 1]
+        }
+      },
+      "text": {"next": "2", "sbit": "1", "rbit": "1", "delivered": "<<1, 2, 1>>", "dataNet": "{<<1, 0>>, <<2, 1>>}", "ackNet": "{0, 1}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

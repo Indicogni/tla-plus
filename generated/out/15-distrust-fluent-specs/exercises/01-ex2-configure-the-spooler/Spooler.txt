@@ -1,0 +1,6 @@
+15-01-ex2  Spooler.cfg  (Jobs={j1})
+parse ok
+model check: no violation found in 4 distinct states (4 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SomethingPrinted reached (trace of 4 states)

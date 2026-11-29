@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 14-review · Answer
+
+**The flaw.** `CartTrace` starts its log index at 1 (`l = 1`, the next line is `Trace[l]`) but keeps the course's acceptance check, `TraceUnfinished == l < Len(Trace)`. That check is true until `l` reaches `Len(Trace)`, which, counting from 1, happens after `Len(Trace) - 1` lines have been matched. So TLC stops with the "accepted" violation one line early, and the last line of every log is never checked. In a checkout log the last line is the checkout, the one line that carries money.
+
+<!-- lint-allow: number reason=the initial value of l; the six entries, six states and five steps are the trace_states and trace_steps facts of 14-specs-meet-code/review/CartTrace.qa -->
+**How TLC shows it.** QA's log is reported as `trace-accepted`, and `./tla` even says that all six entries were matched. That sentence is `./tla` applying the course's shape (`l` from 0, one step per line) to a spec that does not have it. The trace says otherwise: six states, so five steps, and every row is an add or a remove. No row is a `MatchCheckout`. The wrong charge on line 6 was never compared with anything. Tuesday's log was "accepted" the same way: its checkout line was never read either.
+
+**The fix.** Count matched lines instead of the next position: `Init` sets `l = 0`, every matcher reads `Trace[l + 1]` behind the guard `l < Len(Trace)`, and `TypeOK` says `l \in 0..Len(Trace)`. Then `TraceUnfinished` fails exactly when every line has been matched, and when no violation is found the depth is the first line no behavior can match. QA's log is rejected at line 6: after three adds and two removes `Cart` holds one item, so `C!Checkout` sets `charged' = 250`, and `charged' = 500` from the log contradicts it. Tuesday's log is accepted, and its trace now ends with a `MatchCheckout` row charging 750. The solution files are `CartTrace.tla`, `CartTrace.cfg` and `CartTrace.qa.cfg` in this folder.
+
+A fix that keeps `l = 1` and changes the acceptance check to `l <= Len(Trace)` also works. Two that do not: deleting `TraceUnfinished` from the cfgs (QA's log is then rejected at line 6, but Tuesday's replay reports a plain pass with no acceptance at all, and the cfgs were not yours to change), and changing only `Init` to `l = 0` (`TypeOK` still says `l \in 1..(Len(Trace) + 1)` and fails in the initial state; widen it, and the matchers read `Trace[0]`, which does not exist).
+
+**A review comment.**
+
+> The replay never checks the last line of a log: `l` starts at 1, so `TraceUnfinished` (`l < Len(Trace)`) is violated, which `./tla` reads as "accepted", after only `Len(Trace) - 1` lines, and for checkout logs the skipped line is the charge. I found it by replaying QA's overcharge ticket, which came back accepted, and seeing that the trace has five steps and no `MatchCheckout` for a six-line log. Please count matched lines from 0 and match `Trace[l + 1]`, as in `KVTrace.tla`; with that change Tuesday's log is still accepted and QA's log is rejected at line 6, the checkout.

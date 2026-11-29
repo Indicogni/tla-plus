@@ -1,0 +1,9 @@
+07-03-ex2  HostStand.cfg  (Hosts={h1, h2}, Tables={t1, t2}, Nobody=Nobody)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NobodyBumped violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: violation NobodyBumped
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = (h1 :> "Seat" @@ h2 :> "Seat"), seated = (t1 :> Nobody @@ t2 :> Nobody)
+  2  Seat  pc: (h1 :> "Seat" @@ h2 :> "Seat") -> (h1 :> "Done" @@ h2 :> "Seat"), seated: (t1 :> Nobody @@ t2 :> Nobody) -> (t1 :> h1 @@ t2 :> Nobody)
+  3  Seat  pc: (h1 :> "Done" @@ h2 :> "Seat") -> (h1 :> "Done" @@ h2 :> "Done"), seated: (t1 :> h1 @@ t2 :> Nobody) -> (t1 :> h2 @@ t2 :> Nobody)

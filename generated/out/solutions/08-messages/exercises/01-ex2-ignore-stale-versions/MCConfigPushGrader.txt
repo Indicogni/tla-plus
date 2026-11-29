@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/01-ex2-ignore-stale-versions/MCConfigPushGrader  MCConfigPushGrader.cfg  (N=3)
+parse ok
+model check: no violation found in 15 distinct states (26 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LatestApplied reached (trace of 5 states)
+witness AllDelivered reached (trace of 7 states)

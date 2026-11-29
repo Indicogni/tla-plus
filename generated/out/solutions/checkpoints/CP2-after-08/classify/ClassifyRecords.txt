@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/classify/ClassifyRecords  ClassifyRecords.cfg  (Orders={o1, o2})
+parse ok
+model check: no violation found in 9 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllDone reached (trace of 5 states)

@@ -1,0 +1,268 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/your-system/example/RelayRestartTrace.volatile",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ContractAtMostOnce"},
+  "vars": ["net", "seen", "booked", "confirmed", "midFlight", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "net": {"set": []},
+        "seen": {"set": []},
+        "booked": {
+          "rec": {"o1": 0, "o2": 0}
+        },
+        "confirmed": {"set": []},
+        "midFlight": false,
+        "l": 0
+      },
+      "text": {"net": "{}", "seen": "{}", "booked": "[o1 |-> 0, o2 |-> 0]", "confirmed": "{}", "midFlight": "FALSE", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchSend",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            }
+          ]
+        },
+        "seen": {"set": []},
+        "booked": {
+          "rec": {"o1": 0, "o2": 0}
+        },
+        "confirmed": {"set": []},
+        "midFlight": false,
+        "l": 1
+      },
+      "text": {"net": "{[id |-> \"o1\", type |-> \"event\"]}", "seen": "{}", "booked": "[o1 |-> 0, o2 |-> 0]", "confirmed": "{}", "midFlight": "FALSE", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchApply",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            }
+          ]
+        },
+        "seen": {
+          "set": ["o1"]
+        },
+        "booked": {
+          "rec": {"o1": 1, "o2": 0}
+        },
+        "confirmed": {"set": []},
+        "midFlight": false,
+        "l": 2
+      },
+      "text": {"net": "{[id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"]}", "seen": "{\"o1\"}", "booked": "[o1 |-> 1, o2 |-> 0]", "confirmed": "{}", "midFlight": "FALSE", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchSend",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            },
+            {
+              "rec": {"id": "o2", "type": "event"}
+            }
+          ]
+        },
+        "seen": {
+          "set": ["o1"]
+        },
+        "booked": {
+          "rec": {"o1": 1, "o2": 0}
+        },
+        "confirmed": {"set": []},
+        "midFlight": false,
+        "l": 3
+      },
+      "text": {"net": "{ [id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"], [id |-> \"o2\", type |-> \"event\"] }", "seen": "{\"o1\"}", "booked": "[o1 |-> 1, o2 |-> 0]", "confirmed": "{}", "midFlight": "FALSE", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchApply",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            },
+            {
+              "rec": {"id": "o2", "type": "event"}
+            },
+            {
+              "rec": {"id": "o2", "type": "ack"}
+            }
+          ]
+        },
+        "seen": {
+          "set": ["o1", "o2"]
+        },
+        "booked": {
+          "rec": {"o1": 1, "o2": 1}
+        },
+        "confirmed": {"set": []},
+        "midFlight": false,
+        "l": 4
+      },
+      "text": {"net": "{ [id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"], [id |-> \"o2\", type |-> \"event\"], [id |-> \"o2\", type |-> \"ack\"] }", "seen": "{\"o1\", \"o2\"}", "booked": "[o1 |-> 1, o2 |-> 1]", "confirmed": "{}", "midFlight": "FALSE", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchConfirm",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            },
+            {
+              "rec": {"id": "o2", "type": "event"}
+            },
+            {
+              "rec": {"id": "o2", "type": "ack"}
+            }
+          ]
+        },
+        "seen": {
+          "set": ["o1", "o2"]
+        },
+        "booked": {
+          "rec": {"o1": 1, "o2": 1}
+        },
+        "confirmed": {
+          "set": ["o2"]
+        },
+        "midFlight": false,
+        "l": 5
+      },
+      "text": {"net": "{ [id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"], [id |-> \"o2\", type |-> \"event\"], [id |-> \"o2\", type |-> \"ack\"] }", "seen": "{\"o1\", \"o2\"}", "booked": "[o1 |-> 1, o2 |-> 1]", "confirmed": "{\"o2\"}", "midFlight": "FALSE", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchRestart",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            },
+            {
+              "rec": {"id": "o2", "type": "event"}
+            },
+            {
+              "rec": {"id": "o2", "type": "ack"}
+            }
+          ]
+        },
+        "seen": {"set": []},
+        "booked": {
+          "rec": {"o1": 1, "o2": 1}
+        },
+        "confirmed": {
+          "set": ["o2"]
+        },
+        "midFlight": true,
+        "l": 6
+      },
+      "text": {"net": "{ [id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"], [id |-> \"o2\", type |-> \"event\"], [id |-> \"o2\", type |-> \"ack\"] }", "seen": "{}", "booked": "[o1 |-> 1, o2 |-> 1]", "confirmed": "{\"o2\"}", "midFlight": "TRUE", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchSend",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            },
+            {
+              "rec": {"id": "o2", "type": "event"}
+            },
+            {
+              "rec": {"id": "o2", "type": "ack"}
+            }
+          ]
+        },
+        "seen": {"set": []},
+        "booked": {
+          "rec": {"o1": 1, "o2": 1}
+        },
+        "confirmed": {
+          "set": ["o2"]
+        },
+        "midFlight": true,
+        "l": 7
+      },
+      "text": {"net": "{ [id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"], [id |-> \"o2\", type |-> \"event\"], [id |-> \"o2\", type |-> \"ack\"] }", "seen": "{}", "booked": "[o1 |-> 1, o2 |-> 1]", "confirmed": "{\"o2\"}", "midFlight": "TRUE", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchApply",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"id": "o1", "type": "event"}
+            },
+            {
+              "rec": {"id": "o1", "type": "ack"}
+            },
+            {
+              "rec": {"id": "o2", "type": "event"}
+            },
+            {
+              "rec": {"id": "o2", "type": "ack"}
+            }
+          ]
+        },
+        "seen": {
+          "set": ["o1"]
+        },
+        "booked": {
+          "rec": {"o1": 2, "o2": 1}
+        },
+        "confirmed": {
+          "set": ["o2"]
+        },
+        "midFlight": true,
+        "l": 8
+      },
+      "text": {"net": "{ [id |-> \"o1\", type |-> \"event\"], [id |-> \"o1\", type |-> \"ack\"], [id |-> \"o2\", type |-> \"event\"], [id |-> \"o2\", type |-> \"ack\"] }", "seen": "{\"o1\"}", "booked": "[o1 |-> 2, o2 |-> 1]", "confirmed": "{\"o2\"}", "midFlight": "TRUE", "l": "8"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

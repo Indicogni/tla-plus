@@ -1,0 +1,7 @@
+03-meet-tlc/specs/Thermostat  Thermostat.cfg  (Target=20, Band=2)
+parse ok
+model check: no violation found in 10 distinct states (11 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness HeaterRuns reached (trace of 4 states)
+witness WarmedToTop reached (trace of 8 states)

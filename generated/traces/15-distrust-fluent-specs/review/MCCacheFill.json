@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/review/MCCacheFill",
+  "id": "15-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Coherent"},
+  "vars": ["cache", "fetched", "rpc", "db"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cache": 3, "fetched": 0, "rpc": "idle", "db": 0},
+      "text": {"cache": "3", "fetched": "0", "rpc": "\"idle\"", "db": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Fetch",
+      "v": {"cache": 3, "fetched": 0, "rpc": "fetched", "db": 0},
+      "text": {"cache": "3", "fetched": "0", "rpc": "\"fetched\"", "db": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Write",
+      "v": {"cache": 3, "fetched": 0, "rpc": "fetched", "db": 1},
+      "text": {"cache": "3", "fetched": "0", "rpc": "\"fetched\"", "db": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Fill",
+      "v": {"cache": 0, "fetched": 0, "rpc": "idle", "db": 1},
+      "text": {"cache": "0", "fetched": "0", "rpc": "\"idle\"", "db": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

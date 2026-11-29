@@ -1,0 +1,239 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/mx-charged-twice/Webhook",
+  "id": "12-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ChargedOnce"},
+  "vars": ["calls", "holding", "charged", "done"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "calls": {"set": []},
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "pay1"},
+              0
+            ],
+            [
+              {"mv": "pay2"},
+              0
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"calls": "{}", "holding": "(w1 :> None @@ w2 :> None)", "charged": "(pay1 :> 0 @@ pay2 :> 0)", "done": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Call",
+      "v": {
+        "calls": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "pay1"},
+              0
+            ],
+            [
+              {"mv": "pay2"},
+              0
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"calls": "{pay1}", "holding": "(w1 :> None @@ w2 :> None)", "charged": "(pay1 :> 0 @@ pay2 :> 0)", "done": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "calls": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "pay1"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "pay1"},
+              0
+            ],
+            [
+              {"mv": "pay2"},
+              0
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"calls": "{pay1}", "holding": "(w1 :> pay1 @@ w2 :> None)", "charged": "(pay1 :> 0 @@ pay2 :> 0)", "done": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "Check",
+      "v": {
+        "calls": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "pay1"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "pay1"}
+            ]
+          ]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "pay1"},
+              0
+            ],
+            [
+              {"mv": "pay2"},
+              0
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"calls": "{pay1}", "holding": "(w1 :> pay1 @@ w2 :> pay1)", "charged": "(pay1 :> 0 @@ pay2 :> 0)", "done": "{}"}
+    },
+    {
+      "n": 5,
+      "action": "Charge",
+      "v": {
+        "calls": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "pay1"}
+            ]
+          ]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "pay1"},
+              1
+            ],
+            [
+              {"mv": "pay2"},
+              0
+            ]
+          ]
+        },
+        "done": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        }
+      },
+      "text": {"calls": "{pay1}", "holding": "(w1 :> None @@ w2 :> pay1)", "charged": "(pay1 :> 1 @@ pay2 :> 0)", "done": "{pay1}"}
+    },
+    {
+      "n": 6,
+      "action": "Charge",
+      "v": {
+        "calls": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "pay1"},
+              2
+            ],
+            [
+              {"mv": "pay2"},
+              0
+            ]
+          ]
+        },
+        "done": {
+          "set": [
+            {"mv": "pay1"}
+          ]
+        }
+      },
+      "text": {"calls": "{pay1}", "holding": "(w1 :> None @@ w2 :> None)", "charged": "(pay1 :> 2 @@ pay2 :> 0)", "done": "{pay1}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

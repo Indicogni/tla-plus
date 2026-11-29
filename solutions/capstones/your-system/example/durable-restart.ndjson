@@ -1,0 +1,10 @@
+{"#":"Written by the course, not by any build: a run of a build that keeps its dedup table durable, logged under the tightened logging plan. The warehouse restarts after booking o1 and before the shop sees the ack; the resend is recognised as a repeat. SPDX-License-Identifier: MIT"}
+{"op":"send","id":"o1"}
+{"op":"send","id":"o2"}
+{"op":"apply","id":"o1"}
+{"op":"restart"}
+{"op":"apply","id":"o2"}
+{"op":"send","id":"o1"}
+{"op":"duplicate","id":"o1"}
+{"op":"confirm","id":"o2"}
+{"op":"confirm","id":"o1"}

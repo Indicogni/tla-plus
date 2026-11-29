@@ -1,0 +1,13 @@
+solutions/capstones/essentials/practice/MCCustomerKeyedDedup.live  MCCustomerKeyedDedup.live.cfg  (Orders={o1, o2})
+parse ok
+model check: temporal property EveryPaidCredited violated; trace of 7 states, then stuttering forever; 149 distinct states
+expected outcome met: property EveryPaidCredited
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    acked = {}, paid = {}, hooks = {}, acks = {}, seen = {}, credits = (o1 :> 0 @@ o2 :> 0)
+  2  Pay     paid: {} -> {o2}, hooks: {} -> {o2}
+  3  Handle  hooks: {o2} -> {}, acks: {} -> {o2}, seen: {} -> {o2}, credits: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 0 @@ o2 :> 1)
+  4  GetAck  acked: {} -> {o2}, acks: {o2} -> {}
+  5  Pay     paid: {o2} -> {o1, o2}, hooks: {} -> {o1}
+  6  Handle  hooks: {o1} -> {}, acks: {} -> {o1}, seen: {o2} -> {o1, o2}
+  7  GetAck  acked: {o2} -> {o1, o2}, acks: {o1} -> {}
+     (stutter)  nothing changes from here on, forever

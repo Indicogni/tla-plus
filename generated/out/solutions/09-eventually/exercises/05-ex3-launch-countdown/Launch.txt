@@ -1,0 +1,7 @@
+solutions/09-eventually/exercises/05-ex3-launch-countdown/Launch  Launch.cfg  (Start=3, MaxHolds=2)
+parse ok
+model check: no violation found in 21 distinct states (28 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness UsedEveryHold reached (trace of 5 states)
+witness Launched reached (trace of 5 states)

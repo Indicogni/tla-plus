@@ -1,0 +1,14 @@
+90-selftest/specs/Counter.live  Counter.live.cfg  (Max=3, MaxResets=2)
+parse ok
+model check: temporal property EventuallyDone violated; trace of 8 states, then stuttering forever; 12 distinct states
+expected outcome met: property EventuallyDone
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   count = 0, resets = 0
+  2  Inc    count: 0 -> 1
+  3  Inc    count: 1 -> 2
+  4  Inc    count: 2 -> 3
+  5  Reset  count: 3 -> 0, resets: 0 -> 1
+  6  Inc    count: 0 -> 1
+  7  Inc    count: 1 -> 2
+  8  Inc    count: 2 -> 3
+     (stutter)  nothing changes from here on, forever

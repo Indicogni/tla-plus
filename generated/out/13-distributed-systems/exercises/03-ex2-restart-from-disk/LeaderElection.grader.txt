@@ -1,0 +1,4 @@
+13-03-ex2  LeaderElection.grader.cfg  (Servers={s1, s2, s3}, MaxTerm=2)
+parse ok
+model check: no violation found in 282 distinct states (784 generated, depth 8)
+expected outcome met: coverage-gap Restart

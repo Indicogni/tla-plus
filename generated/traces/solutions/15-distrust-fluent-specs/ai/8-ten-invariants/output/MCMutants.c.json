@@ -1,0 +1,104 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/8-ten-invariants/output/MCMutants.c",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Kept"},
+  "vars": ["inflight", "attempts", "pending", "done", "dead"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "inflight": {"set": []},
+        "attempts": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              0
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        },
+        "pending": {
+          "set": [
+            {"mv": "j1"},
+            {"mv": "j2"}
+          ]
+        },
+        "done": {"set": []},
+        "dead": {"set": []}
+      },
+      "text": {"inflight": "{}", "attempts": "(j1 :> 0 @@ j2 :> 0)", "pending": "{j1, j2}", "done": "{}", "dead": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Deliver",
+      "v": {
+        "inflight": {
+          "set": [
+            {"mv": "j1"}
+          ]
+        },
+        "attempts": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              1
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        },
+        "pending": {
+          "set": [
+            {"mv": "j2"}
+          ]
+        },
+        "done": {"set": []},
+        "dead": {"set": []}
+      },
+      "text": {"inflight": "{j1}", "attempts": "(j1 :> 1 @@ j2 :> 0)", "pending": "{j2}", "done": "{}", "dead": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "RetryC",
+      "v": {
+        "inflight": {
+          "set": [
+            {"mv": "j1"}
+          ]
+        },
+        "attempts": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              1
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        },
+        "pending": {
+          "set": [
+            {"mv": "j1"},
+            {"mv": "j2"}
+          ]
+        },
+        "done": {"set": []},
+        "dead": {"set": []}
+      },
+      "text": {"inflight": "{j1}", "attempts": "(j1 :> 1 @@ j2 :> 0)", "pending": "{j1, j2}", "done": "{}", "dead": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

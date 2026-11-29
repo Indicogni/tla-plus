@@ -1,0 +1,11 @@
+solutions/07-pluscal/exercises/04-ex1-break-it-with-a-label/ParkingPermits  ParkingPermits.cfg  (Clerks={c1, c2}, Spaces=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NoOverIssue violated; trace has 5 states (4 steps); 10 distinct states
+expected outcome met: violation NoOverIssue
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (c1 :> "Check" @@ c2 :> "Check"), issued = 0, permits = 0
+  2  Check  pc: (c1 :> "Check" @@ c2 :> "Check") -> (c1 :> "Issue" @@ c2 :> "Check")
+  3  Check  pc: (c1 :> "Issue" @@ c2 :> "Check") -> (c1 :> "Issue" @@ c2 :> "Issue")
+  4  Issue  pc: (c1 :> "Issue" @@ c2 :> "Issue") -> (c1 :> "Done" @@ c2 :> "Issue"), issued: 0 -> 1, permits: 0 -> 1
+  5  Issue  pc: (c1 :> "Done" @@ c2 :> "Issue") -> (c1 :> "Done" @@ c2 :> "Done"), issued: 1 -> 2, permits: 1 -> 2

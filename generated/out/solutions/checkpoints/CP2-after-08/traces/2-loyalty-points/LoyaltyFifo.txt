@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/traces/2-loyalty-points/LoyaltyFifo  LoyaltyFifo.cfg  (Purchases={u1, u2}, NoId=NoId)
+parse ok
+model check: no violation found in 17 distinct states (27 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness DuplicateNext reached (trace of 4 states)

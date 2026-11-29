@@ -1,0 +1,4 @@
+solutions/15-distrust-fluent-specs/ai/6-semaphore/output/MCSemaphore.needstwo  MCSemaphore.needstwo.cfg  (Procs={p1, p2, p3}, Permits=2)
+parse ok
+model check: no violation found in 20 distinct states (49 generated, depth 5)
+expected outcome met: pass

@@ -1,0 +1,10 @@
+16-02-ex1  AgentToolLoop.cfg  (Tools={"search", "pay"}, Risky={"pay"}, Budget=2)
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 23 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       phase = "model", pending = "none", calls = 0, grant = 0, audit = <<>>
+  2  CallModel  phase: "model" -> "tool", pending: "none" -> "search", calls: 0 -> 1
+  3  RunTool    phase: "tool" -> "model", pending: "search" -> "none", audit: <<>> -> <<[grant |-> 0, tool |-> "search", call |-> 1]>>
+  4  CallModel  phase: "model" -> "tool", pending: "none" -> "search", calls: 1 -> 2
+  5  RunTool    phase: "tool" -> "model", pending: "search" -> "none", audit: <<[grant |-> 0, tool |-> "search", call |-> 1]>> -> << [grant |-> 0, tool |-> "search", call |-> 1], [grant |-> 0, tool |-> "search", call |-> 2] >>

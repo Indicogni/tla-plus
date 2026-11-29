@@ -1,0 +1,8 @@
+solutions/07-pluscal/exercises/05-ex3-readers-and-writers/ReadersWriters  ReadersWriters.cfg  (Readers={r1, r2}, Writers={w1, w2})
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 52 distinct states (82 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness TwoReading reached (trace of 3 states)
+witness SomeoneWriting reached (trace of 2 states)

@@ -1,0 +1,9 @@
+solutions/capstones/sharded-kv/spec/MCWriteDuringMove  MCWriteDuringMove.cfg  (Keys={k1, k2}, Nodes={n1, n2}, Vals={1, 2}, Clients={c1}, MaxMoves=3, None=None)
+parse ok
+model check: invariant ProposalSafety violated; trace has 4 states (3 steps); 133 distinct states
+expected outcome met: violation ProposalSafety
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          owner = (k1 :> n1 @@ k2 :> n1), version = 0, data = (n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0)), serving = (n1 :> {k1, k2} @@ n2 :> {}), installed = (n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0)), net = {}, pending = (c1 :> None), reply = (c1 :> None)
+  2  KV!Ask        pending: (c1 :> None) -> (c1 :> [op |-> "put", key |-> k1, val |-> 1])
+  3  KV!BeginMove  owner: (k1 :> n1 @@ k2 :> n1) -> (k1 :> n2 @@ k2 :> n1), version: 0 -> 1, serving: (n1 :> {k1, k2} @@ n2 :> {}) -> (n1 :> {k2} @@ n2 :> {}), net: {} -> {[from |-> n1, key |-> k1, ver |-> 1, to |-> n2, val |-> 0]}
+  4  LatePut       data: (n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0)) -> (n1 :> (k1 :> 1 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0)), pending: (c1 :> [op |-> "put", key |-> k1, val |-> 1]) -> (c1 :> None), reply: (c1 :> None) -> (c1 :> [op |-> "put", key |-> k1, val |-> 1])

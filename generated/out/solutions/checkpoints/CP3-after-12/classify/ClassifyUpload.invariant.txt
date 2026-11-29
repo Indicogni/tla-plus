@@ -1,0 +1,4 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyUpload.invariant  ClassifyUpload.invariant.cfg
+parse ok
+model check: TLC error: The invariant Refines is not a state predicate (one with no primes or temporal operators).
+expected outcome met: error not a state predicate

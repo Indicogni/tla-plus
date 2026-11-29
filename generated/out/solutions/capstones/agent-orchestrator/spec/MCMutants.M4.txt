@@ -1,0 +1,15 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M4  MCMutants.M4.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Call<-CallM4)
+parse ok
+model check: invariant WithinBudget violated; trace has 10 states (9 steps); 691 distinct states
+expected outcome met: violation WithinBudget
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init      status = (t1 :> "queued" @@ t2 :> "queued"), approved = {}, spent = 0, wire = {}, key = (t1 :> 0 @@ t2 :> 0), owner = (t1 :> "none" @@ t2 :> "none"), seen = {}, effects = (t1 :> 0 @@ t2 :> 0), crashes = 0
+   2  Dispatch  status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> w1 @@ t2 :> "none")
+   3  Approve   approved: {} -> {t1}
+   4  CallM4    spent: 0 -> 1, wire: {} -> {<<t1, 1>>}, key: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+   5  Execute   wire: {<<t1, 1>>} -> {}, seen: {} -> {1}, effects: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+   6  CallM4    spent: 1 -> 2, wire: {} -> {<<t1, 1>>}
+   7  Execute   wire: {<<t1, 1>>} -> {}
+   8  CallM4    spent: 2 -> 3, wire: {} -> {<<t1, 1>>}
+   9  Execute   wire: {<<t1, 1>>} -> {}
+  10  CallM4    spent: 3 -> 4, wire: {} -> {<<t1, 1>>}

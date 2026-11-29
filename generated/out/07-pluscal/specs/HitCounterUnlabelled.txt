@@ -1,0 +1,3 @@
+07-pluscal/specs/HitCounterUnlabelled  HitCounterUnlabelled.cfg  (Servers={s1, s2}, Requests=2)
+parse error: PlusCal: -- Missing label at the following location: line 20, column 10.
+expected outcome met: parse-error Missing label

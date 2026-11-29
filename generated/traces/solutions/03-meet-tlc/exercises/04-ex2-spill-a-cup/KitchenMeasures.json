@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/exercises/04-ex2-spill-a-cup/KitchenMeasures",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "EmptyOrFull"},
+  "vars": ["small", "big"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"small": 0, "big": 0},
+      "text": {"small": "0", "big": "0"}
+    },
+    {
+      "n": 2,
+      "action": "FillSmall",
+      "v": {"small": 3, "big": 0},
+      "text": {"small": "3", "big": "0"}
+    },
+    {
+      "n": 3,
+      "action": "FillBig",
+      "v": {"small": 3, "big": 7},
+      "text": {"small": "3", "big": "7"}
+    },
+    {
+      "n": 4,
+      "action": "SpillOne",
+      "v": {"small": 3, "big": 6},
+      "text": {"small": "3", "big": "6"}
+    },
+    {
+      "n": 5,
+      "action": "PourSmallIntoBig",
+      "v": {"small": 2, "big": 7},
+      "text": {"small": "2", "big": "7"}
+    },
+    {
+      "n": 6,
+      "action": "SpillOne",
+      "v": {"small": 2, "big": 6},
+      "text": {"small": "2", "big": "6"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

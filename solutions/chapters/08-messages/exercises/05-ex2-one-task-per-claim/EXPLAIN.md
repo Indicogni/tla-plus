@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`Assign(w, t)` now requires that no task is already owned by `w`, so a claim that arrives again cannot give the worker a second task; the grant already in the network answers it. Before, a duplicated claim got a fresh task that the worker never started, and `NoOrphan` failed. With the guard, `OneHolder` and `NoOrphan` hold, and every worker ends up busy (`AllBusy`). Taking the claim out of `claims` on assignment is not a fix: the worker, still waiting for its grant, claims again, and the board assigns another task.

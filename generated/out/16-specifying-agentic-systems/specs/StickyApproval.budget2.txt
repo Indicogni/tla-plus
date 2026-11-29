@@ -1,0 +1,11 @@
+16-specifying-agentic-systems/specs/StickyApproval.budget2  StickyApproval.budget2.cfg  (Tools={"search", "pay"}, Risky={"pay"}, Budget=2)
+parse ok
+model check: invariant ApprovedEffects violated; trace has 6 states (5 steps); 27 distinct states
+expected outcome met: violation ApprovedEffects
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       phase = "model", pending = "none", calls = 0, grant = 0, audit = <<>>
+  2  CallModel  phase: "model" -> "approval", pending: "none" -> "pay", calls: 0 -> 1
+  3  Approve    phase: "approval" -> "tool", grant: 0 -> 1
+  4  RunTool    phase: "tool" -> "model", pending: "pay" -> "none", audit: <<>> -> <<[grant |-> 1, tool |-> "pay", call |-> 1]>>
+  5  CallModel  phase: "model" -> "tool", pending: "none" -> "pay", calls: 1 -> 2
+  6  RunTool    phase: "tool" -> "model", pending: "pay" -> "none", audit: <<[grant |-> 1, tool |-> "pay", call |-> 1]>> -> << [grant |-> 1, tool |-> "pay", call |-> 1], [grant |-> 1, tool |-> "pay", call |-> 2] >>

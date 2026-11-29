@@ -1,0 +1,11 @@
+10-fairness/specs/FairLock.wfsf  FairLock.wfsf.cfg  (A=A, B=B)
+parse ok
+model check: temporal property SFSpec violated; lasso of 5 states, looping back to state 3; 8 distinct states
+expected outcome met: property SFSpec
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (A :> "idle" @@ B :> "idle"), lock = FALSE
+  2  Request  pc: (A :> "idle" @@ B :> "idle") -> (A :> "waiting" @@ B :> "idle")
+  3  Request  pc: (A :> "waiting" @@ B :> "idle") -> (A :> "waiting" @@ B :> "waiting")
+  4  Acquire  pc: (A :> "waiting" @@ B :> "waiting") -> (A :> "waiting" @@ B :> "cs"), lock: FALSE -> TRUE
+  5  Release  pc: (A :> "waiting" @@ B :> "cs") -> (A :> "waiting" @@ B :> "idle"), lock: TRUE -> FALSE
+     Request(B)  back to state 3

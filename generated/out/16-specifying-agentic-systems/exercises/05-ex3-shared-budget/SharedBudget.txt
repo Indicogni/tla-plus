@@ -1,0 +1,4 @@
+16-05-ex3  SharedBudget.cfg  (Workers={w1, w2}, Budget=3)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

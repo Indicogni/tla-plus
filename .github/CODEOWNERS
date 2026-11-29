@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Specification-gaming defence (AUTHORING §12.7): the files that decide whether a check passes
+# need a maintainer's review. A change here cannot turn a red result green without one.
+# Branch protection must have "Require review from Code Owners" on for this file to bind.
+# Later rules win in CODEOWNERS; every rule below names the same owner, so order is irrelevant.
+
+# Properties, configurations and wrappers: the checks themselves.
+**/*Props.tla        @Indicogni/maintainers
+**/*.cfg             @Indicogni/maintainers
+**/MC*.tla           @Indicogni/maintainers
+
+# Reference answers, the engine and CI.
+/solutions/          @Indicogni/maintainers
+/scripts/            @Indicogni/maintainers
+/.github/            @Indicogni/maintainers
+
+# Supply chain (AUTHORING §12.8): pinned tool checksums and the dev container.
+/tools.lock          @Indicogni/maintainers
+/.devcontainer/      @Indicogni/maintainers

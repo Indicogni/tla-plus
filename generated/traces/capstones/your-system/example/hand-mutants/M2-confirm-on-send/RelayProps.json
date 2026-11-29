@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "key": "capstones/your-system/example/hand-mutants/M2-confirm-on-send/RelayProps",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoConfirmWithoutBooking"},
+  "vars": ["booked", "confirmed", "seen", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              0
+            ]
+          ]
+        },
+        "confirmed": {"set": []},
+        "seen": {"set": []},
+        "net": {"set": []}
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 0)", "confirmed": "{}", "seen": "{}", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              0
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e1"}
+          ]
+        },
+        "seen": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 0)", "confirmed": "{e1}", "seen": "{}", "net": "{[type |-> \"event\", id |-> e1]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

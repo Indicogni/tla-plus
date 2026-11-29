@@ -1,0 +1,5 @@
+02-ai1  TicketCounter.cfg
+parse error: Could not find declaration or definition of symbol ':='.
+  chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/output/TicketCounter.tla:16:17: Could not find declaration or definition of symbol ':='.
+  chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/output/TicketCounter.tla:16:8: Couldn't resolve infix operator symbol `:='.
+expected outcome met: parse-error :=

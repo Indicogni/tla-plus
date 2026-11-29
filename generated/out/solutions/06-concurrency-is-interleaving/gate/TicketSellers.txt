@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/gate/TicketSellers  TicketSellers.cfg  (Sellers={s1, s2}, Tickets=2)
+parse ok
+model check: no violation found in 17 distinct states (21 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SoldOut reached (trace of 8 states)

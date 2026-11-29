@@ -1,0 +1,4 @@
+15-03-ex2  MCTurnstile.cfg
+parse ok
+model check: TLC error: The constant parameter MaxCoins is not assigned a value by the configuration file.
+expected outcome met: error MaxCoins is not assigned

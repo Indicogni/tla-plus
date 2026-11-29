@@ -1,0 +1,9 @@
+07-03-ex1  LabelPrinter.cfg  (Packers={p1, p2}, Nobody=Nobody)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant OnePrinting violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation OnePrinting
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (p1 :> "Claim" @@ p2 :> "Claim"), holder = Nobody
+  2  Claim  pc: (p1 :> "Claim" @@ p2 :> "Claim") -> (p1 :> "Print" @@ p2 :> "Claim"), holder: Nobody -> p1
+  3  Claim  pc: (p1 :> "Print" @@ p2 :> "Claim") -> (p1 :> "Print" @@ p2 :> "Print"), holder: p1 -> p2

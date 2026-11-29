@@ -1,0 +1,5 @@
+14-03-ex2  BufferedKVTrace.grader.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: no violation found in 1 distinct states (1 generated, depth 1)
+trace validation: the spec cannot match entry 1 of 7 (trace-rejected at=1)
+expected outcome met: trace-rejected at=1

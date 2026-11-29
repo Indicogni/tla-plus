@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Pinned tools for the course. Read by scripts/Tla.java and scripts/get-tools.{sh,ps1}.
+# Format: `key = value`, one per line. The SHA-256 values are the real control:
+# every download is checked against them, and ./tla doctor checks the jar's SHA-256,
+# never its version string. Provenance and upgrade steps: TOOLS-PROVENANCE.md.
+# Upgrades go through a pull request that re-runs everything and regenerates generated/.
+
+# --- TLA+ tools (SANY, TLC, PlusCal translator) ---
+tla2tools.version = TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+tla2tools.revision = bc1b506bdcad80bb518bf3776a9161c34ff0fc4c
+tla2tools.tag = 2026.11.15.002146;rolling;v1.8.0
+tla2tools.sha256 = fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713
+# The course mirror (a release asset of the course repository), tried first.
+tla2tools.url = https://github.com/Indicogni/tla-plus/releases/download/tools-2026.11.19/tla2tools.jar
+# Upstream "v1.8.0" is a rolling asset; it only passes the SHA-256 check while upstream has not moved on.
+tla2tools.upstream = https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+
+# --- Eclipse Temurin JDK 21 (optional: scripts/get-tools.sh --jdk) ---
+jdk.version = 21.0.13.1+2
+jdk.linux-x64.url = https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz
+jdk.linux-x64.sha256 = bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e
+jdk.linux-aarch64.url = https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz
+jdk.linux-aarch64.sha256 = 8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1
+jdk.mac-x64.url = https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_mac_hotspot_21.0.13.1_2.tar.gz
+jdk.mac-x64.sha256 = 1b5eff1741bb83d32e2e19aade71452bb42e40f047c01d3e178d438304c9a26d
+jdk.mac-aarch64.url = https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz
+jdk.mac-aarch64.sha256 = 48067f2b7c958ed104a9d8a5749be7d25220b0a356b4d2d1bcfaab3e16ad0b14
+jdk.windows-x64.url = https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip
+jdk.windows-x64.sha256 = bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2
+
+# --- gitleaks (CI only: scripts/get-tools.sh --gitleaks) ---
+gitleaks.version = 8.30.1
+gitleaks.linux-x64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+gitleaks.linux-x64.sha256 = 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+gitleaks.linux-aarch64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_arm64.tar.gz
+gitleaks.linux-aarch64.sha256 = e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+gitleaks.mac-x64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_x64.tar.gz
+gitleaks.mac-x64.sha256 = dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709
+gitleaks.mac-aarch64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz
+gitleaks.mac-aarch64.sha256 = b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5
+gitleaks.windows-x64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip
+gitleaks.windows-x64.sha256 = d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e

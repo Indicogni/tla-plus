@@ -1,0 +1,12 @@
+solutions/08-messages/exercises/mx-score-feed/ScoreFeed  ScoreFeed.cfg  (Updates=3)
+parse ok
+model check: invariant ShowsFinalScore violated; trace has 7 states (6 steps); 20 distinct states
+expected outcome met: violation ShowsFinalScore
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        sent = 0, inFlight = {}, showing = 0
+  2  SendUpdate  sent: 0 -> 1, inFlight: {} -> {1}
+  3  SendUpdate  sent: 1 -> 2, inFlight: {1} -> {1, 2}
+  4  SendUpdate  sent: 2 -> 3, inFlight: {1, 2} -> {1, 2, 3}
+  5  Show        inFlight: {1, 2, 3} -> {2, 3}, showing: 0 -> 1
+  6  Show        inFlight: {2, 3} -> {2}, showing: 1 -> 3
+  7  Show        inFlight: {2} -> {}, showing: 3 -> 2

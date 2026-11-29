@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "key": "14-specs-meet-code/specs/MCKVTraceProbe",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "StillFollowing"},
+  "vars": ["l", "store", "up"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "l": 0,
+        "store": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "up": true
+      },
+      "text": {"l": "0", "store": "[a |-> 0, b |-> 0]", "up": "TRUE"}
+    },
+    {
+      "n": 2,
+      "action": "MatchPut",
+      "v": {
+        "l": 1,
+        "store": {
+          "rec": {"a": 0, "b": 1}
+        },
+        "up": true
+      },
+      "text": {"l": "1", "store": "[a |-> 0, b |-> 1]", "up": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "MatchGet",
+      "v": {
+        "l": 2,
+        "store": {
+          "rec": {"a": 0, "b": 1}
+        },
+        "up": true
+      },
+      "text": {"l": "2", "store": "[a |-> 0, b |-> 1]", "up": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "MatchPut",
+      "v": {
+        "l": 3,
+        "store": {
+          "rec": {"a": 0, "b": 1}
+        },
+        "up": true
+      },
+      "text": {"l": "3", "store": "[a |-> 0, b |-> 1]", "up": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "MatchCrash",
+      "v": {
+        "l": 4,
+        "store": {
+          "rec": {"a": 0, "b": 1}
+        },
+        "up": false
+      },
+      "text": {"l": "4", "store": "[a |-> 0, b |-> 1]", "up": "FALSE"}
+    },
+    {
+      "n": 6,
+      "action": "MatchRecover",
+      "v": {
+        "l": 5,
+        "store": {
+          "rec": {"a": 0, "b": 1}
+        },
+        "up": true
+      },
+      "text": {"l": "5", "store": "[a |-> 0, b |-> 1]", "up": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

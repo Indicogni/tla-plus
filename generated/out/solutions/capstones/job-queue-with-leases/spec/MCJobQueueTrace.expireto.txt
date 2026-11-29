@@ -1,0 +1,5 @@
+solutions/capstones/job-queue-with-leases/spec/MCJobQueueTrace.expireto  MCJobQueueTrace.expireto.cfg  (Jobs={"j1", "j2"}, Workers={"w1", "w2"}, Poison={"j2"}, MaxReceives=3)
+parse ok
+model check: no violation found in 4 distinct states (4 generated, depth 4)
+trace validation: the spec followed entries 1 to 3; entry 4 of 13 is the first it cannot match (trace-rejected at=4)
+expected outcome met: trace-rejected at=4

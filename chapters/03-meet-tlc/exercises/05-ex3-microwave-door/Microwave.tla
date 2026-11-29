@@ -1,0 +1,65 @@
+\* SPDX-License-Identifier: MIT
+\* Copyright (c) 2026 Indicogni LLC
+------------------------------ MODULE Microwave ------------------------------
+(* A microwave oven: a door, a heating element and a countdown timer. It
+   abstracts away power levels, the turntable, the clock and the food. *)
+EXTENDS Naturals
+
+CONSTANT MaxTime    \* the longest time you can set, in ticks; the cfg uses 3,
+                    \* so a run can be paused with time left and then resumed
+
+VARIABLES
+    door,       \* "open" or "closed"
+    heating,    \* TRUE while the element is on
+    timer       \* ticks of cooking left
+
+vars == << door, heating, timer >>
+
+\* >>> GAP g1 (stretch): door is "open" or "closed", heating is a Boolean, timer is between 0 and MaxTime.
+TypeOK == TRUE                               \* GAP
+\* <<< GAP g1
+
+\* >>> GAP g2 (stretch): the door is closed, nothing is heating, and no time is set.
+Init == FALSE                                \* GAP
+\* <<< GAP g2
+
+\* >>> GAP g3 (stretch): opening the door cuts the power at once; any time left stays on the timer.
+OpenDoor == FALSE                            \* GAP
+\* <<< GAP g3
+
+\* >>> GAP g4 (stretch): closing the door changes nothing else.
+CloseDoor == FALSE                           \* GAP
+\* <<< GAP g4
+
+\* >>> GAP g5 (stretch): while nothing is heating, you may set any time from 1 to MaxTime.
+SetTimer == FALSE                            \* GAP
+\* <<< GAP g5
+
+\* >>> GAP g6 (stretch): Start turns the element on, but only with the door closed and time left.
+Start == FALSE                               \* GAP
+\* <<< GAP g6
+
+\* >>> GAP g7 (stretch): while heating, each tick takes one off the timer; the tick that reaches 0 also turns the element off.
+Tick == FALSE                                \* GAP
+\* <<< GAP g7
+
+Next ==
+    \/ OpenDoor
+    \/ CloseDoor
+    \/ SetTimer
+    \/ Start
+    \/ Tick
+
+Spec == Init /\ [][Next]_vars
+
+\* >>> GAP g8 (stretch): the element is never on while the door is open.
+DoorInterlock == TRUE                        \* GAP
+\* <<< GAP g8
+
+\* Witnesses, supplied. Cooking needs a set timer, a closed door and Start: the
+\* real work. PausedWithTimeLeft only needs time on the timer and an open door,
+\* which setting the timer and opening the door reach without any cooking, so
+\* it is the weaker of the two. A state cannot say whether it came after a cook.
+Cooking == heating = TRUE
+PausedWithTimeLeft == door = "open" /\ timer > 0
+=============================================================================

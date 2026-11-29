@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/exercises/01-ex2-bring-the-coordinator-back/CoordinatorRecovery.grader",
+  "id": "13-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["part", "coord", "yes", "up", "crashed", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": true,
+        "crashed": false,
+        "net": {"set": []}
+      },
+      "text": {"part": "(flight :> \"working\" @@ hotel :> \"working\")", "coord": "\"collecting\"", "yes": "{}", "up": "TRUE", "crashed": "FALSE", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": true,
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"working\")", "coord": "\"collecting\"", "yes": "{}", "up": "TRUE", "crashed": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight]}"}
+    },
+    {
+      "n": 3,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": true,
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"prepared\")", "coord": "\"collecting\"", "yes": "{}", "up": "TRUE", "crashed": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel]}"}
+    },
+    {
+      "n": 4,
+      "action": "Crash",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": false,
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"prepared\")", "coord": "\"collecting\"", "yes": "{}", "up": "FALSE", "crashed": "TRUE", "net": "{[kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

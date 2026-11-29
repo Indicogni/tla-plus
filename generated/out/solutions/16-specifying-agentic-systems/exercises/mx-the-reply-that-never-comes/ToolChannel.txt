@@ -1,0 +1,6 @@
+solutions/16-specifying-agentic-systems/exercises/mx-the-reply-that-never-comes/ToolChannel  ToolChannel.cfg  (ToolUp=TRUE)
+parse ok
+model check: no violation found in 7 distinct states (12 generated, depth 5)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness AnsweredAfterLoss reached (trace of 5 states)

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/exercises/03-ex3-boarding-queue/MCBoardingQueue.sticky",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "BoardedLeftQueue"},
+  "vars": ["queue", "boarded"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "queue": {"seq": []},
+        "boarded": {"set": []}
+      },
+      "text": {"queue": "<<>>", "boarded": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "GoodJoin",
+      "v": {
+        "queue": {
+          "seq": [
+            {"mv": "p1"}
+          ]
+        },
+        "boarded": {"set": []}
+      },
+      "text": {"queue": "<<p1>>", "boarded": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "StickyBoard",
+      "v": {
+        "queue": {
+          "seq": [
+            {"mv": "p1"}
+          ]
+        },
+        "boarded": {
+          "set": [
+            {"mv": "p1"}
+          ]
+        }
+      },
+      "text": {"queue": "<<p1>>", "boarded": "{p1}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

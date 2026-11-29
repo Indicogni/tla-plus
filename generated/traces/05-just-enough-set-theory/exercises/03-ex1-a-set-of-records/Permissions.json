@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/exercises/03-ex1-a-set-of-records/Permissions",
+  "id": "05-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["access", "log"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "access": {
+          "fn": [
+            [
+              {"mv": "owner"},
+              {
+                "set": ["read", "write"]
+              }
+            ],
+            [
+              {"mv": "g1"},
+              {"set": []}
+            ],
+            [
+              {"mv": "g2"},
+              {"set": []}
+            ]
+          ]
+        },
+        "log": {"seq": []}
+      },
+      "text": {"access": "(owner :> {\"read\", \"write\"} @@ g1 :> {} @@ g2 :> {})", "log": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Share",
+      "v": {
+        "access": {
+          "fn": [
+            [
+              {"mv": "owner"},
+              {
+                "set": ["read", "write"]
+              }
+            ],
+            [
+              {"mv": "g1"},
+              {
+                "set": ["read"]
+              }
+            ],
+            [
+              {"mv": "g2"},
+              {"set": []}
+            ]
+          ]
+        },
+        "log": {
+          "seq": [
+            {
+              "rec": {
+                "from": {"mv": "owner"},
+                "to": {"mv": "g1"},
+                "rights": {
+                  "set": ["read"]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": {"access": "(owner :> {\"read\", \"write\"} @@ g1 :> {\"read\"} @@ g2 :> {})", "log": "<<[from |-> owner, to |-> g1, rights |-> {\"read\"}]>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

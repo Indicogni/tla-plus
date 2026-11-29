@@ -1,0 +1,15 @@
+10-05-ex1  TaskBoardPlusCal.cfg  (Workers={w1, w2}, NoOne=NoOne)
+PlusCal translated (translation up to date)
+parse ok
+model check: temporal property EventuallyClaimed violated; lasso of 8 states, looping back to state 3; 29 distinct states
+expected outcome met: property EventuallyClaimed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    pc = ( w1 :> "Claim" @@ w2 :> "Claim" @@ "courier" :> "Deliver" @@ "network" :> "Drop" ), net = {}, owner = NoOne
+  2  Claim   pc: ( w1 :> "Claim" @@ w2 :> "Claim" @@ "courier" :> "Deliver" @@ "network" :> "Drop" ) -> ( w1 :> "Claim" @@ w2 :> "Resend" @@ "courier" :> "Deliver" @@ "network" :> "Drop" ), net: {} -> {w2}
+  3  Claim   pc: ( w1 :> "Claim" @@ w2 :> "Resend" @@ "courier" :> "Deliver" @@ "network" :> "Drop" ) -> ( w1 :> "Resend" @@ w2 :> "Resend" @@ "courier" :> "Deliver" @@ "network" :> "Drop" ), net: {w2} -> {w1, w2}
+  4  Drop    net: {w1, w2} -> {w2}
+  5  Resend  net: {w2} -> {w1, w2}
+  6  Drop    net: {w1, w2} -> {w1}
+  7  Drop    net: {w1} -> {}
+  8  Resend  net: {} -> {w2}
+     Resend(w1)  back to state 3

@@ -1,0 +1,10 @@
+solutions/capstones/essentials/practice/MCNoDedup  MCNoDedup.cfg  (Orders={o1, o2})
+parse ok
+model check: invariant CreditOnce violated; trace has 5 states (4 steps); 29 distinct states
+expected outcome met: violation CreditOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    paid = {}, hooks = {}, acks = {}, acked = {}, seen = {}, credits = (o1 :> 0 @@ o2 :> 0)
+  2  Pay     paid: {} -> {o1}, hooks: {} -> {o1}
+  3  Handle  hooks: {o1} -> {}, acks: {} -> {o1}, seen: {} -> {o1}, credits: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 1 @@ o2 :> 0)
+  4  Retry   hooks: {} -> {o1}
+  5  Handle  hooks: {o1} -> {}, credits: (o1 :> 1 @@ o2 :> 0) -> (o1 :> 2 @@ o2 :> 0)

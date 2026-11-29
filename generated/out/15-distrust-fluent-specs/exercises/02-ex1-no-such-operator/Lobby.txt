@@ -1,0 +1,7 @@
+15-02-ex1  Lobby.cfg  (Patients={p1, p2, p3}, Capacity=2)
+parse ok
+model check: TLC error: The argument of Len should be a sequence, but instead it is:
+  chapters/15-distrust-fluent-specs/exercises/02-ex1-no-such-operator/Lobby.tla:33:5: The argument of Len should be a sequence, but instead it is:
+expected outcome met: error argument of Len should be a sequence
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  seen = {}, inside = {}, outside = {p1, p2, p3}

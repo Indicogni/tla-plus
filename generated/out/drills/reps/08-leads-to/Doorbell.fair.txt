@@ -1,0 +1,6 @@
+drills/reps/08-leads-to/Doorbell.fair  Doorbell.fair.cfg
+parse ok
+model check: no violation found in 3 distinct states (4 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness DoorOpen reached (trace of 3 states)

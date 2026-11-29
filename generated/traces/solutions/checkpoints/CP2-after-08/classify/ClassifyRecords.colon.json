@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP2-after-08/classify/ClassifyRecords.colon",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["net", "status"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "net": {"set": []},
+        "status": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "new"
+            ],
+            [
+              {"mv": "o2"},
+              "new"
+            ]
+          ]
+        }
+      },
+      "text": {"net": "{}", "status": "(o1 :> \"new\" @@ o2 :> \"new\")"}
+    },
+    {
+      "n": 2,
+      "action": "PlaceColon",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "set": [
+                {
+                  "rec": {
+                    "type": "pick",
+                    "order": {"mv": "o1"}
+                  }
+                },
+                {
+                  "rec": {
+                    "type": "pick",
+                    "order": {"mv": "o2"}
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "status": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "waiting"
+            ],
+            [
+              {"mv": "o2"},
+              "new"
+            ]
+          ]
+        }
+      },
+      "text": {"net": "{{[type |-> \"pick\", order |-> o1], [type |-> \"pick\", order |-> o2]}}", "status": "(o1 :> \"waiting\" @@ o2 :> \"new\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

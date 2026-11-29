@@ -1,0 +1,4 @@
+checkpoints/CP1-after-04/spec/twin/LaptopLockers  LaptopLockers.cfg  (Lockers=3, Laptops=4)
+parse ok
+model check: TLC error: The value of Spec is equal to FALSE
+expected outcome met: error value of Spec is equal to FALSE

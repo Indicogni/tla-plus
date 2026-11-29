@@ -1,0 +1,12 @@
+14-review  CartTrace.qa.cfg  (Price=250, MaxItems=3)
+parse ok
+model check: invariant TraceUnfinished violated; trace has 6 states (5 steps); 6 distinct states
+trace validation: the spec matched all 6 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         items = 0, charged = 0, open = TRUE, l = 1
+  2  MatchAdd     items: 0 -> 1, l: 1 -> 2
+  3  MatchAdd     items: 1 -> 2, l: 2 -> 3
+  4  MatchAdd     items: 2 -> 3, l: 3 -> 4
+  5  MatchRemove  items: 3 -> 2, l: 4 -> 5
+  6  MatchRemove  items: 2 -> 1, l: 5 -> 6

@@ -1,0 +1,57 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking (machine details removed)
+Parsing file Lantern.tla
+Parsing file Naturals.tla
+Parsing file _JsonTrace.tla
+Parsing file TLC.tla
+Parsing file TLCExt.tla
+Parsing file Json.tla
+Parsing file Sequences.tla
+Parsing file FiniteSets.tla
+Parsing file Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Lantern
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Lantern
+Starting... (YYYY-MM-DD hh:mm:ss)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at YYYY-MM-DD hh:mm:ss.
+Error: Invariant NeverDry is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lit = FALSE
+/\ notes = [last |-> "none", seen |-> {}]
+/\ duty = (k1 :> "idle" @@ k2 :> "idle")
+/\ fuel = 2
+
+State 2: <Light(k1) line 20, col 13 to line 26, col 29 of module Lantern>
+/\ lit = TRUE
+/\ notes = [last |-> "lit", seen |-> {k1}]
+/\ duty = (k1 :> "tending" @@ k2 :> "idle")
+/\ fuel = 2
+
+State 3: <Burn line 28, col 9 to line 31, col 43 of module Lantern>
+/\ lit = TRUE
+/\ notes = [last |-> "lit", seen |-> {k1}]
+/\ duty = (k1 :> "tending" @@ k2 :> "idle")
+/\ fuel = 1
+
+State 4: <Burn line 28, col 9 to line 31, col 43 of module Lantern>
+/\ lit = TRUE
+/\ notes = [last |-> "lit", seen |-> {k1}]
+/\ duty = (k1 :> "tending" @@ k2 :> "idle")
+/\ fuel = 0
+
+"CounterExample written: trace.json"
+11 states generated, 10 distinct states found, 4 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in .. at (YYYY-MM-DD hh:mm:ss)

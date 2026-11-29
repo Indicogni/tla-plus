@@ -1,0 +1,4 @@
+04-stuttering/specs/BareClock  BareClock.cfg
+parse error: [] followed by action not of form [A]_v.
+  chapters/04-stuttering/specs/BareClock.tla:24:17: [] followed by action not of form [A]_v.
+expected outcome met: parse-error not of form

@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyLine.sf.live  ClassifyLine.sf.live.cfg
+parse ok
+model check: no violation found in 3 distinct states (4 generated, depth 2)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Connected reached (trace of 2 states)

@@ -1,0 +1,6 @@
+06-review  DeploySlot.cfg  (Pipelines={p1, p2})
+parse ok
+model check: no violation found in 7 distinct states (13 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Deploying reached (trace of 2 states)

@@ -1,0 +1,10 @@
+07-review  ReleasePointer.cfg
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NoBrokenDownload violated; trace has 4 states (3 steps); 9 distinct states
+expected outcome met: violation NoBrokenDownload
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = [publisher |-> "Point", client |-> "Resolve"], stored = {"v1"}, latest = "v1", got = "none", want = "none"
+  2  Point    pc: [publisher |-> "Point", client |-> "Resolve"] -> [publisher |-> "Upload", client |-> "Resolve"], latest: "v1" -> "v2"
+  3  Resolve  pc: [publisher |-> "Upload", client |-> "Resolve"] -> [publisher |-> "Upload", client |-> "Fetch"], want: "none" -> "v2"
+  4  Fetch    pc: [publisher |-> "Upload", client |-> "Fetch"] -> [publisher |-> "Upload", client |-> "Done"], got: "none" -> "missing"

@@ -1,0 +1,5 @@
+{"#":"Hand-written for exercise 14-01-ex2: a flush that wrote the buffer in the wrong order. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"a","v":1}
+{"op":"put","k":"a","v":2}
+{"op":"flush","n":2}
+{"op":"get","k":"a","v":1}

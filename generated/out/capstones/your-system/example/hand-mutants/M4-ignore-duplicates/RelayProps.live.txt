@@ -1,0 +1,19 @@
+capstones/your-system/example/hand-mutants/M4-ignore-duplicates/RelayProps.live  RelayProps.live.cfg  (Events={e1, e2, e3})
+parse ok
+model check: temporal property EveryEventConfirmed violated; lasso of 13 states, looping back to state 12; 1000 distinct states
+expected outcome met: property EveryEventConfirmed
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     booked = (e1 :> 0 @@ e2 :> 0 @@ e3 :> 0), confirmed = {}, seen = {}, net = {}
+   2  Send     net: {} -> {[type |-> "event", id |-> e3]}
+   3  Apply    booked: (e1 :> 0 @@ e2 :> 0 @@ e3 :> 0) -> (e1 :> 0 @@ e2 :> 0 @@ e3 :> 1), seen: {} -> {e3}, net: {[type |-> "event", id |-> e3]} -> {[type |-> "event", id |-> e3], [type |-> "ack", id |-> e3]}
+   4  Send     net: {[type |-> "event", id |-> e3], [type |-> "ack", id |-> e3]} -> { [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e3] }
+   5  Confirm  confirmed: {} -> {e3}
+   6  Send     net: { [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e3] } -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e3] }
+   7  Apply    booked: (e1 :> 0 @@ e2 :> 0 @@ e3 :> 1) -> (e1 :> 1 @@ e2 :> 0 @@ e3 :> 1), seen: {e3} -> {e1, e3}, net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e3] } -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e1], [type |-> "ack", id |-> e3] }
+   8  Lose     net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e1], [type |-> "ack", id |-> e3] } -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e1] }
+   9  Lose     net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "event", id |-> e3], [type |-> "ack", id |-> e1] } -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1] }
+  10  Apply    booked: (e1 :> 1 @@ e2 :> 0 @@ e3 :> 1) -> (e1 :> 1 @@ e2 :> 1 @@ e3 :> 1), seen: {e1, e3} -> {e1, e2, e3}, net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1] } -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1], [type |-> "ack", id |-> e2] }
+  11  Lose     net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1], [type |-> "ack", id |-> e2] } -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e2] }
+  12  Lose     net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e2] } -> {[type |-> "event", id |-> e1], [type |-> "event", id |-> e2]}
+  13  Lose     net: {[type |-> "event", id |-> e1], [type |-> "event", id |-> e2]} -> {[type |-> "event", id |-> e1]}
+      Send(e2)  back to state 12

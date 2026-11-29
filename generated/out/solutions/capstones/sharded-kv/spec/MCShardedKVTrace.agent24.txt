@@ -1,0 +1,42 @@
+solutions/capstones/sharded-kv/spec/MCShardedKVTrace.agent24  MCShardedKVTrace.agent24.cfg  (Keys={"k1", "k2"}, Nodes={"n1", "n2"}, Vals={1, 2}, Clients={"c1"}, MaxMoves=4, None=None)
+parse ok
+model check: invariant TraceUnfinished violated; trace has 36 states (35 steps); 42 distinct states
+trace validation: the spec matched all 35 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init          owner = [k1 |-> "n2", k2 |-> "n2"], version = 0, data = [n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]], serving = [n1 |-> {}, n2 |-> {"k1", "k2"}], installed = [n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]], net = {}, pending = [c1 |-> None], reply = [c1 |-> None], l = 0
+   2  MatchMove     owner: [k1 |-> "n2", k2 |-> "n2"] -> [k1 |-> "n2", k2 |-> "n1"], version: 0 -> 1, serving: [n1 |-> {}, n2 |-> {"k1", "k2"}] -> [n1 |-> {}, n2 |-> {"k1"}], net: {} -> {[key |-> "k2", val |-> 0, from |-> "n2", to |-> "n1", ver |-> 1]}, l: 0 -> 1
+   3  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k1", val |-> 0]], l: 1 -> 2
+   4  MatchInstall  serving: [n1 |-> {}, n2 |-> {"k1"}] -> [n1 |-> {"k2"}, n2 |-> {"k1"}], installed: [n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]] -> [n1 |-> [k1 |-> 0, k2 |-> 1], n2 |-> [k1 |-> 0, k2 |-> 0]], l: 2 -> 3
+   5  Refuse        l: 3 -> 4
+   6  MatchGet      pending: [c1 |-> [op |-> "get", key |-> "k1", val |-> 0]] -> [c1 |-> None], reply: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k1", val |-> 0]], l: 4 -> 5
+   7  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "put", key |-> "k1", val |-> 2]], l: 5 -> 6
+   8  MatchMove     owner: [k1 |-> "n2", k2 |-> "n1"] -> [k1 |-> "n2", k2 |-> "n2"], version: 1 -> 2, serving: [n1 |-> {"k2"}, n2 |-> {"k1"}] -> [n1 |-> {}, n2 |-> {"k1"}], net: {[key |-> "k2", val |-> 0, from |-> "n2", to |-> "n1", ver |-> 1]} -> { [key |-> "k2", val |-> 0, from |-> "n1", to |-> "n2", ver |-> 2], [key |-> "k2", val |-> 0, from |-> "n2", to |-> "n1", ver |-> 1] }, l: 6 -> 7
+   9  MatchInstall  serving: [n1 |-> {}, n2 |-> {"k1"}] -> [n1 |-> {}, n2 |-> {"k1", "k2"}], installed: [n1 |-> [k1 |-> 0, k2 |-> 1], n2 |-> [k1 |-> 0, k2 |-> 0]] -> [n1 |-> [k1 |-> 0, k2 |-> 1], n2 |-> [k1 |-> 0, k2 |-> 2]], l: 7 -> 8
+  10  Refuse        l: 8 -> 9
+  11  MatchPut      data: [n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]] -> [n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]], pending: [c1 |-> [op |-> "put", key |-> "k1", val |-> 2]] -> [c1 |-> None], reply: [c1 |-> [op |-> "get", key |-> "k1", val |-> 0]] -> [c1 |-> [op |-> "put", key |-> "k1", val |-> 2]], l: 9 -> 10
+  12  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]], l: 10 -> 11
+  13  Ignore        l: 11 -> 12
+  14  MatchMove     owner: [k1 |-> "n2", k2 |-> "n2"] -> [k1 |-> "n1", k2 |-> "n2"], version: 2 -> 3, serving: [n1 |-> {}, n2 |-> {"k1", "k2"}] -> [n1 |-> {}, n2 |-> {"k2"}], net: { [key |-> "k2", val |-> 0, from |-> "n1", to |-> "n2", ver |-> 2], [key |-> "k2", val |-> 0, from |-> "n2", to |-> "n1", ver |-> 1] } -> { [key |-> "k1", val |-> 2, from |-> "n2", to |-> "n1", ver |-> 3], [key |-> "k2", val |-> 0, from |-> "n1", to |-> "n2", ver |-> 2], [key |-> "k2", val |-> 0, from |-> "n2", to |-> "n1", ver |-> 1] }, l: 12 -> 13
+  15  MatchInstall  data: [n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]] -> [n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]], serving: [n1 |-> {}, n2 |-> {"k2"}] -> [n1 |-> {"k1"}, n2 |-> {"k2"}], installed: [n1 |-> [k1 |-> 0, k2 |-> 1], n2 |-> [k1 |-> 0, k2 |-> 2]] -> [n1 |-> [k1 |-> 3, k2 |-> 1], n2 |-> [k1 |-> 0, k2 |-> 2]], l: 13 -> 14
+  16  Refuse        l: 14 -> 15
+  17  MatchGet      pending: [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]] -> [c1 |-> None], reply: [c1 |-> [op |-> "put", key |-> "k1", val |-> 2]] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]], l: 15 -> 16
+  18  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "put", key |-> "k2", val |-> 2]], l: 16 -> 17
+  19  MatchPut      data: [n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]] -> [n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]], pending: [c1 |-> [op |-> "put", key |-> "k2", val |-> 2]] -> [c1 |-> None], reply: [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]] -> [c1 |-> [op |-> "put", key |-> "k2", val |-> 2]], l: 17 -> 18
+  20  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k1", val |-> 0]], l: 18 -> 19
+  21  Refuse        l: 19 -> 20
+  22  MatchGet      pending: [c1 |-> [op |-> "get", key |-> "k1", val |-> 0]] -> [c1 |-> None], reply: [c1 |-> [op |-> "put", key |-> "k2", val |-> 2]] -> [c1 |-> [op |-> "get", key |-> "k1", val |-> 2]], l: 20 -> 21
+  23  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]], l: 21 -> 22
+  24  MatchPut      data: [n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]] -> [n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]], pending: [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]] -> [c1 |-> None], reply: [c1 |-> [op |-> "get", key |-> "k1", val |-> 2]] -> [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]], l: 22 -> 23
+  25  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]], l: 23 -> 24
+  26  MatchGet      pending: [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]] -> [c1 |-> None], reply: [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 2]], l: 24 -> 25
+  27  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]], l: 25 -> 26
+  28  MatchPut      pending: [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]] -> [c1 |-> None], reply: [c1 |-> [op |-> "get", key |-> "k2", val |-> 2]] -> [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]], l: 26 -> 27
+  29  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]], l: 27 -> 28
+  30  Refuse        l: 28 -> 29
+  31  MatchGet      pending: [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]] -> [c1 |-> None], reply: [c1 |-> [op |-> "put", key |-> "k1", val |-> 1]] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 2]], l: 29 -> 30
+  32  MatchAsk      pending: [c1 |-> None] -> [c1 |-> [op |-> "get", key |-> "k2", val |-> 0]], l: 30 -> 31
+  33  Refuse        l: 31 -> 32
+  34  Refuse        l: 32 -> 33
+  35  Refuse        l: 33 -> 34
+  36  Refuse        l: 34 -> 35

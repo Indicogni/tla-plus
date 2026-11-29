@@ -1,0 +1,12 @@
+14-specs-meet-code/specs/MCKVTraceProbe  MCKVTraceProbe.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: invariant StillFollowing violated; trace has 6 states (5 steps); 6 distinct states
+trace validation: after matching 5 entries of 16, the spec reached a state that violates StillFollowing
+expected outcome met: violation StillFollowing
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          l = 0, store = [a |-> 0, b |-> 0], up = TRUE
+  2  MatchPut      l: 0 -> 1, store: [a |-> 0, b |-> 0] -> [a |-> 0, b |-> 1]
+  3  MatchGet      l: 1 -> 2
+  4  MatchPut      l: 2 -> 3
+  5  MatchCrash    l: 3 -> 4, up: TRUE -> FALSE
+  6  MatchRecover  l: 4 -> 5, up: FALSE -> TRUE

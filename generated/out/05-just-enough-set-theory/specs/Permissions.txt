@@ -1,0 +1,7 @@
+05-just-enough-set-theory/specs/Permissions  Permissions.cfg  (Owner=owner, Guests={g1, g2}, MaxLog=2)
+parse ok
+model check: invariant WriteNeedsRead violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation WriteNeedsRead
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   access = (owner :> {"read", "write"} @@ g1 :> {} @@ g2 :> {}), log = <<>>
+  2  Share  access: (owner :> {"read", "write"} @@ g1 :> {} @@ g2 :> {}) -> (owner :> {"read", "write"} @@ g1 :> {"write"} @@ g2 :> {}), log: <<>> -> <<[from |-> owner, to |-> g1, rights |-> {"write"}]>>

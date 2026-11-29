@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/ai/3-lease-lock/output/LeaseLock",
+  "id": "15-ai3",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "MutualExclusion"},
+  "vars": ["clock", "lease"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "clock": 0,
+        "lease": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"clock": "0", "lease": "(c1 :> 0 @@ c2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {
+        "clock": 0,
+        "lease": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"clock": "0", "lease": "(c1 :> 2 @@ c2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Acquire",
+      "v": {
+        "clock": 0,
+        "lease": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              2
+            ]
+          ]
+        }
+      },
+      "text": {"clock": "0", "lease": "(c1 :> 2 @@ c2 :> 2)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

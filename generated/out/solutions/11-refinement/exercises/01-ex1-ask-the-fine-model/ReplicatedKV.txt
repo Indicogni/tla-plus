@@ -1,0 +1,10 @@
+solutions/11-refinement/exercises/01-ex1-ask-the-fine-model/ReplicatedKV  ReplicatedKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: invariant AckMeansCopied violated; trace has 5 states (4 steps); 15 distinct states
+expected outcome met: violation AckMeansCopied
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          primary = (k1 :> NoVal @@ k2 :> NoVal), backup = (k1 :> NoVal @@ k2 :> NoVal), net = {}, busy = FALSE
+  2  ClientPut     net: {} -> {[type |-> "put", key |-> k1, val |-> v1]}, busy: FALSE -> TRUE
+  3  PrimaryApply  primary: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal), net: {[type |-> "put", key |-> k1, val |-> v1]} -> {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]}
+  4  BackupApply   backup: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal), net: {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]} -> {[type |-> "ack"]}
+  5  BackupCrash   backup: (k1 :> v1 @@ k2 :> NoVal) -> (k1 :> NoVal @@ k2 :> NoVal)

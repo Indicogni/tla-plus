@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/ai/5-seat-counter/fixed/SeatCounter  SeatCounter.cfg  (Seats=3, VipBlock=1)
+parse ok
+model check: no violation found in 7 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllSold reached (trace of 4 states)
+witness VipStillHeld reached (trace of 3 states)

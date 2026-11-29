@@ -1,0 +1,9 @@
+solutions/09-eventually/exercises/02-ex2-dishwasher-program/MCDishwasher.never  MCDishwasher.never.cfg
+parse ok
+model check: temporal property Finishes violated; lasso of 3 states, looping back to state 2; 3 distinct states
+expected outcome met: property Finishes
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  stage = "fill"
+  2  Fill  stage: "fill" -> "wash"
+  3  Wash  stage: "wash" -> "drain"
+     WashAgain  back to state 2

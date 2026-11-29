@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/exercises/01-ex2-check-twice/SeatReserve",
+  "id": "06-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["sold", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "check"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"check\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "recheck"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"recheck\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "recheck"
+            ],
+            [
+              {"mv": "c2"},
+              "recheck"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"recheck\" @@ c2 :> \"recheck\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

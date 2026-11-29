@@ -1,0 +1,10 @@
+solutions/checkpoints/CP1-after-04/spec/twin/MCShortcuts.cart  MCShortcuts.cart.cfg  (Lockers=2, Laptops=3)
+parse ok
+model check: action property OneAtATime violated; trace has 5 states (4 steps); 8 distinct states
+expected outcome met: property OneAtATime
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         atDesk = 1, stored = 2, light = "green", lent = 0
+  2  Borrow       stored: 2 -> 1, lent: 0 -> 1
+  3  Borrow       stored: 1 -> 0, light: "green" -> "red", lent: 1 -> 2
+  4  ReportFault  atDesk: 1 -> 2, lent: 2 -> 1
+  5  CartFix      atDesk: 2 -> 0, stored: 0 -> 2, light: "red" -> "green"

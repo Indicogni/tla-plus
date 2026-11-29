@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/gate/twin/TicketAgent  TicketAgent.cfg  (MaxTries=2, MaxRestarts=1)
+parse ok
+model check: no violation found in 40 distinct states (81 generated, depth 8)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness FiledAfterRestart reached (trace of 6 states)
+witness FiledOnRetry reached (trace of 7 states)

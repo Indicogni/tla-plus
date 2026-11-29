@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/exercises/mx-score-feed/ScoreFeed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ShowsFinalScore"},
+  "vars": ["sent", "inFlight", "showing"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": 0,
+        "inFlight": {"set": []},
+        "showing": 0
+      },
+      "text": {"sent": "0", "inFlight": "{}", "showing": "0"}
+    },
+    {
+      "n": 2,
+      "action": "SendUpdate",
+      "v": {
+        "sent": 1,
+        "inFlight": {
+          "set": [1]
+        },
+        "showing": 0
+      },
+      "text": {"sent": "1", "inFlight": "{1}", "showing": "0"}
+    },
+    {
+      "n": 3,
+      "action": "SendUpdate",
+      "v": {
+        "sent": 2,
+        "inFlight": {
+          "set": [1, 2]
+        },
+        "showing": 0
+      },
+      "text": {"sent": "2", "inFlight": "{1, 2}", "showing": "0"}
+    },
+    {
+      "n": 4,
+      "action": "SendUpdate",
+      "v": {
+        "sent": 3,
+        "inFlight": {
+          "set": [1, 2, 3]
+        },
+        "showing": 0
+      },
+      "text": {"sent": "3", "inFlight": "{1, 2, 3}", "showing": "0"}
+    },
+    {
+      "n": 5,
+      "action": "Show",
+      "v": {
+        "sent": 3,
+        "inFlight": {
+          "set": [2, 3]
+        },
+        "showing": 1
+      },
+      "text": {"sent": "3", "inFlight": "{2, 3}", "showing": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Show",
+      "v": {
+        "sent": 3,
+        "inFlight": {
+          "set": [2]
+        },
+        "showing": 3
+      },
+      "text": {"sent": "3", "inFlight": "{2}", "showing": "3"}
+    },
+    {
+      "n": 7,
+      "action": "Show",
+      "v": {
+        "sent": 3,
+        "inFlight": {"set": []},
+        "showing": 2
+      },
+      "text": {"sent": "3", "inFlight": "{}", "showing": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

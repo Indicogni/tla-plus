@@ -1,0 +1,8 @@
+02-04-ex1  Scoreboard.cfg
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+  chapters/02-actions-are-formulas/exercises/04-ex1-filter-second/Scoreboard.tla:22:8: TLC threw an unexpected exception.
+  chapters/02-actions-are-formulas/exercises/04-ex1-filter-second/Scoreboard.tla:22:5: TLC threw an unexpected exception.
+expected outcome met: error either undefined or not an operator
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  score = 0

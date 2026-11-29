@@ -1,0 +1,10 @@
+16-05-ex1  TaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, MaxLeases=2)
+parse ok
+model check: invariant KeptIsLatest violated; trace has 5 states (4 steps); 37 distinct states
+expected outcome met: violation KeptIsLatest
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      status = (t1 :> "open" @@ t2 :> "open"), token = (t1 :> 0 @@ t2 :> 0), lease = (w1 :> <<>> @@ w2 :> <<>>), output = {}, writes = (t1 :> 0 @@ t2 :> 0), keptToken = (t1 :> 0 @@ t2 :> 0)
+  2  Claim     status: (t1 :> "open" @@ t2 :> "open") -> (t1 :> "leased" @@ t2 :> "open"), token: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0), lease: (w1 :> <<>> @@ w2 :> <<>>) -> (w1 :> <<t1, 1>> @@ w2 :> <<>>)
+  3  Expire    status: (t1 :> "leased" @@ t2 :> "open") -> (t1 :> "open" @@ t2 :> "open")
+  4  Claim     status: (t1 :> "open" @@ t2 :> "open") -> (t1 :> "leased" @@ t2 :> "open"), token: (t1 :> 1 @@ t2 :> 0) -> (t1 :> 2 @@ t2 :> 0), lease: (w1 :> <<t1, 1>> @@ w2 :> <<>>) -> (w1 :> <<t1, 1>> @@ w2 :> <<t1, 2>>)
+  5  Complete  status: (t1 :> "leased" @@ t2 :> "open") -> (t1 :> "done" @@ t2 :> "open"), lease: (w1 :> <<t1, 1>> @@ w2 :> <<t1, 2>>) -> (w1 :> <<>> @@ w2 :> <<t1, 2>>), output: {} -> {<<t1, w1>>}, writes: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0), keptToken: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)

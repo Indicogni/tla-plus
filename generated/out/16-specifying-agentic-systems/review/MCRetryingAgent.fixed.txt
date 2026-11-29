@@ -1,0 +1,12 @@
+16-review  MCRetryingAgent.fixed.cfg  (Replies={"tool", "answer", "malformed"}, Budget=2)
+parse ok
+model check: temporal property EventuallyDone violated; lasso of 6 states, looping back to state 5; 21 distinct states
+expected outcome met: property EventuallyDone
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       phase = "model", reply = "none", calls = 0, repaired = FALSE
+  2  CallModel  phase: "model" -> "tool", reply: "none" -> "tool", calls: 0 -> 1
+  3  RunTool    phase: "tool" -> "model"
+  4  CallModel  phase: "model" -> "repair", reply: "tool" -> "malformed"
+  5  Repair     phase: "repair" -> "model", repaired: FALSE -> TRUE
+  6  CallModel  phase: "model" -> "repair"
+     Repair     back to state 5

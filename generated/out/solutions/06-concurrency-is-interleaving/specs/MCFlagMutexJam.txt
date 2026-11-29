@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/specs/MCFlagMutexJam  MCFlagMutexJam.cfg  (Procs={p1, p2})
+parse ok
+model check: no violation found in 15 distinct states (28 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Jammed reached (trace of 3 states)

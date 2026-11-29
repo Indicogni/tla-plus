@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/specs/OracleLoop.weak",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyDone"},
+  "vars": ["phase", "reply"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"phase": "model", "reply": "none"},
+      "text": {"phase": "\"model\"", "reply": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "CallModel",
+      "v": {"phase": "tool", "reply": "tool"},
+      "text": {"phase": "\"tool\"", "reply": "\"tool\""}
+    },
+    {
+      "n": 3,
+      "action": "RunTool",
+      "v": {"phase": "model", "reply": "tool"},
+      "text": {"phase": "\"model\"", "reply": "\"tool\""}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "CallModel",
+  "stutter": false
+}

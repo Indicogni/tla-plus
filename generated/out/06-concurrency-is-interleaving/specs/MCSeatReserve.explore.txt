@@ -1,0 +1,6 @@
+06-concurrency-is-interleaving/specs/MCSeatReserve.explore  MCSeatReserve.explore.cfg  (Clients={c1, c2}, Seats=1)
+parse ok
+model check: no violation found in 10 distinct states (15 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Overbooked reached (trace of 5 states)

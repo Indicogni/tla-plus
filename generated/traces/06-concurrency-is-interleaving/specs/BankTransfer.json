@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/specs/BankTransfer",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Conserved"},
+  "vars": ["acct", "tmp", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "acct": {
+          "rec": {"a": 10, "b": 10}
+        },
+        "tmp": {
+          "seq": [0, 0]
+        },
+        "pc": {
+          "seq": ["readFrom", "readFrom"]
+        }
+      },
+      "text": {"acct": "[a |-> 10, b |-> 10]", "tmp": "<<0, 0>>", "pc": "<<\"readFrom\", \"readFrom\">>"}
+    },
+    {
+      "n": 2,
+      "action": "ReadFrom",
+      "v": {
+        "acct": {
+          "rec": {"a": 10, "b": 10}
+        },
+        "tmp": {
+          "seq": [10, 0]
+        },
+        "pc": {
+          "seq": ["writeFrom", "readFrom"]
+        }
+      },
+      "text": {"acct": "[a |-> 10, b |-> 10]", "tmp": "<<10, 0>>", "pc": "<<\"writeFrom\", \"readFrom\">>"}
+    },
+    {
+      "n": 3,
+      "action": "WriteFrom",
+      "v": {
+        "acct": {
+          "rec": {"a": 7, "b": 10}
+        },
+        "tmp": {
+          "seq": [10, 0]
+        },
+        "pc": {
+          "seq": ["readTo", "readFrom"]
+        }
+      },
+      "text": {"acct": "[a |-> 7, b |-> 10]", "tmp": "<<10, 0>>", "pc": "<<\"readTo\", \"readFrom\">>"}
+    },
+    {
+      "n": 4,
+      "action": "ReadTo",
+      "v": {
+        "acct": {
+          "rec": {"a": 7, "b": 10}
+        },
+        "tmp": {
+          "seq": [10, 0]
+        },
+        "pc": {
+          "seq": ["writeTo", "readFrom"]
+        }
+      },
+      "text": {"acct": "[a |-> 7, b |-> 10]", "tmp": "<<10, 0>>", "pc": "<<\"writeTo\", \"readFrom\">>"}
+    },
+    {
+      "n": 5,
+      "action": "ReadFrom",
+      "v": {
+        "acct": {
+          "rec": {"a": 7, "b": 10}
+        },
+        "tmp": {
+          "seq": [10, 10]
+        },
+        "pc": {
+          "seq": ["writeTo", "writeFrom"]
+        }
+      },
+      "text": {"acct": "[a |-> 7, b |-> 10]", "tmp": "<<10, 10>>", "pc": "<<\"writeTo\", \"writeFrom\">>"}
+    },
+    {
+      "n": 6,
+      "action": "WriteTo",
+      "v": {
+        "acct": {
+          "rec": {"a": 7, "b": 13}
+        },
+        "tmp": {
+          "seq": [10, 10]
+        },
+        "pc": {
+          "seq": ["done", "writeFrom"]
+        }
+      },
+      "text": {"acct": "[a |-> 7, b |-> 13]", "tmp": "<<10, 10>>", "pc": "<<\"done\", \"writeFrom\">>"}
+    },
+    {
+      "n": 7,
+      "action": "WriteFrom",
+      "v": {
+        "acct": {
+          "rec": {"a": 7, "b": 6}
+        },
+        "tmp": {
+          "seq": [10, 10]
+        },
+        "pc": {
+          "seq": ["done", "readTo"]
+        }
+      },
+      "text": {"acct": "[a |-> 7, b |-> 6]", "tmp": "<<10, 10>>", "pc": "<<\"done\", \"readTo\">>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

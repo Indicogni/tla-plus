@@ -1,0 +1,10 @@
+09-02-ex1  MCLighthouse.dark.cfg
+parse ok
+model check: temporal property SweepsNorth violated; lasso of 4 states, looping back to state 1; 4 distinct states
+expected outcome met: property SweepsNorth
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      beam = 1, lamp = "off"
+  2  DarkTurn  beam: 1 -> 2
+  3  DarkTurn  beam: 2 -> 3
+  4  DarkTurn  beam: 3 -> 4
+     DarkTurn  back to state 1

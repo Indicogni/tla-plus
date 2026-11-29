@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "key": "09-eventually/review/Backup.live",
+  "id": "09-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyBothDone"},
+  "vars": ["owner", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "owner": {
+          "rec": {"disk": "none", "net": "none"}
+        },
+        "pc": {
+          "rec": {"db": "start", "files": "start"}
+        }
+      },
+      "text": {"owner": "[disk |-> \"none\", net |-> \"none\"]", "pc": "[db |-> \"start\", files |-> \"start\"]"}
+    },
+    {
+      "n": 2,
+      "action": "TakeFirst",
+      "v": {
+        "owner": {
+          "rec": {"disk": "db", "net": "none"}
+        },
+        "pc": {
+          "rec": {"db": "half", "files": "start"}
+        }
+      },
+      "text": {"owner": "[disk |-> \"db\", net |-> \"none\"]", "pc": "[db |-> \"half\", files |-> \"start\"]"}
+    },
+    {
+      "n": 3,
+      "action": "TakeFirst",
+      "v": {
+        "owner": {
+          "rec": {"disk": "db", "net": "files"}
+        },
+        "pc": {
+          "rec": {"db": "half", "files": "half"}
+        }
+      },
+      "text": {"owner": "[disk |-> \"db\", net |-> \"files\"]", "pc": "[db |-> \"half\", files |-> \"half\"]"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

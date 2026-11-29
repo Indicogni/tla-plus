@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "key": "08-messages/review/OrderTracking.fixed",
+  "id": "08-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverBackwards"},
+  "vars": ["emitted", "bus", "shown", "best"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "emitted": 0,
+        "bus": {"set": []},
+        "shown": "none",
+        "best": 0
+      },
+      "text": {"emitted": "0", "bus": "{}", "shown": "\"none\"", "best": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Emit",
+      "v": {
+        "emitted": 1,
+        "bus": {
+          "set": ["packed"]
+        },
+        "shown": "none",
+        "best": 0
+      },
+      "text": {"emitted": "1", "bus": "{\"packed\"}", "shown": "\"none\"", "best": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Emit",
+      "v": {
+        "emitted": 2,
+        "bus": {
+          "set": ["packed", "shipped"]
+        },
+        "shown": "none",
+        "best": 0
+      },
+      "text": {"emitted": "2", "bus": "{\"packed\", \"shipped\"}", "shown": "\"none\"", "best": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Process",
+      "v": {
+        "emitted": 2,
+        "bus": {
+          "set": ["packed"]
+        },
+        "shown": "shipped",
+        "best": 2
+      },
+      "text": {"emitted": "2", "bus": "{\"packed\"}", "shown": "\"shipped\"", "best": "2"}
+    },
+    {
+      "n": 5,
+      "action": "Process",
+      "v": {
+        "emitted": 2,
+        "bus": {"set": []},
+        "shown": "packed",
+        "best": 2
+      },
+      "text": {"emitted": "2", "bus": "{}", "shown": "\"packed\"", "best": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

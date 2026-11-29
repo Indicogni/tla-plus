@@ -1,0 +1,4 @@
+15-ai5  SeatCounter.cfg  (Seats=3, VipBlock=1)
+parse ok
+model check: no violation found in 4 distinct states (7 generated, depth 4)
+expected outcome met: coverage-gap ConvertVip

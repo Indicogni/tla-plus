@@ -1,0 +1,10 @@
+solutions/09-eventually/exercises/05-ex3-launch-countdown/MCLaunch.endless  MCLaunch.endless.cfg  (Start=3, MaxHolds=2)
+parse ok
+model check: temporal property EventuallyLaunched violated; lasso of 4 states, looping back to state 3; 8 distinct states
+expected outcome met: property EventuallyLaunched
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         holding = FALSE, count = 3, holds = 0, launched = FALSE
+  2  Tick         count: 3 -> 2
+  3  Tick         count: 2 -> 1
+  4  EndlessHold  holding: FALSE -> TRUE
+     Resume       back to state 3

@@ -1,0 +1,12 @@
+12-state-space-and-evidence/specs/RecantingCommit  RecantingCommit.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: invariant Consistent violated; trace has 7 states (6 steps); 133 distinct states
+expected outcome met: violation Consistent
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         part = (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working"), coord = "collecting", sent = {}
+  2  VoteYes      part: (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working") -> (p1 :> "ready" @@ p2 :> "working" @@ p3 :> "working"), sent: {} -> {[kind |-> "yes", from |-> p1]}
+  3  VoteYes      part: (p1 :> "ready" @@ p2 :> "working" @@ p3 :> "working") -> (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "working"), sent: {[kind |-> "yes", from |-> p1]} -> {[kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2]}
+  4  VoteYes      part: (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "working") -> (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "ready"), sent: {[kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2]} -> { [kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2], [kind |-> "yes", from |-> p3] }
+  5  GiveUp       part: (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "ready") -> (p1 :> "aborted" @@ p2 :> "ready" @@ p3 :> "ready")
+  6  Commit       coord: "collecting" -> "committed", sent: { [kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2], [kind |-> "yes", from |-> p3] } -> { [kind |-> "commit"], [kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2], [kind |-> "yes", from |-> p3] }
+  7  LearnCommit  part: (p1 :> "aborted" @@ p2 :> "ready" @@ p3 :> "ready") -> (p1 :> "aborted" @@ p2 :> "committed" @@ p3 :> "ready")

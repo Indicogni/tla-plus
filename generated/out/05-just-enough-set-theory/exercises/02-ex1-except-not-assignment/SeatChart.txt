@@ -1,0 +1,8 @@
+05-02-ex1  SeatChart.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free=Free)
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+  chapters/05-just-enough-set-theory/exercises/02-ex1-except-not-assignment/SeatChart.tla:32:8: TLC threw an unexpected exception.
+  chapters/05-just-enough-set-theory/exercises/02-ex1-except-not-assignment/SeatChart.tla:29:5: TLC threw an unexpected exception.
+expected outcome met: error identifier seat is either undefined or not an operator
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  seat = (aisle :> Free @@ middle :> Free @@ window :> Free)

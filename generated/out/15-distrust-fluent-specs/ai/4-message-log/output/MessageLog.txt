@@ -1,0 +1,6 @@
+15-ai4  MessageLog.cfg  (Msgs={m1, m2})
+parse ok
+model check: no violation found in 25 distinct states (45 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllConsumed reached (trace of 5 states)

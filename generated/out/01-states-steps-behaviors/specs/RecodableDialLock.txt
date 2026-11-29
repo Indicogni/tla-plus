@@ -1,0 +1,6 @@
+01-states-steps-behaviors/specs/RecodableDialLock  RecodableDialLock.cfg
+parse ok
+model check: no violation found in 1458 distinct states (5860 generated, depth 19)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness NewCodeLocked reached (trace of 8 states)

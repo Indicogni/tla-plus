@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/03-ex3-lossy-fifo-channel/MCLossyFifoInvent  MCLossyFifoInvent.cfg  (N=3, Cap=2, MaxDups=1)
+parse ok
+model check: invariant OnlySent violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: violation OnlySent
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    sent = 0, got = <<>>, chan = <<>>, dups = 0
+  2  Invent  got: <<>> -> <<1>>

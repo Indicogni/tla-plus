@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: MIT
+// The official TLA+ extension: syntax and navigation. Verdicts come from ./tla (see START.md).
+{
+  "recommendations": ["tlaplus.vscode-ide"]
+}

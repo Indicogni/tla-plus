@@ -1,0 +1,10 @@
+solutions/capstones/essentials/impl/agent-handoff/MCResetLinks.frontier  MCResetLinks.frontier.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: invariant NotBothWaiting violated; trace has 5 states (4 steps); 20 distinct states
+expected outcome met: violation NotBothWaiting
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pick = (a :> 0 @@ b :> 0), tab = (a :> "idle" @@ b :> "idle"), changes = <<0, 0>>, link = <<"unissued", "unissued">>, raced = {}, issued = 0, inbox = {}
+  2  Request  link: <<"unissued", "unissued">> -> <<"live", "unissued">>, issued: 0 -> 1
+  3  Deliver  inbox: {} -> {1}
+  4  Submit   pick: (a :> 0 @@ b :> 0) -> (a :> 1 @@ b :> 0), tab: (a :> "idle" @@ b :> "idle") -> (a :> "waiting" @@ b :> "idle")
+  5  Submit   pick: (a :> 1 @@ b :> 0) -> (a :> 1 @@ b :> 1), tab: (a :> "waiting" @@ b :> "idle") -> (a :> "waiting" @@ b :> "waiting"), raced: {} -> {1}

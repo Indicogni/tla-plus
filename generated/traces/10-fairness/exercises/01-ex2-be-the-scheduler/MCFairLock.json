@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/01-ex2-be-the-scheduler/MCFairLock",
+  "id": "10-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "WFNextSpec"},
+  "vars": ["pc", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "lock": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"waiting\")", "lock": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

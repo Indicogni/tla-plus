@@ -1,0 +1,18 @@
+{"#":"The run of impl/fixtures/kv-seed1.ndjson, logged without the values of puts. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"b"}
+{"op":"get","k":"a","v":0}
+{"op":"get","k":"b","v":2}
+{"op":"put","k":"a"}
+{"op":"flush","n":2}
+{"op":"put","k":"a"}
+{"op":"crash"}
+{"op":"recover"}
+{"op":"crash"}
+{"op":"recover"}
+{"op":"put","k":"a"}
+{"op":"put","k":"a"}
+{"op":"put","k":"a"}
+{"op":"put","k":"a"}
+{"op":"put","k":"a"}
+{"op":"put","k":"b"}
+{"op":"put","k":"b"}

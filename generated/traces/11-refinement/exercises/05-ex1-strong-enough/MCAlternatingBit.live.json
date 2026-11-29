@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/05-ex1-strong-enough/MCAlternatingBit.live",
+  "id": "11-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ChanLiveness"},
+  "vars": ["busy", "rbit", "sbit", "sent", "out", "dataCh", "ackCh"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "busy": false,
+        "rbit": 0,
+        "sbit": 0,
+        "sent": 0,
+        "out": {"seq": []},
+        "dataCh": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"busy": "FALSE", "rbit": "0", "sbit": "0", "sent": "0", "out": "<<>>", "dataCh": "<<>>", "ackCh": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Accept",
+      "v": {
+        "busy": true,
+        "rbit": 0,
+        "sbit": 0,
+        "sent": 1,
+        "out": {"seq": []},
+        "dataCh": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "out": "<<>>", "dataCh": "<<>>", "ackCh": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "SendData",
+      "v": {
+        "busy": true,
+        "rbit": 0,
+        "sbit": 0,
+        "sent": 1,
+        "out": {"seq": []},
+        "dataCh": {
+          "seq": [
+            {
+              "seq": [0, "a"]
+            }
+          ]
+        },
+        "ackCh": {"seq": []}
+      },
+      "text": {"busy": "TRUE", "rbit": "0", "sbit": "0", "sent": "1", "out": "<<>>", "dataCh": "<<<<0, \"a\">>>>", "ackCh": "<<>>"}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "LoseData",
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/01-ex1-write-the-step/PettyCash  PettyCash.cfg  (Clerks={c1, c2}, Start=10, Bill=4)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 13 distinct states (18 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BothPaid reached (trace of 5 states)

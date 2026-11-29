@@ -1,0 +1,6 @@
+02-ai1  PageCounter.cfg
+parse ok
+model check: TLC error: In computing initial states, the right side of \IN is not enumerable.
+  chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/output/PageCounter.tla:13:9: In computing initial states, the right side of \IN is not enumerable.
+  chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/output/PageCounter.tla:13:9: In computing initial states, the right side of \IN is not enumerable.
+expected outcome met: error not enumerable

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/classify/ClassifyShop",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["stock", "sold"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"stock": 2, "sold": 0},
+      "text": {"stock": "2", "sold": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Sell",
+      "v": {"stock": 2, "sold": 1},
+      "text": {"stock": "2", "sold": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+07-01-ex2  ExpenseApproval.cfg  (Managers={m1, m2})
+PlusCal translated (translation up to date)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = (m1 :> "Approve" @@ m2 :> "Approve" @@ "clerk" :> "Submit"), sent = FALSE, approvals = {}, paid = FALSE

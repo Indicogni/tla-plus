@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/04-ex2-the-polite-background-job/MCPoliteLock",
+  "id": "10-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "HonestSpec"},
+  "vars": ["pc", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "lock": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

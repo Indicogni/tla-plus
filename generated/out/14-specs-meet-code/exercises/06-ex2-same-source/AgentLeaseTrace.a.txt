@@ -1,0 +1,27 @@
+14-06-ex2  AgentLeaseTrace.a.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=12, Vals={1, 2})
+parse ok
+model check: invariant TraceUnfinished violated; trace has 21 states (20 steps); 21 distinct states
+trace validation: the spec matched all 20 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init          now = 0, holder = "nobody", expires = 0, granted = 0, val = 0, l = 0
+   2  MatchAcquire  holder: "nobody" -> "c2", expires: 0 -> 3, l: 0 -> 1
+   3  MatchTick     now: 0 -> 1, l: 1 -> 2
+   4  MatchTick     now: 1 -> 2, l: 2 -> 3
+   5  MatchRefused  l: 3 -> 4
+   6  MatchTick     now: 2 -> 3, l: 4 -> 5
+   7  MatchTick     now: 3 -> 4, l: 5 -> 6
+   8  MatchRefused  l: 6 -> 7
+   9  MatchTick     now: 4 -> 5, l: 7 -> 8
+  10  MatchTick     now: 5 -> 6, l: 8 -> 9
+  11  MatchAcquire  expires: 3 -> 9, granted: 0 -> 6, l: 9 -> 10
+  12  MatchRefused  l: 10 -> 11
+  13  MatchRefused  l: 11 -> 12
+  14  MatchTick     now: 6 -> 7, l: 12 -> 13
+  15  MatchRefused  l: 13 -> 14
+  16  MatchTick     now: 7 -> 8, l: 14 -> 15
+  17  MatchWrite    val: 0 -> 2, l: 15 -> 16
+  18  MatchWrite    l: 16 -> 17
+  19  MatchTick     now: 8 -> 9, l: 17 -> 18
+  20  MatchAcquire  holder: "c2" -> "c1", expires: 9 -> 12, granted: 6 -> 9, l: 18 -> 19
+  21  MatchTick     now: 9 -> 10, l: 19 -> 20

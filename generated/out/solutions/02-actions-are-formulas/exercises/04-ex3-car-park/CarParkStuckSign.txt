@@ -1,0 +1,12 @@
+solutions/02-actions-are-formulas/exercises/04-ex3-car-park/CarParkStuckSign  CarParkStuckSign.cfg
+parse ok
+model check: invariant FreeMeansRoom violated; trace has 7 states (6 steps); 7 distinct states
+expected outcome met: violation FreeMeansRoom
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    cars = 0, barrier = "down", sign = "free"
+  2  Arrive  barrier: "down" -> "up"
+  3  Enter   cars: 0 -> 1, barrier: "up" -> "down"
+  4  Arrive  barrier: "down" -> "up"
+  5  Enter   cars: 1 -> 2, barrier: "up" -> "down"
+  6  Arrive  barrier: "down" -> "up"
+  7  Enter   cars: 2 -> 3, barrier: "up" -> "down"

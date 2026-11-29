@@ -1,0 +1,7 @@
+15-distrust-fluent-specs/specs/RetryQueue  RetryQueue.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: no violation found in 49 distinct states (94 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness RetriedThenDone reached (trace of 5 states)
+witness DeadLettered reached (trace of 5 states)

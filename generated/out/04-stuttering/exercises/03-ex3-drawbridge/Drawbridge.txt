@@ -1,0 +1,4 @@
+04-03-ex3  Drawbridge.cfg  (MaxBoats=2)
+parse ok
+model check: TLC error: The value of Spec is equal to FALSE
+expected outcome met: error The value of Spec is equal to FALSE

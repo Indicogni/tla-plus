@@ -1,0 +1,9 @@
+14-04-ex1  KVTrace.keys.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+trace validation: no verdict: error: TLC threw an unexpected exception.
+  chapters/14-specs-meet-code/exercises/04-ex1-unlogged-values/KVTrace.tla:48:24: TLC threw an unexpected exception.
+  chapters/14-specs-meet-code/exercises/04-ex1-unlogged-values/KVTrace.tla:46:5: TLC threw an unexpected exception.
+expected outcome met: error nonexistent field "v"
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  store = [a |-> 0, b |-> 0], l = 0, up = TRUE

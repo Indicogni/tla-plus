@@ -1,0 +1,6 @@
+12-state-space-and-evidence/specs/MCPetersonInductive.induct  MCPetersonInductive.induct.cfg
+parse ok
+model check: no violation found in 128 distinct states (376 generated, depth 2)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Contended reached (trace of 1 states)

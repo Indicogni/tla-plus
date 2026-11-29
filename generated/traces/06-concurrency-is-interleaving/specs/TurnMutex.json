@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/specs/TurnMutex",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["turn", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"turn": "p1", "pc": "(p1 :> \"idle\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Leave",
+      "v": {
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "gone"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"turn": "p1", "pc": "(p1 :> \"gone\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Want",
+      "v": {
+        "turn": {"mv": "p1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "gone"
+            ],
+            [
+              {"mv": "p2"},
+              "wait"
+            ]
+          ]
+        }
+      },
+      "text": {"turn": "p1", "pc": "(p1 :> \"gone\" @@ p2 :> \"wait\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

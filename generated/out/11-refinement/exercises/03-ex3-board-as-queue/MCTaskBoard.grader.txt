@@ -1,0 +1,4 @@
+11-03-ex3  MCTaskBoard.grader.cfg  (Tasks={t1, t2, t3}, Workers={w1, w2}, None=None)
+parse ok
+model check: TLC error: The property of QInit is equal to FALSE
+expected outcome met: error QInit is equal to FALSE

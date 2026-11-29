@@ -1,0 +1,6 @@
+solutions/drills/mastery/D1/CanalLockProps.live  CanalLockProps.live.cfg  (Boats={b1, b2, b3}, Capacity=2)
+parse ok
+model check: no violation found in 50 distinct states (61 generated, depth 19)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness AllBoatsUp reached (trace of 17 states)

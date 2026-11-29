@@ -1,0 +1,10 @@
+08-05-ex2  TaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2, t3}, None=None)
+parse ok
+model check: invariant NoOrphan violated; trace has 5 states (4 steps); 48 distinct states
+expected outcome met: violation NoOrphan
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    claims = {}, grants = {}, owner = (t1 :> None @@ t2 :> None @@ t3 :> None), holding = (w1 :> None @@ w2 :> None)
+  2  Claim   claims: {} -> {w1}
+  3  Assign  grants: {} -> {[worker |-> w1, task |-> t1]}, owner: (t1 :> None @@ t2 :> None @@ t3 :> None) -> (t1 :> w1 @@ t2 :> None @@ t3 :> None)
+  4  Assign  grants: {[worker |-> w1, task |-> t1]} -> {[worker |-> w1, task |-> t1], [worker |-> w1, task |-> t2]}, owner: (t1 :> w1 @@ t2 :> None @@ t3 :> None) -> (t1 :> w1 @@ t2 :> w1 @@ t3 :> None)
+  5  Start   holding: (w1 :> None @@ w2 :> None) -> (w1 :> t1 @@ w2 :> None)

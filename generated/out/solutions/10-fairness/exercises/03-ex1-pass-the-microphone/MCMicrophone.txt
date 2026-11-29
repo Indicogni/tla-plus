@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/03-ex1-pass-the-microphone/MCMicrophone  MCMicrophone.cfg  (S1=S1, S2=S2)
+parse ok
+model check: no violation found in 8 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness OneWaits reached (trace of 4 states)

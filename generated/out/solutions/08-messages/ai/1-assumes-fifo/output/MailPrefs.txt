@@ -1,0 +1,10 @@
+solutions/08-messages/ai/1-assumes-fifo/output/MailPrefs  MailPrefs.cfg  (MaxClicks=3)
+parse ok
+model check: invariant ServiceAgrees violated; trace has 5 states (4 steps); 12 distinct states
+expected outcome met: violation ServiceAgrees
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    clicks = 0, wanted = FALSE, link = <<>>, subscribed = FALSE
+  2  Toggle  clicks: 0 -> 1, wanted: FALSE -> TRUE, link: <<>> -> <<"sub">>
+  3  Toggle  clicks: 1 -> 2, wanted: TRUE -> FALSE, link: <<"sub">> -> <<"sub", "unsub">>
+  4  Handle  link: <<"sub", "unsub">> -> <<"sub">>
+  5  Handle  link: <<"sub">> -> <<>>, subscribed: FALSE -> TRUE

@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "key": "drills/reps/02-change-one-entry/CoatCheck",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["hook", "stub"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "hook": {
+          "seq": ["none", "none"]
+        },
+        "stub": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"hook": "<<\"none\", \"none\">>", "stub": "(c1 :> 0 @@ c2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

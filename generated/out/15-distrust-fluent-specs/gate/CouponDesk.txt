@@ -1,0 +1,6 @@
+15-gate  CouponDesk.cfg  (Coupons={c1}, Terminals={t1})
+parse ok
+model check: no violation found in 6 distinct states (14 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SomeRedeemed reached (trace of 3 states)

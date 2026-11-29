@@ -1,0 +1,6 @@
+04-stuttering/specs/HourMinuteClock.hour  HourMinuteClock.hour.cfg
+parse ok
+model check: no violation found in 720 distinct states (721 generated, depth 720)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AlmostNoon reached (trace of 720 states)

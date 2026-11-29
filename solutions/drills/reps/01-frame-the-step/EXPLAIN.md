@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`MoveOn` now ends with `UNCHANGED << valve, watered >>`: every variable gets a value in every step, so TLC can compute the next state. `UNCHANGED vars` would also have pleased the parser, but it includes `zone`, so it contradicts `zone' = ...` and `MoveOn` can never happen; TLC warned that `zone` "was changed while it is specified as UNCHANGED", and coverage named the dead action. The pass checks `TypeOK` and `WetIsRecorded` for three zones only, and says nothing about timers or pressure, which the model leaves out.

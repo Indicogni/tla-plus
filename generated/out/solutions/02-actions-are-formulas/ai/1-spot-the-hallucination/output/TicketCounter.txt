@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/ai/1-spot-the-hallucination/output/TicketCounter  TicketCounter.cfg
+parse ok
+model check: no violation found in 5 distinct states (6 generated, depth 5)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness LastTicket reached (trace of 5 states)

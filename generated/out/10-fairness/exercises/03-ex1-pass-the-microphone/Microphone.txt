@@ -1,0 +1,12 @@
+10-03-ex1  Microphone.cfg  (S1=S1, S2=S2)
+parse ok
+model check: temporal property EveryoneSpeaks violated; lasso of 6 states, looping back to state 4; 8 distinct states
+expected outcome met: property EveryoneSpeaks
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       hand = (S1 :> "down" @@ S2 :> "down"), mic = "free"
+  2  RaiseHand  hand: (S1 :> "down" @@ S2 :> "down") -> (S1 :> "raised" @@ S2 :> "down")
+  3  RaiseHand  hand: (S1 :> "raised" @@ S2 :> "down") -> (S1 :> "raised" @@ S2 :> "raised")
+  4  TakeMic    hand: (S1 :> "raised" @@ S2 :> "raised") -> (S1 :> "raised" @@ S2 :> "speaking"), mic: "free" -> "taken"
+  5  HandBack   hand: (S1 :> "raised" @@ S2 :> "speaking") -> (S1 :> "raised" @@ S2 :> "down"), mic: "taken" -> "free"
+  6  RaiseHand  hand: (S1 :> "raised" @@ S2 :> "down") -> (S1 :> "raised" @@ S2 :> "raised")
+     TakeMic(S2)  back to state 4

@@ -1,0 +1,6 @@
+solutions/capstones/essentials/impl/agent-handoff/MCResetLinks  MCResetLinks.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: no violation found in 141 distinct states (472 generated, depth 15)
+expected outcome met: pass
+coverage: all 8 actions fired
+witness NewestLinkWorks reached (trace of 7 states)

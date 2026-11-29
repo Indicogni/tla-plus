@@ -1,0 +1,8 @@
+solutions/07-pluscal/exercises/mx-type-the-translation/MCKeyCabinet.nonestring  MCKeyCabinet.nonestring.cfg  (Clerks={c1, c2}, Keys={k1, k2, k3}, NoKey=NoKey)
+parse ok
+model check: invariant TypeOK violated; trace has 3 states (2 steps); 8 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        cabinet = {k1, k2, k3}, key = (c1 :> NoKey @@ c2 :> NoKey), pc = (c1 :> "HandOut" @@ c2 :> "HandOut")
+  2  HandOut     cabinet: {k1, k2, k3} -> {k2, k3}, key: (c1 :> NoKey @@ c2 :> NoKey) -> (c1 :> k1 @@ c2 :> NoKey), pc: (c1 :> "HandOut" @@ c2 :> "HandOut") -> (c1 :> "PutBack" @@ c2 :> "HandOut")
+  3  NoneString  cabinet: {k2, k3} -> {k1, k2, k3}, key: (c1 :> k1 @@ c2 :> NoKey) -> (c1 :> "none" @@ c2 :> NoKey), pc: (c1 :> "PutBack" @@ c2 :> "HandOut") -> (c1 :> "Done" @@ c2 :> "HandOut")

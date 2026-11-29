@@ -1,0 +1,6 @@
+capstones/essentials/example/ResetLinksProps.live  ResetLinksProps.live.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: no violation found in 783 distinct states (2112 generated, depth 20)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness NewestLinkWorks reached (trace of 6 states)

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`PrintedOnce == \A o \in Orders : copies[o] <= 1` states the rule over every order. TLC refutes it on the teammate's printer in a few steps: the till sends an order, the printer prints it, and prints it again, because a sent job stays in the network and nothing stops the printer taking it twice. There is no duplicate action: in a network modelled as a set that nobody removes from, redelivery is free. On the course's careful printer the same claim passes, so it states the rule and does not forbid printing.

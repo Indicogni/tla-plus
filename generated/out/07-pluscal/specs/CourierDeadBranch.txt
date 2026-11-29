@@ -1,0 +1,7 @@
+07-pluscal/specs/CourierDeadBranch  CourierDeadBranch.cfg  (Couriers={c1, c2}, Parcels={p1, p2}, NoParcel=NoParcel)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 16 distinct states (26 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SomeDelivered reached (trace of 3 states)

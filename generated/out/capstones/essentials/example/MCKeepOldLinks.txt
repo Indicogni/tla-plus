@@ -1,0 +1,8 @@
+capstones/essentials/example/MCKeepOldLinks  MCKeepOldLinks.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: invariant OneLiveLink violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: violation OneLiveLink
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     issued = 0, link = <<"unissued", "unissued">>, inbox = {}, tab = (a :> "idle" @@ b :> "idle"), pick = (a :> 0 @@ b :> 0), changes = <<0, 0>>, raced = {}
+  2  Request  issued: 0 -> 1, link: <<"unissued", "unissued">> -> <<"live", "unissued">>
+  3  Request  issued: 1 -> 2, link: <<"live", "unissued">> -> <<"live", "live">>

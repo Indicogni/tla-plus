@@ -1,0 +1,7 @@
+solutions/03-meet-tlc/ai/2-correct-thermostat/output/MCHeatPump.live  MCHeatPump.live.cfg  (Low=18, High=21)
+parse ok
+model check: temporal property EventuallyHeats violated; trace of 1 states, then stuttering forever; 8 distinct states
+expected outcome met: property EventuallyHeats
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  reading = 18, mode = "idle"
+     (stutter)  nothing changes from here on, forever

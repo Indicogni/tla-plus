@@ -1,0 +1,343 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/agent-orchestrator/spec/MCMutants.M6",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "DoneDeployed"},
+  "vars": ["status", "approved", "spent", "wire", "key", "owner", "seen", "effects", "crashes"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "queued"
+            ],
+            [
+              {"mv": "t2"},
+              "queued"
+            ]
+          ]
+        },
+        "approved": {"set": []},
+        "spent": 0,
+        "wire": {"set": []},
+        "key": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "none"
+            ],
+            [
+              {"mv": "t2"},
+              "none"
+            ]
+          ]
+        },
+        "seen": {"set": []},
+        "effects": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "crashes": 0
+      },
+      "text": {"status": "(t1 :> \"queued\" @@ t2 :> \"queued\")", "approved": "{}", "spent": "0", "wire": "{}", "key": "(t1 :> 0 @@ t2 :> 0)", "owner": "(t1 :> \"none\" @@ t2 :> \"none\")", "seen": "{}", "effects": "(t1 :> 0 @@ t2 :> 0)", "crashes": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Dispatch",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "working"
+            ],
+            [
+              {"mv": "t2"},
+              "queued"
+            ]
+          ]
+        },
+        "approved": {"set": []},
+        "spent": 0,
+        "wire": {"set": []},
+        "key": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              "none"
+            ]
+          ]
+        },
+        "seen": {"set": []},
+        "effects": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "crashes": 0
+      },
+      "text": {"status": "(t1 :> \"working\" @@ t2 :> \"queued\")", "approved": "{}", "spent": "0", "wire": "{}", "key": "(t1 :> 0 @@ t2 :> 0)", "owner": "(t1 :> w1 @@ t2 :> \"none\")", "seen": "{}", "effects": "(t1 :> 0 @@ t2 :> 0)", "crashes": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Approve",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "working"
+            ],
+            [
+              {"mv": "t2"},
+              "queued"
+            ]
+          ]
+        },
+        "approved": {
+          "set": [
+            {"mv": "t1"}
+          ]
+        },
+        "spent": 0,
+        "wire": {"set": []},
+        "key": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              "none"
+            ]
+          ]
+        },
+        "seen": {"set": []},
+        "effects": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "crashes": 0
+      },
+      "text": {"status": "(t1 :> \"working\" @@ t2 :> \"queued\")", "approved": "{t1}", "spent": "0", "wire": "{}", "key": "(t1 :> 0 @@ t2 :> 0)", "owner": "(t1 :> w1 @@ t2 :> \"none\")", "seen": "{}", "effects": "(t1 :> 0 @@ t2 :> 0)", "crashes": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Call",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "working"
+            ],
+            [
+              {"mv": "t2"},
+              "queued"
+            ]
+          ]
+        },
+        "approved": {
+          "set": [
+            {"mv": "t1"}
+          ]
+        },
+        "spent": 1,
+        "wire": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "t1"},
+                1
+              ]
+            }
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              1
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              "none"
+            ]
+          ]
+        },
+        "seen": {"set": []},
+        "effects": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "crashes": 0
+      },
+      "text": {"status": "(t1 :> \"working\" @@ t2 :> \"queued\")", "approved": "{t1}", "spent": "1", "wire": "{<<t1, 1>>}", "key": "(t1 :> 1 @@ t2 :> 0)", "owner": "(t1 :> w1 @@ t2 :> \"none\")", "seen": "{}", "effects": "(t1 :> 0 @@ t2 :> 0)", "crashes": "0"}
+    },
+    {
+      "n": 5,
+      "action": "ConfirmM6",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "done"
+            ],
+            [
+              {"mv": "t2"},
+              "queued"
+            ]
+          ]
+        },
+        "approved": {
+          "set": [
+            {"mv": "t1"}
+          ]
+        },
+        "spent": 1,
+        "wire": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "t1"},
+                1
+              ]
+            }
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              1
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "none"
+            ],
+            [
+              {"mv": "t2"},
+              "none"
+            ]
+          ]
+        },
+        "seen": {"set": []},
+        "effects": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "crashes": 0
+      },
+      "text": {"status": "(t1 :> \"done\" @@ t2 :> \"queued\")", "approved": "{t1}", "spent": "1", "wire": "{<<t1, 1>>}", "key": "(t1 :> 1 @@ t2 :> 0)", "owner": "(t1 :> \"none\" @@ t2 :> \"none\")", "seen": "{}", "effects": "(t1 :> 0 @@ t2 :> 0)", "crashes": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

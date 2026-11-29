@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/ai/1-spot-the-hallucination/output/Turnstile  Turnstile.cfg
+parse ok
+model check: no violation found in 7 distinct states (8 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ThreeThrough reached (trace of 7 states)

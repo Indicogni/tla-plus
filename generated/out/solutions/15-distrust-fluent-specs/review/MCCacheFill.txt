@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/review/MCCacheFill  MCCacheFill.cfg  (MaxVersion=2)
+parse ok
+model check: no violation found in 15 distinct states (24 generated, depth 6)
+expected outcome met: pass
+coverage: Fetch, Fill, Write, Evict fired
+witness FreshHit reached (trace of 5 states)
+witness WriteDuringFetch reached (trace of 3 states)

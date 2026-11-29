@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/01-ex2-configure-the-spooler/Spooler",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OnePrinting"},
+  "vars": ["queued", "printing", "printed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "queued": {"set": []},
+        "printing": {"set": []},
+        "printed": {"set": []}
+      },
+      "text": {"queued": "{}", "printing": "{}", "printed": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Submit",
+      "v": {
+        "queued": {
+          "set": [
+            {"mv": "j1"}
+          ]
+        },
+        "printing": {"set": []},
+        "printed": {"set": []}
+      },
+      "text": {"queued": "{j1}", "printing": "{}", "printed": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Submit",
+      "v": {
+        "queued": {
+          "set": [
+            {"mv": "j1"},
+            {"mv": "j2"}
+          ]
+        },
+        "printing": {"set": []},
+        "printed": {"set": []}
+      },
+      "text": {"queued": "{j1, j2}", "printing": "{}", "printed": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "Start",
+      "v": {
+        "queued": {
+          "set": [
+            {"mv": "j2"}
+          ]
+        },
+        "printing": {
+          "set": [
+            {"mv": "j1"}
+          ]
+        },
+        "printed": {"set": []}
+      },
+      "text": {"queued": "{j2}", "printing": "{j1}", "printed": "{}"}
+    },
+    {
+      "n": 5,
+      "action": "Start",
+      "v": {
+        "queued": {"set": []},
+        "printing": {
+          "set": [
+            {"mv": "j1"},
+            {"mv": "j2"}
+          ]
+        },
+        "printed": {"set": []}
+      },
+      "text": {"queued": "{}", "printing": "{j1, j2}", "printed": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

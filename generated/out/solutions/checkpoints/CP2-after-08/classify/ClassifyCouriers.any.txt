@@ -1,0 +1,8 @@
+solutions/checkpoints/CP2-after-08/classify/ClassifyCouriers.any  ClassifyCouriers.any.cfg  (Parcels={q1, q2}, Couriers={c1, c2}, None=None, MaxLoad=2)
+parse ok
+model check: invariant NeverSplit violated; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: violation NeverSplit
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    courier = (q1 :> None @@ q2 :> None), load = (c1 :> 0 @@ c2 :> 0), done = {}
+  2  Assign  courier: (q1 :> None @@ q2 :> None) -> (q1 :> c1 @@ q2 :> None), load: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 0)
+  3  Assign  courier: (q1 :> c1 @@ q2 :> None) -> (q1 :> c1 @@ q2 :> c2), load: (c1 :> 1 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 1)

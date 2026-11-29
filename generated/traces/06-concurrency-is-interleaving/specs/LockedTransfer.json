@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/specs/LockedTransfer",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["acct", "lock", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "acct": {
+          "rec": {"a": 10, "b": 10}
+        },
+        "lock": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "pc": {
+          "seq": ["lock1", "lock1"]
+        }
+      },
+      "text": {"acct": "[a |-> 10, b |-> 10]", "lock": "[a |-> 0, b |-> 0]", "pc": "<<\"lock1\", \"lock1\">>"}
+    },
+    {
+      "n": 2,
+      "action": "LockFirst",
+      "v": {
+        "acct": {
+          "rec": {"a": 10, "b": 10}
+        },
+        "lock": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "pc": {
+          "seq": ["lock2", "lock1"]
+        }
+      },
+      "text": {"acct": "[a |-> 10, b |-> 10]", "lock": "[a |-> 1, b |-> 0]", "pc": "<<\"lock2\", \"lock1\">>"}
+    },
+    {
+      "n": 3,
+      "action": "LockFirst",
+      "v": {
+        "acct": {
+          "rec": {"a": 10, "b": 10}
+        },
+        "lock": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "pc": {
+          "seq": ["lock2", "lock2"]
+        }
+      },
+      "text": {"acct": "[a |-> 10, b |-> 10]", "lock": "[a |-> 1, b |-> 2]", "pc": "<<\"lock2\", \"lock2\">>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,6 @@
+12-state-space-and-evidence/specs/AuditedCommit.happy  AuditedCommit.happy.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 80 distinct states (247 generated, depth 8)
+expected outcome met: pass
+coverage: VoteYes, Commit, Abort, LearnCommit, LearnAbort, Restart fired
+witness AllCommitted reached (trace of 8 states)

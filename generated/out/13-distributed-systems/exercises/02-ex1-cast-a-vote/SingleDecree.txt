@@ -1,0 +1,4 @@
+13-02-ex1  SingleDecree.cfg  (Acceptors={a1, a2, a3}, Values={v1, v2}, MaxBallot=2)
+parse ok
+model check: no violation found in 109 distinct states (456 generated, depth 6)
+expected outcome met: coverage-gap Accept

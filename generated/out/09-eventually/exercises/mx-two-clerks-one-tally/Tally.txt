@@ -1,0 +1,6 @@
+09-mx  Tally.cfg
+parse ok
+model check: no violation found in 13 distinct states (18 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness OneDoneOneWaiting reached (trace of 3 states)

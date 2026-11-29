@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/03-ex2-restart-from-disk/LeaderElection  LeaderElection.cfg  (Servers={s1, s2, s3}, MaxTerm=2)
+parse ok
+model check: no violation found in 701 distinct states (3715 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness LeaderInLastTerm reached (trace of 5 states)

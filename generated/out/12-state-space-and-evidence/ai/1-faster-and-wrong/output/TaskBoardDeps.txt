@@ -1,0 +1,7 @@
+12-ai1  TaskBoardDeps.cfg  (Workers={w1, w2}, Tasks={t1, t2, t3}, Nobody=Nobody, First=t1, Second=t3)
+parse ok
+model check: invariant InOrder violated; trace has 2 states (1 steps); 6 distinct states
+expected outcome met: violation InOrder
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   status = (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "todo"), owner = (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody)
+  2  Claim  status: (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "todo") -> (t1 :> "todo" @@ t2 :> "todo" @@ t3 :> "doing"), owner: (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody) -> (t1 :> Nobody @@ t2 :> Nobody @@ t3 :> w1)

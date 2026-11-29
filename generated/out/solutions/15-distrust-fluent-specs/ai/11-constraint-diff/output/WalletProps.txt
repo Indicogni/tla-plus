@@ -1,0 +1,11 @@
+solutions/15-distrust-fluent-specs/ai/11-constraint-diff/output/WalletProps  WalletProps.cfg  (MaxAttempts=2)
+parse ok
+model check: invariant NoDoubleSpend violated; trace has 6 states (5 steps); 16 distinct states
+expected outcome met: violation NoDoubleSpend
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     charges = 0, client = "idle", reqs = 0, reps = 0, attempts = 0
+  2  Send     client: "idle" -> "waiting", reqs: 0 -> 1, attempts: 0 -> 1
+  3  Charge   charges: 0 -> 1, reqs: 1 -> 0, reps: 0 -> 1
+  4  Timeout  client: "waiting" -> "timedout"
+  5  Retry    client: "timedout" -> "waiting", reqs: 0 -> 1, attempts: 1 -> 2
+  6  Charge   charges: 1 -> 2, reqs: 1 -> 0, reps: 1 -> 2

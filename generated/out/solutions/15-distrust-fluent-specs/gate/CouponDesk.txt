@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/gate/CouponDesk  CouponDesk.cfg  (Coupons={c1, c2}, Terminals={t1, t2})
+parse ok
+model check: no violation found in 25 distinct states (75 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SomeRedeemed reached (trace of 3 states)

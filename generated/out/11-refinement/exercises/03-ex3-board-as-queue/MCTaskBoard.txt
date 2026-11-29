@@ -1,0 +1,4 @@
+11-03-ex3  MCTaskBoard.cfg
+parse ok
+model check: TLC error: The constant parameter Tasks is not assigned a value by the configuration file.
+expected outcome met: error Tasks

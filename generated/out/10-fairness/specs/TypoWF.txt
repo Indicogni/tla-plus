@@ -1,0 +1,4 @@
+10-fairness/specs/TypoWF  TypoWF.cfg  (A=A, B=B)
+parse ok
+model check: TLC error: Temporal formulas containing actions must be of forms <>[]A or []<>A.
+expected outcome met: error Temporal formulas containing actions must be of forms

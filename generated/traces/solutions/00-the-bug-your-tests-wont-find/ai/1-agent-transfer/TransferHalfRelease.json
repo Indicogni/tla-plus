@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "key": "solutions/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferHalfRelease",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["balance", "paid", "pc", "seen", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "balance": 100,
+        "paid": 0,
+        "pc": {
+          "seq": ["read", "read"]
+        },
+        "seen": {
+          "seq": [0, 0]
+        },
+        "lock": 0
+      },
+      "text": {"balance": "100", "paid": "0", "pc": "<<\"read\", \"read\">>", "seen": "<<0, 0>>", "lock": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "balance": 100,
+        "paid": 0,
+        "pc": {
+          "seq": ["read", "debit"]
+        },
+        "seen": {
+          "seq": [0, 100]
+        },
+        "lock": 2
+      },
+      "text": {"balance": "100", "paid": "0", "pc": "<<\"read\", \"debit\">>", "seen": "<<0, 100>>", "lock": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Debit",
+      "v": {
+        "balance": 50,
+        "paid": 0,
+        "pc": {
+          "seq": ["read", "credit"]
+        },
+        "seen": {
+          "seq": [0, 100]
+        },
+        "lock": 2
+      },
+      "text": {"balance": "50", "paid": "0", "pc": "<<\"read\", \"credit\">>", "seen": "<<0, 100>>", "lock": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Credit",
+      "v": {
+        "balance": 50,
+        "paid": 50,
+        "pc": {
+          "seq": ["read", "done"]
+        },
+        "seen": {
+          "seq": [0, 100]
+        },
+        "lock": 2
+      },
+      "text": {"balance": "50", "paid": "50", "pc": "<<\"read\", \"done\">>", "seen": "<<0, 100>>", "lock": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/03-ex2-name-the-environment/Payments.nodedupe",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOnce"},
+  "vars": ["agent", "attempts", "requests", "replies", "seen", "charges"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "agent": "ready",
+        "attempts": 0,
+        "requests": {"set": []},
+        "replies": {"set": []},
+        "seen": {"set": []},
+        "charges": 0
+      },
+      "text": {"agent": "\"ready\"", "attempts": "0", "requests": "{}", "replies": "{}", "seen": "{}", "charges": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "agent": "waiting",
+        "attempts": 1,
+        "requests": {
+          "set": [1]
+        },
+        "replies": {"set": []},
+        "seen": {"set": []},
+        "charges": 0
+      },
+      "text": {"agent": "\"waiting\"", "attempts": "1", "requests": "{1}", "replies": "{}", "seen": "{}", "charges": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Timeout",
+      "v": {
+        "agent": "ready",
+        "attempts": 1,
+        "requests": {
+          "set": [1]
+        },
+        "replies": {"set": []},
+        "seen": {"set": []},
+        "charges": 0
+      },
+      "text": {"agent": "\"ready\"", "attempts": "1", "requests": "{1}", "replies": "{}", "seen": "{}", "charges": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Serve",
+      "v": {
+        "agent": "ready",
+        "attempts": 1,
+        "requests": {"set": []},
+        "replies": {
+          "set": [1]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "charges": 1
+      },
+      "text": {"agent": "\"ready\"", "attempts": "1", "requests": "{}", "replies": "{1}", "seen": "{1}", "charges": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Send",
+      "v": {
+        "agent": "waiting",
+        "attempts": 2,
+        "requests": {
+          "set": [1]
+        },
+        "replies": {
+          "set": [1]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "charges": 1
+      },
+      "text": {"agent": "\"waiting\"", "attempts": "2", "requests": "{1}", "replies": "{1}", "seen": "{1}", "charges": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Serve",
+      "v": {
+        "agent": "waiting",
+        "attempts": 2,
+        "requests": {"set": []},
+        "replies": {
+          "set": [1]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "charges": 2
+      },
+      "text": {"agent": "\"waiting\"", "attempts": "2", "requests": "{}", "replies": "{1}", "seen": "{1}", "charges": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

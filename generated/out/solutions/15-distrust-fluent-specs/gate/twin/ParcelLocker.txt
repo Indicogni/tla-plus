@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/gate/twin/ParcelLocker  ParcelLocker.cfg  (Parcels={p1, p2}, Couriers={k1, k2})
+parse ok
+model check: no violation found in 23 distinct states (79 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SomeDelivered reached (trace of 3 states)

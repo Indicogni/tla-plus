@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/review/MCWrongFixes.best",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "DisplayNeverBackwards"},
+  "vars": ["bus", "shown", "best", "emitted"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "bus": {"set": []},
+        "shown": "none",
+        "best": 0,
+        "emitted": 0
+      },
+      "text": {"bus": "{}", "shown": "\"none\"", "best": "0", "emitted": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Emit",
+      "v": {
+        "bus": {
+          "set": ["packed"]
+        },
+        "shown": "none",
+        "best": 0,
+        "emitted": 1
+      },
+      "text": {"bus": "{\"packed\"}", "shown": "\"none\"", "best": "0", "emitted": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Emit",
+      "v": {
+        "bus": {
+          "set": ["packed", "shipped"]
+        },
+        "shown": "none",
+        "best": 0,
+        "emitted": 2
+      },
+      "text": {"bus": "{\"packed\", \"shipped\"}", "shown": "\"none\"", "best": "0", "emitted": "2"}
+    },
+    {
+      "n": 4,
+      "action": "BestProcess",
+      "v": {
+        "bus": {
+          "set": ["packed"]
+        },
+        "shown": "shipped",
+        "best": 2,
+        "emitted": 2
+      },
+      "text": {"bus": "{\"packed\"}", "shown": "\"shipped\"", "best": "2", "emitted": "2"}
+    },
+    {
+      "n": 5,
+      "action": "BestProcess",
+      "v": {
+        "bus": {"set": []},
+        "shown": "packed",
+        "best": 1,
+        "emitted": 2
+      },
+      "text": {"bus": "{}", "shown": "\"packed\"", "best": "1", "emitted": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,4 @@
+16-03-ex2  Payments.cfg
+parse ok
+model check: TLC error: The constant parameter MaxAttempts is not assigned a value by the configuration file.
+expected outcome met: error MaxAttempts is not assigned

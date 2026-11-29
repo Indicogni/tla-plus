@@ -1,0 +1,181 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/essentials/practice/MCNoDedup",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CreditOnce"},
+  "vars": ["paid", "hooks", "acks", "acked", "seen", "credits"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "paid": {"set": []},
+        "hooks": {"set": []},
+        "acks": {"set": []},
+        "acked": {"set": []},
+        "seen": {"set": []},
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{}", "hooks": "{}", "acks": "{}", "acked": "{}", "seen": "{}", "credits": "(o1 :> 0 @@ o2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Pay",
+      "v": {
+        "paid": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "hooks": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "acks": {"set": []},
+        "acked": {"set": []},
+        "seen": {"set": []},
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{o1}", "hooks": "{o1}", "acks": "{}", "acked": "{}", "seen": "{}", "credits": "(o1 :> 0 @@ o2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Handle",
+      "v": {
+        "paid": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "hooks": {"set": []},
+        "acks": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "acked": {"set": []},
+        "seen": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{o1}", "hooks": "{}", "acks": "{o1}", "acked": "{}", "seen": "{o1}", "credits": "(o1 :> 1 @@ o2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Retry",
+      "v": {
+        "paid": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "hooks": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "acks": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "acked": {"set": []},
+        "seen": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{o1}", "hooks": "{o1}", "acks": "{o1}", "acked": "{}", "seen": "{o1}", "credits": "(o1 :> 1 @@ o2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "Handle",
+      "v": {
+        "paid": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "hooks": {"set": []},
+        "acks": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "acked": {"set": []},
+        "seen": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              2
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{o1}", "hooks": "{}", "acks": "{o1}", "acked": "{}", "seen": "{o1}", "credits": "(o1 :> 2 @@ o2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

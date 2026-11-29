@@ -1,0 +1,9 @@
+{"#":"Rate limiter log, during a burst. SPDX-License-Identifier: MIT"}
+{"op":"req","ok":true,"left":1}
+{"op":"req","ok":true,"left":0}
+{"op":"req","ok":false}
+{"op":"tick","t":1}
+{"op":"req","ok":true,"left":0}
+{"op":"req","ok":true,"left":0}
+{"op":"tick","t":2}
+{"op":"req","ok":true,"left":0}

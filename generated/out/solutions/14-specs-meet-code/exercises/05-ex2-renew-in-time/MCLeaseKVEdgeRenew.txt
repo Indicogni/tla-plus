@@ -1,0 +1,11 @@
+solutions/14-specs-meet-code/exercises/05-ex2-renew-in-time/MCLeaseKVEdgeRenew  MCLeaseKVEdgeRenew.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=5, Vals={1, 2})
+parse ok
+model check: action property Learner!NoRenewAfterExpiry violated; trace has 6 states (5 steps); 90 distinct states
+expected outcome met: property Learner!NoRenewAfterExpiry
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     now = 0, holder = "nobody", expires = 0, granted = 0, val = 0
+  2  Acquire  holder: "nobody" -> "c1", expires: 0 -> 3
+  3  Tick     now: 0 -> 1
+  4  Tick     now: 1 -> 2
+  5  Tick     now: 2 -> 3
+  6  Renew    expires: 3 -> 6

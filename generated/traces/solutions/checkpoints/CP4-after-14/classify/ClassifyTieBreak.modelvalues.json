@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/classify/ClassifyTieBreak.modelvalues",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["hands", "leader"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "hands": {"set": []},
+        "leader": {"set": []}
+      },
+      "text": {"hands": "{}", "leader": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Raise",
+      "v": {
+        "hands": {
+          "set": [
+            {"mv": "s1"}
+          ]
+        },
+        "leader": {"set": []}
+      },
+      "text": {"hands": "{s1}", "leader": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

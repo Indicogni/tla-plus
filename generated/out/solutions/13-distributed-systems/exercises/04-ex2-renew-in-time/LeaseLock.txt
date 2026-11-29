@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/04-ex2-renew-in-time/LeaseLock  LeaseLock.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=1)
+parse ok
+model check: no violation found in 16 distinct states (55 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness ActingAfterDrift reached (trace of 3 states)

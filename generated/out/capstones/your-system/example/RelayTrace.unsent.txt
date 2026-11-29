@@ -1,0 +1,5 @@
+capstones/your-system/example/RelayTrace.unsent  RelayTrace.unsent.cfg  (Events={"o1", "o2"})
+parse ok
+model check: no violation found in 1 distinct states (1 generated, depth 1)
+trace validation: the spec cannot match entry 1 of 1 (trace-rejected at=1)
+expected outcome met: trace-rejected at=1

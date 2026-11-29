@@ -1,0 +1,11 @@
+solutions/09-eventually/exercises/02-ex2-dishwasher-program/MCDishwasher.redry  MCDishwasher.redry.cfg
+parse ok
+model check: temporal property Finishes violated; lasso of 5 states, looping back to state 4; 5 distinct states
+expected outcome met: property Finishes
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   stage = "fill"
+  2  Fill   stage: "fill" -> "wash"
+  3  Wash   stage: "wash" -> "drain"
+  4  Drain  stage: "drain" -> "dry"
+  5  Dry    stage: "dry" -> "done"
+     ReDry  back to state 4

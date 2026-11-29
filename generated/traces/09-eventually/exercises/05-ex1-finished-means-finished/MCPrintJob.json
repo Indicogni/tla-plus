@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "09-eventually/exercises/05-ex1-finished-means-finished/MCPrintJob",
+  "id": "09-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["printed", "head"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"printed": 0, "head": "idle"},
+      "text": {"printed": "0", "head": "\"idle\""}
+    },
+    {
+      "n": 2,
+      "action": "StartPage",
+      "v": {"printed": 0, "head": "printing"},
+      "text": {"printed": "0", "head": "\"printing\""}
+    },
+    {
+      "n": 3,
+      "action": "JamEndPage",
+      "v": {"printed": 1, "head": "idle"},
+      "text": {"printed": "1", "head": "\"idle\""}
+    },
+    {
+      "n": 4,
+      "action": "StartPage",
+      "v": {"printed": 1, "head": "printing"},
+      "text": {"printed": "1", "head": "\"printing\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

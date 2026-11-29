@@ -1,0 +1,10 @@
+06-concurrency-is-interleaving/specs/MCCoarseBankTransfer  MCCoarseBankTransfer.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 9 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    acct = [a |-> 10, b |-> 10], pc = <<"debit", "debit">>
+  2  Debit   acct: [a |-> 10, b |-> 10] -> [a |-> 7, b |-> 10], pc: <<"debit", "debit">> -> <<"credit", "debit">>
+  3  Credit  acct: [a |-> 7, b |-> 10] -> [a |-> 7, b |-> 13], pc: <<"credit", "debit">> -> <<"done", "debit">>
+  4  Debit   acct: [a |-> 7, b |-> 13] -> [a |-> 7, b |-> 9], pc: <<"done", "debit">> -> <<"done", "credit">>
+  5  Credit  acct: [a |-> 7, b |-> 9] -> [a |-> 11, b |-> 9], pc: <<"done", "credit">> -> <<"done", "done">>

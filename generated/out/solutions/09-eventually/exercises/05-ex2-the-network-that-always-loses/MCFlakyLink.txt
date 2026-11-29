@@ -1,0 +1,12 @@
+solutions/09-eventually/exercises/05-ex2-the-network-that-always-loses/MCFlakyLink  MCFlakyLink.cfg  (MaxLosses=2)
+parse ok
+model check: temporal property EventuallyDelivered violated; lasso of 6 states, looping back to state 5; 9 distinct states
+expected outcome met: property EventuallyDelivered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         inflight = FALSE, losses = 0, delivered = FALSE
+  2  Send         inflight: FALSE -> TRUE
+  3  EndlessLose  inflight: TRUE -> FALSE, losses: 0 -> 1
+  4  Send         inflight: FALSE -> TRUE
+  5  EndlessLose  inflight: TRUE -> FALSE, losses: 1 -> 2
+  6  Send         inflight: FALSE -> TRUE
+     EndlessLose  back to state 5

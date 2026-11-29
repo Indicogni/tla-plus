@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/specs/KitchenMeasures.neverfive",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverFive"},
+  "vars": ["small", "big"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"small": 0, "big": 0},
+      "text": {"small": "0", "big": "0"}
+    },
+    {
+      "n": 2,
+      "action": "FillBig",
+      "v": {"small": 0, "big": 7},
+      "text": {"small": "0", "big": "7"}
+    },
+    {
+      "n": 3,
+      "action": "PourBigIntoSmall",
+      "v": {"small": 3, "big": 4},
+      "text": {"small": "3", "big": "4"}
+    },
+    {
+      "n": 4,
+      "action": "EmptySmall",
+      "v": {"small": 0, "big": 4},
+      "text": {"small": "0", "big": "4"}
+    },
+    {
+      "n": 5,
+      "action": "PourBigIntoSmall",
+      "v": {"small": 3, "big": 1},
+      "text": {"small": "3", "big": "1"}
+    },
+    {
+      "n": 6,
+      "action": "EmptySmall",
+      "v": {"small": 0, "big": 1},
+      "text": {"small": "0", "big": "1"}
+    },
+    {
+      "n": 7,
+      "action": "PourBigIntoSmall",
+      "v": {"small": 1, "big": 0},
+      "text": {"small": "1", "big": "0"}
+    },
+    {
+      "n": 8,
+      "action": "FillBig",
+      "v": {"small": 1, "big": 7},
+      "text": {"small": "1", "big": "7"}
+    },
+    {
+      "n": 9,
+      "action": "PourBigIntoSmall",
+      "v": {"small": 3, "big": 5},
+      "text": {"small": "3", "big": "5"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

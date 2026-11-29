@@ -1,0 +1,8 @@
+07-pluscal/specs/BoxOfficeCheckThenSell.explore  BoxOfficeCheckThenSell.explore.cfg  (Sellers={s1, s2}, Seats=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 10 distinct states (15 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SoldOut reached (trace of 3 states)
+witness AllDone reached (trace of 4 states)

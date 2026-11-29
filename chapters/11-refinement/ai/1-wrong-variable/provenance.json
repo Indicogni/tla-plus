@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output to illustrate refinement-mapping-wrong: a fluent mapping that reads one replica's eventually-consistent view instead of the global count." }

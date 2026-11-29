@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/specs/SeatBooking",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoDoubleBooking"},
+  "vars": ["bookings"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "bookings": {"set": []}
+      },
+      "text": {"bookings": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Book",
+      "v": {
+        "bookings": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "aisle"},
+                {"mv": "g1"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"bookings": "{<<aisle, g1>>}"}
+    },
+    {
+      "n": 3,
+      "action": "Book",
+      "v": {
+        "bookings": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "aisle"},
+                {"mv": "g1"}
+              ]
+            },
+            {
+              "seq": [
+                {"mv": "aisle"},
+                {"mv": "g2"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"bookings": "{<<aisle, g1>>, <<aisle, g2>>}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/classify/ClassifyTill",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ReceiptsStep"},
+  "vars": ["last"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"last": "none"},
+      "text": {"last": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "Sell",
+      "v": {"last": "tea"},
+      "text": {"last": "\"tea\""}
+    },
+    {
+      "n": 3,
+      "action": "Sell",
+      "v": {"last": "cake"},
+      "text": {"last": "\"cake\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

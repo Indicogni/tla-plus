@@ -1,0 +1,7 @@
+solutions/12-state-space-and-evidence/gate/LockService  LockService.cfg  (Nodes={n1, n2, n3}, Free=Free)
+parse ok
+model check: no violation found in 16 distinct states (40 generated, depth 8)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness HeldWhileOthersWait reached (trace of 6 states)
+witness ReleaseWhileAllWait reached (trace of 8 states)

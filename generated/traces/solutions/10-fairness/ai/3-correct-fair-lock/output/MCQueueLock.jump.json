@@ -1,0 +1,185 @@
+{
+  "v": 1,
+  "key": "solutions/10-fairness/ai/3-correct-fair-lock/output/MCQueueLock.jump",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoStarvation"},
+  "vars": ["pc", "lock", "queue"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "P1"},
+              "idle"
+            ],
+            [
+              {"mv": "P2"},
+              "idle"
+            ],
+            [
+              {"mv": "P3"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false,
+        "queue": {"seq": []}
+      },
+      "text": {"pc": "(P1 :> \"idle\" @@ P2 :> \"idle\" @@ P3 :> \"idle\")", "lock": "FALSE", "queue": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "P1"},
+              "waiting"
+            ],
+            [
+              {"mv": "P2"},
+              "idle"
+            ],
+            [
+              {"mv": "P3"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false,
+        "queue": {
+          "seq": [
+            {"mv": "P1"}
+          ]
+        }
+      },
+      "text": {"pc": "(P1 :> \"waiting\" @@ P2 :> \"idle\" @@ P3 :> \"idle\")", "lock": "FALSE", "queue": "<<P1>>"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "P1"},
+              "waiting"
+            ],
+            [
+              {"mv": "P2"},
+              "idle"
+            ],
+            [
+              {"mv": "P3"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": false,
+        "queue": {
+          "seq": [
+            {"mv": "P1"},
+            {"mv": "P3"}
+          ]
+        }
+      },
+      "text": {"pc": "(P1 :> \"waiting\" @@ P2 :> \"idle\" @@ P3 :> \"waiting\")", "lock": "FALSE", "queue": "<<P1, P3>>"}
+    },
+    {
+      "n": 4,
+      "action": "JumpAcquire",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "P1"},
+              "waiting"
+            ],
+            [
+              {"mv": "P2"},
+              "idle"
+            ],
+            [
+              {"mv": "P3"},
+              "cs"
+            ]
+          ]
+        },
+        "lock": true,
+        "queue": {
+          "seq": [
+            {"mv": "P1"}
+          ]
+        }
+      },
+      "text": {"pc": "(P1 :> \"waiting\" @@ P2 :> \"idle\" @@ P3 :> \"cs\")", "lock": "TRUE", "queue": "<<P1>>"}
+    },
+    {
+      "n": 5,
+      "action": "Release",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "P1"},
+              "waiting"
+            ],
+            [
+              {"mv": "P2"},
+              "idle"
+            ],
+            [
+              {"mv": "P3"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false,
+        "queue": {
+          "seq": [
+            {"mv": "P1"}
+          ]
+        }
+      },
+      "text": {"pc": "(P1 :> \"waiting\" @@ P2 :> \"idle\" @@ P3 :> \"idle\")", "lock": "FALSE", "queue": "<<P1>>"}
+    },
+    {
+      "n": 6,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "P1"},
+              "waiting"
+            ],
+            [
+              {"mv": "P2"},
+              "idle"
+            ],
+            [
+              {"mv": "P3"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": false,
+        "queue": {
+          "seq": [
+            {"mv": "P1"},
+            {"mv": "P3"}
+          ]
+        }
+      },
+      "text": {"pc": "(P1 :> \"waiting\" @@ P2 :> \"idle\" @@ P3 :> \"waiting\")", "lock": "FALSE", "queue": "<<P1, P3>>"}
+    }
+  ],
+  "loopTo": 4,
+  "loopAction": "JumpAcquire(P3)",
+  "stutter": false
+}

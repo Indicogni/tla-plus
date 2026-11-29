@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/review/MCGallery.locked  MCGallery.locked.cfg  (Max=2)
+parse ok
+model check: no violation found in 96 distinct states (188 generated, depth 11)
+expected outcome met: pass
+coverage: LockedArrive, RacyAdmit, TurnAway, Leave fired
+witness Full reached (trace of 5 states)

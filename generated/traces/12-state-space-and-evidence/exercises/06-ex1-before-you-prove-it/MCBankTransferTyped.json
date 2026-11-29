@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/06-ex1-before-you-prove-it/MCBankTransferTyped",
+  "id": "12-06-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "StepInv"},
+  "vars": ["balance", "inFlight", "payee"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "balance": {
+          "rec": {"checking": 0, "savings": 2}
+        },
+        "inFlight": 2,
+        "payee": "none"
+      },
+      "text": {"balance": "[checking |-> 0, savings |-> 2]", "inFlight": "2", "payee": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "Debit",
+      "v": {
+        "balance": {
+          "rec": {"checking": 0, "savings": 1}
+        },
+        "inFlight": 1,
+        "payee": "checking"
+      },
+      "text": {"balance": "[checking |-> 0, savings |-> 1]", "inFlight": "1", "payee": "\"checking\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

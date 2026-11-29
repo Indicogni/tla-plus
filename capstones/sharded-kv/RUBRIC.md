@@ -1,0 +1,17 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Rubric: the sharded store
+
+Score yourself on each of the six durable skills: 0 (not yet), 1 (there) or 2 (a teammate could rely on it). The planned grader will settle what it can check; until it ships, the column "Evidence" names what you can run today, and what the grader will add. Everything else is an honour system, and it only works if you score what you wrote, not what you meant.
+
+A capstone counts towards mastery when every CI-checkable deliverable passes (today: the seven cfgs in `spec/`; once the grader ships, its hidden checks too) and `DECISIONS.md` names every abstraction and every bound.
+
+| Skill | 0 | 1 | 2 | Evidence |
+|---|---|---|---|---|
+| **intent** (stating intent as properties) | `Safety` restates the guards of the actions, or only says who serves a key | `Safety` and `Liveness` reject both proposals; `Liveness` says what the owner said | Each conjunct in `PROPERTIES.md` names a mutant it alone kills, or says that no mutant needs it, why none can in this model, and why it is kept; and you can say which owner sentence it comes from | `MCWriteDuringMove.cfg`, `MCNoResend.cfg`; later the grader's hand mutants; `PROPERTIES.md` |
+| **abstraction** (choosing the abstraction) | the move is one step, or the network is a queue that never repeats | the move is two steps and the network a set that keeps every copy; `FollowsAtomicKV` passes | `DECISIONS.md` says what each abstraction could hide (the acknowledgement, the controller's own failures) and why the model is still worth running, and argues each fairness condition per client, including why the kind you chose would still hold if moves never ran out | `ShardedKVProps.cfg`; later the hidden properties; `DECISIONS.md` |
+| **hostile-env** (modelling a hostile environment) | copies arrive once, in order | duplicates and late copies are in the model, and the version check is what stops them | you can name the shortest behavior in which a node gives a key away while an earlier copy addressed to it is still in the network, and say why the cfgs need a third move | `MCShardedKVTrace.cfg`; later the hidden witness `StaleCopyLeft`; `DECISIONS.md` |
+| **evidence** (knowing what a piece of evidence covers) | "TLC proved it", or a bound with no reason | every bound has a reason; the memo says "no violation found in this model" | the memo separates what TLC covered, what trace validation covered (which seeds), and what neither covered, and your symmetry argument says why it is sound | `DECISIONS.md`, `MEMO.md` |
+| **counterexamples** (reading counterexamples) | the divergent log is named without an entry | the right log and entry, and the action your spec could not take | you explain why the divergence is a bug and not a strict contract, and find where in the log a client would first see a wrong answer | `MEMO.md`; `./tla validate` output |
+| **acceptance** (writing acceptance criteria an implementer cannot game) | `CONTRACT.md` copies the brief | interface, logging plan, owner's properties and acceptance steps, and a prediction written before the handoff | the revised contract closes the gaps the agent actually used (compare with the reference after scoring), and the memo compares your prediction with the drift you found | `CONTRACT.md`, `MEMO.md` |
+
+Twelve points in all; there is no pass mark. A 1 that you can defend is worth more than a 2 you cannot.

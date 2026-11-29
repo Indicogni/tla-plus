@@ -1,0 +1,139 @@
+{
+  "v": 1,
+  "key": "07-pluscal/specs/BoundedBufferForever",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "buf", "out", "next"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Put", "consumer": "Take"}
+        },
+        "buf": {"seq": []},
+        "out": {"seq": []},
+        "next": 1
+      },
+      "text": {"pc": "[producer |-> \"Put\", consumer |-> \"Take\"]", "buf": "<<>>", "out": "<<>>", "next": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Put",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Put", "consumer": "Take"}
+        },
+        "buf": {
+          "seq": [1]
+        },
+        "out": {"seq": []},
+        "next": 2
+      },
+      "text": {"pc": "[producer |-> \"Put\", consumer |-> \"Take\"]", "buf": "<<1>>", "out": "<<>>", "next": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Put",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Put", "consumer": "Take"}
+        },
+        "buf": {
+          "seq": [1, 2]
+        },
+        "out": {"seq": []},
+        "next": 3
+      },
+      "text": {"pc": "[producer |-> \"Put\", consumer |-> \"Take\"]", "buf": "<<1, 2>>", "out": "<<>>", "next": "3"}
+    },
+    {
+      "n": 4,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Put", "consumer": "Take"}
+        },
+        "buf": {
+          "seq": [2]
+        },
+        "out": {
+          "seq": [1]
+        },
+        "next": 3
+      },
+      "text": {"pc": "[producer |-> \"Put\", consumer |-> \"Take\"]", "buf": "<<2>>", "out": "<<1>>", "next": "3"}
+    },
+    {
+      "n": 5,
+      "action": "Put",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Put", "consumer": "Take"}
+        },
+        "buf": {
+          "seq": [2, 3]
+        },
+        "out": {
+          "seq": [1]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[producer |-> \"Put\", consumer |-> \"Take\"]", "buf": "<<2, 3>>", "out": "<<1>>", "next": "4"}
+    },
+    {
+      "n": 6,
+      "action": "Put",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Done", "consumer": "Take"}
+        },
+        "buf": {
+          "seq": [2, 3]
+        },
+        "out": {
+          "seq": [1]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[producer |-> \"Done\", consumer |-> \"Take\"]", "buf": "<<2, 3>>", "out": "<<1>>", "next": "4"}
+    },
+    {
+      "n": 7,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Done", "consumer": "Take"}
+        },
+        "buf": {
+          "seq": [3]
+        },
+        "out": {
+          "seq": [1, 2]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[producer |-> \"Done\", consumer |-> \"Take\"]", "buf": "<<3>>", "out": "<<1, 2>>", "next": "4"}
+    },
+    {
+      "n": 8,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "rec": {"producer": "Done", "consumer": "Take"}
+        },
+        "buf": {"seq": []},
+        "out": {
+          "seq": [1, 2, 3]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[producer |-> \"Done\", consumer |-> \"Take\"]", "buf": "<<>>", "out": "<<1, 2, 3>>", "next": "4"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

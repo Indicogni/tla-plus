@@ -1,0 +1,118 @@
+{
+  "v": 1,
+  "key": "solutions/07-pluscal/exercises/04-ex1-break-it-with-a-label/ParkingPermits",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverIssue"},
+  "vars": ["pc", "issued", "permits"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Check"
+            ],
+            [
+              {"mv": "c2"},
+              "Check"
+            ]
+          ]
+        },
+        "issued": 0,
+        "permits": 0
+      },
+      "text": {"pc": "(c1 :> \"Check\" @@ c2 :> \"Check\")", "issued": "0", "permits": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Issue"
+            ],
+            [
+              {"mv": "c2"},
+              "Check"
+            ]
+          ]
+        },
+        "issued": 0,
+        "permits": 0
+      },
+      "text": {"pc": "(c1 :> \"Issue\" @@ c2 :> \"Check\")", "issued": "0", "permits": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Issue"
+            ],
+            [
+              {"mv": "c2"},
+              "Issue"
+            ]
+          ]
+        },
+        "issued": 0,
+        "permits": 0
+      },
+      "text": {"pc": "(c1 :> \"Issue\" @@ c2 :> \"Issue\")", "issued": "0", "permits": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Issue",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Done"
+            ],
+            [
+              {"mv": "c2"},
+              "Issue"
+            ]
+          ]
+        },
+        "issued": 1,
+        "permits": 1
+      },
+      "text": {"pc": "(c1 :> \"Done\" @@ c2 :> \"Issue\")", "issued": "1", "permits": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Issue",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Done"
+            ],
+            [
+              {"mv": "c2"},
+              "Done"
+            ]
+          ]
+        },
+        "issued": 2,
+        "permits": 2
+      },
+      "text": {"pc": "(c1 :> \"Done\" @@ c2 :> \"Done\")", "issued": "2", "permits": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

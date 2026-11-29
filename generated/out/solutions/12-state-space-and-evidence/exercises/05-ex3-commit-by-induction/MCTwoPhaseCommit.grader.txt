@@ -1,0 +1,6 @@
+solutions/12-state-space-and-evidence/exercises/05-ex3-commit-by-induction/MCTwoPhaseCommit.grader  MCTwoPhaseCommit.grader.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 99 distinct states (395 generated, depth 1)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllCommitted reached (trace of 1 states)

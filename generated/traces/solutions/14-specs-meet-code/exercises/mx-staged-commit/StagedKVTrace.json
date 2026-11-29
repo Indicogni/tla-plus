@@ -1,0 +1,167 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/mx-staged-commit/StagedKVTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["store", "staged", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "l": 0
+      },
+      "text": {"store": "[a |-> 0, b |-> 0]", "staged": "[a |-> 0, b |-> 0]", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchPrepare",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "l": 1
+      },
+      "text": {"store": "[a |-> 0, b |-> 0]", "staged": "[a |-> 1, b |-> 0]", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchCommit",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "l": 2
+      },
+      "text": {"store": "[a |-> 1, b |-> 0]", "staged": "[a |-> 0, b |-> 0]", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchGet",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "l": 3
+      },
+      "text": {"store": "[a |-> 1, b |-> 0]", "staged": "[a |-> 0, b |-> 0]", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchPrepare",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 0, "b": 2}
+        },
+        "l": 4
+      },
+      "text": {"store": "[a |-> 1, b |-> 0]", "staged": "[a |-> 0, b |-> 2]", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchPrepare",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "l": 5
+      },
+      "text": {"store": "[a |-> 1, b |-> 0]", "staged": "[a |-> 2, b |-> 2]", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchGet",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "staged": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "l": 6
+      },
+      "text": {"store": "[a |-> 1, b |-> 0]", "staged": "[a |-> 2, b |-> 2]", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchCommit",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "staged": {
+          "rec": {"a": 2, "b": 0}
+        },
+        "l": 7
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "staged": "[a |-> 2, b |-> 0]", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchGet",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "staged": {
+          "rec": {"a": 2, "b": 0}
+        },
+        "l": 8
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "staged": "[a |-> 2, b |-> 0]", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchCommit",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "staged": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "l": 9
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "staged": "[a |-> 0, b |-> 0]", "l": "9"}
+    },
+    {
+      "n": 11,
+      "action": "MatchGet",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "staged": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "l": 10
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "staged": "[a |-> 0, b |-> 0]", "l": "10"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

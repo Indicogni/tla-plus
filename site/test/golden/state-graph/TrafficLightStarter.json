@@ -1,0 +1,1 @@
+{"key":"01-states-steps-behaviors/specs/TrafficLightStarter","vars":["walk","light"],"init":[1],"states":[{"id":1,"v":{"walk":false,"light":"red"}},{"id":2,"v":{"walk":false,"light":"green"}},{"id":3,"v":{"walk":false,"light":"yellow"}}],"edges":[{"from":1,"to":2,"action":"Go"},{"from":2,"to":3,"action":"Slow"}]}

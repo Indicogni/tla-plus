@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/02-ex2-mute-the-radio/ClockRadio.mute  ClockRadio.mute.cfg  (Loudest=3)
+parse ok
+model check: no violation found in 48 distinct states (157 generated, depth 14)
+expected outcome met: pass
+coverage: Advance, Louder, Quieter, Mute fired
+witness LoudAtEleven reached (trace of 14 states)

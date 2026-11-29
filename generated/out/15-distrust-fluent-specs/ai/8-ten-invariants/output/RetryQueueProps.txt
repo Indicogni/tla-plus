@@ -1,0 +1,8 @@
+15-ai8  RetryQueueProps.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: invariant Inv8 violated; trace has 2 states (1 steps); 2 distinct states
+TLC warning: The invariant Inv10 is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: violation Inv8
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     attempts = (j1 :> 0 @@ j2 :> 0), pending = {j1, j2}, inflight = {}, done = {}, dead = {}
+  2  Deliver  attempts: (j1 :> 0 @@ j2 :> 0) -> (j1 :> 1 @@ j2 :> 0), pending: {j1, j2} -> {j2}, inflight: {} -> {j1}

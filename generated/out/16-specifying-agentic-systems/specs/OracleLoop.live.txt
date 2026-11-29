@@ -1,0 +1,9 @@
+16-specifying-agentic-systems/specs/OracleLoop.live  OracleLoop.live.cfg  (Replies={"tool", "answer"})
+parse ok
+model check: temporal property EventuallyDone violated; lasso of 3 states, looping back to state 2; 4 distinct states
+expected outcome met: property EventuallyDone
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       phase = "model", reply = "none"
+  2  CallModel  phase: "model" -> "tool", reply: "none" -> "tool"
+  3  RunTool    phase: "tool" -> "model"
+     CallModel  back to state 2

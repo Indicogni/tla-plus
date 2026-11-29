@@ -1,0 +1,6 @@
+solutions/04-stuttering/gate/twin/Odometer  Odometer.cfg  (MaxKm=3)
+parse ok
+model check: no violation found in 20 distinct states (47 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TripBehind reached (trace of 4 states)

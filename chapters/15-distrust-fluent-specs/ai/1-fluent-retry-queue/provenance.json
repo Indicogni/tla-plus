@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output to illustrate missing-frame hidden by model-too-small: a requeue that leaves the job in flight, in a model whose one attempt never lets the requeue run." }

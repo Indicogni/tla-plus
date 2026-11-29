@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output: two counterexample-driven repair sessions on the same failure, one fixing the server and one weakening the environment model until the check is green." }

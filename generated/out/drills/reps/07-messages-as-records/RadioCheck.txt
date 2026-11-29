@@ -1,0 +1,4 @@
+drills/reps/07-messages-as-records/RadioCheck  RadioCheck.cfg  (Stations={pier, crane})
+parse ok
+model check: no violation found in 4 distinct states (9 generated, depth 3)
+expected outcome met: coverage-gap Answer

@@ -1,0 +1,6 @@
+02-ai1  CookieJar.cfg
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AlmostEmpty reached (trace of 4 states)

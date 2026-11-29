@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/03-ex3-measure-the-warehouse/WarehouseProps  WarehouseProps.cfg  (Orders={o1, o2, o3}, Stock=2, NoOrder=NoOrder)
+parse ok
+model check: no violation found in 146 distinct states (389 generated, depth 10)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness TruckFull reached (trace of 9 states)

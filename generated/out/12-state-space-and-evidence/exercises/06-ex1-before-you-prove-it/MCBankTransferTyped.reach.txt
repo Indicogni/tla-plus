@@ -1,0 +1,6 @@
+12-06-ex1  MCBankTransferTyped.reach.cfg  (Start=2, MaxAmount=2)
+parse ok
+model check: no violation found in 19 distinct states (29 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AllInOne reached (trace of 3 states)

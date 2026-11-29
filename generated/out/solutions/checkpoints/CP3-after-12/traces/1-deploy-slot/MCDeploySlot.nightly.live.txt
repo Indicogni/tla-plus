@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/traces/1-deploy-slot/MCDeploySlot.nightly.live  MCDeploySlot.nightly.live.cfg
+parse ok
+model check: no violation found in 8 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness NightlyDeploying reached (trace of 3 states)

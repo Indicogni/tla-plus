@@ -1,0 +1,7 @@
+16-ai1  ChargeAgent.cfg  (MaxTries=2)
+parse ok
+model check: no violation found in 18 distinct states (31 generated, depth 7)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ConfirmedAfterRetry reached (trace of 6 states)
+witness Abandoned reached (trace of 6 states)

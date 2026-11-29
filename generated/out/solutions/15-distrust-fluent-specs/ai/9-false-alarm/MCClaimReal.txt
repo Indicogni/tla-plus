@@ -1,0 +1,8 @@
+solutions/15-distrust-fluent-specs/ai/9-false-alarm/MCClaimReal  MCClaimReal.cfg  (Workers={w1, w2}, NoOne=NoOne, w1=w1, w2=w2)
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        step = 1, count = 0, lock = NoOne, pc = (w1 :> "idle" @@ w2 :> "idle"), tmp = (w1 :> 0 @@ w2 :> 0)
+  2  ScriptStep  step: 1 -> 2, lock: NoOne -> w1, pc: (w1 :> "idle" @@ w2 :> "idle") -> (w1 :> "locked" @@ w2 :> "idle")
+  3  ScriptStep  step: 2 -> 3, pc: (w1 :> "locked" @@ w2 :> "idle") -> (w1 :> "read" @@ w2 :> "idle")

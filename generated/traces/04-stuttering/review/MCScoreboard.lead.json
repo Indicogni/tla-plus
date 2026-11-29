@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "04-stuttering/review/MCScoreboard.lead",
+  "id": "04-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "LeagueRule"},
+  "vars": ["home", "away", "half", "clock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"home": 1, "away": 0, "half": 1, "clock": "stopped"},
+      "text": {"home": "1", "away": "0", "half": "1", "clock": "\"stopped\""}
+    },
+    {
+      "n": 2,
+      "action": "EndHalf",
+      "v": {"home": 0, "away": 0, "half": 2, "clock": "stopped"},
+      "text": {"home": "0", "away": "0", "half": "2", "clock": "\"stopped\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

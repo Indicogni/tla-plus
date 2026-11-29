@@ -1,0 +1,9 @@
+solutions/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferLockLeak  TransferLockLeak.cfg  (Start=100, Amt1=30, Amt2=50)
+parse ok
+model check: deadlock reached; trace has 4 states (3 steps); 7 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    balance = 100, paid = 0, pc = <<"read", "read">>, seen = <<0, 0>>, lock = 0
+  2  Read    pc: <<"read", "read">> -> <<"debit", "read">>, seen: <<0, 0>> -> <<100, 0>>, lock: 0 -> 1
+  3  Debit   balance: 100 -> 70, pc: <<"debit", "read">> -> <<"credit", "read">>
+  4  Credit  paid: 0 -> 30, pc: <<"credit", "read">> -> <<"done", "read">>

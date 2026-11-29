@@ -1,0 +1,7 @@
+05-04-ex1  InventoryLedger.cfg  (Bins={left, right}, Cap=2)
+parse ok
+model check: invariant LedgerMatches violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation LedgerMatches
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     qty = (left :> 0 @@ right :> 0), ledger = 0
+  2  Receive  qty: (left :> 0 @@ right :> 0) -> (left :> 1 @@ right :> 0), ledger: 0 -> 1

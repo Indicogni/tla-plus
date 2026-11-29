@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "14-specs-meet-code/exercises/04-ex1-unlogged-values/KVTrace",
+  "id": "14-04-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["store", "l", "up"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "l": 0,
+        "up": true
+      },
+      "text": {"store": "[a |-> 0, b |-> 0]", "l": "0", "up": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

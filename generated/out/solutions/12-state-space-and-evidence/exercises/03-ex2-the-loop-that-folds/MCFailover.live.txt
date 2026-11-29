@@ -1,0 +1,10 @@
+solutions/12-state-space-and-evidence/exercises/03-ex2-the-loop-that-folds/MCFailover.live  MCFailover.live.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: temporal property WriteLands violated; lasso of 4 states, looping back to state 1; 6 distinct states
+expected outcome met: property WriteLands
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      leader = r1, written = FALSE
+  2  TakeOver  leader: r1 -> r3
+  3  TakeOver  leader: r3 -> r1
+  4  TakeOver  leader: r1 -> r2
+     TakeOver(r1)  back to state 1

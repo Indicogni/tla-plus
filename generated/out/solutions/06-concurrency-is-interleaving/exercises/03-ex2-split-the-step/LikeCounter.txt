@@ -1,0 +1,10 @@
+solutions/06-concurrency-is-interleaving/exercises/03-ex2-split-the-step/LikeCounter  LikeCounter.cfg  (Servers={s1, s2})
+parse ok
+model check: invariant NoLostLike violated; trace has 5 states (4 steps); 12 distinct states
+expected outcome met: violation NoLostLike
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   count = 0, seen = (s1 :> 0 @@ s2 :> 0), pc = (s1 :> "read" @@ s2 :> "read")
+  2  Read   pc: (s1 :> "read" @@ s2 :> "read") -> (s1 :> "write" @@ s2 :> "read")
+  3  Read   pc: (s1 :> "write" @@ s2 :> "read") -> (s1 :> "write" @@ s2 :> "write")
+  4  Write  count: 0 -> 1, pc: (s1 :> "write" @@ s2 :> "write") -> (s1 :> "done" @@ s2 :> "write")
+  5  Write  pc: (s1 :> "done" @@ s2 :> "write") -> (s1 :> "done" @@ s2 :> "done")

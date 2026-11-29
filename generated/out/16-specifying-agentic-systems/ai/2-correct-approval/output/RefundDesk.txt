@@ -1,0 +1,8 @@
+16-ai2  RefundDesk.cfg  (Requests={r1, r2})
+parse ok
+model check: no violation found in 49 distinct states (94 generated, depth 7)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness LargePaid reached (trace of 4 states)
+witness LargeDenied reached (trace of 3 states)
+witness SmallPaid reached (trace of 3 states)

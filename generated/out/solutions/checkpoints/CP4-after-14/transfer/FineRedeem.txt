@@ -1,0 +1,10 @@
+solutions/checkpoints/CP4-after-14/transfer/FineRedeem  FineRedeem.cfg  (Tills={t1, t2}, Start=5, Cost=3)
+parse ok
+model check: invariant PointsAddUp violated; trace has 5 states (4 steps); 11 distinct states
+expected outcome met: violation PointsAddUp
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    points = 5, till = (t1 :> "ready" @@ t2 :> "ready"), seen = (t1 :> 0 @@ t2 :> 0)
+  2  Read    till: (t1 :> "ready" @@ t2 :> "ready") -> (t1 :> "read" @@ t2 :> "ready"), seen: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 5 @@ t2 :> 0)
+  3  Read    till: (t1 :> "read" @@ t2 :> "ready") -> (t1 :> "read" @@ t2 :> "read"), seen: (t1 :> 5 @@ t2 :> 0) -> (t1 :> 5 @@ t2 :> 5)
+  4  Deduct  points: 5 -> 2, till: (t1 :> "read" @@ t2 :> "read") -> (t1 :> "redeemed" @@ t2 :> "read")
+  5  Deduct  till: (t1 :> "redeemed" @@ t2 :> "read") -> (t1 :> "redeemed" @@ t2 :> "redeemed")

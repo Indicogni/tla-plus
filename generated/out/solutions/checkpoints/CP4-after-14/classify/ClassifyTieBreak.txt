@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifyTieBreak  ClassifyTieBreak.cfg  (Servers={1, 2, 3})
+parse ok
+model check: no violation found in 15 distinct states (20 generated, depth 5)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Decided reached (trace of 3 states)

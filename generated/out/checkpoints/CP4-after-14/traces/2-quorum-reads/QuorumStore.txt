@@ -1,0 +1,10 @@
+checkpoints/CP4-after-14/traces/2-quorum-reads/QuorumStore  QuorumStore.cfg  (Replicas={r1, r2, r3, r4}, WriteQuorum=2, ReadQuorum=2)
+parse ok
+model check: invariant ReadsLatest violated; trace has 5 states (4 steps); 26 distinct states
+expected outcome met: violation ReadsLatest
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       version = (r1 :> "old" @@ r2 :> "old" @@ r3 :> "old" @@ r4 :> "old"), writer = "writing", result = "none"
+  2  Replicate  version: (r1 :> "old" @@ r2 :> "old" @@ r3 :> "old" @@ r4 :> "old") -> (r1 :> "new" @@ r2 :> "old" @@ r3 :> "old" @@ r4 :> "old")
+  3  Replicate  version: (r1 :> "new" @@ r2 :> "old" @@ r3 :> "old" @@ r4 :> "old") -> (r1 :> "new" @@ r2 :> "new" @@ r3 :> "old" @@ r4 :> "old")
+  4  Succeed    writer: "writing" -> "done"
+  5  Read       result: "none" -> "old"

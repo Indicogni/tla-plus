@@ -1,0 +1,7 @@
+04-04-ex1  AmPmClock.cfg
+parse ok
+model check: action property HalfRule violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: property HalfRule
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     hr = 12, half = "am"
+  2  Advance  hr: 12 -> 1, half: "am" -> "pm"

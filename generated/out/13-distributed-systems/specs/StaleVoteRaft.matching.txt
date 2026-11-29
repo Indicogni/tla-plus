@@ -1,0 +1,6 @@
+13-distributed-systems/specs/StaleVoteRaft.matching  StaleVoteRaft.matching.cfg  (Servers={s1, s2, s3}, MaxTerm=2, MaxLog=2)
+parse ok
+model check: no violation found in 2575 distinct states (8017 generated, depth 15)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness TwoCommitsClash reached (trace of 9 states)

@@ -1,0 +1,25 @@
+solutions/14-specs-meet-code/exercises/03-ex1-whose-divergence/KVTrace  KVTrace.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: invariant TraceUnfinished violated; trace has 19 states (18 steps); 19 distinct states
+trace validation: the spec matched all 18 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init          store = [a |-> 0, b |-> 0], up = TRUE, l = 0
+   2  MatchPut      store: [a |-> 0, b |-> 0] -> [a |-> 1, b |-> 0], l: 0 -> 1
+   3  MatchGet      l: 1 -> 2
+   4  MatchPut      l: 2 -> 3
+   5  MatchPut      store: [a |-> 1, b |-> 0] -> [a |-> 1, b |-> 1], l: 3 -> 4
+   6  MatchPut      l: 4 -> 5
+   7  MatchGet      l: 5 -> 6
+   8  MatchFlush    l: 6 -> 7
+   9  MatchCrash    up: TRUE -> FALSE, l: 7 -> 8
+  10  MatchRecover  up: FALSE -> TRUE, l: 8 -> 9
+  11  MatchGet      l: 9 -> 10
+  12  MatchFlush    l: 10 -> 11
+  13  MatchGet      l: 11 -> 12
+  14  MatchPut      store: [a |-> 1, b |-> 1] -> [a |-> 2, b |-> 1], l: 12 -> 13
+  15  MatchPut      l: 13 -> 14
+  16  MatchPut      store: [a |-> 2, b |-> 1] -> [a |-> 2, b |-> 2], l: 14 -> 15
+  17  MatchGet      l: 15 -> 16
+  18  MatchCrash    up: TRUE -> FALSE, l: 16 -> 17
+  19  MatchRecover  up: FALSE -> TRUE, l: 17 -> 18

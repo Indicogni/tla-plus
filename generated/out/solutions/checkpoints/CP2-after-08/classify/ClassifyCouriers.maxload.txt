@@ -1,0 +1,7 @@
+solutions/checkpoints/CP2-after-08/classify/ClassifyCouriers.maxload  ClassifyCouriers.maxload.cfg  (Parcels={q1, q2}, Couriers={c1, c2}, None=None, MaxLoad=MaxLoad)
+parse ok
+model check: TLC error: The second argument of < should be an integer, but instead it is:
+  solutions/checkpoints/CP2-after-08/classify/ClassifyCouriers.tla:36:5: The second argument of < should be an integer, but instead it is:
+expected outcome met: error should be an integer
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  done = {}, courier = (q1 :> None @@ q2 :> None), load = (c1 :> 0 @@ c2 :> 0)

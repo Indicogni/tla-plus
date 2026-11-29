@@ -1,0 +1,12 @@
+09-05-ex1  PrintJob.live.cfg  (Pages=3)
+parse ok
+model check: deadlock reached; trace has 7 states (6 steps); 7 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       printed = 0, head = "idle"
+  2  StartPage  head: "idle" -> "printing"
+  3  EndPage    printed: 0 -> 1, head: "printing" -> "idle"
+  4  StartPage  head: "idle" -> "printing"
+  5  EndPage    printed: 1 -> 2, head: "printing" -> "idle"
+  6  StartPage  head: "idle" -> "printing"
+  7  EndPage    printed: 2 -> 3, head: "printing" -> "idle"

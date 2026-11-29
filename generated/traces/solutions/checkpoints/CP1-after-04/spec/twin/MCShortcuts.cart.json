@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/spec/twin/MCShortcuts.cart",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OneAtATime"},
+  "vars": ["atDesk", "stored", "light", "lent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"atDesk": 1, "stored": 2, "light": "green", "lent": 0},
+      "text": {"atDesk": "1", "stored": "2", "light": "\"green\"", "lent": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Borrow",
+      "v": {"atDesk": 1, "stored": 1, "light": "green", "lent": 1},
+      "text": {"atDesk": "1", "stored": "1", "light": "\"green\"", "lent": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Borrow",
+      "v": {"atDesk": 1, "stored": 0, "light": "red", "lent": 2},
+      "text": {"atDesk": "1", "stored": "0", "light": "\"red\"", "lent": "2"}
+    },
+    {
+      "n": 4,
+      "action": "ReportFault",
+      "v": {"atDesk": 2, "stored": 0, "light": "red", "lent": 1},
+      "text": {"atDesk": "2", "stored": "0", "light": "\"red\"", "lent": "1"}
+    },
+    {
+      "n": 5,
+      "action": "CartFix",
+      "v": {"atDesk": 0, "stored": 2, "light": "green", "lent": 1},
+      "text": {"atDesk": "0", "stored": "2", "light": "\"green\"", "lent": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

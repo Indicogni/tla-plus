@@ -1,0 +1,6 @@
+15-ai1  RetryQueue.cfg  (Jobs={j1, j2}, MaxAttempts=1)
+parse ok
+model check: no violation found in 16 distinct states (29 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllSettled reached (trace of 5 states)

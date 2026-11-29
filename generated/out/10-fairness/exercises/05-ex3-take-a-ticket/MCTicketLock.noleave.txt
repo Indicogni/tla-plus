@@ -1,0 +1,4 @@
+10-05-ex3  MCTicketLock.noleave.cfg  (A=A, B=B, Size=3)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

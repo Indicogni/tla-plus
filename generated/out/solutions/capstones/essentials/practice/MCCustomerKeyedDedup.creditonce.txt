@@ -1,0 +1,6 @@
+solutions/capstones/essentials/practice/MCCustomerKeyedDedup.creditonce  MCCustomerKeyedDedup.creditonce.cfg  (Orders={o1, o2})
+parse ok
+model check: no violation found in 149 distinct states (559 generated, depth 11)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllAcked reached (trace of 7 states)

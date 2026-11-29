@@ -1,0 +1,14 @@
+solutions/16-specifying-agentic-systems/exercises/05-ex3-shared-budget/CheckThenSpend  CheckThenSpend.cfg  (Workers={w1, w2}, Budget=3)
+parse ok
+model check: invariant NeverOverspent violated; trace has 9 states (8 steps); 16 distinct states
+expected outcome met: violation NeverOverspent
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init   spent = 0, phase = (w1 :> "idle" @@ w2 :> "idle")
+   2  Check  phase: (w1 :> "idle" @@ w2 :> "idle") -> (w1 :> "checked" @@ w2 :> "idle")
+   3  Check  phase: (w1 :> "checked" @@ w2 :> "idle") -> (w1 :> "checked" @@ w2 :> "checked")
+   4  Spend  spent: 0 -> 1, phase: (w1 :> "checked" @@ w2 :> "checked") -> (w1 :> "idle" @@ w2 :> "checked")
+   5  Check  phase: (w1 :> "idle" @@ w2 :> "checked") -> (w1 :> "checked" @@ w2 :> "checked")
+   6  Spend  spent: 1 -> 2, phase: (w1 :> "checked" @@ w2 :> "checked") -> (w1 :> "idle" @@ w2 :> "checked")
+   7  Check  phase: (w1 :> "idle" @@ w2 :> "checked") -> (w1 :> "checked" @@ w2 :> "checked")
+   8  Spend  spent: 2 -> 3, phase: (w1 :> "checked" @@ w2 :> "checked") -> (w1 :> "idle" @@ w2 :> "checked")
+   9  Spend  spent: 3 -> 4, phase: (w1 :> "idle" @@ w2 :> "checked") -> (w1 :> "idle" @@ w2 :> "idle")

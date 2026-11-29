@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/specs/MCNaiveMutexTrace  MCNaiveMutexTrace.cfg  (Procs={p1, p2})
+parse ok
+model check: no violation found in 65 distinct states (130 generated, depth 11)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness ShortestBreak reached (trace of 7 states)

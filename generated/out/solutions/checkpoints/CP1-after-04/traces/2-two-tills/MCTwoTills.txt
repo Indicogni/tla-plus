@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/traces/2-two-tills/MCTwoTills  MCTwoTills.cfg  (Stock=2)
+parse ok
+model check: no violation found in 45 distinct states (61 generated, depth 11)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness CountWrongNotOversold reached (trace of 5 states)

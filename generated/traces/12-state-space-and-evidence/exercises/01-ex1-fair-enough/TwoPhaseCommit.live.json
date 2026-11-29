@@ -1,0 +1,168 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/01-ex1-fair-enough/TwoPhaseCommit.live",
+  "id": "12-01-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Termination"},
+  "vars": ["part", "coord", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {"set": []}
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "GiveUp",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {"set": []}
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"working\" @@ p3 :> \"aborted\")", "coord": "\"collecting\"", "sent": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Abort",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "aborted",
+        "sent": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"working\" @@ p3 :> \"aborted\")", "coord": "\"aborted\"", "sent": "{[kind |-> \"abort\"]}"}
+    },
+    {
+      "n": 4,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "aborted",
+        "sent": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"working\" @@ p3 :> \"aborted\")", "coord": "\"aborted\"", "sent": "{[kind |-> \"abort\"], [kind |-> \"yes\", from |-> p1]}"}
+    },
+    {
+      "n": 5,
+      "action": "GiveUp",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "aborted"
+            ],
+            [
+              {"mv": "p3"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "aborted",
+        "sent": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"aborted\" @@ p3 :> \"aborted\")", "coord": "\"aborted\"", "sent": "{[kind |-> \"abort\"], [kind |-> \"yes\", from |-> p1]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

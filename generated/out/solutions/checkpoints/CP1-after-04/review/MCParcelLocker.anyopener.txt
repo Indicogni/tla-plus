@@ -1,0 +1,9 @@
+solutions/checkpoints/CP1-after-04/review/MCParcelLocker.anyopener  MCParcelLocker.anyopener.cfg
+parse ok
+model check: action property OnlyCustomerTakes violated; trace has 4 states (3 steps); 4 distinct states
+expected outcome met: property OnlyCustomerTakes
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init           opener = "nobody", parcel = "none", door = "closed"
+  2  CourierOpens   opener: "nobody" -> "courier", door: "closed" -> "open"
+  3  Drop           parcel: "none" -> "in"
+  4  TakeAnyOpener  parcel: "in" -> "none"

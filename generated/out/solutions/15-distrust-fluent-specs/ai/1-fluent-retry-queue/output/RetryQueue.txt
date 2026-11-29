@@ -1,0 +1,8 @@
+solutions/15-distrust-fluent-specs/ai/1-fluent-retry-queue/output/RetryQueue  RetryQueue.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: invariant NoDoubleDelivery violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: violation NoDoubleDelivery
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pending = {j1, j2}, inflight = {}, done = {}, dead = {}, attempts = (j1 :> 0 @@ j2 :> 0)
+  2  Deliver  pending: {j1, j2} -> {j2}, inflight: {} -> {j1}, attempts: (j1 :> 0 @@ j2 :> 0) -> (j1 :> 1 @@ j2 :> 0)
+  3  Fail     pending: {j2} -> {j1, j2}

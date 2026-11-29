@@ -1,0 +1,6 @@
+05-review  QuorumCommit.cfg  (Replicas={r1})
+parse ok
+model check: no violation found in 3 distinct states (4 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness WriteCommitted reached (trace of 3 states)

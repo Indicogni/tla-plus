@@ -1,0 +1,342 @@
+{
+  "v": 1,
+  "key": "solutions/12-state-space-and-evidence/exercises/04-ex2-staging-passed/Election",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneLeader"},
+  "vars": ["votedFor", "leader"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              false
+            ],
+            [
+              {"mv": "n2"},
+              false
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> None @@ n2 :> None @@ n3 :> None @@ n4 :> None)", "leader": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    },
+    {
+      "n": 2,
+      "action": "Vote",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              false
+            ],
+            [
+              {"mv": "n2"},
+              false
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> n1 @@ n2 :> None @@ n3 :> None @@ n4 :> None)", "leader": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    },
+    {
+      "n": 3,
+      "action": "Vote",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              false
+            ],
+            [
+              {"mv": "n2"},
+              false
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> n1 @@ n2 :> n1 @@ n3 :> None @@ n4 :> None)", "leader": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    },
+    {
+      "n": 4,
+      "action": "Vote",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "n2"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              false
+            ],
+            [
+              {"mv": "n2"},
+              false
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> None)", "leader": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    },
+    {
+      "n": 5,
+      "action": "Vote",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "n2"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "n2"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              false
+            ],
+            [
+              {"mv": "n2"},
+              false
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> n2)", "leader": "(n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    },
+    {
+      "n": 6,
+      "action": "Win",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "n2"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "n2"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              true
+            ],
+            [
+              {"mv": "n2"},
+              false
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> n2)", "leader": "(n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    },
+    {
+      "n": 7,
+      "action": "Win",
+      "v": {
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n2"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "n3"},
+              {"mv": "n2"}
+            ],
+            [
+              {"mv": "n4"},
+              {"mv": "n2"}
+            ]
+          ]
+        },
+        "leader": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              true
+            ],
+            [
+              {"mv": "n2"},
+              true
+            ],
+            [
+              {"mv": "n3"},
+              false
+            ],
+            [
+              {"mv": "n4"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"votedFor": "(n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> n2)", "leader": "(n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE @@ n4 :> FALSE)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

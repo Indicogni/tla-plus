@@ -1,0 +1,321 @@
+{
+  "title": "Every Possible Future: Hands-On Mastery of TLA+",
+  "short": "Every Possible Future",
+  "base": "/learn/tla-plus/",
+  "origin": "https://indicogni.com",
+  "publisher": "Indicogni LLC",
+  "contact": "feedback@indicogni.com",
+  "year": 2026,
+  "blurb": "Specify systems as the set of everything they could do, then let a model checker find the future you missed. A free course in a Git repository: TLC on your machine, live labs in your browser, solutions included.",
+  "parts": [
+    {
+      "id": "I",
+      "title": "Behaviors before syntax"
+    },
+    {
+      "id": "II",
+      "title": "Safety and the language"
+    },
+    {
+      "id": "III",
+      "title": "Time"
+    },
+    {
+      "id": "IV",
+      "title": "Abstraction"
+    },
+    {
+      "id": "V",
+      "title": "Real systems"
+    },
+    {
+      "id": "VI",
+      "title": "Specs in an AI-built world"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "dir": "00-the-bug-your-tests-wont-find",
+      "title": "The bug your tests won't find",
+      "part": "I"
+    },
+    {
+      "n": "01",
+      "dir": "01-states-steps-behaviors",
+      "title": "States, steps, behaviors",
+      "part": "I"
+    },
+    {
+      "n": "02",
+      "dir": "02-actions-are-formulas",
+      "title": "Actions are formulas",
+      "part": "I"
+    },
+    {
+      "n": "03",
+      "dir": "03-meet-tlc",
+      "title": "Meet TLC",
+      "part": "I"
+    },
+    {
+      "n": "04",
+      "dir": "04-stuttering",
+      "title": "Stuttering and the shape of a spec",
+      "part": "I"
+    },
+    {
+      "n": "05",
+      "dir": "05-just-enough-set-theory",
+      "title": "Just enough set theory",
+      "part": "II"
+    },
+    {
+      "n": "06",
+      "dir": "06-concurrency-is-interleaving",
+      "title": "Concurrency is interleaving",
+      "part": "II"
+    },
+    {
+      "n": "07",
+      "dir": "07-pluscal",
+      "title": "PlusCal: labels are atomicity",
+      "part": "II"
+    },
+    {
+      "n": "08",
+      "dir": "08-messages",
+      "title": "Messages in a world that loses them",
+      "part": "II"
+    },
+    {
+      "n": "09",
+      "dir": "09-eventually",
+      "title": "Eventually",
+      "part": "III"
+    },
+    {
+      "n": "10",
+      "dir": "10-fairness",
+      "title": "Fairness, derived",
+      "part": "III"
+    },
+    {
+      "n": "11",
+      "dir": "11-refinement",
+      "title": "Refinement is implication",
+      "part": "IV"
+    },
+    {
+      "n": "12",
+      "dir": "12-state-space-and-evidence",
+      "title": "Taming the state space, choosing your evidence",
+      "part": "IV"
+    },
+    {
+      "n": "13",
+      "dir": "13-distributed-systems",
+      "title": "Distributed systems, honestly",
+      "part": "V"
+    },
+    {
+      "n": "14",
+      "dir": "14-specs-meet-code",
+      "title": "Specs meet code: trace validation and contracts",
+      "part": "V"
+    },
+    {
+      "n": "15",
+      "dir": "15-distrust-fluent-specs",
+      "title": "Distrust fluent specs",
+      "part": "VI"
+    },
+    {
+      "n": "16",
+      "dir": "16-specifying-agentic-systems",
+      "title": "Specifying agentic systems",
+      "part": "VI"
+    },
+    {
+      "n": "98",
+      "dir": "98-fixture-every-directive",
+      "title": "Fixture: every directive",
+      "part": "I"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP1",
+      "dir": "CP1-after-04",
+      "after": "04"
+    },
+    {
+      "id": "CP2",
+      "dir": "CP2-after-08",
+      "after": "08"
+    },
+    {
+      "id": "CP3",
+      "dir": "CP3-after-12",
+      "after": "12"
+    },
+    {
+      "id": "CP4",
+      "dir": "CP4-after-14",
+      "after": "14"
+    }
+  ],
+  "capstones": [
+    "job-queue-with-leases",
+    "sharded-kv",
+    "your-system",
+    "essentials"
+  ],
+  "essentials": {
+    "chapters": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "06",
+      "09",
+      "10"
+    ],
+    "lessons": [
+      "04-01",
+      "04-02",
+      "08-01",
+      "08-02",
+      "08-05",
+      "14-05",
+      "14-06",
+      "15-01",
+      "15-02",
+      "15-05",
+      "98-01"
+    ]
+  },
+  "milestones": {
+    "1": "01-04",
+    "2": "03-05",
+    "3": "08-05",
+    "4": "10-05",
+    "5": "11-05",
+    "6": "12-04",
+    "7": "14-06",
+    "9": "98-02"
+  },
+  "lying_chapters": [
+    "09",
+    "10",
+    "11",
+    "12",
+    "98"
+  ],
+  "doesnt_buy_chapters": [
+    "14",
+    "15",
+    "16",
+    "98"
+  ],
+  "skills": [
+    "intent",
+    "abstraction",
+    "hostile-env",
+    "evidence",
+    "counterexamples",
+    "acceptance"
+  ],
+  "tiers": [
+    "warm-up",
+    "core",
+    "stretch",
+    "review",
+    "mixed",
+    "gate",
+    "twin",
+    "ai"
+  ],
+  "labs": [
+    {
+      "id": "interleavings",
+      "name": "Interleaving Explorer",
+      "tier": "A",
+      "height": "lg"
+    },
+    {
+      "id": "state-graph",
+      "name": "State Graph Explorer",
+      "tier": "B + A",
+      "height": "lg"
+    },
+    {
+      "id": "filmstrip",
+      "name": "Filmstrip & Shadow",
+      "tier": "A",
+      "height": "md"
+    },
+    {
+      "id": "trace-theater",
+      "name": "Trace Theater",
+      "tier": "A + local file",
+      "height": "md"
+    },
+    {
+      "id": "lasso",
+      "name": "Lasso Lab",
+      "tier": "A + B",
+      "height": "md"
+    },
+    {
+      "id": "scheduler",
+      "name": "Scheduler Game",
+      "tier": "A",
+      "height": "lg"
+    },
+    {
+      "id": "state-space",
+      "name": "State Space Lab",
+      "tier": "A",
+      "height": "lg"
+    },
+    {
+      "id": "plausible-lie",
+      "name": "Spot the Plausible Lie",
+      "tier": "A",
+      "height": "md"
+    }
+  ],
+  "ai_tags": [
+    "hallucinated-operator",
+    "missing-enabling-condition",
+    "missing-frame",
+    "wrong-fairness",
+    "vacuous-property",
+    "over-constrained-init",
+    "stuttering-blind",
+    "type-only-invariant",
+    "refinement-mapping-wrong",
+    "assumes-fifo",
+    "unbounded-model",
+    "model-too-small",
+    "deadlock-masked",
+    "property-not-configured",
+    "constraint-hides-bug",
+    "symmetry-unsound",
+    "overclaimed-evidence",
+    "spec-gaming",
+    "correct"
+  ],
+  "accent": {
+    "light": "#5E6400",
+    "dark": "#C9D16A"
+  },
+  "other_accents": [
+    "#0B6B5C",
+    "#2457A6",
+    "#A1122E",
+    "#A33F00",
+    "#7A2E8E"
+  ]
+}

@@ -1,0 +1,107 @@
+\* SPDX-License-Identifier: MIT
+\* Copyright (c) 2026 Indicogni LLC
+---------------------------- MODULE RecantingCommit ----------------------------
+(* TwoPhaseCommit with one change, marked below: a participant may give up
+   after it has voted yes. The bug needs every participant to vote yes
+   first, which makes it rare in random runs and easy for breadth-first
+   search. It abstracts away what TwoPhaseCommit abstracts away. *)
+EXTENDS FiniteSets
+
+CONSTANTS
+    Participants    \* a set of model values; the starter cfg uses 10, far
+                    \* too many for breadth-first search to finish quickly
+
+VARIABLES
+    part,   \* part[p]: "working", "ready", "committed" or "aborted"
+    coord,  \* the coordinator: "collecting", "committed" or "aborted"
+    sent    \* every message sent so far; the network may deliver any of them
+
+vars == << part, coord, sent >>
+
+Messages ==
+    [kind : {"yes"}, from : Participants] \cup [kind : {"commit", "abort"}]
+
+TypeOK ==
+    /\ part \in [Participants -> {"working", "ready", "committed", "aborted"}]
+    /\ coord \in {"collecting", "committed", "aborted"}
+    /\ sent \subseteq Messages
+
+Init ==
+    /\ part = [p \in Participants |-> "working"]
+    /\ coord = "collecting"
+    /\ sent = {}
+
+\* A participant promises to commit if asked, and tells the coordinator.
+VoteYes(p) ==
+    /\ part[p] = "working"
+    /\ part' = [part EXCEPT ![p] = "ready"]
+    /\ sent' = sent \cup {[kind |-> "yes", from |-> p]}
+    /\ UNCHANGED coord
+
+\* THE CHANGE: a participant may give up even after voting yes. Its yes
+\* vote is already on the network, and the coordinator may still use it.
+GiveUp(p) ==
+    /\ part[p] \in {"working", "ready"}
+    /\ part' = [part EXCEPT ![p] = "aborted"]
+    /\ UNCHANGED << coord, sent >>
+
+\* The coordinator commits once every participant's yes vote has arrived.
+Commit ==
+    /\ coord = "collecting"
+    /\ \A p \in Participants : [kind |-> "yes", from |-> p] \in sent
+    /\ coord' = "committed"
+    /\ sent' = sent \cup {[kind |-> "commit"]}
+    /\ UNCHANGED part
+
+\* The coordinator may abort at any time before it decides (a timeout).
+Abort ==
+    /\ coord = "collecting"
+    /\ coord' = "aborted"
+    /\ sent' = sent \cup {[kind |-> "abort"]}
+    /\ UNCHANGED part
+
+LearnCommit(p) ==
+    /\ [kind |-> "commit"] \in sent
+    /\ part[p] = "ready"
+    /\ part' = [part EXCEPT ![p] = "committed"]
+    /\ UNCHANGED << coord, sent >>
+
+LearnAbort(p) ==
+    /\ [kind |-> "abort"] \in sent
+    /\ part[p] \in {"working", "ready"}
+    /\ part' = [part EXCEPT ![p] = "aborted"]
+    /\ UNCHANGED << coord, sent >>
+
+AllDecided == \A p \in Participants : part[p] \in {"committed", "aborted"}
+
+\* Once every participant knows the outcome, nothing else happens. Without
+\* this disjunct TLC would report the finished transaction as a deadlock.
+Finished ==
+    /\ AllDecided
+    /\ UNCHANGED vars
+
+Next ==
+    \/ \E p \in Participants : VoteYes(p)
+    \/ \E p \in Participants : GiveUp(p)
+    \/ Commit
+    \/ Abort
+    \/ \E p \in Participants : LearnCommit(p)
+    \/ \E p \in Participants : LearnAbort(p)
+    \/ Finished
+
+Spec == Init /\ [][Next]_vars
+
+\* The liveness checks use this one: every step that can happen eventually does.
+FairSpec == Spec /\ WF_vars(Next)
+
+\* The requirement: no participant commits while another aborts.
+Consistent ==
+    \A p, q \in Participants : ~(part[p] = "committed" /\ part[q] = "aborted")
+
+\* Every participant eventually learns the outcome.
+Termination == <>AllDecided
+
+\* Witness: the happy path, which needs every vote, the decision and every
+\* participant learning it.
+AllCommitted == \A p \in Participants : part[p] = "committed"
+=============================================================================

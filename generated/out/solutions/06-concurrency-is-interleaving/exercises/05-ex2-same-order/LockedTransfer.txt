@@ -1,0 +1,7 @@
+solutions/06-concurrency-is-interleaving/exercises/05-ex2-same-order/LockedTransfer  LockedTransfer.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: no violation found in 16 distinct states (18 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness AllDone reached (trace of 9 states)
+witness Contended reached (trace of 2 states)

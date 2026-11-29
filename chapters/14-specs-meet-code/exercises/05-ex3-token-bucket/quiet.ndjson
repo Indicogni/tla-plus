@@ -1,0 +1,11 @@
+{"#":"Rate limiter log, a quiet minute. SPDX-License-Identifier: MIT"}
+{"op":"req","ok":true,"left":1}
+{"op":"tick","t":1}
+{"op":"req","ok":true,"left":1}
+{"op":"req","ok":true,"left":0}
+{"op":"req","ok":false}
+{"op":"tick","t":2}
+{"op":"tick","t":3}
+{"op":"req","ok":true,"left":1}
+{"op":"tick","t":4}
+{"op":"req","ok":true,"left":1}

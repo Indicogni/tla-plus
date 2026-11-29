@@ -1,0 +1,7 @@
+capstones/your-system/example/hand-mutants/M4-ignore-duplicates/RelayProps  RelayProps.cfg  (Events={e1, e2, e3})
+parse ok
+model check: no violation found in 1000 distinct states (6002 generated, depth 16)
+expected outcome met: pass
+coverage: Send, Apply, Confirm, Lose, Finished fired
+witness AllConfirmed reached (trace of 10 states)
+witness AckLost reached (trace of 4 states)

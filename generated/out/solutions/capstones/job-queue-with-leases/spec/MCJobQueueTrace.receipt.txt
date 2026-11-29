@@ -1,0 +1,5 @@
+solutions/capstones/job-queue-with-leases/spec/MCJobQueueTrace.receipt  MCJobQueueTrace.receipt.cfg  (Jobs={"j1", "j2"}, Workers={"w1", "w2"}, Poison={"j2"}, MaxReceives=3)
+parse ok
+model check: no violation found in 5 distinct states (5 generated, depth 5)
+trace validation: the spec followed entries 1 to 4; entry 5 of 13 is the first it cannot match (trace-rejected at=5)
+expected outcome met: trace-rejected at=5

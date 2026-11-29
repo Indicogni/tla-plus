@@ -1,0 +1,7 @@
+solutions/09-eventually/exercises/05-ex3-launch-countdown/MCLaunch.early  MCLaunch.early.cfg  (Start=3, MaxHolds=2)
+parse ok
+model check: invariant NoEarlyLaunch violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation NoEarlyLaunch
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         holding = FALSE, count = 3, holds = 0, launched = FALSE
+  2  EarlyIgnite  launched: FALSE -> TRUE

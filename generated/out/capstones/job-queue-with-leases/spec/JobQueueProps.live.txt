@@ -1,0 +1,4 @@
+capstones/job-queue-with-leases/spec/JobQueueProps.live  JobQueueProps.live.cfg  (Jobs={j1, j2}, Workers={w1, w2}, Poison={j2}, MaxReceives=2)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error trivially false because Init is false

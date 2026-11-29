@@ -1,0 +1,12 @@
+solutions/09-eventually/exercises/03-ex2-press-means-open/MCWornGarageDoor  MCWornGarageDoor.cfg
+parse ok
+model check: temporal property OpensWhenPressed violated; trace of 6 states, then stuttering forever; 6 distinct states
+expected outcome met: property OpensWhenPressed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        worn = FALSE, door = "closed", pressed = FALSE
+  2  WornPress   pressed: FALSE -> TRUE
+  3  WornStart   worn: FALSE -> TRUE, door: "closed" -> "opening", pressed: TRUE -> FALSE
+  4  WornOpened  door: "opening" -> "open"
+  5  WornClose   door: "open" -> "closed"
+  6  WornPress   pressed: FALSE -> TRUE
+     (stutter)   nothing changes from here on, forever

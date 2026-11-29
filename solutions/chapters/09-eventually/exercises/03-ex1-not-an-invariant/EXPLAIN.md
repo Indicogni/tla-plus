@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+An invariant is a state predicate: TLC evaluates it in each reachable state, one state at a time. `ToastPops` uses `~>`, so it is a claim about behaviors, and TLC refuses it after `INVARIANT` with "The invariant ToastPops is not a state predicate". It belongs after `PROPERTY`, in the liveness cfg, where it already is; the safety cfg keeps only `TypeOK` and `NoHeatWhenUp`. No single state can tell whether the lever will come up later, which is the whole difference between the two kinds of claim.

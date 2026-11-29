@@ -1,0 +1,244 @@
+{
+  "v": 1,
+  "key": "solutions/10-fairness/exercises/05-ex3-take-a-ticket/MCTicketLock.noleave",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoStarvation"},
+  "vars": ["pc", "ticket", "nextTicket", "serving"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              0
+            ],
+            [
+              {"mv": "B"},
+              0
+            ]
+          ]
+        },
+        "nextTicket": 0,
+        "serving": 0
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "ticket": "(A :> 0 @@ B :> 0)", "nextTicket": "0", "serving": "0"}
+    },
+    {
+      "n": 2,
+      "action": "TakeTicket",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              0
+            ],
+            [
+              {"mv": "B"},
+              0
+            ]
+          ]
+        },
+        "nextTicket": 1,
+        "serving": 0
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"waiting\")", "ticket": "(A :> 0 @@ B :> 0)", "nextTicket": "1", "serving": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Enter",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "cs"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              0
+            ],
+            [
+              {"mv": "B"},
+              0
+            ]
+          ]
+        },
+        "nextTicket": 1,
+        "serving": 0
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"cs\")", "ticket": "(A :> 0 @@ B :> 0)", "nextTicket": "1", "serving": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Leave",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              0
+            ],
+            [
+              {"mv": "B"},
+              0
+            ]
+          ]
+        },
+        "nextTicket": 1,
+        "serving": 1
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "ticket": "(A :> 0 @@ B :> 0)", "nextTicket": "1", "serving": "1"}
+    },
+    {
+      "n": 5,
+      "action": "TakeTicket",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              0
+            ],
+            [
+              {"mv": "B"},
+              1
+            ]
+          ]
+        },
+        "nextTicket": 2,
+        "serving": 1
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"waiting\")", "ticket": "(A :> 0 @@ B :> 1)", "nextTicket": "2", "serving": "1"}
+    },
+    {
+      "n": 6,
+      "action": "TakeTicket",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "waiting"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              2
+            ],
+            [
+              {"mv": "B"},
+              1
+            ]
+          ]
+        },
+        "nextTicket": 0,
+        "serving": 1
+      },
+      "text": {"pc": "(A :> \"waiting\" @@ B :> \"waiting\")", "ticket": "(A :> 2 @@ B :> 1)", "nextTicket": "0", "serving": "1"}
+    },
+    {
+      "n": 7,
+      "action": "Enter",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "waiting"
+            ],
+            [
+              {"mv": "B"},
+              "cs"
+            ]
+          ]
+        },
+        "ticket": {
+          "fn": [
+            [
+              {"mv": "A"},
+              2
+            ],
+            [
+              {"mv": "B"},
+              1
+            ]
+          ]
+        },
+        "nextTicket": 0,
+        "serving": 1
+      },
+      "text": {"pc": "(A :> \"waiting\" @@ B :> \"cs\")", "ticket": "(A :> 2 @@ B :> 1)", "nextTicket": "0", "serving": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

@@ -1,0 +1,70 @@
+TLC2 Version 2026.11.19.180144 (rev: bc1b506)
+Running breadth-first search Model-Checking (machine details removed)
+Parsing file Lantern.tla
+Parsing file Naturals.tla
+Parsing file _JsonTrace.tla
+Parsing file TLC.tla
+Parsing file TLCExt.tla
+Parsing file Json.tla
+Parsing file Sequences.tla
+Parsing file FiniteSets.tla
+Parsing file Integers.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Lantern
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Lantern
+Starting... (YYYY-MM-DD hh:mm:ss)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at YYYY-MM-DD hh:mm:ss.
+Progress(7) at YYYY-MM-DD hh:mm:ss: 38 states generated, 22 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 22 total distinct states at (YYYY-MM-DD hh:mm:ss)
+Error: Temporal property EventuallyDry was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ lit = FALSE
+/\ notes = [last |-> "none", seen |-> {}]
+/\ duty = (k1 :> "idle" @@ k2 :> "idle")
+/\ fuel = 2
+
+State 2: <Light(k2) line 20, col 13 to line 26, col 29 of module Lantern>
+/\ lit = TRUE
+/\ notes = [last |-> "lit", seen |-> {k2}]
+/\ duty = (k1 :> "idle" @@ k2 :> "tending")
+/\ fuel = 2
+
+State 3: <Burn line 28, col 9 to line 31, col 43 of module Lantern>
+/\ lit = TRUE
+/\ notes = [last |-> "lit", seen |-> {k2}]
+/\ duty = (k1 :> "idle" @@ k2 :> "tending")
+/\ fuel = 1
+
+State 4: <Douse(k2) line 33, col 13 to line 38, col 29 of module Lantern>
+/\ lit = FALSE
+/\ notes = [last |-> "out", seen |-> {k2}]
+/\ duty = (k1 :> "idle" @@ k2 :> "idle")
+/\ fuel = 1
+
+State 5: <Light(k1) line 20, col 13 to line 26, col 29 of module Lantern>
+/\ lit = TRUE
+/\ notes = [last |-> "lit", seen |-> {k1, k2}]
+/\ duty = (k1 :> "tending" @@ k2 :> "idle")
+/\ fuel = 1
+
+State 6: Stuttering
+"CounterExample written: trace.json"
+Finished checking temporal properties in 00s at YYYY-MM-DD hh:mm:ss
+38 states generated, 22 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in .. at (YYYY-MM-DD hh:mm:ss)

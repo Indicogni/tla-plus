@@ -1,0 +1,310 @@
+{
+  "v": 1,
+  "key": "solutions/11-refinement/ai/2-all-stutter/output/ShadowCheck",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ShadowNeverMixed"},
+  "vars": ["primary", "backup", "net", "busy"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {"set": []},
+        "busy": false
+      },
+      "text": {"primary": "(k1 :> NoVal @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "net": "{}", "busy": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "ClientPut",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "put",
+                "key": {"mv": "k1"},
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "busy": true
+      },
+      "text": {"primary": "(k1 :> NoVal @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "net": "{[type |-> \"put\", key |-> k1, val |-> v1]}", "busy": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "PrimaryApply",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "sync",
+                "map": {
+                  "fn": [
+                    [
+                      {"mv": "k1"},
+                      {"mv": "v1"}
+                    ],
+                    [
+                      {"mv": "k2"},
+                      {"mv": "NoVal"}
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "busy": true
+      },
+      "text": {"primary": "(k1 :> v1 @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "net": "{[type |-> \"sync\", map |-> (k1 :> v1 @@ k2 :> NoVal)]}", "busy": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "BackupApply",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"type": "ack"}
+            }
+          ]
+        },
+        "busy": true
+      },
+      "text": {"primary": "(k1 :> v1 @@ k2 :> NoVal)", "backup": "(k1 :> v1 @@ k2 :> NoVal)", "net": "{[type |-> \"ack\"]}", "busy": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "ClientAck",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {"set": []},
+        "busy": false
+      },
+      "text": {"primary": "(k1 :> v1 @@ k2 :> NoVal)", "backup": "(k1 :> v1 @@ k2 :> NoVal)", "net": "{}", "busy": "FALSE"}
+    },
+    {
+      "n": 6,
+      "action": "ClientPut",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "put",
+                "key": {"mv": "k2"},
+                "val": {"mv": "v2"}
+              }
+            }
+          ]
+        },
+        "busy": true
+      },
+      "text": {"primary": "(k1 :> v1 @@ k2 :> NoVal)", "backup": "(k1 :> v1 @@ k2 :> NoVal)", "net": "{[type |-> \"put\", key |-> k2, val |-> v2]}", "busy": "TRUE"}
+    },
+    {
+      "n": 7,
+      "action": "PrimaryApply",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "v2"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "sync",
+                "map": {
+                  "fn": [
+                    [
+                      {"mv": "k1"},
+                      {"mv": "v1"}
+                    ],
+                    [
+                      {"mv": "k2"},
+                      {"mv": "v2"}
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "busy": true
+      },
+      "text": {"primary": "(k1 :> v1 @@ k2 :> v2)", "backup": "(k1 :> v1 @@ k2 :> NoVal)", "net": "{[type |-> \"sync\", map |-> (k1 :> v1 @@ k2 :> v2)]}", "busy": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

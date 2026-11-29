@@ -1,0 +1,8 @@
+solutions/07-pluscal/ai/1-coarse-labels/fixed/PrinterLock  PrinterLock.cfg  (Workers={w1, w2})
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 26 distinct states (45 generated, depth 8)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Printing reached (trace of 4 states)
+witness BothWaiting reached (trace of 5 states)

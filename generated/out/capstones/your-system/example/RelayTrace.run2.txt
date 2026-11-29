@@ -1,0 +1,5 @@
+capstones/your-system/example/RelayTrace.run2  RelayTrace.run2.cfg  (Events={"o1", "o2"})
+parse ok
+model check: no violation found in 7 distinct states (7 generated, depth 7)
+trace validation: the spec followed entries 1 to 6; entry 7 of 8 is the first it cannot match (trace-rejected at=7)
+expected outcome met: trace-rejected at=7

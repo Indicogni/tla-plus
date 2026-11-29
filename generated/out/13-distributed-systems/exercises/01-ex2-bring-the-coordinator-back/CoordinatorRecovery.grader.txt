@@ -1,0 +1,9 @@
+13-01-ex2  CoordinatorRecovery.grader.cfg  (Participants={flight, hotel})
+parse ok
+model check: deadlock reached; trace has 4 states (3 steps); 48 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     part = (flight :> "working" @@ hotel :> "working"), coord = "collecting", yes = {}, up = TRUE, crashed = FALSE, net = {}
+  2  VoteYes  part: (flight :> "working" @@ hotel :> "working") -> (flight :> "prepared" @@ hotel :> "working"), net: {} -> {[kind |-> "yes", from |-> flight]}
+  3  VoteYes  part: (flight :> "prepared" @@ hotel :> "working") -> (flight :> "prepared" @@ hotel :> "prepared"), net: {[kind |-> "yes", from |-> flight]} -> {[kind |-> "yes", from |-> flight], [kind |-> "yes", from |-> hotel]}
+  4  Crash    up: TRUE -> FALSE, crashed: FALSE -> TRUE

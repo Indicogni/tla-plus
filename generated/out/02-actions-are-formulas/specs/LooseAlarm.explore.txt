@@ -1,0 +1,6 @@
+02-actions-are-formulas/specs/LooseAlarm.explore  LooseAlarm.explore.cfg
+parse ok
+model check: no violation found in 36 distinct states (110 generated, depth 13)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness RingingAtOne reached (trace of 2 states)

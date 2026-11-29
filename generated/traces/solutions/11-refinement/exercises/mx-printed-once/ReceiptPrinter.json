@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "key": "solutions/11-refinement/exercises/mx-printed-once/ReceiptPrinter",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PrintedOnce"},
+  "vars": ["net", "copies"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "net": {"set": []},
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"net": "{}", "copies": "(o1 :> 0 @@ o2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "net": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"net": "{o1}", "copies": "(o1 :> 0 @@ o2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Print",
+      "v": {
+        "net": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"net": "{o1}", "copies": "(o1 :> 1 @@ o2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Print",
+      "v": {
+        "net": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              2
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"net": "{o1}", "copies": "(o1 :> 2 @@ o2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

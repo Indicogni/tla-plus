@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/review/CompareFill  CompareFill.cfg  (Readers={r1}, Prices={1, 2})
+parse ok
+model check: no violation found in 22 distinct states (39 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness NewPriceCached reached (trace of 5 states)

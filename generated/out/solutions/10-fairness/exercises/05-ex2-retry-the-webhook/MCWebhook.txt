@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/05-ex2-retry-the-webhook/MCWebhook  MCWebhook.cfg
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 3)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness LostRequest reached (trace of 3 states)

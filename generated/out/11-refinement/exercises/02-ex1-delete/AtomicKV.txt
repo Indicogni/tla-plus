@@ -1,0 +1,7 @@
+11-02-ex1  AtomicKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: invariant DeleteAvailable violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation DeleteAvailable
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   store = (k1 :> NoVal @@ k2 :> NoVal)
+  2  Write  store: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal)

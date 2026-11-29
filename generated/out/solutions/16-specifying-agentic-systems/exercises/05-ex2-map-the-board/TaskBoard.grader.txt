@@ -1,0 +1,6 @@
+solutions/16-specifying-agentic-systems/exercises/05-ex2-map-the-board/TaskBoard.grader  TaskBoard.grader.cfg  (Workers={w1, w2}, Tasks={t1, t2}, MaxLeases=2)
+parse ok
+model check: no violation found in 236 distinct states (514 generated, depth 11)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness MappedQueueSettled reached (trace of 4 states)

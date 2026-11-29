@@ -1,0 +1,4 @@
+{"#":"Hand-written for exercise 14-02-ex2: the arm jams after a coin unlocked it. SPDX-License-Identifier: MIT"}
+{"ev":"coin"}
+{"ev":"push","through":false}
+{"ev":"push","through":true,"count":1}

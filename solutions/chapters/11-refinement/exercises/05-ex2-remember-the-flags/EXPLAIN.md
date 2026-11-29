@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`everPublished` starts as `{Unset}`, matching `Rollout`'s `published`, and a publish adds its value; refresh and adopt leave it alone. Mapping `published <- everPublished` makes every step of the client a step of `Rollout`. The starter mapping, built from the current values, lost a value as soon as it was overwritten on the server and in the cache, while `Rollout`'s `published` never shrinks. No guard or other update reads `everPublished`, so the client's behaviors are unchanged and the pass is about the real client.

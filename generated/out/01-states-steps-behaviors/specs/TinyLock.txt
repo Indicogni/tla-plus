@@ -1,0 +1,6 @@
+01-states-steps-behaviors/specs/TinyLock  TinyLock.cfg
+parse ok
+model check: no violation found in 5 distinct states (11 generated, depth 3)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Opened reached (trace of 3 states)

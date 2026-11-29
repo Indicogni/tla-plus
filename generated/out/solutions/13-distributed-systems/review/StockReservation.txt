@@ -1,0 +1,7 @@
+solutions/13-distributed-systems/review/StockReservation  StockReservation.cfg  (Warehouses={w1, w2})
+parse ok
+model check: no violation found in 56 distinct states (117 generated, depth 8)
+expected outcome met: pass
+coverage: all 8 actions fired
+witness AllReserved reached (trace of 8 states)
+witness ReleasedAfterAbort reached (trace of 4 states)

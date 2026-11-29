@@ -1,0 +1,9 @@
+03-05-ex2  Thermostat.grader.cfg  (Target=20, Band=2)
+parse ok
+model check: invariant Comfortable violated; trace has 4 states (3 steps); 4 distinct states
+expected outcome met: violation Comfortable
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  temp = 20, heater = "off"
+  2  Cool  temp: 20 -> 19
+  3  Cool  temp: 19 -> 18
+  4  Cool  temp: 18 -> 17

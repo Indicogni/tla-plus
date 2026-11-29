@@ -1,0 +1,7 @@
+solutions/11-refinement/ai/1-wrong-variable/output/MCGCounter  MCGCounter.cfg  (Replicas={r1, r2}, Max=2)
+parse ok
+model check: no violation found in 36 distinct states (74 generated, depth 7)
+TLC warning: The formula CountInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula CountInit holds in all states of every behavior, use INVARIANT CountInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula CountInit changes it into a temporal formula, asserting that CountInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 3 actions fired
+witness CountMoved reached (trace of 5 states)

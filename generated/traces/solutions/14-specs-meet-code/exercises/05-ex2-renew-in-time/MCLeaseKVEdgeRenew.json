@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/05-ex2-renew-in-time/MCLeaseKVEdgeRenew",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Learner!NoRenewAfterExpiry"},
+  "vars": ["now", "holder", "expires", "granted", "val"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"now": 0, "holder": "nobody", "expires": 0, "granted": 0, "val": 0},
+      "text": {"now": "0", "holder": "\"nobody\"", "expires": "0", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {"now": 0, "holder": "c1", "expires": 3, "granted": 0, "val": 0},
+      "text": {"now": "0", "holder": "\"c1\"", "expires": "3", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {"now": 1, "holder": "c1", "expires": 3, "granted": 0, "val": 0},
+      "text": {"now": "1", "holder": "\"c1\"", "expires": "3", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Tick",
+      "v": {"now": 2, "holder": "c1", "expires": 3, "granted": 0, "val": 0},
+      "text": {"now": "2", "holder": "\"c1\"", "expires": "3", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 5,
+      "action": "Tick",
+      "v": {"now": 3, "holder": "c1", "expires": 3, "granted": 0, "val": 0},
+      "text": {"now": "3", "holder": "\"c1\"", "expires": "3", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 6,
+      "action": "Renew",
+      "v": {"now": 3, "holder": "c1", "expires": 6, "granted": 0, "val": 0},
+      "text": {"now": "3", "holder": "\"c1\"", "expires": "6", "granted": "0", "val": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

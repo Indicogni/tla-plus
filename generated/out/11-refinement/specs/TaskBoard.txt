@@ -1,0 +1,7 @@
+11-refinement/specs/TaskBoard  TaskBoard.cfg  (Tasks={t1, t2, t3}, Workers={w1, w2}, None=None)
+parse ok
+model check: no violation found in 211 distinct states (424 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness TwoHeld reached (trace of 5 states)
+witness AllDone reached (trace of 10 states)

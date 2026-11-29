@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP1-after-04/traces/2-two-tills/TwoTills",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverOversold"},
+  "vars": ["stock", "sold", "pc1", "pc2", "seen1", "seen2"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"stock": 2, "sold": 0, "pc1": "idle", "pc2": "idle", "seen1": 0, "seen2": 0},
+      "text": {"stock": "2", "sold": "0", "pc1": "\"idle\"", "pc2": "\"idle\"", "seen1": "0", "seen2": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Look1",
+      "v": {"stock": 2, "sold": 0, "pc1": "selling", "pc2": "idle", "seen1": 2, "seen2": 0},
+      "text": {"stock": "2", "sold": "0", "pc1": "\"selling\"", "pc2": "\"idle\"", "seen1": "2", "seen2": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Look2",
+      "v": {"stock": 2, "sold": 0, "pc1": "selling", "pc2": "selling", "seen1": 2, "seen2": 2},
+      "text": {"stock": "2", "sold": "0", "pc1": "\"selling\"", "pc2": "\"selling\"", "seen1": "2", "seen2": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Sell1",
+      "v": {"stock": 1, "sold": 1, "pc1": "idle", "pc2": "selling", "seen1": 2, "seen2": 2},
+      "text": {"stock": "1", "sold": "1", "pc1": "\"idle\"", "pc2": "\"selling\"", "seen1": "2", "seen2": "2"}
+    },
+    {
+      "n": 5,
+      "action": "Look1",
+      "v": {"stock": 1, "sold": 1, "pc1": "selling", "pc2": "selling", "seen1": 1, "seen2": 2},
+      "text": {"stock": "1", "sold": "1", "pc1": "\"selling\"", "pc2": "\"selling\"", "seen1": "1", "seen2": "2"}
+    },
+    {
+      "n": 6,
+      "action": "Sell1",
+      "v": {"stock": 0, "sold": 2, "pc1": "idle", "pc2": "selling", "seen1": 1, "seen2": 2},
+      "text": {"stock": "0", "sold": "2", "pc1": "\"idle\"", "pc2": "\"selling\"", "seen1": "1", "seen2": "2"}
+    },
+    {
+      "n": 7,
+      "action": "Sell2",
+      "v": {"stock": 1, "sold": 3, "pc1": "idle", "pc2": "idle", "seen1": 1, "seen2": 2},
+      "text": {"stock": "1", "sold": "3", "pc1": "\"idle\"", "pc2": "\"idle\"", "seen1": "1", "seen2": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

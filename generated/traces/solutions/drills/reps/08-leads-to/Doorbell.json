@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/drills/reps/08-leads-to/Doorbell",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "RingAnswered"},
+  "vars": ["ringing", "door"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"ringing": false, "door": "shut"},
+      "text": {"ringing": "FALSE", "door": "\"shut\""}
+    },
+    {
+      "n": 2,
+      "action": "Ring",
+      "v": {"ringing": true, "door": "shut"},
+      "text": {"ringing": "TRUE", "door": "\"shut\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

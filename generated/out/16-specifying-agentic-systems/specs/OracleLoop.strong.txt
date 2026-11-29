@@ -1,0 +1,7 @@
+16-specifying-agentic-systems/specs/OracleLoop.strong  OracleLoop.strong.cfg  (Replies={"tool", "answer"})
+parse ok
+model check: no violation found in 4 distinct states (7 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Answered reached (trace of 2 states)
+witness ToolUsed reached (trace of 2 states)

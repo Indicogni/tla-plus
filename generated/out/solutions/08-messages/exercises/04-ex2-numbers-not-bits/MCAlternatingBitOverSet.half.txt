@@ -1,0 +1,6 @@
+solutions/08-messages/exercises/04-ex2-numbers-not-bits/MCAlternatingBitOverSet.half  MCAlternatingBitOverSet.half.cfg  (N=3)
+parse ok
+model check: no violation found in 3 distinct states (7 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness FirstDelivered reached (trace of 3 states)

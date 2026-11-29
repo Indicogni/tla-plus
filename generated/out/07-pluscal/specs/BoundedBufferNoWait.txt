@@ -1,0 +1,8 @@
+07-pluscal/specs/BoundedBufferNoWait  BoundedBufferNoWait.cfg  (Capacity=2, Items=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: TLC error: Attempted to apply Head to the empty sequence.
+  chapters/07-pluscal/specs/BoundedBufferNoWait.tla:62:9: Attempted to apply Head to the empty sequence.
+expected outcome met: error Head to the empty sequence
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  out = <<>>, next = 1, buf = <<>>, pc = [producer |-> "Put", consumer |-> "Take"]

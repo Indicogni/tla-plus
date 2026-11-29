@@ -1,0 +1,12 @@
+10-ai1  SingleTrack.cfg  (East=East, West=West)
+parse ok
+model check: temporal property EveryTrainCrosses violated; lasso of 6 states, looping back to state 4; 8 distinct states
+expected outcome met: property EveryTrainCrosses
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    at = (East :> "away" @@ West :> "away"), track = "free"
+  2  Arrive  at: (East :> "away" @@ West :> "away") -> (East :> "signal" @@ West :> "away")
+  3  Arrive  at: (East :> "signal" @@ West :> "away") -> (East :> "signal" @@ West :> "signal")
+  4  Enter   at: (East :> "signal" @@ West :> "signal") -> (East :> "signal" @@ West :> "section"), track: "free" -> "busy"
+  5  Leave   at: (East :> "signal" @@ West :> "section") -> (East :> "signal" @@ West :> "away"), track: "busy" -> "free"
+  6  Arrive  at: (East :> "signal" @@ West :> "away") -> (East :> "signal" @@ West :> "signal")
+     Enter(West)  back to state 4

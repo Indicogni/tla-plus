@@ -1,0 +1,12 @@
+solutions/capstones/essentials/practice/MCWeakHandle.live  MCWeakHandle.live.cfg  (Orders={o1, o2})
+parse ok
+model check: temporal property EveryPaidCredited violated; lasso of 6 states, looping back to state 5; 100 distinct states
+expected outcome met: property EveryPaidCredited
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      credits = (o1 :> 0 @@ o2 :> 0), acked = {}, paid = {}, acks = {}, hooks = {}, seen = {}
+  2  Pay       paid: {} -> {o2}, hooks: {} -> {o2}
+  3  Handle    credits: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 0 @@ o2 :> 1), acks: {} -> {o2}, hooks: {o2} -> {}, seen: {} -> {o2}
+  4  Pay       paid: {o2} -> {o1, o2}, hooks: {} -> {o1}
+  5  GetAck    acked: {} -> {o2}, acks: {o2} -> {}
+  6  LoseHook  hooks: {o1} -> {}
+     Retry(o1)  back to state 5

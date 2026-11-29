@@ -1,0 +1,229 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/01-ex2-internal-events/KVTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["store", "up", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "up": true,
+        "l": 0
+      },
+      "text": {"store": "[a |-> 0, b |-> 0]", "up": "TRUE", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 2}
+        },
+        "up": true,
+        "l": 1
+      },
+      "text": {"store": "[a |-> 0, b |-> 2]", "up": "TRUE", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchGet",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 2}
+        },
+        "up": true,
+        "l": 2
+      },
+      "text": {"store": "[a |-> 0, b |-> 2]", "up": "TRUE", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchGet",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 2}
+        },
+        "up": true,
+        "l": 3
+      },
+      "text": {"store": "[a |-> 0, b |-> 2]", "up": "TRUE", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": true,
+        "l": 4
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "TRUE", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchFlush",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": true,
+        "l": 5
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "TRUE", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": true,
+        "l": 6
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "TRUE", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchCrash",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": false,
+        "l": 7
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "FALSE", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchRecover",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": true,
+        "l": 8
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "TRUE", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchCrash",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": false,
+        "l": 9
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "FALSE", "l": "9"}
+    },
+    {
+      "n": 11,
+      "action": "MatchRecover",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": true,
+        "l": 10
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "TRUE", "l": "10"}
+    },
+    {
+      "n": 12,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 2}
+        },
+        "up": true,
+        "l": 11
+      },
+      "text": {"store": "[a |-> 2, b |-> 2]", "up": "TRUE", "l": "11"}
+    },
+    {
+      "n": 13,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "up": true,
+        "l": 12
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "up": "TRUE", "l": "12"}
+    },
+    {
+      "n": 14,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "up": true,
+        "l": 13
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "up": "TRUE", "l": "13"}
+    },
+    {
+      "n": 15,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "up": true,
+        "l": 14
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "up": "TRUE", "l": "14"}
+    },
+    {
+      "n": 16,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "up": true,
+        "l": 15
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "up": "TRUE", "l": "15"}
+    },
+    {
+      "n": 17,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "up": true,
+        "l": 16
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "up": "TRUE", "l": "16"}
+    },
+    {
+      "n": 18,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 2}
+        },
+        "up": true,
+        "l": 17
+      },
+      "text": {"store": "[a |-> 1, b |-> 2]", "up": "TRUE", "l": "17"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

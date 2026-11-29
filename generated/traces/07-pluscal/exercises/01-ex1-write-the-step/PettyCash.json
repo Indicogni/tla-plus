@@ -1,0 +1,112 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/01-ex1-write-the-step/PettyCash",
+  "id": "07-01-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "StepsMatchHand"},
+  "vars": ["pc", "cash", "paid", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Count"
+            ],
+            [
+              {"mv": "c2"},
+              "Count"
+            ]
+          ]
+        },
+        "cash": 10,
+        "paid": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"Count\" @@ c2 :> \"Count\")", "cash": "10", "paid": "0", "seen": "(c1 :> 0 @@ c2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Count",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Pay"
+            ],
+            [
+              {"mv": "c2"},
+              "Count"
+            ]
+          ]
+        },
+        "cash": 10,
+        "paid": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              10
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"Pay\" @@ c2 :> \"Count\")", "cash": "10", "paid": "0", "seen": "(c1 :> 10 @@ c2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Pay",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Done"
+            ],
+            [
+              {"mv": "c2"},
+              "Count"
+            ]
+          ]
+        },
+        "cash": 10,
+        "paid": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              10
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"Done\" @@ c2 :> \"Count\")", "cash": "10", "paid": "0", "seen": "(c1 :> 10 @@ c2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

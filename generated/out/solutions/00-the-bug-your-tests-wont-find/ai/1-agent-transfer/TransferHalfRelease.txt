@@ -1,0 +1,9 @@
+solutions/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/TransferHalfRelease  TransferHalfRelease.cfg  (Start=100, Amt1=30, Amt2=50)
+parse ok
+model check: deadlock reached; trace has 4 states (3 steps); 8 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    balance = 100, paid = 0, pc = <<"read", "read">>, seen = <<0, 0>>, lock = 0
+  2  Read    pc: <<"read", "read">> -> <<"read", "debit">>, seen: <<0, 0>> -> <<0, 100>>, lock: 0 -> 2
+  3  Debit   balance: 100 -> 50, pc: <<"read", "debit">> -> <<"read", "credit">>
+  4  Credit  paid: 0 -> 50, pc: <<"read", "credit">> -> <<"read", "done">>

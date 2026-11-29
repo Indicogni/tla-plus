@@ -1,0 +1,8 @@
+08-messages/specs/PingSet  PingSet.cfg  (Pings=2)
+parse ok
+model check: invariant NoVanishing violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: violation NoVanishing
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  sent = 0, msgs = {}, received = 0
+  2  Send  sent: 0 -> 1, msgs: {} -> {"ping"}
+  3  Send  sent: 1 -> 2

@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output: strong fairness on every action, including the clients, makes a liveness check pass and hides a real starvation bug." }

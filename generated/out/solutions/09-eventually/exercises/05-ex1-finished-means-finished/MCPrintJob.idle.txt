@@ -1,0 +1,8 @@
+solutions/09-eventually/exercises/05-ex1-finished-means-finished/MCPrintJob.idle  MCPrintJob.idle.cfg  (Pages=3)
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          printed = 0, head = "idle"
+  2  IdleJamStart  head: "idle" -> "printing"
+  3  EndPage       printed: 0 -> 1, head: "printing" -> "idle"

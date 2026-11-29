@@ -1,0 +1,7 @@
+solutions/11-refinement/exercises/02-ex2-lock-intent/MCLockServer  MCLockServer.cfg  (Clients={c1, c2}, None=None)
+parse ok
+model check: no violation found in 20 distinct states (37 generated, depth 7)
+TLC warning: The formula LockInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula LockInit holds in all states of every behavior, use INVARIANT LockInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula LockInit changes it into a temporal formula, asserting that LockInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 5 actions fired
+witness ShadowHeld reached (trace of 3 states)

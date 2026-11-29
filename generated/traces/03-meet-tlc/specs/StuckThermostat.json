@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/specs/StuckThermostat",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["temp", "heater"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"temp": 20, "heater": "off"},
+      "text": {"temp": "20", "heater": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Cool",
+      "v": {"temp": 19, "heater": "off"},
+      "text": {"temp": "19", "heater": "\"off\""}
+    },
+    {
+      "n": 3,
+      "action": "Cool",
+      "v": {"temp": 18, "heater": "off"},
+      "text": {"temp": "18", "heater": "\"off\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

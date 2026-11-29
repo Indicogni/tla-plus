@@ -1,0 +1,113 @@
+{
+  "v": 1,
+  "key": "solutions/drills/reps/12-labels-are-atomicity/CanteenCard",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverOverdrawn"},
+  "vars": ["pc", "balance"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "left"},
+              "Buy"
+            ],
+            [
+              {"mv": "right"},
+              "Buy"
+            ]
+          ]
+        },
+        "balance": 3
+      },
+      "text": {"pc": "(left :> \"Buy\" @@ right :> \"Buy\")", "balance": "3"}
+    },
+    {
+      "n": 2,
+      "action": "Buy",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "left"},
+              "Pay"
+            ],
+            [
+              {"mv": "right"},
+              "Buy"
+            ]
+          ]
+        },
+        "balance": 3
+      },
+      "text": {"pc": "(left :> \"Pay\" @@ right :> \"Buy\")", "balance": "3"}
+    },
+    {
+      "n": 3,
+      "action": "Buy",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "left"},
+              "Pay"
+            ],
+            [
+              {"mv": "right"},
+              "Pay"
+            ]
+          ]
+        },
+        "balance": 3
+      },
+      "text": {"pc": "(left :> \"Pay\" @@ right :> \"Pay\")", "balance": "3"}
+    },
+    {
+      "n": 4,
+      "action": "Pay",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "left"},
+              "Done"
+            ],
+            [
+              {"mv": "right"},
+              "Pay"
+            ]
+          ]
+        },
+        "balance": 1
+      },
+      "text": {"pc": "(left :> \"Done\" @@ right :> \"Pay\")", "balance": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Pay",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "left"},
+              "Done"
+            ],
+            [
+              {"mv": "right"},
+              "Done"
+            ]
+          ]
+        },
+        "balance": -1
+      },
+      "text": {"pc": "(left :> \"Done\" @@ right :> \"Done\")", "balance": "-1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

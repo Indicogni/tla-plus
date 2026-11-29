@@ -1,0 +1,181 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/ai/1-lock-too-small/output/SeatReserve",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverbooking"},
+  "vars": ["sold", "mutex", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sold": 0,
+        "mutex": false,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "check"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "mutex": "FALSE", "pc": "(c1 :> \"check\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "mutex": false,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "lock"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "mutex": "FALSE", "pc": "(c1 :> \"lock\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 3,
+      "action": "Acquire",
+      "v": {
+        "sold": 0,
+        "mutex": true,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "mutex": "TRUE", "pc": "(c1 :> \"book\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 4,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "mutex": true,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "lock"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "mutex": "TRUE", "pc": "(c1 :> \"book\" @@ c2 :> \"lock\")"}
+    },
+    {
+      "n": 5,
+      "action": "Book",
+      "v": {
+        "sold": 1,
+        "mutex": true,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "unlock"
+            ],
+            [
+              {"mv": "c2"},
+              "lock"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "1", "mutex": "TRUE", "pc": "(c1 :> \"unlock\" @@ c2 :> \"lock\")"}
+    },
+    {
+      "n": 6,
+      "action": "Release",
+      "v": {
+        "sold": 1,
+        "mutex": false,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "lock"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "1", "mutex": "FALSE", "pc": "(c1 :> \"done\" @@ c2 :> \"lock\")"}
+    },
+    {
+      "n": 7,
+      "action": "Acquire",
+      "v": {
+        "sold": 1,
+        "mutex": true,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "book"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "1", "mutex": "TRUE", "pc": "(c1 :> \"done\" @@ c2 :> \"book\")"}
+    },
+    {
+      "n": 8,
+      "action": "Book",
+      "v": {
+        "sold": 2,
+        "mutex": true,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "unlock"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "2", "mutex": "TRUE", "pc": "(c1 :> \"done\" @@ c2 :> \"unlock\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

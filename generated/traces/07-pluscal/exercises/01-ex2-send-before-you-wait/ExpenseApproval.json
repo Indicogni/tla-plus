@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/01-ex2-send-before-you-wait/ExpenseApproval",
+  "id": "07-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "sent", "approvals", "paid"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "m1"},
+              "Approve"
+            ],
+            [
+              {"mv": "m2"},
+              "Approve"
+            ],
+            ["clerk", "Submit"]
+          ]
+        },
+        "sent": false,
+        "approvals": {"set": []},
+        "paid": false
+      },
+      "text": {"pc": "(m1 :> \"Approve\" @@ m2 :> \"Approve\" @@ \"clerk\" :> \"Submit\")", "sent": "FALSE", "approvals": "{}", "paid": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

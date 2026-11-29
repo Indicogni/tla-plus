@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/03-ex3-lossy-fifo-channel/LossyFifo  LossyFifo.cfg  (N=3, Cap=2, MaxDups=1)
+parse ok
+model check: no violation found in 109 distinct states (221 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SawDuplicate reached (trace of 5 states)
+witness SawGap reached (trace of 7 states)

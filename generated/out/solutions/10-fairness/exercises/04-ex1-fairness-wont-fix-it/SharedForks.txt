@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/04-ex1-fairness-wont-fix-it/SharedForks  SharedForks.cfg  (N=3)
+parse ok
+model check: no violation found in 42 distinct states (104 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness EatsWhileNeighbourWaits reached (trace of 6 states)

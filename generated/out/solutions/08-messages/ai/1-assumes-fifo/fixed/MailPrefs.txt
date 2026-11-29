@@ -1,0 +1,8 @@
+solutions/08-messages/ai/1-assumes-fifo/fixed/MailPrefs  MailPrefs.cfg  (MaxClicks=3)
+parse ok
+model check: no violation found in 15 distinct states (26 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Subscribed reached (trace of 3 states)
+witness ChangedMind reached (trace of 5 states)
+witness Overtaken reached (trace of 4 states)

@@ -1,0 +1,6 @@
+10-04-ex2  PoliteLock.cfg  (A=A, B=B)
+parse ok
+model check: no violation found in 8 distinct states (14 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BWaits reached (trace of 4 states)

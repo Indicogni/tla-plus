@@ -1,0 +1,10 @@
+solutions/09-eventually/exercises/04-ex2-every-parcel-arrives/MCCourier.careless  MCCourier.careless.cfg  (Parcels={"p1", "p2"})
+parse ok
+model check: temporal property EveryParcelDelivered violated; trace of 4 states, then stuttering forever; 8 distinct states
+expected outcome met: property EveryParcelDelivered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init            at = [p1 |-> "depot", p2 |-> "depot"]
+  2  Load            at: [p1 |-> "depot", p2 |-> "depot"] -> [p1 |-> "depot", p2 |-> "van"]
+  3  Load            at: [p1 |-> "depot", p2 |-> "van"] -> [p1 |-> "van", p2 |-> "van"]
+  4  DeliverOnlyOne  at: [p1 |-> "van", p2 |-> "van"] -> [p1 |-> "van", p2 |-> "delivered"]
+     (stutter)       nothing changes from here on, forever

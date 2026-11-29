@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/04-ex2-only-at-the-code/MCDialLock.wornc",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OpenOnlyAtCode"},
+  "vars": ["open", "a", "b", "c"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"open": false, "a": 0, "b": 0, "c": 0},
+      "text": {"open": "FALSE", "a": "0", "b": "0", "c": "0"}
+    },
+    {
+      "n": 2,
+      "action": "TurnA",
+      "v": {"open": false, "a": 2, "b": 0, "c": 0},
+      "text": {"open": "FALSE", "a": "2", "b": "0", "c": "0"}
+    },
+    {
+      "n": 3,
+      "action": "WornC",
+      "v": {"open": true, "a": 2, "b": 0, "c": 0},
+      "text": {"open": "TRUE", "a": "2", "b": "0", "c": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

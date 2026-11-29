@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 07-review · Answer
+
+**The flaw.** The teammate swapped the order of the publisher's two calls: the pipeline now moves `latest` to `v2` before it uploads the `v2` installer. Because each call has its own label, as the pipeline makes them, a client can run between them, and what it sees there is a `latest` that names an installer the store does not hold yet.
+
+**How TLC shows it.** `./tla check 07-review` reports `NoBrokenDownload` violated. Read backwards, the trace has one shape, and it is short: the publisher moves `latest`, the client reads `latest` and gets `v2`, and the client downloads `v2` while the upload has not happened, so the download comes back `"missing"`. Every fact in the PR was true: the translation is fresh, `TypeOK` holds, every label fires, both witnesses are reached. None of those is the requirement, and the cfg's `NoBrokenDownload` line was enough to refute the change.
+
+**"Two independent writes reordered."** The writes go to different keys, but they are not independent: the client reads both, `latest` first and then the installer it names, and the pipeline is correct only if the installer is in the store no later than the moment `latest` names it. Reordering writes that another process reads is a change to the protocol, not a cosmetic one. With one label per call, the model says that a client can see the state between the two calls. The real pipeline allows at least that: a client can also be slow, retry, or read through a cache, which the model leaves out.
+
+**The fix.** Put the calls back in the safe order, upload first: `Upload: stored := stored \cup {"v2"};` then `Point: latest := "v2";`. The four label names stay the same, and `./tla check` regenerates the translation. Both cfgs then pass: `ReleasePointer.cfg` finds no violation, with every named label firing and both witnesses, `GotOld` and `GotNew`, reached; `ReleasePointerProps.cfg` confirms that no step writes both keys and that the half-published state, `HalfPublished`, is reached. A "fix" that writes both keys under one label also makes `NoBrokenDownload` hold, and is wrong: it claims an atomic two-key write the object store does not offer, and the course's check fails on it.
+
+**What the fix rests on.** The model assumes that once a call to the store returns, every later read sees it. Most object stores promise that for a single key today, but a CDN or a cache in front of `latest` can serve an old or a new value on its own schedule. The order "upload, then point" is necessary; whether it is enough depends on what sits between the store and the client. A client that gets `"missing"` should also retry, which the model does not include.
+
+**A review comment.**
+
+> Moving `latest` before the upload lets a client read `latest`, get `v2`, and download an installer that is not there yet, so these are not independent writes: the client reads both, and the order is the protocol. I found it by running `./tla check 07-review`; TLC reports `NoBrokenDownload` violated, and the trace is point, resolve, fetch. Please restore "upload, then point" in the pipeline and the model, and check whether anything caches `latest` in front of the store, since a cache can reorder what clients see even when the pipeline does not.

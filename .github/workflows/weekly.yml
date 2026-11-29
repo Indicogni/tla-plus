@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Weekly (AUTHORING §10, §12.4): a scheduled full run on main, so that upstream drift (the JDK
+# URL, the jar mirror) shows up as a failure, plus the name-denylist scan with the list read from
+# the secret NAME_DENYLIST (an environment secret of "name-denylist", limited to main). The secret
+# is used here only, on main and on schedule.
+name: weekly
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  full:
+    name: weekly full run
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TLA_JAVA: ${{ github.workspace }}/.tools/jdk/bin/java
+      TLA_JOBS: '4'
+      NO_COLOR: '1'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Fetch every pinned tool from its real source (mirror, JDK URL, gitleaks)
+        run: |
+          scripts/get-tools.sh --jdk --gitleaks --telemetry-opt-out
+          scripts/ci/get-ci-tools.sh
+
+      - name: Upstream jar drift (informational; the mirror is the stable source)
+        run: |
+          url=$(sed -n 's/^tla2tools\.upstream[[:space:]]*=[[:space:]]*//p' tools.lock)
+          want=$(sed -n 's/^tla2tools\.sha256[[:space:]]*=[[:space:]]*//p' tools.lock)
+          tmp=$(mktemp)
+          if curl -fsSL --retry 3 --proto '=https' -o "$tmp" "$url"; then
+            got=$(sha256sum "$tmp" | cut -d ' ' -f 1)
+            if [ "$got" = "$want" ]; then echo "upstream asset still matches tools.lock"
+            else echo "::warning title=upstream jar moved::$url now has SHA-256 $got; tools.lock pins $want. The mirror still serves the pinned jar; plan an upgrade PR."; fi
+          else
+            echo "::warning title=upstream jar unreachable::$url"
+          fi
+          rm -f "$tmp"
+
+      - name: ./tla doctor
+        run: ./tla doctor
+      - name: ./tla check --all (unsharded)
+        run: ./tla check --all
+      - name: ./tla facts --check
+        if: ${{ !cancelled() }}
+        run: ./tla facts --check
+      - name: ./tla gen --check
+        if: ${{ !cancelled() }}
+        run: ./tla gen --check
+      - name: ./tla labs --check
+        if: ${{ !cancelled() }}
+        run: ./tla labs --check
+      - name: ./tla selftest
+        if: ${{ !cancelled() }}
+        run: ./tla selftest
+      - name: PlusCal re-translation diff
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/pluscal-check.mjs
+      - name: Site build
+        if: ${{ !cancelled() }}
+        run: node site/build.mjs
+      - name: Integrity lints
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          .tools/bin/actionlint -color || status=1
+          .tools/bin/zizmor --offline --no-progress .github/workflows || status=1
+          .tools/bin/gitleaks git --redact --no-banner --exit-code 1 . || status=1
+          for s in workflow-lint pii-scan spdx-check prose-lint ai-fixture-lint gap-check front-matter labs-data-check; do
+            node "scripts/ci/$s.mjs" || status=1
+          done
+          python3 -I scripts/ci/python-lint.py || status=1
+          exit "$status"
+
+  denylist:
+    name: name-denylist scan
+    if: ${{ github.ref == 'refs/heads/main' }}
+    # NAME_DENYLIST is an environment secret of "name-denylist", whose deployment-branch policy
+    # allows main only, so no other ref can read it even through workflow_dispatch.
+    environment: name-denylist
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out (full history)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Scan files and history (the list comes from a secret and is never printed)
+        env:
+          NAME_DENYLIST: ${{ secrets.NAME_DENYLIST }}
+        run: node scripts/ci/name-denylist-scan.mjs --history --require

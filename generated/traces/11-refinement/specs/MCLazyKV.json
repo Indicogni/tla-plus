@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "key": "11-refinement/specs/MCLazyKV",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "LooseStep"},
+  "vars": ["primary", "replica", "got"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "replica": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "got": {"mv": "NoVal"}
+      },
+      "text": {"primary": "(k1 :> NoVal @@ k2 :> NoVal)", "replica": "(k1 :> NoVal @@ k2 :> NoVal)", "got": "NoVal"}
+    },
+    {
+      "n": 2,
+      "action": "Write",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "replica": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "got": {"mv": "NoVal"}
+      },
+      "text": {"primary": "(k1 :> v1 @@ k2 :> NoVal)", "replica": "(k1 :> NoVal @@ k2 :> NoVal)", "got": "NoVal"}
+    },
+    {
+      "n": 3,
+      "action": "Write",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v2"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "replica": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "got": {"mv": "NoVal"}
+      },
+      "text": {"primary": "(k1 :> v2 @@ k2 :> NoVal)", "replica": "(k1 :> NoVal @@ k2 :> NoVal)", "got": "NoVal"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

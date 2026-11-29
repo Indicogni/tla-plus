@@ -1,0 +1,7 @@
+02-02-ex1  FrontDoor.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by action Open of the next-state relation. The following variable is not defined: bolt.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  bolt = "drawn", door = "shut"
+  2  Open  bolt: "drawn" -> null, door: "shut" -> "open"

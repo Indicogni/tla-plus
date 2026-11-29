@@ -1,0 +1,11 @@
+16-03-ex1  RefundAgent.grader.cfg  (MaxAttempts=2, KeyBase=2)
+parse ok
+model check: invariant AtMostOnce violated; trace has 6 states (5 steps); 27 distinct states
+expected outcome met: violation AtMostOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     agent = "ready", memKey = 0, logKey = 0, attempts = 0, requests = {}, replies = {}, seen = 1..2, refunds = 0, crashed = FALSE
+  2  Send     agent: "ready" -> "waiting", memKey: 0 -> 3, logKey: 0 -> 3, attempts: 0 -> 1, requests: {} -> {3}
+  3  Timeout  agent: "waiting" -> "ready"
+  4  Send     agent: "ready" -> "waiting", memKey: 3 -> 4, logKey: 3 -> 4, attempts: 1 -> 2, requests: {3} -> {3, 4}
+  5  Serve    requests: {3, 4} -> {4}, replies: {} -> {3}, seen: 1..2 -> {1, 2, 3}, refunds: 0 -> 1
+  6  Serve    requests: {4} -> {}, replies: {3} -> {3, 4}, seen: {1, 2, 3} -> {1, 2, 3, 4}, refunds: 1 -> 2

@@ -1,0 +1,10 @@
+13-mx  FairLease.grader.cfg  (Clients={c1, c2}, Duration=2, Releasers={})
+parse ok
+model check: temporal property EveryClientGetsATurn violated; lasso of 4 states, looping back to state 2; 7 distinct states
+expected outcome met: property EveryClientGetsATurn
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     holder = "none", left = 0
+  2  Acquire  holder: "none" -> c2, left: 0 -> 2
+  3  Tick     left: 2 -> 1
+  4  Tick     left: 1 -> 0
+     Acquire(c2)  back to state 2

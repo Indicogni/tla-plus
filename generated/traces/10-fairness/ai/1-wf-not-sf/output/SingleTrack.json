@@ -1,0 +1,133 @@
+{
+  "v": 1,
+  "key": "10-fairness/ai/1-wf-not-sf/output/SingleTrack",
+  "id": "10-ai1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryTrainCrosses"},
+  "vars": ["at", "track"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "at": {
+          "fn": [
+            [
+              {"mv": "East"},
+              "away"
+            ],
+            [
+              {"mv": "West"},
+              "away"
+            ]
+          ]
+        },
+        "track": "free"
+      },
+      "text": {"at": "(East :> \"away\" @@ West :> \"away\")", "track": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "Arrive",
+      "v": {
+        "at": {
+          "fn": [
+            [
+              {"mv": "East"},
+              "signal"
+            ],
+            [
+              {"mv": "West"},
+              "away"
+            ]
+          ]
+        },
+        "track": "free"
+      },
+      "text": {"at": "(East :> \"signal\" @@ West :> \"away\")", "track": "\"free\""}
+    },
+    {
+      "n": 3,
+      "action": "Arrive",
+      "v": {
+        "at": {
+          "fn": [
+            [
+              {"mv": "East"},
+              "signal"
+            ],
+            [
+              {"mv": "West"},
+              "signal"
+            ]
+          ]
+        },
+        "track": "free"
+      },
+      "text": {"at": "(East :> \"signal\" @@ West :> \"signal\")", "track": "\"free\""}
+    },
+    {
+      "n": 4,
+      "action": "Enter",
+      "v": {
+        "at": {
+          "fn": [
+            [
+              {"mv": "East"},
+              "signal"
+            ],
+            [
+              {"mv": "West"},
+              "section"
+            ]
+          ]
+        },
+        "track": "busy"
+      },
+      "text": {"at": "(East :> \"signal\" @@ West :> \"section\")", "track": "\"busy\""}
+    },
+    {
+      "n": 5,
+      "action": "Leave",
+      "v": {
+        "at": {
+          "fn": [
+            [
+              {"mv": "East"},
+              "signal"
+            ],
+            [
+              {"mv": "West"},
+              "away"
+            ]
+          ]
+        },
+        "track": "free"
+      },
+      "text": {"at": "(East :> \"signal\" @@ West :> \"away\")", "track": "\"free\""}
+    },
+    {
+      "n": 6,
+      "action": "Arrive",
+      "v": {
+        "at": {
+          "fn": [
+            [
+              {"mv": "East"},
+              "signal"
+            ],
+            [
+              {"mv": "West"},
+              "signal"
+            ]
+          ]
+        },
+        "track": "free"
+      },
+      "text": {"at": "(East :> \"signal\" @@ West :> \"signal\")", "track": "\"free\""}
+    }
+  ],
+  "loopTo": 4,
+  "loopAction": "Enter(West)",
+  "stutter": false
+}

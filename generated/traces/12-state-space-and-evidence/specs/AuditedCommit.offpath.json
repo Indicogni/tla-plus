@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/specs/AuditedCommit.offpath",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AbortedOnlyByCoordinator"},
+  "vars": ["part", "coord", "sent", "audit"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {"set": []},
+        "audit": {"seq": []}
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{}", "audit": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "GiveUp",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "aborted"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {"set": []},
+        "audit": {
+          "seq": [
+            {
+              "seq": [
+                "giveup",
+                {"mv": "p1"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"aborted\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{}", "audit": "<<<<\"giveup\", p1>>>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

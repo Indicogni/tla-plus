@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/03-ex2-press-means-open/MCWornGarageDoor",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OpensWhenPressed"},
+  "vars": ["worn", "door", "pressed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"worn": false, "door": "closed", "pressed": false},
+      "text": {"worn": "FALSE", "door": "\"closed\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "WornPress",
+      "v": {"worn": false, "door": "closed", "pressed": true},
+      "text": {"worn": "FALSE", "door": "\"closed\"", "pressed": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "WornStart",
+      "v": {"worn": true, "door": "opening", "pressed": false},
+      "text": {"worn": "TRUE", "door": "\"opening\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "WornOpened",
+      "v": {"worn": true, "door": "open", "pressed": false},
+      "text": {"worn": "TRUE", "door": "\"open\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "WornClose",
+      "v": {"worn": true, "door": "closed", "pressed": false},
+      "text": {"worn": "TRUE", "door": "\"closed\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 6,
+      "action": "WornPress",
+      "v": {"worn": true, "door": "closed", "pressed": true},
+      "text": {"worn": "TRUE", "door": "\"closed\"", "pressed": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

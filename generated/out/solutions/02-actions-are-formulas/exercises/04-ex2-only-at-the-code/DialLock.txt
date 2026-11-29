@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/04-ex2-only-at-the-code/DialLock  DialLock.cfg
+parse ok
+model check: no violation found in 28 distinct states (165 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Opened reached (trace of 4 states)

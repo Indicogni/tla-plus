@@ -1,0 +1,5 @@
+05-02-ex2  SeatChart.cfg  (Shows={matinee, evening}, Seats={aisle, window}, Guests={g1, g2}, Free=Free)
+parse ok
+model check: TLC error: Attempted to apply function:
+  chapters/05-just-enough-set-theory/exercises/02-ex2-two-shows/SeatChart.tla:29:9: Attempted to apply function:
+expected outcome met: error Attempted to apply function

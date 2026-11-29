@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/mx-two-flags-and-a-turn/Peterson.live  Peterson.live.cfg  (A=A, B=B)
+parse ok
+model check: no violation found in 20 distinct states (35 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness OneWaits reached (trace of 6 states)

@@ -1,0 +1,11 @@
+solutions/09-eventually/exercises/03-ex2-press-means-open/MCGarageDoor.jammed  MCGarageDoor.jammed.cfg
+parse ok
+model check: temporal property OpensWhenPressed violated; lasso of 5 states, looping back to state 3; 3 distinct states
+expected outcome met: property OpensWhenPressed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        door = "closed", pressed = FALSE
+  2  Press       pressed: FALSE -> TRUE
+  3  StartMotor  door: "closed" -> "opening", pressed: TRUE -> FALSE
+  4  Stall       door: "opening" -> "closed"
+  5  Press       pressed: FALSE -> TRUE
+     StartMotor  back to state 3

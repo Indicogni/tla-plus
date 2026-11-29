@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/exercises/01-ex1-frame-the-ack/RetryQueue",
+  "id": "15-01-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["pending", "inflight", "done", "attempts", "dead"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pending": {
+          "set": [
+            {"mv": "j1"},
+            {"mv": "j2"}
+          ]
+        },
+        "inflight": {"set": []},
+        "done": {"set": []},
+        "attempts": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              0
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        },
+        "dead": {"set": []}
+      },
+      "text": {"pending": "{j1, j2}", "inflight": "{}", "done": "{}", "attempts": "(j1 :> 0 @@ j2 :> 0)", "dead": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Deliver",
+      "v": {
+        "pending": {
+          "set": [
+            {"mv": "j2"}
+          ]
+        },
+        "inflight": {
+          "set": [
+            {"mv": "j1"}
+          ]
+        },
+        "done": {"set": []},
+        "attempts": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              1
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        },
+        "dead": {"set": []}
+      },
+      "text": {"pending": "{j2}", "inflight": "{j1}", "done": "{}", "attempts": "(j1 :> 1 @@ j2 :> 0)", "dead": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Ack",
+      "v": {
+        "pending": {
+          "set": [
+            {"mv": "j2"}
+          ]
+        },
+        "inflight": {"set": []},
+        "done": {
+          "set": [
+            {"mv": "j1"}
+          ]
+        },
+        "attempts": {"mv": "null"},
+        "dead": {"set": []}
+      },
+      "text": {"pending": "{j2}", "inflight": "{}", "done": "{j1}", "attempts": "null", "dead": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

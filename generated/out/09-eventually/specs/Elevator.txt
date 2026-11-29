@@ -1,0 +1,7 @@
+09-eventually/specs/Elevator  Elevator.cfg  (Floors=3)
+parse ok
+model check: no violation found in 34 distinct states (58 generated, depth 9)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness CarAtTop reached (trace of 4 states)
+witness TopWaitsBehindAnother reached (trace of 3 states)

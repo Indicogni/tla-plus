@@ -1,0 +1,7 @@
+10-04-ex2  MCPoliteLock.cfg  (A=A, B=B)
+parse ok
+model check: temporal property HonestSpec violated; trace of 1 states, then stuttering forever; 8 distinct states
+expected outcome met: property HonestSpec
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = (A :> "idle" @@ B :> "idle"), lock = FALSE
+     (stutter)  nothing changes from here on, forever

@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/specs/MCPetersonInductive.sim",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "MutualExclusion"},
+  "vars": ["pc", "flag", "turn"],
+  "states": [
+    {
+      "n": 1,
+      "action": "SampledWeakInit",
+      "v": {
+        "pc": {
+          "rec": {"p1": "waiting", "p2": "waiting"}
+        },
+        "flag": {
+          "rec": {"p1": false, "p2": true}
+        },
+        "turn": "p1"
+      },
+      "text": {"pc": "[p1 |-> \"waiting\", p2 |-> \"waiting\"]", "flag": "[p1 |-> FALSE, p2 |-> TRUE]", "turn": "\"p1\""}
+    },
+    {
+      "n": 2,
+      "action": "Enter",
+      "v": {
+        "pc": {
+          "rec": {"p1": "waiting", "p2": "critical"}
+        },
+        "flag": {
+          "rec": {"p1": false, "p2": true}
+        },
+        "turn": "p1"
+      },
+      "text": {"pc": "[p1 |-> \"waiting\", p2 |-> \"critical\"]", "flag": "[p1 |-> FALSE, p2 |-> TRUE]", "turn": "\"p1\""}
+    },
+    {
+      "n": 3,
+      "action": "Enter",
+      "v": {
+        "pc": {
+          "rec": {"p1": "critical", "p2": "critical"}
+        },
+        "flag": {
+          "rec": {"p1": false, "p2": true}
+        },
+        "turn": "p1"
+      },
+      "text": {"pc": "[p1 |-> \"critical\", p2 |-> \"critical\"]", "flag": "[p1 |-> FALSE, p2 |-> TRUE]", "turn": "\"p1\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

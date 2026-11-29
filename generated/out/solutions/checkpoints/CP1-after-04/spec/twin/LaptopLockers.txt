@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/spec/twin/LaptopLockers  LaptopLockers.cfg  (Lockers=3, Laptops=4)
+parse ok
+model check: no violation found in 14 distinct states (38 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SpareLent reached (trace of 3 states)

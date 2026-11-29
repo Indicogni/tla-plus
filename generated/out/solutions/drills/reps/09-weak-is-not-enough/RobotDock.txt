@@ -1,0 +1,6 @@
+solutions/drills/reps/09-weak-is-not-enough/RobotDock  RobotDock.cfg
+parse ok
+model check: no violation found in 6 distinct states (10 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Docked reached (trace of 3 states)

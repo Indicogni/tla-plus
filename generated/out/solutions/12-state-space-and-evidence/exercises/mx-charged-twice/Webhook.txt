@@ -1,0 +1,7 @@
+solutions/12-state-space-and-evidence/exercises/mx-charged-twice/Webhook  Webhook.cfg  (Payments={pay1, pay2}, Workers={w1, w2}, None=None)
+parse ok
+model check: no violation found in 23 distinct states (44 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllCharged reached (trace of 7 states)
+witness BothBusy reached (trace of 5 states)

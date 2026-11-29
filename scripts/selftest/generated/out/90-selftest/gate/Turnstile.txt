@@ -1,0 +1,4 @@
+90-gate  Turnstile.cfg  (Limit=2)
+parse ok
+model check: no violation found in 1 distinct states (1 generated, depth 1)
+expected outcome met: coverage-gap Coin

@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/gate/twin/ParkingMeter  ParkingMeter.cfg  (Fee=2, Paper=2)
+parse ok
+model check: no violation found in 9 distinct states (15 generated, depth 9)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TicketIssued reached (trace of 4 states)

@@ -1,0 +1,6 @@
+15-ai9  MCClaimReal.cfg  (Workers={w1, w2}, NoOne=NoOne, w1=w1, w2=w2)
+parse ok
+model check: invariant ClaimRunsOut violated; an initial state violates it
+expected outcome met: violation ClaimRunsOut
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  step = 1, count = 0, lock = NoOne, pc = (w1 :> "idle" @@ w2 :> "idle"), tmp = (w1 :> 0 @@ w2 :> 0)

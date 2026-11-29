@@ -1,0 +1,12 @@
+solutions/06-concurrency-is-interleaving/exercises/01-ex1-three-clients/SeatReserve  SeatReserve.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: invariant NoOverbooking violated; trace has 7 states (6 steps); 28 distinct states
+expected outcome met: violation NoOverbooking
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   sold = 0, pc = (c1 :> "check" @@ c2 :> "check" @@ c3 :> "check")
+  2  Check  pc: (c1 :> "check" @@ c2 :> "check" @@ c3 :> "check") -> (c1 :> "book" @@ c2 :> "check" @@ c3 :> "check")
+  3  Book   sold: 0 -> 1, pc: (c1 :> "book" @@ c2 :> "check" @@ c3 :> "check") -> (c1 :> "done" @@ c2 :> "check" @@ c3 :> "check")
+  4  Check  pc: (c1 :> "done" @@ c2 :> "check" @@ c3 :> "check") -> (c1 :> "done" @@ c2 :> "book" @@ c3 :> "check")
+  5  Check  pc: (c1 :> "done" @@ c2 :> "book" @@ c3 :> "check") -> (c1 :> "done" @@ c2 :> "book" @@ c3 :> "book")
+  6  Book   sold: 1 -> 2, pc: (c1 :> "done" @@ c2 :> "book" @@ c3 :> "book") -> (c1 :> "done" @@ c2 :> "done" @@ c3 :> "book")
+  7  Book   sold: 2 -> 3, pc: (c1 :> "done" @@ c2 :> "done" @@ c3 :> "book") -> (c1 :> "done" @@ c2 :> "done" @@ c3 :> "done")

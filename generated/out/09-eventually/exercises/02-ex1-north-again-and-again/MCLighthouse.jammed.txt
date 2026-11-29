@@ -1,0 +1,10 @@
+09-02-ex1  MCLighthouse.jammed.cfg
+parse ok
+model check: temporal property SweepsNorth violated; trace of 4 states, then stuttering forever; 4 distinct states
+expected outcome met: property SweepsNorth
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        beam = 1, lamp = "off"
+  2  SwitchOn    lamp: "off" -> "warming"
+  3  WarmUp      lamp: "warming" -> "on"
+  4  JammedTurn  beam: 1 -> 2
+     (stutter)   nothing changes from here on, forever

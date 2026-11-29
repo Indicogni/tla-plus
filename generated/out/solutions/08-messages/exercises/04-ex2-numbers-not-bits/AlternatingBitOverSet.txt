@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/04-ex2-numbers-not-bits/AlternatingBitOverSet  AlternatingBitOverSet.cfg  (N=3)
+parse ok
+model check: no violation found in 10 distinct states (43 generated, depth 10)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllDelivered reached (trace of 9 states)
+witness AllAcked reached (trace of 10 states)

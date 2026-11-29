@@ -1,0 +1,7 @@
+90-selftest/specs/Tick  Tick.cfg
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Finished reached (trace of 4 states)

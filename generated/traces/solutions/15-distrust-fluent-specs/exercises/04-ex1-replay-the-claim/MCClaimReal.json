@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/04-ex1-replay-the-claim/MCClaimReal",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["step", "buf", "next"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "buf": {"seq": []},
+        "next": 1
+      },
+      "text": {"step": "1", "buf": "<<>>", "next": "1"}
+    },
+    {
+      "n": 2,
+      "action": "ScriptStep",
+      "v": {
+        "step": 2,
+        "buf": {
+          "seq": [1]
+        },
+        "next": 2
+      },
+      "text": {"step": "2", "buf": "<<1>>", "next": "2"}
+    },
+    {
+      "n": 3,
+      "action": "ScriptStep",
+      "v": {
+        "step": 3,
+        "buf": {
+          "seq": [1, 2]
+        },
+        "next": 3
+      },
+      "text": {"step": "3", "buf": "<<1, 2>>", "next": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

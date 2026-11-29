@@ -1,0 +1,118 @@
+{
+  "v": 1,
+  "key": "00-the-bug-your-tests-wont-find/specs/Transfer.equal",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoFreeMoney"},
+  "vars": ["balance", "paid", "pc", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "balance": 100,
+        "paid": 0,
+        "pc": {
+          "seq": ["read", "read"]
+        },
+        "seen": {
+          "seq": [0, 0]
+        }
+      },
+      "text": {"balance": "100", "paid": "0", "pc": "<<\"read\", \"read\">>", "seen": "<<0, 0>>"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "balance": 100,
+        "paid": 0,
+        "pc": {
+          "seq": ["debit", "read"]
+        },
+        "seen": {
+          "seq": [100, 0]
+        }
+      },
+      "text": {"balance": "100", "paid": "0", "pc": "<<\"debit\", \"read\">>", "seen": "<<100, 0>>"}
+    },
+    {
+      "n": 3,
+      "action": "Read",
+      "v": {
+        "balance": 100,
+        "paid": 0,
+        "pc": {
+          "seq": ["debit", "debit"]
+        },
+        "seen": {
+          "seq": [100, 100]
+        }
+      },
+      "text": {"balance": "100", "paid": "0", "pc": "<<\"debit\", \"debit\">>", "seen": "<<100, 100>>"}
+    },
+    {
+      "n": 4,
+      "action": "Debit",
+      "v": {
+        "balance": 70,
+        "paid": 0,
+        "pc": {
+          "seq": ["credit", "debit"]
+        },
+        "seen": {
+          "seq": [100, 100]
+        }
+      },
+      "text": {"balance": "70", "paid": "0", "pc": "<<\"credit\", \"debit\">>", "seen": "<<100, 100>>"}
+    },
+    {
+      "n": 5,
+      "action": "Credit",
+      "v": {
+        "balance": 70,
+        "paid": 30,
+        "pc": {
+          "seq": ["done", "debit"]
+        },
+        "seen": {
+          "seq": [100, 100]
+        }
+      },
+      "text": {"balance": "70", "paid": "30", "pc": "<<\"done\", \"debit\">>", "seen": "<<100, 100>>"}
+    },
+    {
+      "n": 6,
+      "action": "Debit",
+      "v": {
+        "balance": 70,
+        "paid": 30,
+        "pc": {
+          "seq": ["done", "credit"]
+        },
+        "seen": {
+          "seq": [100, 100]
+        }
+      },
+      "text": {"balance": "70", "paid": "30", "pc": "<<\"done\", \"credit\">>", "seen": "<<100, 100>>"}
+    },
+    {
+      "n": 7,
+      "action": "Credit",
+      "v": {
+        "balance": 70,
+        "paid": 60,
+        "pc": {
+          "seq": ["done", "done"]
+        },
+        "seen": {
+          "seq": [100, 100]
+        }
+      },
+      "text": {"balance": "70", "paid": "60", "pc": "<<\"done\", \"done\">>", "seen": "<<100, 100>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

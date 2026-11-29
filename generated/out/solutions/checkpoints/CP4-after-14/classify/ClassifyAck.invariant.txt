@@ -1,0 +1,7 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifyAck.invariant  ClassifyAck.invariant.cfg
+parse ok
+model check: invariant AckedIsDurable violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation AckedIsDurable
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  acked = FALSE, onDisk = FALSE
+  2  Ack   acked: FALSE -> TRUE

@@ -1,0 +1,6 @@
+05-mx  KeyCabinet.cfg  (Keys={van, store}, Staff={s1, s2}, Hook=Hook)
+parse ok
+model check: no violation found in 7 distinct states (21 generated, depth 3)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AllOut reached (trace of 3 states)

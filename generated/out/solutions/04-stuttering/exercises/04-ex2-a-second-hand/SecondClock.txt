@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/04-ex2-a-second-hand/SecondClock  SecondClock.cfg
+parse ok
+model check: no violation found in 43200 distinct states (43201 generated, depth 43200)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AlmostNoon reached (trace of 43200 states)

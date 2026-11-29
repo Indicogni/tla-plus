@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "drills/reps/09-weak-is-not-enough/RobotDock",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyDocked"},
+  "vars": ["robot", "beacon"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"robot": "cleaning", "beacon": true},
+      "text": {"robot": "\"cleaning\"", "beacon": "TRUE"}
+    },
+    {
+      "n": 2,
+      "action": "Home",
+      "v": {"robot": "homing", "beacon": true},
+      "text": {"robot": "\"homing\"", "beacon": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "Blink",
+      "v": {"robot": "homing", "beacon": false},
+      "text": {"robot": "\"homing\"", "beacon": "FALSE"}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "Blink",
+  "stutter": false
+}

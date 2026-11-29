@@ -1,0 +1,5 @@
+{"#":"Hand-written for exercise 14-02-ex2: the controller's count skips a number. SPDX-License-Identifier: MIT"}
+{"ev":"coin"}
+{"ev":"push","through":true,"count":1}
+{"ev":"coin"}
+{"ev":"push","through":true,"count":3}

@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/02-ex2-lock-intent/MCLockServer",
+  "id": "11-02-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Lock!Init"},
+  "vars": ["owner", "pc", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "owner": {"mv": "None"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "idle"
+            ],
+            [
+              {"mv": "c2"},
+              "idle"
+            ]
+          ]
+        },
+        "net": {"set": []}
+      },
+      "text": {"owner": "None", "pc": "(c1 :> \"idle\" @@ c2 :> \"idle\")", "net": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

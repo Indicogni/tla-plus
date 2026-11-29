@@ -1,0 +1,63 @@
+\* SPDX-License-Identifier: MIT
+\* Copyright (c) 2026 Indicogni LLC
+------------------------------ MODULE TicketLock ------------------------------
+(* A ticket lock, like the numbered tickets at a deli counter. A process that
+   wants the lock takes the next ticket number; the lock serves one number at
+   a time, in order. Numbers wrap round modulo Size. It abstracts away the
+   hardware's atomic increment and what the critical section does. *)
+EXTENDS Naturals
+
+CONSTANTS
+    A, B,   \* two processes; the cfg makes them model values
+    Size    \* ticket numbers are 0..Size-1, wrapping round; the cfg uses 3,
+            \* one more than the processes that can hold a ticket at once
+
+Procs == {A, B}
+
+VARIABLES
+    pc,         \* pc[p] is "idle", "waiting" or "cs"
+    ticket,     \* ticket[p]: the number p holds while it waits or uses the lock
+    nextTicket, \* the number the dispenser hands out next
+    serving     \* the number the lock is serving now
+
+vars == << pc, ticket, nextTicket, serving >>
+
+\* >>> GAP g1 (stretch): the type of every variable.
+TypeOK == TRUE                               \* GAP
+\* <<< GAP g1
+
+\* >>> GAP g2 (stretch): everyone idle, every ticket 0, the dispenser and the lock both at 0.
+Init == FALSE                                \* GAP
+\* <<< GAP g2
+
+\* >>> GAP g3 (stretch): an idle process takes the next number, and the dispenser moves on.
+TakeTicket(p) == FALSE                       \* GAP
+\* <<< GAP g3
+
+\* >>> GAP g4 (stretch): a waiting process enters when its number is being served.
+Enter(p) == FALSE                            \* GAP
+\* <<< GAP g4
+
+\* >>> GAP g5 (stretch): the process in the critical section leaves, and the lock serves the next number.
+Leave(p) == FALSE                            \* GAP
+\* <<< GAP g5
+
+Next ==
+    \/ \E p \in Procs : TakeTicket(p)
+    \/ \E p \in Procs : Enter(p)
+    \/ \E p \in Procs : Leave(p)
+
+Spec == Init /\ [][Next]_vars
+
+\* >>> GAP g6 (stretch): the fairness that makes NoStarvation hold. Weak fairness only, and nobody has to want the lock.
+LiveSpec == Spec                             \* GAP
+\* <<< GAP g6
+
+\* >>> GAP g7 (stretch): Mutex (never two processes in the critical section) and NoStarvation (every waiting process eventually enters).
+Mutex == TRUE                                \* GAP
+NoStarvation == TRUE                         \* GAP
+\* <<< GAP g7
+
+\* Witness, supplied: one process uses the lock while the other waits.
+OneWaits == \E p, q \in Procs : pc[p] = "cs" /\ pc[q] = "waiting"
+=============================================================================

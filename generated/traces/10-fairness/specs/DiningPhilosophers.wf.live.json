@@ -1,0 +1,181 @@
+{
+  "v": 1,
+  "key": "10-fairness/specs/DiningPhilosophers.wf.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoStarvation"},
+  "vars": ["state", "fork"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "thinking"],
+            [1, "thinking"],
+            [2, "thinking"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, -1],
+            [2, -1]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"thinking\" @@ 1 :> \"thinking\" @@ 2 :> \"thinking\")", "fork": "(0 :> -1 @@ 1 :> -1 @@ 2 :> -1)"}
+    },
+    {
+      "n": 2,
+      "action": "GetHungry",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "thinking"],
+            [1, "hungry"],
+            [2, "thinking"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, -1],
+            [2, -1]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"thinking\" @@ 1 :> \"hungry\" @@ 2 :> \"thinking\")", "fork": "(0 :> -1 @@ 1 :> -1 @@ 2 :> -1)"}
+    },
+    {
+      "n": 3,
+      "action": "GetHungry",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "thinking"],
+            [1, "hungry"],
+            [2, "hungry"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, -1],
+            [2, -1]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"thinking\" @@ 1 :> \"hungry\" @@ 2 :> \"hungry\")", "fork": "(0 :> -1 @@ 1 :> -1 @@ 2 :> -1)"}
+    },
+    {
+      "n": 4,
+      "action": "GetHungry",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "hungry"],
+            [1, "hungry"],
+            [2, "hungry"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, -1],
+            [2, -1]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"hungry\" @@ 1 :> \"hungry\" @@ 2 :> \"hungry\")", "fork": "(0 :> -1 @@ 1 :> -1 @@ 2 :> -1)"}
+    },
+    {
+      "n": 5,
+      "action": "TakeFirst",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "holding"],
+            [1, "hungry"],
+            [2, "hungry"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, 0],
+            [2, -1]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"holding\" @@ 1 :> \"hungry\" @@ 2 :> \"hungry\")", "fork": "(0 :> -1 @@ 1 :> 0 @@ 2 :> -1)"}
+    },
+    {
+      "n": 6,
+      "action": "TakeFirst",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "holding"],
+            [1, "hungry"],
+            [2, "holding"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, 0],
+            [2, 2]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"holding\" @@ 1 :> \"hungry\" @@ 2 :> \"holding\")", "fork": "(0 :> -1 @@ 1 :> 0 @@ 2 :> 2)"}
+    },
+    {
+      "n": 7,
+      "action": "TakeSecond",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "holding"],
+            [1, "hungry"],
+            [2, "eating"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, 2],
+            [1, 0],
+            [2, 2]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"holding\" @@ 1 :> \"hungry\" @@ 2 :> \"eating\")", "fork": "(0 :> 2 @@ 1 :> 0 @@ 2 :> 2)"}
+    },
+    {
+      "n": 8,
+      "action": "PutDown",
+      "v": {
+        "state": {
+          "fn": [
+            [0, "holding"],
+            [1, "hungry"],
+            [2, "thinking"]
+          ]
+        },
+        "fork": {
+          "fn": [
+            [0, -1],
+            [1, 0],
+            [2, -1]
+          ]
+        }
+      },
+      "text": {"state": "(0 :> \"holding\" @@ 1 :> \"hungry\" @@ 2 :> \"thinking\")", "fork": "(0 :> -1 @@ 1 :> 0 @@ 2 :> -1)"}
+    }
+  ],
+  "loopTo": 5,
+  "loopAction": "GetHungry(2)",
+  "stutter": false
+}

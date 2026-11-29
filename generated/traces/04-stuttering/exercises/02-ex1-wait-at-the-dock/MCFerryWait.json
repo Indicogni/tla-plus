@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "key": "04-stuttering/exercises/02-ex1-wait-at-the-dock/MCFerryWait",
+  "id": "04-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["side", "cars"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"side": "north", "cars": 2},
+      "text": {"side": "\"north\"", "cars": "2"}
+    },
+    {
+      "n": 2,
+      "action": "Wait",
+      "v": {
+        "side": "north",
+        "cars": {"mv": "null"}
+      },
+      "text": {"side": "\"north\"", "cars": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

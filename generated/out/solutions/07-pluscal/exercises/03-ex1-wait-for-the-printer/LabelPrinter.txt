@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/03-ex1-wait-for-the-printer/LabelPrinter  LabelPrinter.cfg  (Packers={p1, p2}, Nobody=Nobody)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 12 distinct states (14 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness BothFinished reached (trace of 7 states)

@@ -1,0 +1,152 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/01-ex1-fair-enough/TwoPhaseCommit.grader",
+  "id": "12-01-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "CoordinatorDecides"},
+  "vars": ["part", "coord", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {"set": []}
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{[kind |-> \"yes\", from |-> p1]}"}
+    },
+    {
+      "n": 3,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "ready"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"working\" @@ p3 :> \"ready\")", "coord": "\"collecting\"", "sent": "{[kind |-> \"yes\", from |-> p1], [kind |-> \"yes\", from |-> p3]}"}
+    },
+    {
+      "n": 4,
+      "action": "GiveUp",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "aborted"
+            ],
+            [
+              {"mv": "p3"},
+              "ready"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"aborted\" @@ p3 :> \"ready\")", "coord": "\"collecting\"", "sent": "{[kind |-> \"yes\", from |-> p1], [kind |-> \"yes\", from |-> p3]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

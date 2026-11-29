@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/02-ex1-delete/AtomicKV",
+  "id": "11-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "DeleteAvailable"},
+  "vars": ["store"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "store": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        }
+      },
+      "text": {"store": "(k1 :> NoVal @@ k2 :> NoVal)"}
+    },
+    {
+      "n": 2,
+      "action": "Write",
+      "v": {
+        "store": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        }
+      },
+      "text": {"store": "(k1 :> v1 @@ k2 :> NoVal)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

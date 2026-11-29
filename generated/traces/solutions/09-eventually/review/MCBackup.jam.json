@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/review/MCBackup.jam",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "owner"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"db": "start", "files": "start"}
+        },
+        "owner": {
+          "rec": {"disk": "none", "net": "none"}
+        }
+      },
+      "text": {"pc": "[db |-> \"start\", files |-> \"start\"]", "owner": "[disk |-> \"none\", net |-> \"none\"]"}
+    },
+    {
+      "n": 2,
+      "action": "JamNext",
+      "v": {
+        "pc": {
+          "rec": {"db": "start", "files": "half"}
+        },
+        "owner": {
+          "rec": {"disk": "files", "net": "none"}
+        }
+      },
+      "text": {"pc": "[db |-> \"start\", files |-> \"half\"]", "owner": "[disk |-> \"files\", net |-> \"none\"]"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

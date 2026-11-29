@@ -1,0 +1,7 @@
+solutions/09-eventually/review/MCBackup.jam  MCBackup.jam.cfg
+parse ok
+model check: deadlock reached; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = [db |-> "start", files |-> "start"], owner = [disk |-> "none", net |-> "none"]
+  2  JamNext  pc: [db |-> "start", files |-> "start"] -> [db |-> "start", files |-> "half"], owner: [disk |-> "none", net |-> "none"] -> [disk |-> "files", net |-> "none"]

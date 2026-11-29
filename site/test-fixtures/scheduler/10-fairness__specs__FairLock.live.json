@@ -1,0 +1,5513 @@
+{
+ "note": "Written by site/test-fixtures/regen-scheduler.mjs from TLC runs on the pinned jar. Do not edit by hand.",
+ "key": "10-fairness/specs/FairLock.live",
+ "jar": "fdffef24",
+ "families": ["Request", "Acquire", "Release"],
+ "mutant": "caught",
+ "combos": [
+  {
+   "fairness": {},
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {},
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8],
+    [5],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {},
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7],
+    [6],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {},
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8],
+    [5],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {},
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7],
+    [6],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {},
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8],
+    [5],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {},
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7],
+    [6],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8],
+    [5],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7],
+    [6],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8],
+    [5],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7],
+    [6],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8],
+    [5],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7],
+    [6],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [5],
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [6],
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [5],
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [6],
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [5],
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [6],
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated", "violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8],
+    [7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [7],
+    [8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6],
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5],
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated", "violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [1, 3, 6]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [1, 2, 5]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "WF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [
+    [2, 4, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "WF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [
+    [3, 4, 7]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "WF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": null,
+   "components": [
+    [1, 2, 3, 4, 5, 6, 7, 8]
+   ],
+   "tlc": {
+    "stays": "pass",
+    "components": ["violated"]
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Request(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Acquire(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(A)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  },
+  {
+   "fairness": {
+    "Next": "WF",
+    "Request": "SF",
+    "Acquire": "SF",
+    "Release": "SF"
+   },
+   "refuse": "Release(B)",
+   "components": [],
+   "tlc": {
+    "stays": "pass",
+    "components": []
+   }
+  }
+ ]
+}

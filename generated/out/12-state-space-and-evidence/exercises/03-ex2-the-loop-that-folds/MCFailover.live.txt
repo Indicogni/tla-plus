@@ -1,0 +1,7 @@
+12-03-ex2  MCFailover.live.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: no violation found in 2 distinct states (7 generated, depth 2)
+TLC warning: Declaring symmetry during liveness checking is dangerous. It might cause TLC to miss violations of the stated liveness properties. Please check liveness without symmetry defined.
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Written reached (trace of 2 states)

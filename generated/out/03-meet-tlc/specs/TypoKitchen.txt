@@ -1,0 +1,4 @@
+03-meet-tlc/specs/TypoKitchen  TypoKitchen.cfg  (Small=3, Big=7)
+parse error: Unknown operator: `FilBig'.
+  chapters/03-meet-tlc/specs/TypoKitchen.tla:67:8: Unknown operator: `FilBig'.
+expected outcome met: parse-error FilBig

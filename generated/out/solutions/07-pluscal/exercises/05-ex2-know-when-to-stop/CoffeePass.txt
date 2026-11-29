@@ -1,0 +1,8 @@
+solutions/07-pluscal/exercises/05-ex2-know-when-to-stop/CoffeePass  CoffeePass.cfg  (Room=2, Orders=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 14 distinct states (20 generated, depth 9)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness PassFull reached (trace of 3 states)
+witness AllServed reached (trace of 7 states)

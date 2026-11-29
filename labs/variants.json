@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "10-fairness/specs/FairLock.live": [
+      { "id": "base", "label": "No fairness", "fairness": {} },
+      { "id": "wfnext", "cfg": "FairLock.wfnext.live.cfg", "label": "Weak fairness on Next", "fairness": { "Next": "WF" } },
+      { "id": "wf", "cfg": "FairLock.wfstarve.live.cfg", "label": "Weak fairness", "fairness": { "Acquire": "WF", "Release": "WF" } },
+      { "id": "sf", "cfg": "FairLock.sf.live.cfg", "label": "Strong fairness", "fairness": { "Acquire": "SF", "Release": "WF" } }
+    ],
+    "16-specifying-agentic-systems/specs/ToolEffects": [
+      { "id": "base", "label": "Key in a log, crashes, dedupe, two sends" },
+      { "id": "naive", "cfg": "ToolEffects.naive.cfg", "label": "New key per send, no crashes" },
+      { "id": "naive-crash", "cfg": "ToolEffects.naivecrash.cfg", "label": "New key per send" },
+      { "id": "memory", "cfg": "ToolEffects.memory.cfg", "label": "Key in memory, no crashes" },
+      { "id": "memory-crash", "cfg": "ToolEffects.memorycrash.cfg", "label": "Key in memory" },
+      { "id": "no-dedupe", "cfg": "ToolEffects.nodedupe.cfg", "label": "Service does not dedupe" },
+      { "id": "no-retry", "cfg": "ToolEffects.noretry.cfg", "label": "No retry (one send)" }
+    ],
+    "12-state-space-and-evidence/specs/TwoPhaseCommit.n2": [
+      { "id": "base", "label": "N = 2" },
+      { "id": "n3", "constants": { "Participants": "{p1, p2, p3}" }, "label": "N = 3" }
+    ]
+  }
+}

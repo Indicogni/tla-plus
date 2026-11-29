@@ -1,0 +1,6 @@
+90-selftest/specs/Counter  Counter.cfg  (Max=3, MaxResets=2)
+parse ok
+model check: no violation found in 12 distinct states (12 generated, depth 12)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AtMax reached (trace of 12 states)

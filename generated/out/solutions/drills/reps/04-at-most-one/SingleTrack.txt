@@ -1,0 +1,10 @@
+solutions/drills/reps/04-at-most-one/SingleTrack  SingleTrack.cfg  (Trains={t1, t2})
+parse ok
+model check: invariant OneOnTrack violated; trace has 5 states (4 steps); 11 distinct states
+expected outcome met: violation OneOnTrack
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pos = (t1 :> "waiting" @@ t2 :> "waiting")
+  2  Look  pos: (t1 :> "waiting" @@ t2 :> "waiting") -> (t1 :> "clear" @@ t2 :> "waiting")
+  3  Look  pos: (t1 :> "clear" @@ t2 :> "waiting") -> (t1 :> "clear" @@ t2 :> "clear")
+  4  Go    pos: (t1 :> "clear" @@ t2 :> "clear") -> (t1 :> "track" @@ t2 :> "clear")
+  5  Go    pos: (t1 :> "track" @@ t2 :> "clear") -> (t1 :> "track" @@ t2 :> "track")

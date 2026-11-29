@@ -1,0 +1,11 @@
+15-distrust-fluent-specs/specs/MCRetryQueueMutants.killed  MCRetryQueueMutants.killed.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: invariant SettledOnce violated; trace has 6 states (5 steps); 33 distinct states
+expected outcome met: violation SettledOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init            pending = {j1, j2}, inflight = {}, done = {}, dead = {}, attempts = (j1 :> 0 @@ j2 :> 0)
+  2  Deliver         pending: {j1, j2} -> {j2}, inflight: {} -> {j1}, attempts: (j1 :> 0 @@ j2 :> 0) -> (j1 :> 1 @@ j2 :> 0)
+  3  Retry           pending: {j2} -> {j1, j2}, inflight: {j1} -> {}
+  4  Deliver         pending: {j1, j2} -> {j2}, inflight: {} -> {j1}, attempts: (j1 :> 1 @@ j2 :> 0) -> (j1 :> 2 @@ j2 :> 0)
+  5  Ack             inflight: {j1} -> {}, done: {} -> {j1}
+  6  GiveUpAnywhere  dead: {} -> {j1}

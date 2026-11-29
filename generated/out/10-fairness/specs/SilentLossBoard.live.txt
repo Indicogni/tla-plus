@@ -1,0 +1,10 @@
+10-fairness/specs/SilentLossBoard.live  SilentLossBoard.live.cfg  (W1=W1, W2=W2, NoOne=NoOne)
+parse ok
+model check: temporal property EventuallyClaimed violated; trace of 3 states, then stuttering forever; 8 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 52, col 1 to line 52, col 29 of module SilentLossBoard. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property EventuallyClaimed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     ask = (W1 :> "idle" @@ W2 :> "idle"), net = {}, owner = NoOne
+  2  Request  ask: (W1 :> "idle" @@ W2 :> "idle") -> (W1 :> "asking" @@ W2 :> "idle"), net: {} -> {W1}
+  3  Request  ask: (W1 :> "asking" @@ W2 :> "idle") -> (W1 :> "asking" @@ W2 :> "asking"), net: {W1} -> {W1, W2}
+     (stutter)  nothing changes from here on, forever

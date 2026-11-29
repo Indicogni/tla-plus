@@ -1,0 +1,402 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/sharded-kv/spec/MCNoResend",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ProposalLiveness"},
+  "vars": ["owner", "version", "data", "serving", "installed", "net", "pending", "reply"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "n1"}
+            ]
+          ]
+        },
+        "version": 0,
+        "data": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "serving": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "set": [
+                  {"mv": "k1"},
+                  {"mv": "k2"}
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {"set": []}
+            ]
+          ]
+        },
+        "installed": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "net": {"set": []},
+        "pending": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "reply": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(k1 :> n1 @@ k2 :> n1)", "version": "0", "data": "(n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0))", "serving": "(n1 :> {k1, k2} @@ n2 :> {})", "installed": "(n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0))", "net": "{}", "pending": "(c1 :> None)", "reply": "(c1 :> None)"}
+    },
+    {
+      "n": 2,
+      "action": "KV!Next",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "n1"}
+            ]
+          ]
+        },
+        "version": 0,
+        "data": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "serving": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "set": [
+                  {"mv": "k1"},
+                  {"mv": "k2"}
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {"set": []}
+            ]
+          ]
+        },
+        "installed": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "net": {"set": []},
+        "pending": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {
+                "rec": {
+                  "key": {"mv": "k2"},
+                  "val": 2,
+                  "op": "put"
+                }
+              }
+            ]
+          ]
+        },
+        "reply": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(k1 :> n1 @@ k2 :> n1)", "version": "0", "data": "(n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0))", "serving": "(n1 :> {k1, k2} @@ n2 :> {})", "installed": "(n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0))", "net": "{}", "pending": "(c1 :> [key |-> k2, val |-> 2, op |-> \"put\"])", "reply": "(c1 :> None)"}
+    },
+    {
+      "n": 3,
+      "action": "KV!Next",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "n1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "n2"}
+            ]
+          ]
+        },
+        "version": 1,
+        "data": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "serving": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "set": [
+                  {"mv": "k1"}
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {"set": []}
+            ]
+          ]
+        },
+        "installed": {
+          "fn": [
+            [
+              {"mv": "n1"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ],
+            [
+              {"mv": "n2"},
+              {
+                "fn": [
+                  [
+                    {"mv": "k1"},
+                    0
+                  ],
+                  [
+                    {"mv": "k2"},
+                    0
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "ver": 1,
+                "to": {"mv": "n2"},
+                "key": {"mv": "k2"},
+                "val": 0,
+                "from": {"mv": "n1"}
+              }
+            }
+          ]
+        },
+        "pending": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {
+                "rec": {
+                  "key": {"mv": "k2"},
+                  "val": 2,
+                  "op": "put"
+                }
+              }
+            ]
+          ]
+        },
+        "reply": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(k1 :> n1 @@ k2 :> n2)", "version": "1", "data": "(n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0))", "serving": "(n1 :> {k1} @@ n2 :> {})", "installed": "(n1 :> (k1 :> 0 @@ k2 :> 0) @@ n2 :> (k1 :> 0 @@ k2 :> 0))", "net": "{[ver |-> 1, to |-> n2, key |-> k2, val |-> 0, from |-> n1]}", "pending": "(c1 :> [key |-> k2, val |-> 2, op |-> \"put\"])", "reply": "(c1 :> None)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

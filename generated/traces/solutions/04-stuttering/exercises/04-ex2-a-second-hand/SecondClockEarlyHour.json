@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/04-stuttering/exercises/04-ex2-a-second-hand/SecondClockEarlyHour",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "MinuteOnTheMinute"},
+  "vars": ["min", "sec", "hr"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"min": 59, "sec": 0, "hr": 12},
+      "text": {"min": "59", "sec": "0", "hr": "12"}
+    },
+    {
+      "n": 2,
+      "action": "EarlyTickHour",
+      "v": {"min": 0, "sec": 0, "hr": 1},
+      "text": {"min": "0", "sec": "0", "hr": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

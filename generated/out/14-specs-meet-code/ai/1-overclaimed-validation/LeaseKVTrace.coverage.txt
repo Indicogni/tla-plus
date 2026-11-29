@@ -1,0 +1,5 @@
+14-ai1  LeaseKVTrace.coverage.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=12, Vals={1, 2})
+parse ok
+model check: no violation found in 23 distinct states (24 generated, depth 23)
+trace validation: the spec followed all 22 log entries
+expected outcome met: coverage-gap RefuseRelease

@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/03-ex2-any-free-table/HostStand",
+  "id": "07-03-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NobodyBumped"},
+  "vars": ["pc", "seated"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "h1"},
+              "Seat"
+            ],
+            [
+              {"mv": "h2"},
+              "Seat"
+            ]
+          ]
+        },
+        "seated": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "Nobody"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "Nobody"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(h1 :> \"Seat\" @@ h2 :> \"Seat\")", "seated": "(t1 :> Nobody @@ t2 :> Nobody)"}
+    },
+    {
+      "n": 2,
+      "action": "Seat",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "h1"},
+              "Done"
+            ],
+            [
+              {"mv": "h2"},
+              "Seat"
+            ]
+          ]
+        },
+        "seated": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "h1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "Nobody"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(h1 :> \"Done\" @@ h2 :> \"Seat\")", "seated": "(t1 :> h1 @@ t2 :> Nobody)"}
+    },
+    {
+      "n": 3,
+      "action": "Seat",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "h1"},
+              "Done"
+            ],
+            [
+              {"mv": "h2"},
+              "Done"
+            ]
+          ]
+        },
+        "seated": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "h2"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "Nobody"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(h1 :> \"Done\" @@ h2 :> \"Done\")", "seated": "(t1 :> h2 @@ t2 :> Nobody)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

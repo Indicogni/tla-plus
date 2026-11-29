@@ -1,0 +1,10 @@
+08-review  OrderTracking.fixed.cfg
+parse ok
+model check: invariant NeverBackwards violated; trace has 5 states (4 steps); 12 distinct states
+expected outcome met: violation NeverBackwards
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     emitted = 0, bus = {}, shown = "none", best = 0
+  2  Emit     emitted: 0 -> 1, bus: {} -> {"packed"}
+  3  Emit     emitted: 1 -> 2, bus: {"packed"} -> {"packed", "shipped"}
+  4  Process  bus: {"packed", "shipped"} -> {"packed"}, shown: "none" -> "shipped", best: 0 -> 2
+  5  Process  bus: {"packed"} -> {}, shown: "shipped" -> "packed"

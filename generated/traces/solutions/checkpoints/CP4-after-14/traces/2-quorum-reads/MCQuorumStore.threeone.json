@@ -1,0 +1,138 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/traces/2-quorum-reads/MCQuorumStore.threeone",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ReadsLatest"},
+  "vars": ["version", "result", "writer"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "version": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "old"
+            ],
+            [
+              {"mv": "r2"},
+              "old"
+            ],
+            [
+              {"mv": "r3"},
+              "old"
+            ]
+          ]
+        },
+        "result": "none",
+        "writer": "writing"
+      },
+      "text": {"version": "(r1 :> \"old\" @@ r2 :> \"old\" @@ r3 :> \"old\")", "result": "\"none\"", "writer": "\"writing\""}
+    },
+    {
+      "n": 2,
+      "action": "Replicate",
+      "v": {
+        "version": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "new"
+            ],
+            [
+              {"mv": "r2"},
+              "old"
+            ],
+            [
+              {"mv": "r3"},
+              "old"
+            ]
+          ]
+        },
+        "result": "none",
+        "writer": "writing"
+      },
+      "text": {"version": "(r1 :> \"new\" @@ r2 :> \"old\" @@ r3 :> \"old\")", "result": "\"none\"", "writer": "\"writing\""}
+    },
+    {
+      "n": 3,
+      "action": "Replicate",
+      "v": {
+        "version": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "new"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ],
+            [
+              {"mv": "r3"},
+              "old"
+            ]
+          ]
+        },
+        "result": "none",
+        "writer": "writing"
+      },
+      "text": {"version": "(r1 :> \"new\" @@ r2 :> \"new\" @@ r3 :> \"old\")", "result": "\"none\"", "writer": "\"writing\""}
+    },
+    {
+      "n": 4,
+      "action": "Succeed",
+      "v": {
+        "version": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "new"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ],
+            [
+              {"mv": "r3"},
+              "old"
+            ]
+          ]
+        },
+        "result": "none",
+        "writer": "done"
+      },
+      "text": {"version": "(r1 :> \"new\" @@ r2 :> \"new\" @@ r3 :> \"old\")", "result": "\"none\"", "writer": "\"done\""}
+    },
+    {
+      "n": 5,
+      "action": "Read",
+      "v": {
+        "version": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "new"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ],
+            [
+              {"mv": "r3"},
+              "old"
+            ]
+          ]
+        },
+        "result": "old",
+        "writer": "done"
+      },
+      "text": {"version": "(r1 :> \"new\" @@ r2 :> \"new\" @@ r3 :> \"old\")", "result": "\"old\"", "writer": "\"done\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

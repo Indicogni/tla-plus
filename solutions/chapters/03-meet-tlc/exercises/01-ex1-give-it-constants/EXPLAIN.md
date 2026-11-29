@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+The module declares `Small` and `Big` but never gives them values, because it describes every pair of jugs at once. The cfg picks one model: `CONSTANTS Small = 3  Big = 7`. Without that line SANY is satisfied (every name is declared), but TLC cannot compute a single state, so it stops with an error naming the first constant it missed. With the line in place, TLC explores the model, finds no violation of `TypeOK` or `EmptyOrFull`, sees every action fire, and reaches the witness `FiveCups`. That pass is about this model only.

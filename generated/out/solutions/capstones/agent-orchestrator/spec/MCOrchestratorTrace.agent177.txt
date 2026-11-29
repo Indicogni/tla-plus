@@ -1,0 +1,5 @@
+solutions/capstones/agent-orchestrator/spec/MCOrchestratorTrace.agent177  MCOrchestratorTrace.agent177.cfg  (Tasks={"t1", "t2", "t3"}, Workers={"w1", "w2"}, Budget=5, MaxCrashes=1)
+parse ok
+model check: no violation found in 19 distinct states (19 generated, depth 19)
+trace validation: the spec followed entries 1 to 18; entry 19 of 21 is the first it cannot match (trace-rejected at=19)
+expected outcome met: trace-rejected at=19

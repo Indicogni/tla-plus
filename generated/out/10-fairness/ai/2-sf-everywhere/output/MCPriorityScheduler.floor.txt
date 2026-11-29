@@ -1,0 +1,6 @@
+10-ai2  MCPriorityScheduler.floor.cfg
+parse ok
+model check: no violation found in 8 distinct states (14 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness LowWaits reached (trace of 4 states)

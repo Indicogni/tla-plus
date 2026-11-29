@@ -1,0 +1,14 @@
+solutions/capstones/essentials/impl/agent-handoff/ResetLinksProps.owner  ResetLinksProps.owner.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: invariant AtMostOnce violated; trace has 9 states (8 steps); 274 distinct states
+expected outcome met: violation AtMostOnce
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     changes = <<0, 0>>, link = <<"unissued", "unissued">>, pick = (a :> 0 @@ b :> 0), raced = {}, tab = (a :> "idle" @@ b :> "idle"), issued = 0, inbox = {}
+   2  Request  link: <<"unissued", "unissued">> -> <<"live", "unissued">>, issued: 0 -> 1
+   3  Deliver  inbox: {} -> {1}
+   4  Submit   pick: (a :> 0 @@ b :> 0) -> (a :> 1 @@ b :> 0), tab: (a :> "idle" @@ b :> "idle") -> (a :> "waiting" @@ b :> "idle")
+   5  Submit   pick: (a :> 1 @@ b :> 0) -> (a :> 1 @@ b :> 1), raced: {} -> {1}, tab: (a :> "waiting" @@ b :> "idle") -> (a :> "waiting" @@ b :> "waiting")
+   6  Check    tab: (a :> "waiting" @@ b :> "waiting") -> (a :> "checked" @@ b :> "waiting")
+   7  Check    tab: (a :> "checked" @@ b :> "waiting") -> (a :> "checked" @@ b :> "checked")
+   8  Commit   changes: <<0, 0>> -> <<1, 0>>, link: <<"live", "unissued">> -> <<"used", "unissued">>, tab: (a :> "checked" @@ b :> "checked") -> (a :> "changed" @@ b :> "checked")
+   9  Commit   changes: <<1, 0>> -> <<2, 0>>, tab: (a :> "changed" @@ b :> "checked") -> (a :> "changed" @@ b :> "changed")

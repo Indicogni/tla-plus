@@ -1,0 +1,7 @@
+solutions/04-stuttering/exercises/04-ex2-a-second-hand/SecondClockEarlyHour  SecondClockEarlyHour.cfg
+parse ok
+model check: action property MinuteOnTheMinute violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property MinuteOnTheMinute
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init           min = 59, sec = 0, hr = 12
+  2  EarlyTickHour  min: 59 -> 0, hr: 12 -> 1

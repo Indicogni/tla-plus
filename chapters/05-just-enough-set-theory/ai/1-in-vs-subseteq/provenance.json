@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output to illustrate vacuous-property: a membership test written with \\in where \\subseteq was meant makes both the refusal and the requirement always true, and the message reads coverage and witnesses as evidence that the refusal works." }

@@ -1,0 +1,11 @@
+13-distributed-systems/specs/LeaseLock  LeaseLock.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=0)
+parse ok
+model check: invariant NoOverlap violated; trace has 6 states (5 steps); 17 distinct states
+expected outcome met: violation NoOverlap
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      holder = "none", serverLeft = 0, clientLeft = (c1 :> 0 @@ c2 :> 0), drift = 0
+  2  Acquire   holder: "none" -> c1, serverLeft: 0 -> 3, clientLeft: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 3 @@ c2 :> 0)
+  3  Tick      serverLeft: 3 -> 2, clientLeft: (c1 :> 3 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0)
+  4  Tick      serverLeft: 2 -> 1, clientLeft: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 0)
+  5  SlowTick  serverLeft: 1 -> 0, drift: 0 -> 1
+  6  Acquire   holder: c1 -> c2, serverLeft: 0 -> 3, clientLeft: (c1 :> 1 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 3), drift: 1 -> 0

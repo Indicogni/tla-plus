@@ -1,0 +1,285 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/9-false-alarm/MCClaimAsClaimed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "EndsAsReviewed"},
+  "vars": ["step", "count", "pc", "lock", "tmp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": {"mv": "NoOne"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "1", "count": "0", "pc": "(w1 :> \"idle\" @@ w2 :> \"idle\")", "lock": "NoOne", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "ScriptStep",
+      "v": {
+        "step": 2,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "locked"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": {"mv": "w1"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "2", "count": "0", "pc": "(w1 :> \"locked\" @@ w2 :> \"idle\")", "lock": "w1", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "ScriptStep",
+      "v": {
+        "step": 3,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "read"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": {"mv": "w1"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "3", "count": "0", "pc": "(w1 :> \"read\" @@ w2 :> \"idle\")", "lock": "w1", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "ScriptStep",
+      "v": {
+        "step": 4,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "read"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": {"mv": "NoOne"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "4", "count": "0", "pc": "(w1 :> \"read\" @@ w2 :> \"idle\")", "lock": "NoOne", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "ScriptStep",
+      "v": {
+        "step": 5,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "read"
+            ],
+            [
+              {"mv": "w2"},
+              "locked"
+            ]
+          ]
+        },
+        "lock": {"mv": "w2"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "5", "count": "0", "pc": "(w1 :> \"read\" @@ w2 :> \"locked\")", "lock": "w2", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 6,
+      "action": "ScriptStep",
+      "v": {
+        "step": 6,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "read"
+            ],
+            [
+              {"mv": "w2"},
+              "read"
+            ]
+          ]
+        },
+        "lock": {"mv": "w2"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "6", "count": "0", "pc": "(w1 :> \"read\" @@ w2 :> \"read\")", "lock": "w2", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 7,
+      "action": "ScriptStep",
+      "v": {
+        "step": 7,
+        "count": 1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "written"
+            ],
+            [
+              {"mv": "w2"},
+              "read"
+            ]
+          ]
+        },
+        "lock": {"mv": "w2"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "7", "count": "1", "pc": "(w1 :> \"written\" @@ w2 :> \"read\")", "lock": "w2", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 8,
+      "action": "ScriptStep",
+      "v": {
+        "step": 8,
+        "count": 1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "written"
+            ],
+            [
+              {"mv": "w2"},
+              "written"
+            ]
+          ]
+        },
+        "lock": {"mv": "w2"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "8", "count": "1", "pc": "(w1 :> \"written\" @@ w2 :> \"written\")", "lock": "w2", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

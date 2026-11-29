@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/03-ex2-press-means-open/MCGarageDoor.jammed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OpensWhenPressed"},
+  "vars": ["door", "pressed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"door": "closed", "pressed": false},
+      "text": {"door": "\"closed\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Press",
+      "v": {"door": "closed", "pressed": true},
+      "text": {"door": "\"closed\"", "pressed": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "StartMotor",
+      "v": {"door": "opening", "pressed": false},
+      "text": {"door": "\"opening\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Stall",
+      "v": {"door": "closed", "pressed": false},
+      "text": {"door": "\"closed\"", "pressed": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "Press",
+      "v": {"door": "closed", "pressed": true},
+      "text": {"door": "\"closed\"", "pressed": "TRUE"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "StartMotor",
+  "stutter": false
+}

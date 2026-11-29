@@ -1,0 +1,4 @@
+drills/reps/06-first-come-first-served/CallQueue  CallQueue.cfg  (Callers={ana, ben, cai})
+parse ok
+model check: no violation found in 16 distinct states (16 generated, depth 4)
+expected outcome met: coverage-gap Answer

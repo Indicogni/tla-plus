@@ -1,0 +1,4 @@
+06-02-ex3  JobQueue.cfg  (Workers={w1, w2}, NumJobs=3)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

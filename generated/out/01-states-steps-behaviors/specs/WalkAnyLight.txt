@@ -1,0 +1,6 @@
+01-states-steps-behaviors/specs/WalkAnyLight  WalkAnyLight.cfg
+parse ok
+model check: no violation found in 6 distinct states (12 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness WalkOnGreen reached (trace of 3 states)

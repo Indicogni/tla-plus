@@ -1,0 +1,6 @@
+09-02-ex2  MCRinseDishwasher.cfg
+parse ok
+model check: no violation found in 7 distinct states (8 generated, depth 7)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness WashingAgain reached (trace of 5 states)

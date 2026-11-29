@@ -1,0 +1,7 @@
+{"#":"Hand-written for exercise 14-03-ex2: a put to one key loses the flushed value of another. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"a","v":1}
+{"op":"flush","n":1}
+{"op":"put","k":"b","v":2}
+{"op":"crash"}
+{"op":"recover"}
+{"op":"get","k":"a","v":0}

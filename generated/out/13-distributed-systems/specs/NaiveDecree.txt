@@ -1,0 +1,15 @@
+13-distributed-systems/specs/NaiveDecree  NaiveDecree.cfg  (Acceptors={a1, a2, a3}, Values={v1, v2}, MaxBallot=2)
+parse ok
+model check: invariant Agreement violated; trace has 10 states (9 steps); 979 distinct states
+expected outcome met: violation Agreement
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     promised = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0), votes = {}, proposal = <<"none", "none">>
+   2  Promise  promised: (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0) -> (a1 :> 1 @@ a2 :> 0 @@ a3 :> 0)
+   3  Promise  promised: (a1 :> 1 @@ a2 :> 0 @@ a3 :> 0) -> (a1 :> 1 @@ a2 :> 2 @@ a3 :> 0)
+   4  Propose  proposal: <<"none", "none">> -> <<v1, "none">>
+   5  Accept   votes: {} -> {[acc |-> a1, bal |-> 1, val |-> v1]}
+   6  Promise  promised: (a1 :> 1 @@ a2 :> 2 @@ a3 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)
+   7  Propose  proposal: <<v1, "none">> -> <<v1, v2>>
+   8  Accept   promised: (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 1), votes: {[acc |-> a1, bal |-> 1, val |-> v1]} -> {[acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a3, bal |-> 1, val |-> v1]}
+   9  Accept   votes: {[acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a3, bal |-> 1, val |-> v1]} -> { [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1] }
+  10  Accept   votes: { [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1] } -> { [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1] }

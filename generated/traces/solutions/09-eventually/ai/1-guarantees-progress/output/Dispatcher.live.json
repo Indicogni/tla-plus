@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/ai/1-guarantees-progress/output/Dispatcher.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryTicketAssigned"},
+  "vars": ["status", "busy"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": {
+          "rec": {"t1": "open", "t2": "open", "t3": "open"}
+        },
+        "busy": false
+      },
+      "text": {"status": "[t1 |-> \"open\", t2 |-> \"open\", t3 |-> \"open\"]", "busy": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Assign",
+      "v": {
+        "status": {
+          "rec": {"t1": "open", "t2": "assigned", "t3": "open"}
+        },
+        "busy": true
+      },
+      "text": {"status": "[t1 |-> \"open\", t2 |-> \"assigned\", t3 |-> \"open\"]", "busy": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "Close",
+      "v": {
+        "status": {
+          "rec": {"t1": "open", "t2": "closed", "t3": "open"}
+        },
+        "busy": false
+      },
+      "text": {"status": "[t1 |-> \"open\", t2 |-> \"closed\", t3 |-> \"open\"]", "busy": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Assign",
+      "v": {
+        "status": {
+          "rec": {"t1": "open", "t2": "closed", "t3": "assigned"}
+        },
+        "busy": true
+      },
+      "text": {"status": "[t1 |-> \"open\", t2 |-> \"closed\", t3 |-> \"assigned\"]", "busy": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Close",
+      "v": {
+        "status": {
+          "rec": {"t1": "open", "t2": "closed", "t3": "closed"}
+        },
+        "busy": false
+      },
+      "text": {"status": "[t1 |-> \"open\", t2 |-> \"closed\", t3 |-> \"closed\"]", "busy": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

@@ -1,0 +1,111 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/04-ex1-flip-the-bit/AlternatingBit",
+  "id": "08-04-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoSkip"},
+  "vars": ["next", "sbit", "rbit", "delivered", "dataChan", "ackChan"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 0,
+        "delivered": {"seq": []},
+        "dataChan": {"seq": []},
+        "ackChan": {"seq": []}
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "0", "delivered": "<<>>", "dataChan": "<<>>", "ackChan": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 0,
+        "delivered": {"seq": []},
+        "dataChan": {
+          "seq": [
+            {
+              "seq": [1, 0]
+            }
+          ]
+        },
+        "ackChan": {"seq": []}
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "0", "delivered": "<<>>", "dataChan": "<<<<1, 0>>>>", "ackChan": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "Receive",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataChan": {"seq": []},
+        "ackChan": {
+          "seq": [0]
+        }
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "1", "delivered": "<<1>>", "dataChan": "<<>>", "ackChan": "<<0>>"}
+    },
+    {
+      "n": 4,
+      "action": "DuplicateAck",
+      "v": {
+        "next": 1,
+        "sbit": 0,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataChan": {"seq": []},
+        "ackChan": {
+          "seq": [0, 0]
+        }
+      },
+      "text": {"next": "1", "sbit": "0", "rbit": "1", "delivered": "<<1>>", "dataChan": "<<>>", "ackChan": "<<0, 0>>"}
+    },
+    {
+      "n": 5,
+      "action": "GetAck",
+      "v": {
+        "next": 2,
+        "sbit": 0,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataChan": {"seq": []},
+        "ackChan": {
+          "seq": [0]
+        }
+      },
+      "text": {"next": "2", "sbit": "0", "rbit": "1", "delivered": "<<1>>", "dataChan": "<<>>", "ackChan": "<<0>>"}
+    },
+    {
+      "n": 6,
+      "action": "GetAck",
+      "v": {
+        "next": 3,
+        "sbit": 0,
+        "rbit": 1,
+        "delivered": {
+          "seq": [1]
+        },
+        "dataChan": {"seq": []},
+        "ackChan": {"seq": []}
+      },
+      "text": {"next": "3", "sbit": "0", "rbit": "1", "delivered": "<<1>>", "dataChan": "<<>>", "ackChan": "<<>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,5 @@
+solutions/14-specs-meet-code/exercises/02-ex2-turnstile-trace/TurnstileTrace.grader  TurnstileTrace.grader.cfg
+parse ok
+model check: no violation found in 6 distinct states (6 generated, depth 6)
+trace validation: the spec followed entries 1 to 5; entry 6 of 8 is the first it cannot match (trace-rejected at=6)
+expected outcome met: trace-rejected at=6

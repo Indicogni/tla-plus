@@ -1,0 +1,13 @@
+13-review  StockReservation.fixed.cfg  (Warehouses={w1, w2})
+parse ok
+model check: invariant Consistent violated; trace has 8 states (7 steps); 79 distinct states
+expected outcome met: violation Consistent
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     wh = (w1 :> "open" @@ w2 :> "open"), coord = "collecting", yes = {}, net = {}
+  2  Hold     wh: (w1 :> "open" @@ w2 :> "open") -> (w1 :> "held" @@ w2 :> "open"), net: {} -> {[kind |-> "yes", from |-> w1]}
+  3  Hold     wh: (w1 :> "held" @@ w2 :> "open") -> (w1 :> "held" @@ w2 :> "held"), net: {[kind |-> "yes", from |-> w1]} -> {[kind |-> "yes", from |-> w1], [kind |-> "yes", from |-> w2]}
+  4  GiveUp   wh: (w1 :> "held" @@ w2 :> "held") -> (w1 :> "released" @@ w2 :> "held")
+  5  Tally    yes: {} -> {w1}
+  6  Tally    yes: {w1} -> {w1, w2}
+  7  Commit   coord: "collecting" -> "committed", net: {[kind |-> "yes", from |-> w1], [kind |-> "yes", from |-> w2]} -> { [kind |-> "commit"], [kind |-> "yes", from |-> w1], [kind |-> "yes", from |-> w2] }
+  8  Confirm  wh: (w1 :> "released" @@ w2 :> "held") -> (w1 :> "released" @@ w2 :> "reserved")

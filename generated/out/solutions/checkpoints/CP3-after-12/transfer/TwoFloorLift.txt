@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/transfer/TwoFloorLift  TwoFloorLift.cfg
+parse ok
+model check: no violation found in 16 distinct states (37 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness BothCalled reached (trace of 4 states)

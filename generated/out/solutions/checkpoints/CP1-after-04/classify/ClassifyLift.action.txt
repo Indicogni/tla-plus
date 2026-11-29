@@ -1,0 +1,4 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyLift.action  ClassifyLift.action.cfg  (Top=2)
+parse ok
+model check: TLC error: The invariant Rise is not a state predicate (one with no primes or temporal operators).
+expected outcome met: error not a state predicate

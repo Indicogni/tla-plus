@@ -1,0 +1,141 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/02-ex1-wake-the-elevator/Elevator",
+  "id": "10-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "CallsAnswered"},
+  "vars": ["floor", "dir", "door", "calls"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "floor": 1,
+        "dir": "up",
+        "door": "closed",
+        "calls": {"set": []}
+      },
+      "text": {"floor": "1", "dir": "\"up\"", "door": "\"closed\"", "calls": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Call",
+      "v": {
+        "floor": 1,
+        "dir": "up",
+        "door": "closed",
+        "calls": {
+          "set": [2]
+        }
+      },
+      "text": {"floor": "1", "dir": "\"up\"", "door": "\"closed\"", "calls": "{2}"}
+    },
+    {
+      "n": 3,
+      "action": "Move",
+      "v": {
+        "floor": 2,
+        "dir": "up",
+        "door": "closed",
+        "calls": {
+          "set": [2]
+        }
+      },
+      "text": {"floor": "2", "dir": "\"up\"", "door": "\"closed\"", "calls": "{2}"}
+    },
+    {
+      "n": 4,
+      "action": "Call",
+      "v": {
+        "floor": 2,
+        "dir": "up",
+        "door": "closed",
+        "calls": {
+          "set": [1, 2]
+        }
+      },
+      "text": {"floor": "2", "dir": "\"up\"", "door": "\"closed\"", "calls": "{1, 2}"}
+    },
+    {
+      "n": 5,
+      "action": "Open",
+      "v": {
+        "floor": 2,
+        "dir": "up",
+        "door": "open",
+        "calls": {
+          "set": [1]
+        }
+      },
+      "text": {"floor": "2", "dir": "\"up\"", "door": "\"open\"", "calls": "{1}"}
+    },
+    {
+      "n": 6,
+      "action": "Close",
+      "v": {
+        "floor": 2,
+        "dir": "up",
+        "door": "closed",
+        "calls": {
+          "set": [1]
+        }
+      },
+      "text": {"floor": "2", "dir": "\"up\"", "door": "\"closed\"", "calls": "{1}"}
+    },
+    {
+      "n": 7,
+      "action": "Turn",
+      "v": {
+        "floor": 2,
+        "dir": "down",
+        "door": "closed",
+        "calls": {
+          "set": [1]
+        }
+      },
+      "text": {"floor": "2", "dir": "\"down\"", "door": "\"closed\"", "calls": "{1}"}
+    },
+    {
+      "n": 8,
+      "action": "Move",
+      "v": {
+        "floor": 1,
+        "dir": "down",
+        "door": "closed",
+        "calls": {
+          "set": [1]
+        }
+      },
+      "text": {"floor": "1", "dir": "\"down\"", "door": "\"closed\"", "calls": "{1}"}
+    },
+    {
+      "n": 9,
+      "action": "Call",
+      "v": {
+        "floor": 1,
+        "dir": "down",
+        "door": "closed",
+        "calls": {
+          "set": [1, 2]
+        }
+      },
+      "text": {"floor": "1", "dir": "\"down\"", "door": "\"closed\"", "calls": "{1, 2}"}
+    },
+    {
+      "n": 10,
+      "action": "Call",
+      "v": {
+        "floor": 1,
+        "dir": "down",
+        "door": "closed",
+        "calls": {
+          "set": [1, 2, 3]
+        }
+      },
+      "text": {"floor": "1", "dir": "\"down\"", "door": "\"closed\"", "calls": "{1, 2, 3}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

@@ -1,0 +1,138 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/03-ex3-measure-the-warehouse/MCMutants.c",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Safety"},
+  "vars": ["state", "shelf", "bench"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "state": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "open"
+            ],
+            [
+              {"mv": "o2"},
+              "open"
+            ],
+            [
+              {"mv": "o3"},
+              "open"
+            ]
+          ]
+        },
+        "shelf": 2,
+        "bench": {"mv": "NoOrder"}
+      },
+      "text": {"state": "(o1 :> \"open\" @@ o2 :> \"open\" @@ o3 :> \"open\")", "shelf": "2", "bench": "NoOrder"}
+    },
+    {
+      "n": 2,
+      "action": "Reserve",
+      "v": {
+        "state": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "held"
+            ],
+            [
+              {"mv": "o2"},
+              "open"
+            ],
+            [
+              {"mv": "o3"},
+              "open"
+            ]
+          ]
+        },
+        "shelf": 1,
+        "bench": {"mv": "NoOrder"}
+      },
+      "text": {"state": "(o1 :> \"held\" @@ o2 :> \"open\" @@ o3 :> \"open\")", "shelf": "1", "bench": "NoOrder"}
+    },
+    {
+      "n": 3,
+      "action": "Reserve",
+      "v": {
+        "state": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "held"
+            ],
+            [
+              {"mv": "o2"},
+              "held"
+            ],
+            [
+              {"mv": "o3"},
+              "open"
+            ]
+          ]
+        },
+        "shelf": 0,
+        "bench": {"mv": "NoOrder"}
+      },
+      "text": {"state": "(o1 :> \"held\" @@ o2 :> \"held\" @@ o3 :> \"open\")", "shelf": "0", "bench": "NoOrder"}
+    },
+    {
+      "n": 4,
+      "action": "StartPackC",
+      "v": {
+        "state": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "packing"
+            ],
+            [
+              {"mv": "o2"},
+              "held"
+            ],
+            [
+              {"mv": "o3"},
+              "open"
+            ]
+          ]
+        },
+        "shelf": 0,
+        "bench": {"mv": "o1"}
+      },
+      "text": {"state": "(o1 :> \"packing\" @@ o2 :> \"held\" @@ o3 :> \"open\")", "shelf": "0", "bench": "o1"}
+    },
+    {
+      "n": 5,
+      "action": "StartPackC",
+      "v": {
+        "state": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              "packing"
+            ],
+            [
+              {"mv": "o2"},
+              "packing"
+            ],
+            [
+              {"mv": "o3"},
+              "open"
+            ]
+          ]
+        },
+        "shelf": 0,
+        "bench": {"mv": "o2"}
+      },
+      "text": {"state": "(o1 :> \"packing\" @@ o2 :> \"packing\" @@ o3 :> \"open\")", "shelf": "0", "bench": "o2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

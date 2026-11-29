@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/ai/2-correct-thermostat/output/MCHeatPump.nowarms",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["reading", "mode"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"reading": 18, "mode": "idle"},
+      "text": {"reading": "18", "mode": "\"idle\""}
+    },
+    {
+      "n": 2,
+      "action": "StartHeating",
+      "v": {"reading": 18, "mode": "heat"},
+      "text": {"reading": "18", "mode": "\"heat\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

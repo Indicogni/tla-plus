@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifyLease.state  ClassifyLease.state.cfg
+parse ok
+model check: no violation found in 26 distinct states (44 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ExpiredOnce reached (trace of 5 states)

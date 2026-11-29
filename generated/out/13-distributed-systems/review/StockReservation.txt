@@ -1,0 +1,7 @@
+13-review  StockReservation.cfg  (Warehouses={w1})
+parse ok
+model check: no violation found in 15 distinct states (32 generated, depth 5)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness AllReserved reached (trace of 5 states)
+witness ReleasedAfterAbort reached (trace of 4 states)

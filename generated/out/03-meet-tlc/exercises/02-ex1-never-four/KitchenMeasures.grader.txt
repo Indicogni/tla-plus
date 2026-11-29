@@ -1,0 +1,7 @@
+03-02-ex1  KitchenMeasures.grader.cfg  (Small=5, Big=10)
+parse ok
+model check: no violation found in 6 distinct states (19 generated, depth 3)
+TLC warning: The invariant NeverFour is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+coverage: all 6 actions fired
+witness FiveCups reached (trace of 3 states)

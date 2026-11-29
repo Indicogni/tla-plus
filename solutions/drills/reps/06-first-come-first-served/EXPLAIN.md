@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`Answer` is enabled while `hold # << >>`; it appends `Head(hold)` to `answered`, sets `hold' = Tail(hold)`, and leaves `arrivals` unchanged. Then `answered \o hold` stays equal to `arrivals` in every state: answering moves the first caller on hold to the end of `answered`. Answering the newest caller breaks it as soon as two callers are waiting: the shortest trace is two rings and one answer, four states. `arrivals` is a history variable; the real system does not need it, the property does.

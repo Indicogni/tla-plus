@@ -1,0 +1,8 @@
+05-03-ex1  Permissions.cfg  (Owner=owner, Guests={g1, g2}, MaxLog=2)
+parse ok
+model check: TLC error: Evaluating invariant TypeOK failed.
+  chapters/05-just-enough-set-theory/exercises/03-ex1-a-set-of-records/Permissions.tla:32:5: Evaluating invariant TypeOK failed.
+expected outcome met: error Attempted to check if element
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   access = (owner :> {"read", "write"} @@ g1 :> {} @@ g2 :> {}), log = <<>>
+  2  Share  access: (owner :> {"read", "write"} @@ g1 :> {} @@ g2 :> {}) -> (owner :> {"read", "write"} @@ g1 :> {"read"} @@ g2 :> {}), log: <<>> -> <<[from |-> owner, to |-> g1, rights |-> {"read"}]>>

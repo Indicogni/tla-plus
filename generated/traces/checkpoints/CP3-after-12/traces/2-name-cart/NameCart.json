@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP3-after-12/traces/2-name-cart/NameCart",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "RegistryStep"},
+  "vars": ["status", "holder"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": "free",
+        "holder": {"mv": "Nobody"}
+      },
+      "text": {"status": "\"free\"", "holder": "Nobody"}
+    },
+    {
+      "n": 2,
+      "action": "AddToCart",
+      "v": {
+        "status": "held",
+        "holder": {"mv": "c1"}
+      },
+      "text": {"status": "\"held\"", "holder": "c1"}
+    },
+    {
+      "n": 3,
+      "action": "Pay",
+      "v": {
+        "status": "paid",
+        "holder": {"mv": "c1"}
+      },
+      "text": {"status": "\"paid\"", "holder": "c1"}
+    },
+    {
+      "n": 4,
+      "action": "Expire",
+      "v": {
+        "status": "free",
+        "holder": {"mv": "Nobody"}
+      },
+      "text": {"status": "\"free\"", "holder": "Nobody"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

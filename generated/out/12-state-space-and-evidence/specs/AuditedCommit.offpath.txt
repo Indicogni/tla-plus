@@ -1,0 +1,7 @@
+12-state-space-and-evidence/specs/AuditedCommit.offpath  AuditedCommit.offpath.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: invariant AbortedOnlyByCoordinator violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation AbortedOnlyByCoordinator
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    part = (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working"), coord = "collecting", sent = {}, audit = <<>>
+  2  GiveUp  part: (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working") -> (p1 :> "aborted" @@ p2 :> "working" @@ p3 :> "working"), audit: <<>> -> <<<<"giveup", p1>>>>

@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/12-state-space-and-evidence/exercises/03-ex2-the-loop-that-folds/MCFailover.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "WriteLands"},
+  "vars": ["leader", "written"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "leader": {"mv": "r1"},
+        "written": false
+      },
+      "text": {"leader": "r1", "written": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "TakeOver",
+      "v": {
+        "leader": {"mv": "r3"},
+        "written": false
+      },
+      "text": {"leader": "r3", "written": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "TakeOver",
+      "v": {
+        "leader": {"mv": "r1"},
+        "written": false
+      },
+      "text": {"leader": "r1", "written": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "TakeOver",
+      "v": {
+        "leader": {"mv": "r2"},
+        "written": false
+      },
+      "text": {"leader": "r2", "written": "FALSE"}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "TakeOver(r1)",
+  "stutter": false
+}

@@ -1,0 +1,11 @@
+11-refinement/specs/BackupShadowKV  BackupShadowKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: action property KVStep violated; trace has 5 states (4 steps); 15 distinct states
+TLC warning: The formula KVInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula KVInit holds in all states of every behavior, use INVARIANT KVInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula KVInit changes it into a temporal formula, asserting that KVInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property KVStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          backup = (k1 :> NoVal @@ k2 :> NoVal), primary = (k1 :> NoVal @@ k2 :> NoVal), net = {}, busy = FALSE
+  2  ClientPut     net: {} -> {[type |-> "put", key |-> k1, val |-> v1]}, busy: FALSE -> TRUE
+  3  PrimaryApply  primary: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal), net: {[type |-> "put", key |-> k1, val |-> v1]} -> {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]}
+  4  BackupApply   backup: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal), net: {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]} -> {[type |-> "ack"]}
+  5  BackupCrash   backup: (k1 :> v1 @@ k2 :> NoVal) -> (k1 :> NoVal @@ k2 :> NoVal)

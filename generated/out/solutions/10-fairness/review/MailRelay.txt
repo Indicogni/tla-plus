@@ -1,0 +1,6 @@
+solutions/10-fairness/review/MailRelay  MailRelay.cfg  (EU=EU, US=US)
+parse ok
+model check: no violation found in 4 distinct states (9 generated, depth 3)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness BothWaiting reached (trace of 3 states)

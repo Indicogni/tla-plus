@@ -1,0 +1,4 @@
+08-01-ex1  MCConfigPushGrader.cfg  (N=3)
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 4)
+expected outcome met: coverage-gap Apply

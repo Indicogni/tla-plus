@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "90-selftest/specs/Counter.broken",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverMax"},
+  "vars": ["count", "resets"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"count": 0, "resets": 0},
+      "text": {"count": "0", "resets": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Inc",
+      "v": {"count": 1, "resets": 0},
+      "text": {"count": "1", "resets": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Inc",
+      "v": {"count": 2, "resets": 0},
+      "text": {"count": "2", "resets": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Inc",
+      "v": {"count": 3, "resets": 0},
+      "text": {"count": "3", "resets": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

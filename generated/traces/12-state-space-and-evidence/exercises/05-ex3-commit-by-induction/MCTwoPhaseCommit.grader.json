@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/05-ex3-commit-by-induction/MCTwoPhaseCommit.grader",
+  "id": "12-05-ex3",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Consistent"},
+  "vars": ["part", "coord", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "committed"
+            ],
+            [
+              {"mv": "p3"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "committed",
+        "sent": {"set": []}
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"committed\" @@ p3 :> \"aborted\")", "coord": "\"committed\"", "sent": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

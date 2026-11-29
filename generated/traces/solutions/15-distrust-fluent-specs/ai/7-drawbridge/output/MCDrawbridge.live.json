@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/7-drawbridge/output/MCDrawbridge.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "BridgeClears"},
+  "vars": ["cars", "bridge", "boatPassed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "bridge": "down", "boatPassed": false},
+      "text": {"cars": "0", "bridge": "\"down\"", "boatPassed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Raise",
+      "v": {"cars": 0, "bridge": "up", "boatPassed": false},
+      "text": {"cars": "0", "bridge": "\"up\"", "boatPassed": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "BoatPasses",
+      "v": {"cars": 0, "bridge": "up", "boatPassed": true},
+      "text": {"cars": "0", "bridge": "\"up\"", "boatPassed": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "Lower",
+      "v": {"cars": 0, "bridge": "down", "boatPassed": true},
+      "text": {"cars": "0", "bridge": "\"down\"", "boatPassed": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "CarOn",
+      "v": {"cars": 1, "bridge": "down", "boatPassed": true},
+      "text": {"cars": "1", "bridge": "\"down\"", "boatPassed": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

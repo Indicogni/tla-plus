@@ -1,0 +1,4 @@
+09-03-ex1  Toaster.cfg
+parse ok
+model check: TLC error: The invariant ToastPops is not a state predicate (one with no primes or temporal operators).
+expected outcome met: error not a state predicate

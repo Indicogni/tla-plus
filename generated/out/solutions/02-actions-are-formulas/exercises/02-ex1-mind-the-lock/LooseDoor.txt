@@ -1,0 +1,7 @@
+solutions/02-actions-are-formulas/exercises/02-ex1-mind-the-lock/LooseDoor  LooseDoor.cfg
+parse ok
+model check: invariant BoltedShut violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation BoltedShut
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  door = "shut", bolt = "drawn"
+  2  Open  door: "shut" -> "open", bolt: "drawn" -> "thrown"

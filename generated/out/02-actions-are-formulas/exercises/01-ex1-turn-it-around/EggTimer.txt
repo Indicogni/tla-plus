@@ -1,0 +1,8 @@
+02-01-ex1  EggTimer.cfg
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+  chapters/02-actions-are-formulas/exercises/01-ex1-turn-it-around/EggTimer.tla:21:19: TLC threw an unexpected exception.
+  chapters/02-actions-are-formulas/exercises/01-ex1-turn-it-around/EggTimer.tla:19:5: TLC threw an unexpected exception.
+expected outcome met: error either undefined or not an operator
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  left = 3

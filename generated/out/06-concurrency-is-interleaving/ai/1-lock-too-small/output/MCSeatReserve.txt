@@ -1,0 +1,6 @@
+06-ai1  MCSeatReserve.cfg  (Clients={c1, c2}, Seats=1)
+parse ok
+model check: no violation found in 14 distinct states (16 generated, depth 8)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SoldOut reached (trace of 4 states)

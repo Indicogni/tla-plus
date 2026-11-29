@@ -1,0 +1,139 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/05-ex2-know-when-to-stop/CoffeePass",
+  "id": "07-05-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "pass", "served", "next"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Brew", "runner": "Run"}
+        },
+        "pass": {"seq": []},
+        "served": {"seq": []},
+        "next": 1
+      },
+      "text": {"pc": "[barista |-> \"Brew\", runner |-> \"Run\"]", "pass": "<<>>", "served": "<<>>", "next": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Brew",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Brew", "runner": "Run"}
+        },
+        "pass": {
+          "seq": [1]
+        },
+        "served": {"seq": []},
+        "next": 2
+      },
+      "text": {"pc": "[barista |-> \"Brew\", runner |-> \"Run\"]", "pass": "<<1>>", "served": "<<>>", "next": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Brew",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Brew", "runner": "Run"}
+        },
+        "pass": {
+          "seq": [1, 2]
+        },
+        "served": {"seq": []},
+        "next": 3
+      },
+      "text": {"pc": "[barista |-> \"Brew\", runner |-> \"Run\"]", "pass": "<<1, 2>>", "served": "<<>>", "next": "3"}
+    },
+    {
+      "n": 4,
+      "action": "Run",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Brew", "runner": "Run"}
+        },
+        "pass": {
+          "seq": [2]
+        },
+        "served": {
+          "seq": [1]
+        },
+        "next": 3
+      },
+      "text": {"pc": "[barista |-> \"Brew\", runner |-> \"Run\"]", "pass": "<<2>>", "served": "<<1>>", "next": "3"}
+    },
+    {
+      "n": 5,
+      "action": "Brew",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Brew", "runner": "Run"}
+        },
+        "pass": {
+          "seq": [2, 3]
+        },
+        "served": {
+          "seq": [1]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[barista |-> \"Brew\", runner |-> \"Run\"]", "pass": "<<2, 3>>", "served": "<<1>>", "next": "4"}
+    },
+    {
+      "n": 6,
+      "action": "Brew",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Done", "runner": "Run"}
+        },
+        "pass": {
+          "seq": [2, 3]
+        },
+        "served": {
+          "seq": [1]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[barista |-> \"Done\", runner |-> \"Run\"]", "pass": "<<2, 3>>", "served": "<<1>>", "next": "4"}
+    },
+    {
+      "n": 7,
+      "action": "Run",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Done", "runner": "Run"}
+        },
+        "pass": {
+          "seq": [3]
+        },
+        "served": {
+          "seq": [1, 2]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[barista |-> \"Done\", runner |-> \"Run\"]", "pass": "<<3>>", "served": "<<1, 2>>", "next": "4"}
+    },
+    {
+      "n": 8,
+      "action": "Run",
+      "v": {
+        "pc": {
+          "rec": {"barista": "Done", "runner": "Run"}
+        },
+        "pass": {"seq": []},
+        "served": {
+          "seq": [1, 2, 3]
+        },
+        "next": 4
+      },
+      "text": {"pc": "[barista |-> \"Done\", runner |-> \"Run\"]", "pass": "<<>>", "served": "<<1, 2, 3>>", "next": "4"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

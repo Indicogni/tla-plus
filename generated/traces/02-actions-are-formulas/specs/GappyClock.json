@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/specs/GappyClock",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["hour"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"hour": 1},
+      "text": {"hour": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Tick",
+      "v": {"hour": 2},
+      "text": {"hour": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {"hour": 3},
+      "text": {"hour": "3"}
+    },
+    {
+      "n": 4,
+      "action": "Tick",
+      "v": {"hour": 4},
+      "text": {"hour": "4"}
+    },
+    {
+      "n": 5,
+      "action": "Tick",
+      "v": {"hour": 5},
+      "text": {"hour": "5"}
+    },
+    {
+      "n": 6,
+      "action": "Tick",
+      "v": {"hour": 6},
+      "text": {"hour": "6"}
+    },
+    {
+      "n": 7,
+      "action": "Tick",
+      "v": {"hour": 7},
+      "text": {"hour": "7"}
+    },
+    {
+      "n": 8,
+      "action": "Tick",
+      "v": {"hour": 8},
+      "text": {"hour": "8"}
+    },
+    {
+      "n": 9,
+      "action": "Tick",
+      "v": {"hour": 9},
+      "text": {"hour": "9"}
+    },
+    {
+      "n": 10,
+      "action": "Tick",
+      "v": {"hour": 10},
+      "text": {"hour": "10"}
+    },
+    {
+      "n": 11,
+      "action": "Tick",
+      "v": {"hour": 11},
+      "text": {"hour": "11"}
+    },
+    {
+      "n": 12,
+      "action": "Tick",
+      "v": {"hour": 12},
+      "text": {"hour": "12"}
+    },
+    {
+      "n": 13,
+      "action": "Tick",
+      "v": {
+        "hour": {"mv": "null"}
+      },
+      "text": {"hour": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/ai/7-drawbridge/output/MCDrawbridge.laststays  MCDrawbridge.laststays.cfg  (MaxCars=2)
+parse ok
+model check: no violation found in 8 distinct states (11 generated, depth 6)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness FullBridge reached (trace of 3 states)
+witness BoatUnder reached (trace of 3 states)

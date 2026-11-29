@@ -1,0 +1,7 @@
+solutions/checkpoints/CP2-after-08/classify/ClassifyRecords.colon  ClassifyRecords.colon.cfg  (Orders={o1, o2})
+parse ok
+model check: TLC error: Evaluating invariant TypeOK failed.
+expected outcome met: error Evaluating invariant TypeOK failed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        net = {}, status = (o1 :> "new" @@ o2 :> "new")
+  2  PlaceColon  net: {} -> {{[type |-> "pick", order |-> o1], [type |-> "pick", order |-> o2]}}, status: (o1 :> "new" @@ o2 :> "new") -> (o1 :> "waiting" @@ o2 :> "new")

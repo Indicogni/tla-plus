@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Indicogni">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<script src="{{base}}assets/theme.js"></script>
+<link rel="stylesheet" href="{{base}}assets/course.css">
+{{head}}<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<script type="module" src="{{base}}assets/course.js"></script>
+</head>
+<body class="{{bodyClass}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+<div class="brandline"><a class="brand" href="https://indicogni.com/">indicogni</a><span class="sep" aria-hidden="true">/</span><a class="course" href="{{base}}">Every Possible Future</a></div>
+<nav class="nav" aria-label="Course"><a href="{{base}}">Map</a><a href="{{base}}reference/">Reference</a><a href="{{base}}review/">Review</a><a href="{{base}}progress/">Progress</a></nav>
+<div class="prefs" hidden>
+<div class="seg" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto" aria-pressed="true">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+<button type="button" class="sym" data-symbols-toggle aria-pressed="false" title="Show TLA+ operators as typeset symbols"><span aria-hidden="true">∧</span> Symbols</button>
+</div>
+</header>
+{{strip}}
+<main id="main">
+{{main}}
+</main>
+<footer class="foot">
+<div class="foot-grid">
+<p class="foot-brand"><span class="lbl">{{courseTitle}}</span></p>
+<div class="foot-text">
+<p>All courses, code, labs and other materials on this site are provided by {{publisher}} for educational purposes only, “as is” and “as available”, without warranties of any kind, express or implied, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose and non-infringement. Learners use the materials at their own risk; this course has them run tools on their own computers, so they should back up anything important and review code before running it. To the fullest extent permitted by law, {{publisher}} and its owner are not liable for any direct, indirect, incidental, consequential or other damages arising from the use of, or inability to use, any course or material on this site.</p>
+<p>Model checking a specification does not establish that any implementation is correct or secure. Do not rely on course specs for production or safety-critical systems without independent verification.</p>
+<p>AI tools were used to help build this course, including drafting text, writing specs and creating exercises. {{publisher}} reviews and tests the material, but mistakes can slip through.</p>
+<p>This course is independent. It is not affiliated with the TLA+ Foundation, Microsoft, the creator of TLA+, Informal Systems, or any AI vendor.</p>
+</div>
+</div>
+<p class="foot-line"><span>© {{year}} {{publisher}} · text CC BY-NC-SA 4.0 · code MIT</span><a href="mailto:{{contact}}">{{contact}}</a></p>
+</footer>
+</div>
+<p class="vh" id="live" aria-live="polite"></p>
+</body>
+</html>

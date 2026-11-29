@@ -1,0 +1,8 @@
+07-mx  MCKeyCabinet.cfg  (Clerks={c1, c2}, Keys={k1, k2, k3}, NoKey=NoKey)
+parse ok
+model check: no violation found in 22 distinct states (50 generated, depth 5)
+TLC warning: The invariant TypeOK is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TwoKeysOut reached (trace of 3 states)
+witness AllBack reached (trace of 5 states)

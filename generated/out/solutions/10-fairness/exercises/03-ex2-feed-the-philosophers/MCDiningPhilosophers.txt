@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/03-ex2-feed-the-philosophers/MCDiningPhilosophers  MCDiningPhilosophers.cfg  (N=3)
+parse ok
+model check: no violation found in 42 distinct states (104 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness EatsWhileNeighbourWaits reached (trace of 6 states)

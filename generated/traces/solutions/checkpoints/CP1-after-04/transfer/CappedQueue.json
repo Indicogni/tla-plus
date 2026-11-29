@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/transfer/CappedQueue",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["jobs"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"jobs": 0},
+      "text": {"jobs": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Queue",
+      "v": {"jobs": 1},
+      "text": {"jobs": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Queue",
+      "v": {"jobs": 2},
+      "text": {"jobs": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Queue",
+      "v": {"jobs": 3},
+      "text": {"jobs": "3"}
+    },
+    {
+      "n": 5,
+      "action": "Queue",
+      "v": {
+        "jobs": {"mv": "null"}
+      },
+      "text": {"jobs": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

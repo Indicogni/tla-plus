@@ -1,0 +1,7 @@
+08-messages/specs/ConfigPush  ConfigPush.cfg  (N=2)
+parse ok
+model check: no violation found in 8 distinct states (11 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LatestApplied reached (trace of 4 states)
+witness TwoInFlight reached (trace of 3 states)

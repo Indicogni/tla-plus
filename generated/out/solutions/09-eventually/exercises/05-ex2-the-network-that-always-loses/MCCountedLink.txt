@@ -1,0 +1,6 @@
+solutions/09-eventually/exercises/05-ex2-the-network-that-always-loses/MCCountedLink  MCCountedLink.cfg  (MaxLosses=2)
+parse ok
+model check: no violation found in 9 distinct states (12 generated, depth 7)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness LostEverything reached (trace of 6 states)

@@ -1,0 +1,6 @@
+15-ai10  WalletProps.cfg  (MaxAttempts=2)
+parse ok
+model check: no violation found in 44 distinct states (86 generated, depth 10)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness RetryServed reached (trace of 6 states)

@@ -1,0 +1,8 @@
+solutions/05-just-enough-set-theory/exercises/03-ex2-share-safely/Permissions  Permissions.cfg  (Owner=owner, Guests={g1, g2}, MaxLog=2)
+parse ok
+model check: no violation found in 1821 distinct states (21155 generated, depth 7)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness GuestWrites reached (trace of 2 states)
+witness GuestReadsOnly reached (trace of 2 states)
+witness WriteTopUp reached (trace of 3 states)

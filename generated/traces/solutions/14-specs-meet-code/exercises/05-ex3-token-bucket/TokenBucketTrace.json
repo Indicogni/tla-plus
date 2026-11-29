@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/05-ex3-token-bucket/TokenBucketTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["tokens", "now", "admitted", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tokens": 2, "now": 0, "admitted": 0, "l": 0},
+      "text": {"tokens": "2", "now": "0", "admitted": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchAdmit",
+      "v": {"tokens": 1, "now": 0, "admitted": 1, "l": 1},
+      "text": {"tokens": "1", "now": "0", "admitted": "1", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchTick",
+      "v": {"tokens": 2, "now": 1, "admitted": 1, "l": 2},
+      "text": {"tokens": "2", "now": "1", "admitted": "1", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchAdmit",
+      "v": {"tokens": 1, "now": 1, "admitted": 2, "l": 3},
+      "text": {"tokens": "1", "now": "1", "admitted": "2", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchAdmit",
+      "v": {"tokens": 0, "now": 1, "admitted": 3, "l": 4},
+      "text": {"tokens": "0", "now": "1", "admitted": "3", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchRefuse",
+      "v": {"tokens": 0, "now": 1, "admitted": 3, "l": 5},
+      "text": {"tokens": "0", "now": "1", "admitted": "3", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchTick",
+      "v": {"tokens": 1, "now": 2, "admitted": 3, "l": 6},
+      "text": {"tokens": "1", "now": "2", "admitted": "3", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchTick",
+      "v": {"tokens": 2, "now": 3, "admitted": 3, "l": 7},
+      "text": {"tokens": "2", "now": "3", "admitted": "3", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchAdmit",
+      "v": {"tokens": 1, "now": 3, "admitted": 4, "l": 8},
+      "text": {"tokens": "1", "now": "3", "admitted": "4", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchTick",
+      "v": {"tokens": 2, "now": 4, "admitted": 4, "l": 9},
+      "text": {"tokens": "2", "now": "4", "admitted": "4", "l": "9"}
+    },
+    {
+      "n": 11,
+      "action": "MatchAdmit",
+      "v": {"tokens": 1, "now": 4, "admitted": 5, "l": 10},
+      "text": {"tokens": "1", "now": "4", "admitted": "5", "l": "10"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

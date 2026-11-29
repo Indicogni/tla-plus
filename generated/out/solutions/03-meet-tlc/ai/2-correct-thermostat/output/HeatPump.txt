@@ -1,0 +1,7 @@
+solutions/03-meet-tlc/ai/2-correct-thermostat/output/HeatPump  HeatPump.cfg  (Low=18, High=21)
+parse ok
+model check: no violation found in 8 distinct states (12 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Heating reached (trace of 2 states)
+witness AtHighWhileHeating reached (trace of 5 states)

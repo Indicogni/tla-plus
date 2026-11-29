@@ -1,0 +1,4 @@
+03-ai1  MCLiftDoor.cfg  (Floors=3)
+parse ok
+model check: TLC error: The invariant DoorSafe specified in the configuration file
+expected outcome met: error DoorSafe

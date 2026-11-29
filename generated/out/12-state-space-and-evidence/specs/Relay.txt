@@ -1,0 +1,8 @@
+12-state-space-and-evidence/specs/Relay  Relay.cfg  (Runners={r1, r2})
+parse ok
+model check: temporal property EventuallyFinished violated; lasso of 2 states, looping back to state 1; 4 distinct states
+expected outcome met: property EventuallyFinished
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  baton = r1, finished = FALSE
+  2  Grab  baton: r1 -> r2
+     Grab(r1)  back to state 1

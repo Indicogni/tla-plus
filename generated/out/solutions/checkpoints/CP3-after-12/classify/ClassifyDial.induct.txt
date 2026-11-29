@@ -1,0 +1,7 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyDial.induct  ClassifyDial.induct.cfg
+parse ok
+model check: invariant NeverThree violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation NeverThree
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pos = 1
+  2  Turn  pos: 1 -> 3

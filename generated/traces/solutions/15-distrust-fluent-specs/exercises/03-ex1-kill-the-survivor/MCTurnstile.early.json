@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/03-ex1-kill-the-survivor/MCTurnstile.early",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Accounted"},
+  "vars": ["credit", "paid", "entries"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"credit": 0, "paid": 0, "entries": 0},
+      "text": {"credit": "0", "paid": "0", "entries": "0"}
+    },
+    {
+      "n": 2,
+      "action": "CoinCounted",
+      "v": {"credit": 1, "paid": 1, "entries": 1},
+      "text": {"credit": "1", "paid": "1", "entries": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

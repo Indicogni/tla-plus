@@ -1,0 +1,12 @@
+10-mx  Peterson.cfg  (A=A, B=B)
+parse ok
+model check: invariant Mutex violated; trace has 7 states (6 steps); 23 distinct states
+expected outcome met: violation Mutex
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (A :> "idle" @@ B :> "idle"), flag = (A :> FALSE @@ B :> FALSE), turn = A
+  2  SetFlag  pc: (A :> "idle" @@ B :> "idle") -> (A :> "turn" @@ B :> "idle"), flag: (A :> FALSE @@ B :> FALSE) -> (A :> TRUE @@ B :> FALSE)
+  3  SetFlag  pc: (A :> "turn" @@ B :> "idle") -> (A :> "turn" @@ B :> "turn"), flag: (A :> TRUE @@ B :> FALSE) -> (A :> TRUE @@ B :> TRUE)
+  4  SetTurn  pc: (A :> "turn" @@ B :> "turn") -> (A :> "wait" @@ B :> "turn")
+  5  Enter    pc: (A :> "wait" @@ B :> "turn") -> (A :> "cs" @@ B :> "turn")
+  6  SetTurn  pc: (A :> "cs" @@ B :> "turn") -> (A :> "cs" @@ B :> "wait"), turn: A -> B
+  7  Enter    pc: (A :> "cs" @@ B :> "wait") -> (A :> "cs" @@ B :> "cs")

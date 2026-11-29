@@ -1,0 +1,9 @@
+10-ai2  MCPriorityScheduler.cfg
+parse ok
+model check: temporal property Spec violated; lasso of 3 states, looping back to state 1; 8 distinct states
+expected outcome met: property Spec
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       highReady = FALSE, lowReady = FALSE, running = "none"
+  2  SubmitLow  lowReady: FALSE -> TRUE
+  3  RunLow     lowReady: TRUE -> FALSE, running: "none" -> "low"
+     Finish     back to state 1

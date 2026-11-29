@@ -1,0 +1,7 @@
+solutions/08-messages/review/MCOrderTracking  MCOrderTracking.cfg
+parse ok
+model check: no violation found in 15 distinct states (26 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ShowsDelivered reached (trace of 5 states)
+witness TwoInFlight reached (trace of 3 states)

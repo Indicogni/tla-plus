@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/ai/3-lease-lock/output/LeaseLock  LeaseLock.cfg  (Clients={c1, c2}, LeaseTime=2, MaxClock=3)
+parse ok
+model check: no violation found in 62 distinct states (125 generated, depth 8)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness HandedOver reached (trace of 5 states)

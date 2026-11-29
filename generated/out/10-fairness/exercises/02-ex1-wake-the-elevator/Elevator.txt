@@ -1,0 +1,17 @@
+10-02-ex1  Elevator.cfg  (Top=3)
+parse ok
+model check: temporal property CallsAnswered violated; trace of 10 states, then stuttering forever; 55 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification LiveSpec defined at line 89, col 1 to line 91, col 11 of module Elevator. To rule out such counterexamples, conjoin a suitable fairness constraint to LiveSpec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property CallsAnswered
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init   floor = 1, dir = "up", door = "closed", calls = {}
+   2  Call   calls: {} -> {2}
+   3  Move   floor: 1 -> 2
+   4  Call   calls: {2} -> {1, 2}
+   5  Open   door: "closed" -> "open", calls: {1, 2} -> {1}
+   6  Close  door: "open" -> "closed"
+   7  Turn   dir: "up" -> "down"
+   8  Move   floor: 2 -> 1
+   9  Call   calls: {1} -> {1, 2}
+  10  Call   calls: {1, 2} -> {1, 2, 3}
+      (stutter)  nothing changes from here on, forever

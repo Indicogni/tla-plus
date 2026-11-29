@@ -1,0 +1,7 @@
+solutions/drills/reps/12-labels-are-atomicity/CanteenCard.onetill  CanteenCard.onetill.cfg  (Tills={left}, Credit=3, Price=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 3 distinct states (4 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness MealPaid reached (trace of 3 states)

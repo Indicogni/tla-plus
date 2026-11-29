@@ -1,0 +1,9 @@
+08-02-ex2  DepositLink.cfg  (N=2)
+parse ok
+model check: invariant NoDoubleCredit violated; trace has 4 states (3 steps); 7 distinct states
+expected outcome met: violation NoDoubleCredit
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    sent = 0, msgs = {}, credits = <<0, 0>>
+  2  Send    sent: 0 -> 1, msgs: {} -> {1}
+  3  Credit  credits: <<0, 0>> -> <<1, 0>>
+  4  Credit  credits: <<1, 0>> -> <<2, 0>>

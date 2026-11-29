@@ -1,0 +1,91 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/exercises/05-ex1-type-the-thermostat/Thermostat",
+  "id": "03-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["temp", "heater"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"temp": 20, "heater": "off"},
+      "text": {"temp": "20", "heater": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Cool",
+      "v": {"temp": 19, "heater": "off"},
+      "text": {"temp": "19", "heater": "\"off\""}
+    },
+    {
+      "n": 3,
+      "action": "Cool",
+      "v": {"temp": 18, "heater": "off"},
+      "text": {"temp": "18", "heater": "\"off\""}
+    },
+    {
+      "n": 4,
+      "action": "SwitchOn",
+      "v": {"temp": 18, "heater": "on"},
+      "text": {"temp": "18", "heater": "\"on\""}
+    },
+    {
+      "n": 5,
+      "action": "Warm",
+      "v": {"temp": 19, "heater": "on"},
+      "text": {"temp": "19", "heater": "\"on\""}
+    },
+    {
+      "n": 6,
+      "action": "Warm",
+      "v": {"temp": 20, "heater": "on"},
+      "text": {"temp": "20", "heater": "\"on\""}
+    },
+    {
+      "n": 7,
+      "action": "Warm",
+      "v": {"temp": 21, "heater": "on"},
+      "text": {"temp": "21", "heater": "\"on\""}
+    },
+    {
+      "n": 8,
+      "action": "Warm",
+      "v": {"temp": 22, "heater": "on"},
+      "text": {"temp": "22", "heater": "\"on\""}
+    },
+    {
+      "n": 9,
+      "action": "SwitchOff",
+      "v": {"temp": 22, "heater": "of"},
+      "text": {"temp": "22", "heater": "\"of\""}
+    },
+    {
+      "n": 10,
+      "action": "Cool",
+      "v": {"temp": 21, "heater": "of"},
+      "text": {"temp": "21", "heater": "\"of\""}
+    },
+    {
+      "n": 11,
+      "action": "Cool",
+      "v": {"temp": 20, "heater": "of"},
+      "text": {"temp": "20", "heater": "\"of\""}
+    },
+    {
+      "n": 12,
+      "action": "Cool",
+      "v": {"temp": 19, "heater": "of"},
+      "text": {"temp": "19", "heater": "\"of\""}
+    },
+    {
+      "n": 13,
+      "action": "Cool",
+      "v": {"temp": 18, "heater": "of"},
+      "text": {"temp": "18", "heater": "\"of\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

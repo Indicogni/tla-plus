@@ -1,0 +1,9 @@
+05-05-ex2  Storeroom.cfg  (Bins={left, right}, Cap=2)
+parse ok
+model check: TLC error: The first argument of < should be an integer, but instead it is:
+  chapters/05-just-enough-set-theory/exercises/05-ex2-no-sentinels/Storeroom.tla:29:5: The first argument of < should be an integer, but instead it is:
+expected outcome met: error should be an integer
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     qty = (left :> 0 @@ right :> 0)
+  2  Receive  qty: (left :> 0 @@ right :> 0) -> (left :> 1 @@ right :> 0)
+  3  Ship     qty: (left :> 1 @@ right :> 0) -> (left :> "empty" @@ right :> 0)

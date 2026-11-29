@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/exercises/01-ex1-three-clients/SeatReserve.grader  SeatReserve.grader.cfg  (Clients={c1, c2}, Seats=2)
+parse ok
+model check: no violation found in 9 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SoldOut reached (trace of 5 states)

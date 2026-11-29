@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/03-ex2-a-witness-for-a-jammed-arm/MCTurnstile",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NotW"},
+  "vars": ["credit", "paid", "entries"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"credit": 0, "paid": 0, "entries": 0},
+      "text": {"credit": "0", "paid": "0", "entries": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Coin",
+      "v": {"credit": 1, "paid": 1, "entries": 0},
+      "text": {"credit": "1", "paid": "1", "entries": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Push",
+      "v": {"credit": 0, "paid": 1, "entries": 1},
+      "text": {"credit": "0", "paid": "1", "entries": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

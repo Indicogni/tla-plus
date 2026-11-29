@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/review/MCParcelLocker.anyopener",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OnlyCustomerTakes"},
+  "vars": ["opener", "parcel", "door"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"opener": "nobody", "parcel": "none", "door": "closed"},
+      "text": {"opener": "\"nobody\"", "parcel": "\"none\"", "door": "\"closed\""}
+    },
+    {
+      "n": 2,
+      "action": "CourierOpens",
+      "v": {"opener": "courier", "parcel": "none", "door": "open"},
+      "text": {"opener": "\"courier\"", "parcel": "\"none\"", "door": "\"open\""}
+    },
+    {
+      "n": 3,
+      "action": "Drop",
+      "v": {"opener": "courier", "parcel": "in", "door": "open"},
+      "text": {"opener": "\"courier\"", "parcel": "\"in\"", "door": "\"open\""}
+    },
+    {
+      "n": 4,
+      "action": "TakeAnyOpener",
+      "v": {"opener": "courier", "parcel": "none", "door": "open"},
+      "text": {"opener": "\"courier\"", "parcel": "\"none\"", "door": "\"open\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

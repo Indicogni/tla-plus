@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/01-ex2-send-before-you-wait/ExpenseApproval  ExpenseApproval.cfg  (Managers={m1, m2})
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 7 distinct states (9 generated, depth 6)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Paid reached (trace of 6 states)

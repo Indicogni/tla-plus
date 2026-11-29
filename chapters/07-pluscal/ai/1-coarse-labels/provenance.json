@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output. An English protocol with separate read and write steps is translated into PlusCal with the read and the write in one label, which makes them atomic and hides the race; the message treats the passing check as evidence about the described protocol." }

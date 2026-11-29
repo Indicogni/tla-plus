@@ -1,0 +1,7 @@
+solutions/06-concurrency-is-interleaving/review/DeploySlot  DeploySlot.cfg  (Pipelines={p1, p2})
+parse ok
+model check: no violation found in 9 distinct states (19 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Deploying reached (trace of 2 states)
+witness AfterFailure reached (trace of 4 states)

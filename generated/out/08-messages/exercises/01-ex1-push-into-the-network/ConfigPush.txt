@@ -1,0 +1,4 @@
+08-01-ex1  ConfigPush.cfg  (N=2)
+parse ok
+model check: no violation found in 3 distinct states (4 generated, depth 3)
+expected outcome met: coverage-gap Apply

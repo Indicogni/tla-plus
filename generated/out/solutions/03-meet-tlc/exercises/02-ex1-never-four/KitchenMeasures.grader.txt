@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/exercises/02-ex1-never-four/KitchenMeasures.grader  KitchenMeasures.grader.cfg  (Small=5, Big=10)
+parse ok
+model check: no violation found in 6 distinct states (19 generated, depth 3)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness FiveCups reached (trace of 3 states)

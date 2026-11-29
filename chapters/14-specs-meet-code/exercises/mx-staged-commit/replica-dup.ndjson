@@ -1,0 +1,5 @@
+{"#":"Two-phase store log, from a day the network delivered a commit twice. SPDX-License-Identifier: MIT"}
+{"op":"prepare","k":"a","v":1}
+{"op":"commit","k":"a"}
+{"op":"commit","k":"a"}
+{"op":"get","k":"a","v":1}

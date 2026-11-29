@@ -1,0 +1,7 @@
+15-ai9  Counter.cfg  (Workers={w1, w2}, NoOne=NoOne)
+parse ok
+model check: no violation found in 17 distinct states (19 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness AllCounted reached (trace of 9 states)
+witness Contended reached (trace of 2 states)

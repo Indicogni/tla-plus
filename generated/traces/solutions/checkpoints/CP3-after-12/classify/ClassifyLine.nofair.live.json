@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/classify/ClassifyLine.nofair.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "GetsThrough"},
+  "vars": ["line", "caller"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"line": "free", "caller": "redialling"},
+      "text": {"line": "\"free\"", "caller": "\"redialling\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

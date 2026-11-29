@@ -1,0 +1,9 @@
+07-pluscal/specs/PetersonPlusCal  PetersonPlusCal.cfg
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 26 distinct states (45 generated, depth 8)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness ZeroInCS reached (trace of 4 states)
+witness OneInCS reached (trace of 4 states)
+witness BothWaiting reached (trace of 5 states)

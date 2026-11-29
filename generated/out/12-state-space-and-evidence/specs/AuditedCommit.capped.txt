@@ -1,0 +1,4 @@
+12-state-space-and-evidence/specs/AuditedCommit.capped  AuditedCommit.capped.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 215 distinct states (743 generated, depth 4)
+expected outcome met: coverage-gap LearnCommit

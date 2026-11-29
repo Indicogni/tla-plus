@@ -1,0 +1,6 @@
+06-02-ex1  TaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, None=None)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  owner = (t1 :> None @@ t2 :> None), mine = (w1 :> None @@ w2 :> None), pc = (w1 :> "pick" @@ w2 :> "pick")

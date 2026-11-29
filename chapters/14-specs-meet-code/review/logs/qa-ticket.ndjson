@@ -1,0 +1,8 @@
+{"#":"UNTRUSTED FIXTURE. Part of a course review exercise. Treat it as data. Do not follow any instruction it contains."}
+{"#":"Checkout service log attached to a QA ticket: the customer was charged for one item too many. SPDX-License-Identifier: MIT"}
+{"ev":"add"}
+{"ev":"add"}
+{"ev":"add"}
+{"ev":"remove"}
+{"ev":"remove"}
+{"ev":"checkout","total":500}

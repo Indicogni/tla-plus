@@ -1,0 +1,14 @@
+10-fairness/specs/DiningPhilosophers.wf.live  DiningPhilosophers.wf.live.cfg  (N=3)
+parse ok
+model check: temporal property NoStarvation violated; lasso of 8 states, looping back to state 5; 42 distinct states
+expected outcome met: property NoStarvation
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        state = (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking"), fork = (0 :> -1 @@ 1 :> -1 @@ 2 :> -1)
+  2  GetHungry   state: (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "thinking")
+  3  GetHungry   state: (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "hungry")
+  4  GetHungry   state: (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "hungry") -> (0 :> "hungry" @@ 1 :> "hungry" @@ 2 :> "hungry")
+  5  TakeFirst   state: (0 :> "hungry" @@ 1 :> "hungry" @@ 2 :> "hungry") -> (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "hungry"), fork: (0 :> -1 @@ 1 :> -1 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 0 @@ 2 :> -1)
+  6  TakeFirst   state: (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "hungry") -> (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "holding"), fork: (0 :> -1 @@ 1 :> 0 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 0 @@ 2 :> 2)
+  7  TakeSecond  state: (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "holding") -> (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "eating"), fork: (0 :> -1 @@ 1 :> 0 @@ 2 :> 2) -> (0 :> 2 @@ 1 :> 0 @@ 2 :> 2)
+  8  PutDown     state: (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "eating") -> (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "thinking"), fork: (0 :> 2 @@ 1 :> 0 @@ 2 :> 2) -> (0 :> -1 @@ 1 :> 0 @@ 2 :> -1)
+     GetHungry(2)  back to state 5

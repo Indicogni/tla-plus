@@ -1,0 +1,3 @@
+{"#":"Hand-written for exercise 14-05-ex3: a request turned away while a token is left. SPDX-License-Identifier: MIT"}
+{"op":"req","ok":true,"left":1}
+{"op":"req","ok":false}

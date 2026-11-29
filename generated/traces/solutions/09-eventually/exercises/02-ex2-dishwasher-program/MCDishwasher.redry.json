@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/02-ex2-dishwasher-program/MCDishwasher.redry",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Finishes"},
+  "vars": ["stage"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"stage": "fill"},
+      "text": {"stage": "\"fill\""}
+    },
+    {
+      "n": 2,
+      "action": "Fill",
+      "v": {"stage": "wash"},
+      "text": {"stage": "\"wash\""}
+    },
+    {
+      "n": 3,
+      "action": "Wash",
+      "v": {"stage": "drain"},
+      "text": {"stage": "\"drain\""}
+    },
+    {
+      "n": 4,
+      "action": "Drain",
+      "v": {"stage": "dry"},
+      "text": {"stage": "\"dry\""}
+    },
+    {
+      "n": 5,
+      "action": "Dry",
+      "v": {"stage": "done"},
+      "text": {"stage": "\"done\""}
+    }
+  ],
+  "loopTo": 4,
+  "loopAction": "ReDry",
+  "stutter": false
+}

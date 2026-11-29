@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/review/PriceCache.tworeaders  PriceCache.tworeaders.cfg  (Readers={r1, r2}, Prices={1, 2})
+parse ok
+model check: no violation found in 184 distinct states (473 generated, depth 12)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness NewPriceCached reached (trace of 5 states)

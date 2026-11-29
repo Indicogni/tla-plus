@@ -1,0 +1,12 @@
+solutions/09-eventually/exercises/05-ex3-launch-countdown/MCLaunch.scrub  MCLaunch.scrub.cfg  (Start=3, MaxHolds=2)
+parse ok
+model check: temporal property EventuallyLaunched violated; trace of 6 states, then stuttering forever; 18 distinct states
+expected outcome met: property EventuallyLaunched
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    holding = FALSE, count = 3, holds = 0, launched = FALSE
+  2  Hold    holding: FALSE -> TRUE, holds: 0 -> 1
+  3  Resume  holding: TRUE -> FALSE
+  4  Tick    count: 3 -> 2
+  5  Tick    count: 2 -> 1
+  6  Tick    count: 1 -> 0
+     (stutter)  nothing changes from here on, forever

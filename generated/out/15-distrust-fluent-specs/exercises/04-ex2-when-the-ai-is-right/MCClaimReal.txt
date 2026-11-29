@@ -1,0 +1,4 @@
+15-04-ex2  MCClaimReal.cfg
+parse ok
+model check: TLC error: The constant parameter c1 is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

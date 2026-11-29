@@ -1,0 +1,8 @@
+solutions/05-just-enough-set-theory/exercises/01-ex2-one-seat-each/MCGuardedSeatBooking  MCGuardedSeatBooking.cfg  (Seats={aisle, window}, Guests={g1, g2})
+parse ok
+model check: invariant OneSeatPerGuest violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: violation OneSeatPerGuest
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       bookings = {}
+  2  LooseBook  bookings: {} -> {<<aisle, g1>>}
+  3  LooseBook  bookings: {<<aisle, g1>>} -> {<<aisle, g1>>, <<window, g1>>}

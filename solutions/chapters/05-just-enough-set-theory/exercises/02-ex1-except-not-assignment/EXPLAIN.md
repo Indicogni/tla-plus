@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`seat' = [seat EXCEPT ![s] = g]` names the whole new chart: the old one, with seat `s` now holding `g`. The starter's `seat'[s] = g` described only one entry of a function that did not exist yet, and TLC stopped on it with an error. With `EXCEPT`, TLC finds no violation of `TypeOK` or `AtMostOneSeat` with three seats and three guests, both actions fire, and `HouseFull` is reached. An answer that builds a fresh function, such as every seat mapping to `g`, also parses, and TLC refutes `AtMostOneSeat` after one booking.

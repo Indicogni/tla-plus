@@ -1,0 +1,8 @@
+09-05-ex2  MCCountedLink.cfg  (MaxLosses=2)
+parse ok
+model check: invariant LossesCounted violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: violation LossesCounted
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          fired = 0, inflight = FALSE, delivered = FALSE, losses = 0
+  2  CountedOther  inflight: FALSE -> TRUE
+  3  CountedLose   fired: 0 -> 1, inflight: TRUE -> FALSE

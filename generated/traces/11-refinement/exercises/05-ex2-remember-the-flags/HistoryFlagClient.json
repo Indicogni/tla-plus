@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/05-ex2-remember-the-flags/HistoryFlagClient",
+  "id": "11-05-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "RStep"},
+  "vars": ["everPublished", "server", "cache", "active"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "everPublished": {"set": []},
+        "server": {"mv": "Unset"},
+        "cache": {"mv": "Unset"},
+        "active": {"mv": "Unset"}
+      },
+      "text": {"everPublished": "{}", "server": "Unset", "cache": "Unset", "active": "Unset"}
+    },
+    {
+      "n": 2,
+      "action": "HPublish",
+      "v": {
+        "everPublished": {"set": []},
+        "server": {"mv": "on"},
+        "cache": {"mv": "Unset"},
+        "active": {"mv": "Unset"}
+      },
+      "text": {"everPublished": "{}", "server": "on", "cache": "Unset", "active": "Unset"}
+    },
+    {
+      "n": 3,
+      "action": "HPublish",
+      "v": {
+        "everPublished": {"set": []},
+        "server": {"mv": "off"},
+        "cache": {"mv": "Unset"},
+        "active": {"mv": "Unset"}
+      },
+      "text": {"everPublished": "{}", "server": "off", "cache": "Unset", "active": "Unset"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

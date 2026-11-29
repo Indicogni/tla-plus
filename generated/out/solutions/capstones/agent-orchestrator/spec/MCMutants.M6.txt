@@ -1,0 +1,10 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M6  MCMutants.M6.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Confirm<-ConfirmM6)
+parse ok
+model check: invariant DoneDeployed violated; trace has 5 states (4 steps); 52 distinct states
+expected outcome met: violation DoneDeployed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       status = (t1 :> "queued" @@ t2 :> "queued"), approved = {}, spent = 0, wire = {}, key = (t1 :> 0 @@ t2 :> 0), owner = (t1 :> "none" @@ t2 :> "none"), seen = {}, effects = (t1 :> 0 @@ t2 :> 0), crashes = 0
+  2  Dispatch   status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> w1 @@ t2 :> "none")
+  3  Approve    approved: {} -> {t1}
+  4  Call       spent: 0 -> 1, wire: {} -> {<<t1, 1>>}, key: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+  5  ConfirmM6  status: (t1 :> "working" @@ t2 :> "queued") -> (t1 :> "done" @@ t2 :> "queued"), owner: (t1 :> w1 @@ t2 :> "none") -> (t1 :> "none" @@ t2 :> "none")

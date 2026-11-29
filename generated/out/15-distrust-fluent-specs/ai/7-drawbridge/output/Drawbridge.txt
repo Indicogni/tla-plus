@@ -1,0 +1,7 @@
+15-ai7  Drawbridge.cfg  (MaxCars=2)
+parse ok
+model check: no violation found in 8 distinct states (13 generated, depth 6)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness FullBridge reached (trace of 3 states)
+witness BoatUnder reached (trace of 3 states)

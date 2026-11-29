@@ -1,0 +1,5 @@
+{"#":"Hand-written for the validate self-test: entry 3 skips a number. SPDX-License-Identifier: MIT"}
+{"op":"add","n":1}
+{"op":"add","n":2}
+{"op":"add","n":4}
+{"op":"add","n":5}

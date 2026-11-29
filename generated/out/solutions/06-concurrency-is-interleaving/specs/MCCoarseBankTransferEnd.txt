@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/specs/MCCoarseBankTransferEnd  MCCoarseBankTransferEnd.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: no violation found in 9 distinct states (13 generated, depth 5)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Jammed reached (trace of 5 states)

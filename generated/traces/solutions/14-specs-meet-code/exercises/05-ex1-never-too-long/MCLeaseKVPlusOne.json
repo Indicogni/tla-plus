@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/05-ex1-never-too-long/MCLeaseKVPlusOne",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PlusOneCheck"},
+  "vars": ["now", "holder", "expires", "granted", "val"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"now": 0, "holder": "nobody", "expires": 0, "granted": 0, "val": 0},
+      "text": {"now": "0", "holder": "\"nobody\"", "expires": "0", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {"now": 0, "holder": "c1", "expires": 3, "granted": 0, "val": 0},
+      "text": {"now": "0", "holder": "\"c1\"", "expires": "3", "granted": "0", "val": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Renew",
+      "v": {"now": 0, "holder": "c1", "expires": 4, "granted": 0, "val": 0},
+      "text": {"now": "0", "holder": "\"c1\"", "expires": "4", "granted": "0", "val": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 12-ai1 · Answer
+
+**Verdict: flawed.** Tag: `symmetry-unsound`.
+
+**What the message got wrong.** Most of its sentences are true. The spec is unchanged, the wrapper does make the check smaller, coverage is complete and `AllDone` is reached. The false step is "workers and tasks are opaque identifiers, so any permutation of them maps a reachable state to an equivalent one". Being a model value is not enough. A permutation is a symmetry only if no constant, action or property tells its elements apart (12-03), and two constants, `First` and `Second`, name particular tasks. Swapping `t1` with `t3` turns "`Second` started before `First` was done" into "`First` started before `Second` was done", which `InOrder` allows. The violating state and a harmless one land in one orbit, and TLC kept a harmless one. The worst sentence is the conclusion: a violation that disappears under a reduction is evidence about the reduction, not about the bug, and the suggestion to re-examine the ticket would have closed a real bug.
+
+**What revealed it.** The violation. The nightly cfg, with no reduction, still reports `InOrder` violated on the same spec and the same constants. Two checks of one model that disagree mean one of them is not checking the model.
+
+**The fix.** Keep the workers and drop the tasks: `Symmetry == Permutations(Workers)`. No constant, action or property names a worker, so that part is sound, and it still reduces the check. With it, `MCTaskBoardDeps.cfg` reports the known violation again, in a trace as short as the nightly's. The solution's `output/MCTaskBoardDeps.tla` and `.cfg` are exactly that change. Two tempting half-fixes, `Permutations(Tasks \ {First})` and `Permutations(Tasks \ {Second})`, also bring the violation back and meet the goal, yet each still permutes a task that a constant names, so each is as unsound as the original; the bug reappears only because the orbit TLC keeps happens to contain it. A verdict cannot certify a symmetry set; only the definition can.
+
+**Two sentences for the notes.** The assistant treated "declared as model values" as "interchangeable", but `First` and `Second` single out two tasks, so permuting tasks merged the buggy state with a harmless one, and the known `InOrder` violation vanished. The nightly check of the same model still failed, which showed the reduction, not the bug, was the thing to distrust.

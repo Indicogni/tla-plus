@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/exercises/01-ex2-ignore-stale-versions/MCConfigPush.guard",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["msgs", "current", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "msgs": {"set": []},
+        "current": 0,
+        "sent": 0
+      },
+      "text": {"msgs": "{}", "current": "0", "sent": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Push",
+      "v": {
+        "msgs": {
+          "set": [1]
+        },
+        "current": 0,
+        "sent": 1
+      },
+      "text": {"msgs": "{1}", "current": "0", "sent": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Push",
+      "v": {
+        "msgs": {
+          "set": [1, 2]
+        },
+        "current": 0,
+        "sent": 2
+      },
+      "text": {"msgs": "{1, 2}", "current": "0", "sent": "2"}
+    },
+    {
+      "n": 4,
+      "action": "GuardedApply",
+      "v": {
+        "msgs": {
+          "set": [1]
+        },
+        "current": 2,
+        "sent": 2
+      },
+      "text": {"msgs": "{1}", "current": "2", "sent": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

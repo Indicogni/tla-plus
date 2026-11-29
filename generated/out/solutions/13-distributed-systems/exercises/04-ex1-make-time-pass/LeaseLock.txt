@@ -1,0 +1,7 @@
+solutions/13-distributed-systems/exercises/04-ex1-make-time-pass/LeaseLock  LeaseLock.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=1)
+parse ok
+model check: no violation found in 16 distinct states (45 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness ActingAfterDrift reached (trace of 3 states)
+witness ExpiredUnreleased reached (trace of 5 states)

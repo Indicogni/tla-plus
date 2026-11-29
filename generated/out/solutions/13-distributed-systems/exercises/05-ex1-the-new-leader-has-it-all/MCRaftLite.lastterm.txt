@@ -1,0 +1,14 @@
+solutions/13-distributed-systems/exercises/05-ex1-the-new-leader-has-it-all/MCRaftLite.lastterm  MCRaftLite.lastterm.cfg  (Servers={s1, s2, s3}, MaxTerm=2, MaxLog=2)
+parse ok
+model check: invariant LeaderCompleteness violated; trace has 9 states (8 steps); 1175 distinct states
+expected outcome met: violation LeaderCompleteness
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init           term = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0), role = (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "follower"), log = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>), committed = {}
+   2  LastTermElect  term: (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 0), role: (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "follower") -> (s1 :> "leader" @@ s2 :> "follower" @@ s3 :> "follower")
+   3  ClientRequest  log: (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>) -> (s1 :> <<1>> @@ s2 :> <<>> @@ s3 :> <<>>)
+   4  ClientRequest  log: (s1 :> <<1>> @@ s2 :> <<>> @@ s3 :> <<>>) -> (s1 :> <<1, 1>> @@ s2 :> <<>> @@ s3 :> <<>>)
+   5  Replicate      log: (s1 :> <<1, 1>> @@ s2 :> <<>> @@ s3 :> <<>>) -> (s1 :> <<1, 1>> @@ s2 :> <<1>> @@ s3 :> <<>>)
+   6  Replicate      log: (s1 :> <<1, 1>> @@ s2 :> <<1>> @@ s3 :> <<>>) -> (s1 :> <<1, 1>> @@ s2 :> <<1, 1>> @@ s3 :> <<>>)
+   7  Replicate      term: (s1 :> 1 @@ s2 :> 1 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1), log: (s1 :> <<1, 1>> @@ s2 :> <<1, 1>> @@ s3 :> <<>>) -> (s1 :> <<1, 1>> @@ s2 :> <<1, 1>> @@ s3 :> <<1>>)
+   8  Commit         committed: {} -> {<<1, 1>>, <<2, 1>>}
+   9  LastTermElect  term: (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) -> (s1 :> 2 @@ s2 :> 1 @@ s3 :> 2), role: (s1 :> "leader" @@ s2 :> "follower" @@ s3 :> "follower") -> (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "leader")

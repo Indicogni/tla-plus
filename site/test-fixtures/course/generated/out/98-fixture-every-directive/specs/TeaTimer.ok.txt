@@ -1,0 +1,4 @@
+98-01  TeaTimer.ok.cfg  (Max=3)
+parse ok
+model check: no violation found; 8 distinct states, depth 5
+raw log: .tla-out/98-01.log

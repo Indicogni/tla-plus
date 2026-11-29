@@ -1,0 +1,6 @@
+09-02-ex2  Dishwasher.live.cfg
+parse ok
+model check: no violation found in 5 distinct states (6 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Drying reached (trace of 4 states)

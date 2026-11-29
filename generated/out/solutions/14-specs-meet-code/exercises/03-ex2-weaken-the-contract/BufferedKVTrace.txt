@@ -1,0 +1,23 @@
+solutions/14-specs-meet-code/exercises/03-ex2-weaken-the-contract/BufferedKVTrace  BufferedKVTrace.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: invariant TraceUnfinished violated; trace has 17 states (16 steps); 17 distinct states
+trace validation: the spec matched all 16 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init          mem = [a |-> 0, b |-> 0], disk = [a |-> 0, b |-> 0], up = TRUE, l = 0
+   2  MatchPut      mem: [a |-> 0, b |-> 0] -> [a |-> 0, b |-> 1], l: 0 -> 1
+   3  MatchGet      l: 1 -> 2
+   4  MatchPut      l: 2 -> 3
+   5  MatchCrash    mem: [a |-> 0, b |-> 1] -> [a |-> 0, b |-> 0], up: TRUE -> FALSE, l: 3 -> 4
+   6  MatchRecover  up: FALSE -> TRUE, l: 4 -> 5
+   7  MatchGet      l: 5 -> 6
+   8  MatchGet      l: 6 -> 7
+   9  MatchPut      mem: [a |-> 0, b |-> 0] -> [a |-> 0, b |-> 2], l: 7 -> 8
+  10  MatchFlush    disk: [a |-> 0, b |-> 0] -> [a |-> 0, b |-> 2], l: 8 -> 9
+  11  MatchGet      l: 9 -> 10
+  12  MatchFlush    l: 10 -> 11
+  13  MatchGet      l: 11 -> 12
+  14  MatchPut      mem: [a |-> 0, b |-> 2] -> [a |-> 0, b |-> 1], l: 12 -> 13
+  15  MatchCrash    mem: [a |-> 0, b |-> 1] -> [a |-> 0, b |-> 2], up: TRUE -> FALSE, l: 13 -> 14
+  16  MatchRecover  up: FALSE -> TRUE, l: 14 -> 15
+  17  MatchFlush    l: 15 -> 16

@@ -1,0 +1,10 @@
+solutions/02-actions-are-formulas/exercises/04-ex2-only-at-the-code/MCDialLock.wornb  MCDialLock.wornb.cfg
+parse ok
+model check: invariant OpenOnlyAtCode violated; trace has 5 states (4 steps); 29 distinct states
+expected outcome met: violation OpenOnlyAtCode
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   open = FALSE, a = 0, b = 0, c = 0
+  2  TurnA  a: 0 -> 2
+  3  TurnB  b: 0 -> 1
+  4  TurnC  c: 0 -> 1
+  5  WornB  open: FALSE -> TRUE

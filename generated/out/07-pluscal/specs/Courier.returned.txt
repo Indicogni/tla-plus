@@ -1,0 +1,9 @@
+07-pluscal/specs/Courier.returned  Courier.returned.cfg  (Couriers={c1, c2}, Parcels={p1, p2}, NoParcel=NoParcel)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NeverReturned violated; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: violation NeverReturned
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (c1 :> "Take" @@ c2 :> "Take"), waiting = {p1, p2}, delivered = {}, returned = {}, parcel = (c1 :> NoParcel @@ c2 :> NoParcel)
+  2  Take     pc: (c1 :> "Take" @@ c2 :> "Take") -> (c1 :> "Deliver" @@ c2 :> "Take"), waiting: {p1, p2} -> {p2}, parcel: (c1 :> NoParcel @@ c2 :> NoParcel) -> (c1 :> p1 @@ c2 :> NoParcel)
+  3  Deliver  pc: (c1 :> "Deliver" @@ c2 :> "Take") -> (c1 :> "Done" @@ c2 :> "Take"), returned: {} -> {p1}, parcel: (c1 :> p1 @@ c2 :> NoParcel) -> (c1 :> NoParcel @@ c2 :> NoParcel)

@@ -1,0 +1,4 @@
+capstones/job-queue-with-leases/spec/JobQueue  JobQueue.cfg
+parse ok
+model check: TLC error: The constant parameter Jobs is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

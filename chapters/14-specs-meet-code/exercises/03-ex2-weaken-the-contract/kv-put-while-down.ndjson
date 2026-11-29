@@ -1,0 +1,3 @@
+{"#":"Hand-written for exercise 14-03-ex2: a put acknowledged while the server is down. SPDX-License-Identifier: MIT"}
+{"op":"crash"}
+{"op":"put","k":"a","v":1}

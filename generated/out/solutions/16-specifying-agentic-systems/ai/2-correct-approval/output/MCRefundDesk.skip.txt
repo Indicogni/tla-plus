@@ -1,0 +1,8 @@
+solutions/16-specifying-agentic-systems/ai/2-correct-approval/output/MCRefundDesk.skip  MCRefundDesk.skip.cfg  (Requests={r1, r2})
+parse ok
+model check: invariant LargeNeedsHuman violated; trace has 3 states (2 steps); 11 distinct states
+expected outcome met: violation LargeNeedsHuman
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         stage = (r1 :> "new" @@ r2 :> "new"), size = (r1 :> "unset" @@ r2 :> "unset"), approver = (r1 :> "none" @@ r2 :> "none"), payouts = (r1 :> 0 @@ r2 :> 0)
+  2  SkipPropose  stage: (r1 :> "new" @@ r2 :> "new") -> (r1 :> "approved" @@ r2 :> "new"), size: (r1 :> "unset" @@ r2 :> "unset") -> (r1 :> "large" @@ r2 :> "unset")
+  3  Pay          stage: (r1 :> "approved" @@ r2 :> "new") -> (r1 :> "paid" @@ r2 :> "new"), payouts: (r1 :> 0 @@ r2 :> 0) -> (r1 :> 1 @@ r2 :> 0)

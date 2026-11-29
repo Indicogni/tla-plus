@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "09-eventually/exercises/02-ex1-north-again-and-again/MCLighthouse.dark",
+  "id": "09-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "SweepsNorth"},
+  "vars": ["beam", "lamp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"beam": 1, "lamp": "off"},
+      "text": {"beam": "1", "lamp": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "DarkTurn",
+      "v": {"beam": 2, "lamp": "off"},
+      "text": {"beam": "2", "lamp": "\"off\""}
+    },
+    {
+      "n": 3,
+      "action": "DarkTurn",
+      "v": {"beam": 3, "lamp": "off"},
+      "text": {"beam": "3", "lamp": "\"off\""}
+    },
+    {
+      "n": 4,
+      "action": "DarkTurn",
+      "v": {"beam": 4, "lamp": "off"},
+      "text": {"beam": "4", "lamp": "\"off\""}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "DarkTurn",
+  "stutter": false
+}

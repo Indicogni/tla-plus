@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/01-ex2-state-the-assumption/FixLoop.nofix",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyMerged"},
+  "vars": ["phase", "patch"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"phase": "write", "patch": "none"},
+      "text": {"phase": "\"write\"", "patch": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "WritePatch",
+      "v": {"phase": "test", "patch": "failing"},
+      "text": {"phase": "\"test\"", "patch": "\"failing\""}
+    },
+    {
+      "n": 3,
+      "action": "RunTests",
+      "v": {"phase": "write", "patch": "failing"},
+      "text": {"phase": "\"write\"", "patch": "\"failing\""}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "WritePatch",
+  "stutter": false
+}

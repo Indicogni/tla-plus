@@ -1,0 +1,198 @@
+{
+  "v": 1,
+  "key": "solutions/11-refinement/exercises/01-ex1-ask-the-fine-model/MCReplicatedKV.early",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AckMeansCopied"},
+  "vars": ["net", "primary", "backup", "busy"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "net": {"set": []},
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "busy": false
+      },
+      "text": {"net": "{}", "primary": "(k1 :> NoVal @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "busy": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "ClientPut",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "put",
+                "key": {"mv": "k1"},
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "busy": true
+      },
+      "text": {"net": "{[type |-> \"put\", key |-> k1, val |-> v1]}", "primary": "(k1 :> NoVal @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "busy": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "PrimaryApply",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "sync",
+                "map": {
+                  "fn": [
+                    [
+                      {"mv": "k1"},
+                      {"mv": "v1"}
+                    ],
+                    [
+                      {"mv": "k2"},
+                      {"mv": "NoVal"}
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "busy": true
+      },
+      "text": {"net": "{[type |-> \"sync\", map |-> (k1 :> v1 @@ k2 :> NoVal)]}", "primary": "(k1 :> v1 @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "busy": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "EarlyAck",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {"type": "ack"}
+            },
+            {
+              "rec": {
+                "type": "install",
+                "map": {
+                  "fn": [
+                    [
+                      {"mv": "k1"},
+                      {"mv": "v1"}
+                    ],
+                    [
+                      {"mv": "k2"},
+                      {"mv": "NoVal"}
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "busy": true
+      },
+      "text": {"net": "{[type |-> \"ack\"], [type |-> \"install\", map |-> (k1 :> v1 @@ k2 :> NoVal)]}", "primary": "(k1 :> v1 @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)", "busy": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

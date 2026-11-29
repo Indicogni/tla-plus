@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Specs (AUTHORING §10, §11.1, §12.7): `./tla check --all`, sharded by chapter, with PlusCal
+# re-translation diffed against the committed translation, `./tla facts --check` per shard, and
+# `./tla gen --check` and the engine self-test once. Every run re-checks witnesses and coverage, so
+# a property that has gone vacuous fails on any change to Props, cfgs, MC wrappers or solutions.
+# Required status check: "specs" (the aggregate job at the end).
+name: specs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: specs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TLA_JAVA: ${{ github.workspace }}/.tools/jdk/bin/java
+  TLA_JOBS: '4'
+  NO_COLOR: '1'
+
+jobs:
+  plan:
+    name: plan shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: List shards (fails if a content folder belongs to no shard)
+        id: matrix
+        run: echo "shards=$(scripts/ci/specs-shard.sh --matrix)" >> "$GITHUB_OUTPUT"
+
+  shard:
+    name: specs ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Fetch the pinned jar and JDK (SHA-256 checked against tools.lock)
+        run: scripts/get-tools.sh --jdk --telemetry-opt-out
+      - name: ./tla doctor
+        run: ./tla doctor
+      - name: check --all and facts --check for this shard
+        run: scripts/ci/specs-shard.sh "$SHARD"
+      - name: PlusCal re-translation diff
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/pluscal-check.mjs --shard "$SHARD"
+      - name: Keep the raw TLC logs of a failing shard
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tla-logs-${{ matrix.shard }}
+          path: ${{ runner.temp }}/tla-shard-${{ matrix.shard }}/.tla-out/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+          # The logs sit under the engine's .tla-out/ folder, which counts as hidden.
+          include-hidden-files: true
+
+  global:
+    name: gen and engine self-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Fetch the pinned jar and JDK
+        run: scripts/get-tools.sh --jdk --telemetry-opt-out
+      - name: ./tla gen --check
+        run: ./tla gen --check
+      - name: ./tla selftest
+        if: ${{ !cancelled() }}
+        run: ./tla selftest
+
+  specs:
+    name: specs
+    needs: [plan, shard, global]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every shard and the global checks passed
+        env:
+          RESULTS: ${{ needs.plan.result }} ${{ needs.shard.result }} ${{ needs.global.result }}
+        run: |
+          echo "plan, shards, global: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

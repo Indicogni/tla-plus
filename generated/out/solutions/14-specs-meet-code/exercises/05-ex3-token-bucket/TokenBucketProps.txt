@@ -1,0 +1,6 @@
+solutions/14-specs-meet-code/exercises/05-ex3-token-bucket/TokenBucketProps  TokenBucketProps.cfg  (Burst=2, MaxTime=4)
+parse ok
+model check: no violation found in 45 distinct states (61 generated, depth 11)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Recovering reached (trace of 5 states)

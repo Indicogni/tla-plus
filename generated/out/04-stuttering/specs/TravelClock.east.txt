@@ -1,0 +1,6 @@
+04-stuttering/specs/TravelClock.east  TravelClock.east.cfg
+parse ok
+model check: no violation found in 720 distinct states (1441 generated, depth 71)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AlmostNoon reached (trace of 71 states)

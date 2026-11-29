@@ -1,0 +1,6 @@
+solutions/10-fairness/gate/twin/ChargingStation  ChargingStation.cfg  (N=3)
+parse ok
+model check: no violation found in 60 distinct states (181 generated, depth 7)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness FullLot reached (trace of 5 states)

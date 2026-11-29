@@ -1,0 +1,11 @@
+checkpoints/CP2-after-08/traces/2-loyalty-points/LoyaltyPoints  LoyaltyPoints.cfg  (Purchases={u1, u2}, NoId=NoId)
+parse ok
+model check: invariant OneStampPerPurchase violated; trace has 6 states (5 steps); 11 distinct states
+expected outcome met: violation OneStampPerPurchase
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    net = {}, lastId = NoId, stamps = <<>>
+  2  Report  net: {} -> {[id |-> u1]}
+  3  Report  net: {[id |-> u1]} -> {[id |-> u1], [id |-> u2]}
+  4  Award   lastId: NoId -> u1, stamps: <<>> -> <<u1>>
+  5  Award   lastId: u1 -> u2, stamps: <<u1>> -> <<u1, u2>>
+  6  Award   lastId: u2 -> u1, stamps: <<u1, u2>> -> <<u1, u2, u1>>

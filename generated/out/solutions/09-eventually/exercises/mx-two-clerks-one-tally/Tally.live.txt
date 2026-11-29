@@ -1,0 +1,6 @@
+solutions/09-eventually/exercises/mx-two-clerks-one-tally/Tally.live  Tally.live.cfg
+parse ok
+model check: no violation found in 9 distinct states (11 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness OneDoneOneWaiting reached (trace of 3 states)

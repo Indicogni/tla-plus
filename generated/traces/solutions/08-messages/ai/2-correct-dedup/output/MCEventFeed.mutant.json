@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/ai/2-correct-dedup/output/MCEventFeed.mutant",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AppliedOnce"},
+  "vars": ["last", "chan", "applied", "dropped", "sent", "replays"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "last": 0,
+        "chan": {"seq": []},
+        "applied": {
+          "seq": [0, 0, 0]
+        },
+        "dropped": 0,
+        "sent": 0,
+        "replays": 0
+      },
+      "text": {"last": "0", "chan": "<<>>", "applied": "<<0, 0, 0>>", "dropped": "0", "sent": "0", "replays": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "last": 0,
+        "chan": {
+          "seq": [1]
+        },
+        "applied": {
+          "seq": [0, 0, 0]
+        },
+        "dropped": 0,
+        "sent": 1,
+        "replays": 0
+      },
+      "text": {"last": "0", "chan": "<<1>>", "applied": "<<0, 0, 0>>", "dropped": "0", "sent": "1", "replays": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Replay",
+      "v": {
+        "last": 0,
+        "chan": {
+          "seq": [1, 1]
+        },
+        "applied": {
+          "seq": [0, 0, 0]
+        },
+        "dropped": 0,
+        "sent": 1,
+        "replays": 1
+      },
+      "text": {"last": "0", "chan": "<<1, 1>>", "applied": "<<0, 0, 0>>", "dropped": "0", "sent": "1", "replays": "1"}
+    },
+    {
+      "n": 4,
+      "action": "MutantConsume",
+      "v": {
+        "last": 1,
+        "chan": {
+          "seq": [1]
+        },
+        "applied": {
+          "seq": [1, 0, 0]
+        },
+        "dropped": 0,
+        "sent": 1,
+        "replays": 1
+      },
+      "text": {"last": "1", "chan": "<<1>>", "applied": "<<1, 0, 0>>", "dropped": "0", "sent": "1", "replays": "1"}
+    },
+    {
+      "n": 5,
+      "action": "MutantConsume",
+      "v": {
+        "last": 1,
+        "chan": {"seq": []},
+        "applied": {
+          "seq": [2, 0, 0]
+        },
+        "dropped": 0,
+        "sent": 1,
+        "replays": 1
+      },
+      "text": {"last": "1", "chan": "<<>>", "applied": "<<2, 0, 0>>", "dropped": "0", "sent": "1", "replays": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/02-ex2-lock-intent/AtomicLock",
+  "id": "11-02-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["holder"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "holder": {"mv": "c1"}
+      },
+      "text": {"holder": "c1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

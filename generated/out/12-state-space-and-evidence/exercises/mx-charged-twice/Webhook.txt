@@ -1,0 +1,11 @@
+12-mx  Webhook.cfg  (Payments={pay1, pay2}, Workers={w1, w2}, None=None)
+parse ok
+model check: invariant ChargedOnce violated; trace has 6 states (5 steps); 35 distinct states
+expected outcome met: violation ChargedOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    calls = {}, holding = (w1 :> None @@ w2 :> None), charged = (pay1 :> 0 @@ pay2 :> 0), done = {}
+  2  Call    calls: {} -> {pay1}
+  3  Check   holding: (w1 :> None @@ w2 :> None) -> (w1 :> pay1 @@ w2 :> None)
+  4  Check   holding: (w1 :> pay1 @@ w2 :> None) -> (w1 :> pay1 @@ w2 :> pay1)
+  5  Charge  holding: (w1 :> pay1 @@ w2 :> pay1) -> (w1 :> None @@ w2 :> pay1), charged: (pay1 :> 0 @@ pay2 :> 0) -> (pay1 :> 1 @@ pay2 :> 0), done: {} -> {pay1}
+  6  Charge  holding: (w1 :> None @@ w2 :> pay1) -> (w1 :> None @@ w2 :> None), charged: (pay1 :> 1 @@ pay2 :> 0) -> (pay1 :> 2 @@ pay2 :> 0)

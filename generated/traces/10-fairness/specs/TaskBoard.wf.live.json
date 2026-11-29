@@ -1,0 +1,156 @@
+{
+  "v": 1,
+  "key": "10-fairness/specs/TaskBoard.wf.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyClaimed"},
+  "vars": ["ask", "net", "owner"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "ask": {
+          "fn": [
+            [
+              {"mv": "W1"},
+              "idle"
+            ],
+            [
+              {"mv": "W2"},
+              "idle"
+            ]
+          ]
+        },
+        "net": {"set": []},
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"ask": "(W1 :> \"idle\" @@ W2 :> \"idle\")", "net": "{}", "owner": "NoOne"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "ask": {
+          "fn": [
+            [
+              {"mv": "W1"},
+              "asking"
+            ],
+            [
+              {"mv": "W2"},
+              "idle"
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "W1"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"ask": "(W1 :> \"asking\" @@ W2 :> \"idle\")", "net": "{W1}", "owner": "NoOne"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "ask": {
+          "fn": [
+            [
+              {"mv": "W1"},
+              "asking"
+            ],
+            [
+              {"mv": "W2"},
+              "asking"
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "W1"},
+            {"mv": "W2"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"ask": "(W1 :> \"asking\" @@ W2 :> \"asking\")", "net": "{W1, W2}", "owner": "NoOne"}
+    },
+    {
+      "n": 4,
+      "action": "Lose",
+      "v": {
+        "ask": {
+          "fn": [
+            [
+              {"mv": "W1"},
+              "asking"
+            ],
+            [
+              {"mv": "W2"},
+              "asking"
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "W1"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"ask": "(W1 :> \"asking\" @@ W2 :> \"asking\")", "net": "{W1}", "owner": "NoOne"}
+    },
+    {
+      "n": 5,
+      "action": "Lose",
+      "v": {
+        "ask": {
+          "fn": [
+            [
+              {"mv": "W1"},
+              "asking"
+            ],
+            [
+              {"mv": "W2"},
+              "asking"
+            ]
+          ]
+        },
+        "net": {"set": []},
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"ask": "(W1 :> \"asking\" @@ W2 :> \"asking\")", "net": "{}", "owner": "NoOne"}
+    },
+    {
+      "n": 6,
+      "action": "Retry",
+      "v": {
+        "ask": {
+          "fn": [
+            [
+              {"mv": "W1"},
+              "asking"
+            ],
+            [
+              {"mv": "W2"},
+              "asking"
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "W1"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"ask": "(W1 :> \"asking\" @@ W2 :> \"asking\")", "net": "{W1}", "owner": "NoOne"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "Retry(W2)",
+  "stutter": false
+}

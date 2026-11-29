@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/05-ex1-wait-for-room/BakeryTray",
+  "id": "07-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "FitsOnTray"},
+  "vars": ["pc", "tray", "sold", "next"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"oven": "Bake", "assistant": "Sell"}
+        },
+        "tray": {"seq": []},
+        "sold": {"seq": []},
+        "next": 1
+      },
+      "text": {"pc": "[oven |-> \"Bake\", assistant |-> \"Sell\"]", "tray": "<<>>", "sold": "<<>>", "next": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Bake",
+      "v": {
+        "pc": {
+          "rec": {"oven": "Bake", "assistant": "Sell"}
+        },
+        "tray": {
+          "seq": [1]
+        },
+        "sold": {"seq": []},
+        "next": 2
+      },
+      "text": {"pc": "[oven |-> \"Bake\", assistant |-> \"Sell\"]", "tray": "<<1>>", "sold": "<<>>", "next": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Bake",
+      "v": {
+        "pc": {
+          "rec": {"oven": "Bake", "assistant": "Sell"}
+        },
+        "tray": {
+          "seq": [1, 2]
+        },
+        "sold": {"seq": []},
+        "next": 3
+      },
+      "text": {"pc": "[oven |-> \"Bake\", assistant |-> \"Sell\"]", "tray": "<<1, 2>>", "sold": "<<>>", "next": "3"}
+    },
+    {
+      "n": 4,
+      "action": "Bake",
+      "v": {
+        "pc": {
+          "rec": {"oven": "Bake", "assistant": "Sell"}
+        },
+        "tray": {
+          "seq": [1, 2, 3]
+        },
+        "sold": {"seq": []},
+        "next": 4
+      },
+      "text": {"pc": "[oven |-> \"Bake\", assistant |-> \"Sell\"]", "tray": "<<1, 2, 3>>", "sold": "<<>>", "next": "4"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

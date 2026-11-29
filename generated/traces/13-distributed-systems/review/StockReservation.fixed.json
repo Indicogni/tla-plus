@@ -1,0 +1,313 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/review/StockReservation.fixed",
+  "id": "13-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Consistent"},
+  "vars": ["wh", "coord", "yes", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "open"
+            ],
+            [
+              {"mv": "w2"},
+              "open"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {"set": []}
+      },
+      "text": {"wh": "(w1 :> \"open\" @@ w2 :> \"open\")", "coord": "\"collecting\"", "yes": "{}", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Hold",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "held"
+            ],
+            [
+              {"mv": "w2"},
+              "open"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"held\" @@ w2 :> \"open\")", "coord": "\"collecting\"", "yes": "{}", "net": "{[kind |-> \"yes\", from |-> w1]}"}
+    },
+    {
+      "n": 3,
+      "action": "Hold",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "held"
+            ],
+            [
+              {"mv": "w2"},
+              "held"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"held\" @@ w2 :> \"held\")", "coord": "\"collecting\"", "yes": "{}", "net": "{[kind |-> \"yes\", from |-> w1], [kind |-> \"yes\", from |-> w2]}"}
+    },
+    {
+      "n": 4,
+      "action": "GiveUp",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "released"
+            ],
+            [
+              {"mv": "w2"},
+              "held"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"released\" @@ w2 :> \"held\")", "coord": "\"collecting\"", "yes": "{}", "net": "{[kind |-> \"yes\", from |-> w1], [kind |-> \"yes\", from |-> w2]}"}
+    },
+    {
+      "n": 5,
+      "action": "Tally",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "released"
+            ],
+            [
+              {"mv": "w2"},
+              "held"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {
+          "set": [
+            {"mv": "w1"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"released\" @@ w2 :> \"held\")", "coord": "\"collecting\"", "yes": "{w1}", "net": "{[kind |-> \"yes\", from |-> w1], [kind |-> \"yes\", from |-> w2]}"}
+    },
+    {
+      "n": 6,
+      "action": "Tally",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "released"
+            ],
+            [
+              {"mv": "w2"},
+              "held"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {
+          "set": [
+            {"mv": "w1"},
+            {"mv": "w2"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"released\" @@ w2 :> \"held\")", "coord": "\"collecting\"", "yes": "{w1, w2}", "net": "{[kind |-> \"yes\", from |-> w1], [kind |-> \"yes\", from |-> w2]}"}
+    },
+    {
+      "n": 7,
+      "action": "Commit",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "released"
+            ],
+            [
+              {"mv": "w2"},
+              "held"
+            ]
+          ]
+        },
+        "coord": "committed",
+        "yes": {
+          "set": [
+            {"mv": "w1"},
+            {"mv": "w2"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"released\" @@ w2 :> \"held\")", "coord": "\"committed\"", "yes": "{w1, w2}", "net": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> w1], [kind |-> \"yes\", from |-> w2] }"}
+    },
+    {
+      "n": 8,
+      "action": "Confirm",
+      "v": {
+        "wh": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "released"
+            ],
+            [
+              {"mv": "w2"},
+              "reserved"
+            ]
+          ]
+        },
+        "coord": "committed",
+        "yes": {
+          "set": [
+            {"mv": "w1"},
+            {"mv": "w2"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "w2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"wh": "(w1 :> \"released\" @@ w2 :> \"reserved\")", "coord": "\"committed\"", "yes": "{w1, w2}", "net": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> w1], [kind |-> \"yes\", from |-> w2] }"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

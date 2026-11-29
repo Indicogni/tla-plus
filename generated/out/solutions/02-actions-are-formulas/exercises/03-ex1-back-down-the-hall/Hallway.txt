@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/03-ex1-back-down-the-hall/Hallway  Hallway.cfg
+parse ok
+model check: no violation found in 4 distinct states (7 generated, depth 4)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness FarEnd reached (trace of 4 states)

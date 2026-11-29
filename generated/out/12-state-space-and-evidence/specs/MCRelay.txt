@@ -1,0 +1,7 @@
+12-state-space-and-evidence/specs/MCRelay  MCRelay.cfg  (Runners={r1, r2})
+parse ok
+model check: no violation found in 2 distinct states (5 generated, depth 2)
+TLC warning: Declaring symmetry during liveness checking is dangerous. It might cause TLC to miss violations of the stated liveness properties. Please check liveness without symmetry defined.
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Finished reached (trace of 2 states)

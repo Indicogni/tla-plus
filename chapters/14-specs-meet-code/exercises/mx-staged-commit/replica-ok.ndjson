@@ -1,0 +1,11 @@
+{"#":"Two-phase store log, a normal run. SPDX-License-Identifier: MIT"}
+{"op":"prepare","k":"a","v":1}
+{"op":"commit","k":"a"}
+{"op":"get","k":"a","v":1}
+{"op":"prepare","k":"b","v":2}
+{"op":"prepare","k":"a","v":2}
+{"op":"get","k":"a","v":1}
+{"op":"commit","k":"b"}
+{"op":"get","k":"b","v":2}
+{"op":"commit","k":"a"}
+{"op":"get","k":"a","v":2}

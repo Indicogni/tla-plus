@@ -1,0 +1,7 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifyCrash  ClassifyCrash.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by action Crash of the next-state relation. The following variable is not defined: disk.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   mem = FALSE, up = TRUE, disk = FALSE
+  2  Crash  up: TRUE -> FALSE, disk: FALSE -> null

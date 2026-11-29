@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/review/MCParcelLocker.reset  MCParcelLocker.reset.cfg
+parse ok
+model check: no violation found in 6 distinct states (9 generated, depth 6)
+expected outcome met: pass
+coverage: CourierOpens, Drop, CustomerOpens, TakeAnyDoor, ShutResets fired
+witness Collected reached (trace of 6 states)

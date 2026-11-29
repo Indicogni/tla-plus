@@ -1,0 +1,12 @@
+06-04-ex2  PetersonByHand.cfg  (Procs={p1, p2})
+parse ok
+model check: invariant MutualExclusion violated; trace has 7 states (6 steps); 39 distinct states
+expected outcome met: violation MutualExclusion
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      flag = (p1 :> FALSE @@ p2 :> FALSE), turn = p1, pc = (p1 :> "idle" @@ p2 :> "idle")
+  2  Announce  turn: p1 -> p2, pc: (p1 :> "idle" @@ p2 :> "idle") -> (p1 :> "settle" @@ p2 :> "idle")
+  3  Announce  turn: p2 -> p1, pc: (p1 :> "settle" @@ p2 :> "idle") -> (p1 :> "settle" @@ p2 :> "settle")
+  4  Settle    flag: (p1 :> FALSE @@ p2 :> FALSE) -> (p1 :> FALSE @@ p2 :> TRUE), pc: (p1 :> "settle" @@ p2 :> "settle") -> (p1 :> "settle" @@ p2 :> "wait")
+  5  Enter     pc: (p1 :> "settle" @@ p2 :> "wait") -> (p1 :> "settle" @@ p2 :> "inside")
+  6  Settle    flag: (p1 :> FALSE @@ p2 :> TRUE) -> (p1 :> TRUE @@ p2 :> TRUE), pc: (p1 :> "settle" @@ p2 :> "inside") -> (p1 :> "wait" @@ p2 :> "inside")
+  7  Enter     pc: (p1 :> "wait" @@ p2 :> "inside") -> (p1 :> "inside" @@ p2 :> "inside")

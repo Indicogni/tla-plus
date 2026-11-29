@@ -1,0 +1,7 @@
+04-ai1  MCWallClock.cfg
+parse ok
+model check: action property HoursOnlyTick violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: property HoursOnlyTick
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        hours = 0, minutes = 0
+  2  MinuteTick  minutes: 0 -> 1

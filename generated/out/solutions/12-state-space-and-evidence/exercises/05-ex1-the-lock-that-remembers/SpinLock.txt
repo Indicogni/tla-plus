@@ -1,0 +1,6 @@
+solutions/12-state-space-and-evidence/exercises/05-ex1-the-lock-that-remembers/SpinLock  SpinLock.cfg
+parse ok
+model check: no violation found in 3 distinct states (5 generated, depth 2)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Inside reached (trace of 2 states)

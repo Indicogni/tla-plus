@@ -1,0 +1,9 @@
+solutions/08-messages/ai/1-assumes-fifo/output/MCMailPrefs  MCMailPrefs.cfg  (MaxClicks=3)
+parse ok
+model check: invariant NoSubscribeStillPending violated; trace has 4 states (3 steps); 7 distinct states
+expected outcome met: violation NoSubscribeStillPending
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    clicks = 0, link = <<>>, subscribed = FALSE, wanted = FALSE
+  2  Toggle  clicks: 0 -> 1, link: <<>> -> <<"sub">>, wanted: FALSE -> TRUE
+  3  Toggle  clicks: 1 -> 2, link: <<"sub">> -> <<"sub", "unsub">>, wanted: TRUE -> FALSE
+  4  Handle  link: <<"sub", "unsub">> -> <<"sub">>

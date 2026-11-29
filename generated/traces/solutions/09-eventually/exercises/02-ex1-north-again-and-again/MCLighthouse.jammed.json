@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/02-ex1-north-again-and-again/MCLighthouse.jammed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "SweepsNorth"},
+  "vars": ["beam", "lamp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"beam": 1, "lamp": "off"},
+      "text": {"beam": "1", "lamp": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "SwitchOn",
+      "v": {"beam": 1, "lamp": "warming"},
+      "text": {"beam": "1", "lamp": "\"warming\""}
+    },
+    {
+      "n": 3,
+      "action": "WarmUp",
+      "v": {"beam": 1, "lamp": "on"},
+      "text": {"beam": "1", "lamp": "\"on\""}
+    },
+    {
+      "n": 4,
+      "action": "JammedTurn",
+      "v": {"beam": 2, "lamp": "on"},
+      "text": {"beam": "2", "lamp": "\"on\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

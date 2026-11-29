@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/5-seat-counter/output/SeatCounter",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverbooking"},
+  "vars": ["sold", "vipHeld"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"sold": 0, "vipHeld": 1},
+      "text": {"sold": "0", "vipHeld": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Sell",
+      "v": {"sold": 1, "vipHeld": 1},
+      "text": {"sold": "1", "vipHeld": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Sell",
+      "v": {"sold": 2, "vipHeld": 1},
+      "text": {"sold": "2", "vipHeld": "1"}
+    },
+    {
+      "n": 4,
+      "action": "ConvertVip",
+      "v": {"sold": 3, "vipHeld": 1},
+      "text": {"sold": "3", "vipHeld": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,10 @@
+{"#":"Written by the course, not by the agent: run 2 as it would be logged under the tightened logging plan in HANDOFF-ANSWER.md, which adds a restart record. SPDX-License-Identifier: MIT"}
+{"op":"send","id":"o1"}
+{"op":"apply","id":"o1"}
+{"op":"send","id":"o2"}
+{"op":"apply","id":"o2"}
+{"op":"confirm","id":"o2"}
+{"op":"restart"}
+{"op":"send","id":"o1"}
+{"op":"apply","id":"o1"}
+{"op":"confirm","id":"o1"}

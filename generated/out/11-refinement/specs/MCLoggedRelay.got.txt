@@ -1,0 +1,13 @@
+11-refinement/specs/MCLoggedRelay.got  MCLoggedRelay.got.cfg  (Input<-ThreeMessages, None=None)
+parse ok
+model check: action property GotStep violated; trace has 7 states (6 steps); 9 distinct states
+TLC warning: The formula GotInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula GotInit holds in all states of every behavior, use INVARIANT GotInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula GotInit changes it into a temporal formula, asserting that GotInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property GotStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     outbox = None, inbox = None, out = <<>>, got = <<>>, sent = 0
+  2  Send     outbox: None -> "a", sent: 0 -> 1
+  3  Forward  outbox: "a" -> None, inbox: None -> "a", out: <<>> -> <<"a">>
+  4  Send     outbox: None -> "b", sent: 1 -> 2
+  5  Receive  inbox: "a" -> None, got: <<>> -> <<"a">>
+  6  Forward  outbox: "b" -> None, inbox: None -> "b", out: <<"a">> -> <<"a", "b">>
+  7  Receive  inbox: "b" -> None, got: <<"a">> -> <<"b", "a">>

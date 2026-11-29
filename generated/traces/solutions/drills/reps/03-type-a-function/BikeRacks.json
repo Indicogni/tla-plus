@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "key": "solutions/drills/reps/03-type-a-function/BikeRacks",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["parked", "riding"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "parked": {
+          "fn": [
+            [
+              {"mv": "east"},
+              0
+            ],
+            [
+              {"mv": "west"},
+              0
+            ]
+          ]
+        },
+        "riding": 5
+      },
+      "text": {"parked": "(east :> 0 @@ west :> 0)", "riding": "5"}
+    },
+    {
+      "n": 2,
+      "action": "Park",
+      "v": {
+        "parked": {
+          "fn": [
+            [
+              {"mv": "east"},
+              1
+            ],
+            [
+              {"mv": "west"},
+              0
+            ]
+          ]
+        },
+        "riding": 4
+      },
+      "text": {"parked": "(east :> 1 @@ west :> 0)", "riding": "4"}
+    },
+    {
+      "n": 3,
+      "action": "Park",
+      "v": {
+        "parked": {
+          "fn": [
+            [
+              {"mv": "east"},
+              2
+            ],
+            [
+              {"mv": "west"},
+              0
+            ]
+          ]
+        },
+        "riding": 3
+      },
+      "text": {"parked": "(east :> 2 @@ west :> 0)", "riding": "3"}
+    },
+    {
+      "n": 4,
+      "action": "Park",
+      "v": {
+        "parked": {
+          "fn": [
+            [
+              {"mv": "east"},
+              3
+            ],
+            [
+              {"mv": "west"},
+              0
+            ]
+          ]
+        },
+        "riding": 2
+      },
+      "text": {"parked": "(east :> 3 @@ west :> 0)", "riding": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

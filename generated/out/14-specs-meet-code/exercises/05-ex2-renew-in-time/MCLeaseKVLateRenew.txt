@@ -1,0 +1,7 @@
+14-05-ex2  MCLeaseKVLateRenew.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=5, Vals={1, 2})
+parse ok
+model check: no violation found in 510 distinct states (2025 generated, depth 10)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Renewed reached (trace of 4 states)
+witness LapsedWriter reached (trace of 6 states)

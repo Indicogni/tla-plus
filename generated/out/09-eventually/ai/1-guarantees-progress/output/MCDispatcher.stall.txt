@@ -1,0 +1,4 @@
+09-ai1  MCDispatcher.stall.cfg  (Tickets={"t1", "t2", "t3"})
+parse ok
+model check: TLC error: The property EveryTicketAssigned specified in the configuration file
+expected outcome met: error EveryTicketAssigned

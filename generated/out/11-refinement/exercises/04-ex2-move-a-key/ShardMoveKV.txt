@@ -1,0 +1,7 @@
+11-04-ex2  ShardMoveKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: action property WriteVisible violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: property WriteVisible
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   owner = (k1 :> "A" @@ k2 :> "A"), a = (k1 :> NoVal @@ k2 :> NoVal), b = (k1 :> NoVal @@ k2 :> NoVal)
+  2  Write  a: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal)

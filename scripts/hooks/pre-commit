@@ -1,0 +1,35 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Optional local pre-commit hook (AUTHORING.md §12.2, §12.4). Install it with:
+#   cp scripts/hooks/pre-commit .git/hooks/pre-commit
+# It blocks a commit whose staged files contain a home-directory path or an email address
+# other than feedback@indicogni.com, or any name listed in the untracked file
+# .git/info/name-denylist (one name per line). The denylist is never committed, in any form.
+set -eu
+status=0
+files=$(git diff --cached --name-only --diff-filter=ACM)
+[ -n "$files" ] || exit 0
+for f in $files; do
+  [ -f "$f" ] || continue
+  case "$f" in LICENSE|LICENSE-TEXT) continue ;; esac
+  # shellcheck disable=SC1003
+  if git show ":$f" | grep -nE '/home/[A-Za-z0-9._-]+/|/Users/[A-Za-z0-9._-]+/|[Cc]:\\Users\\[A-Za-z0-9._-]+\\' >/dev/null; then
+    echo "pre-commit: $f contains a home-directory path" >&2; status=1
+  fi
+  if git show ":$f" | grep -noE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' | grep -v 'feedback@indicogni.com' | grep -v 'noreply@' >/dev/null; then
+    echo "pre-commit: $f contains an email address other than feedback@indicogni.com" >&2; status=1
+  fi
+done
+deny="$(git rev-parse --git-dir)/info/name-denylist"
+if [ -f "$deny" ]; then
+  while IFS= read -r name; do
+    [ -n "$name" ] || continue
+    for f in $files; do
+      [ -f "$f" ] || continue
+      if git show ":$f" | grep -qiF -- "$name"; then echo "pre-commit: $f contains a denylisted name" >&2; status=1; fi
+    done
+  done < "$deny"
+fi
+exit $status

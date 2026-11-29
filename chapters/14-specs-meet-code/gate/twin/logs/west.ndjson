@@ -1,0 +1,14 @@
+{"#":"Garage controller log, west entrance, one evening. SPDX-License-Identifier: MIT"}
+{"kind":"arrive","level":1,"free":2}
+{"kind":"arrive","level":2,"free":2}
+{"kind":"arrive","level":2,"free":1}
+{"kind":"shift","src":1,"dst":2,"free":0}
+{"kind":"leave","level":2,"free":1}
+{"kind":"arrive","level":1,"free":2}
+{"kind":"leave","level":2,"free":3}
+{"kind":"arrive","level":2,"free":2}
+{"kind":"arrive","level":2,"free":1}
+{"kind":"shift","src":1,"dst":2,"free":0}
+{"kind":"leave","level":1,"free":4}
+{"kind":"arrive","level":2,"free":-1}
+{"kind":"shift","src":2,"dst":1,"free":-1}

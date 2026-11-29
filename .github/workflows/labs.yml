@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Labs (AUTHORING §7.11, §10): Tier A data is fresh, Tier B builder models match their TLA+ twins,
+# the lasso evaluator and the scheduler's fair components agree with TLC, lab data is internally
+# consistent (lassos close, the ENABLED rule holds along loops), and the value and trace parsers
+# pass their goldens and a fuzz run.
+# Required status check: "labs".
+name: labs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  labs:
+    name: labs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TLA_JAVA: ${{ github.workspace }}/.tools/jdk/bin/java
+      TLA_JOBS: '4'
+      NO_COLOR: '1'
+      FUZZ_SEED: ${{ github.run_id }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Fetch the pinned jar and JDK (SHA-256 checked against tools.lock)
+        run: scripts/get-tools.sh --jdk --telemetry-opt-out
+
+      - name: ./tla labs --check (Tier A data equals a fresh TLC run)
+        run: ./tla labs --check
+
+      - name: Tier B twin cross-check (builder BFS equals the twin's TLC state graph)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/labs-twins.mjs
+
+      - name: Lab data consistency and the ENABLED rule along lassos
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/labs-data-check.mjs
+
+      - name: Lasso evaluator cross-check (every fixture lasso and the small-lasso sweep, by TLC)
+        if: ${{ !cancelled() }}
+        run: node site/test-fixtures/regen-lasso.mjs --check
+
+      - name: Scheduler fair-component cross-check (every fairness setting, by TLC liveness runs)
+        if: ${{ !cancelled() }}
+        env:
+          XCHECK_JOBS: '4'
+        run: node site/test-fixtures/regen-scheduler.mjs --check
+
+      - name: Value and trace parser goldens (node --test)
+        if: ${{ !cancelled() }}
+        run: node --test site/test/*.test.mjs
+
+      - name: Trace parser fuzz run
+        if: ${{ !cancelled() }}
+        run: |
+          echo "seed $FUZZ_SEED (rerun locally with: node site/test/fuzz-trace.mjs --iterations 20000 --seed $FUZZ_SEED)"
+          node site/test/fuzz-trace.mjs --iterations 20000 --seed "$FUZZ_SEED"

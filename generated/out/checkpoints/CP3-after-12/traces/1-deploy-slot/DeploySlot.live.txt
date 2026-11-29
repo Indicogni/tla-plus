@@ -1,0 +1,12 @@
+checkpoints/CP3-after-12/traces/1-deploy-slot/DeploySlot.live  DeploySlot.live.cfg
+parse ok
+model check: temporal property NightlyDeploys violated; lasso of 6 states, looping back to state 4; 8 distinct states
+expected outcome met: property NightlyDeploys
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    pc = [nightly |-> "idle", hotfix |-> "idle"], slot = "none"
+  2  Queue   pc: [nightly |-> "idle", hotfix |-> "idle"] -> [nightly |-> "queued", hotfix |-> "idle"]
+  3  Queue   pc: [nightly |-> "queued", hotfix |-> "idle"] -> [nightly |-> "queued", hotfix |-> "queued"]
+  4  Take    pc: [nightly |-> "queued", hotfix |-> "queued"] -> [nightly |-> "queued", hotfix |-> "deploying"], slot: "none" -> "hotfix"
+  5  Finish  pc: [nightly |-> "queued", hotfix |-> "deploying"] -> [nightly |-> "queued", hotfix |-> "idle"], slot: "hotfix" -> "none"
+  6  Queue   pc: [nightly |-> "queued", hotfix |-> "idle"] -> [nightly |-> "queued", hotfix |-> "queued"]
+     Take("hotfix")  back to state 4

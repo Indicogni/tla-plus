@@ -1,0 +1,8 @@
+solutions/04-stuttering/exercises/03-ex2-hands-off-the-channel/MCTelevision.guide  MCTelevision.guide.cfg  (Channels=4, Loudest=2)
+parse ok
+model check: action property ChannelRule violated; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: property ChannelRule
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init            power = FALSE, channel = 1, volume = 1
+  2  PowerOn         power: FALSE -> TRUE
+  3  ForgetfulGuide  channel: 1 -> 3

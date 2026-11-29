@@ -1,0 +1,4 @@
+solutions/15-distrust-fluent-specs/exercises/05-ex2-a-witness-no-constraint-can-fake/MCWallet.gamed2  MCWallet.gamed2.cfg  (MaxAttempts=2)
+parse ok
+model check: no violation found in 25 distinct states (48 generated, depth 9)
+expected outcome met: pass

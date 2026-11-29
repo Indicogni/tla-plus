@@ -1,0 +1,12 @@
+08-04-ex2  AlternatingBitOverSet.cfg  (N=3)
+parse ok
+model check: invariant InOrder violated; trace has 7 states (6 steps); 7 distinct states
+expected outcome met: violation InOrder
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     next = 1, sbit = 0, rbit = 0, delivered = <<>>, dataNet = {}, ackNet = {}
+  2  Send     dataNet: {} -> {<<1, 0>>}
+  3  Receive  rbit: 0 -> 1, delivered: <<>> -> <<1>>, ackNet: {} -> {0}
+  4  GetAck   next: 1 -> 2, sbit: 0 -> 1
+  5  Send     dataNet: {<<1, 0>>} -> {<<1, 0>>, <<2, 1>>}
+  6  Receive  rbit: 1 -> 0, delivered: <<1>> -> <<1, 2>>, ackNet: {0} -> {0, 1}
+  7  Receive  rbit: 0 -> 1, delivered: <<1, 2>> -> <<1, 2, 1>>

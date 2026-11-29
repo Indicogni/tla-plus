@@ -1,0 +1,7 @@
+03-meet-tlc/specs/MCThermostat.assert  MCThermostat.assert.cfg  (Target=20, Band=2)
+parse ok
+model check: TLC error: Evaluating invariant AlarmBelowTarget failed.
+expected outcome met: error the room fell below the target
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  temp = 20, heater = "off"
+  2  Cool  temp: 20 -> 19

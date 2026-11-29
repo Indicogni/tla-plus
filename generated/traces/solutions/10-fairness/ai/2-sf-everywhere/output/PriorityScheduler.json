@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/10-fairness/ai/2-sf-everywhere/output/PriorityScheduler",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "LowRuns"},
+  "vars": ["highReady", "lowReady", "running"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"highReady": false, "lowReady": false, "running": "none"},
+      "text": {"highReady": "FALSE", "lowReady": "FALSE", "running": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "SubmitLow",
+      "v": {"highReady": false, "lowReady": true, "running": "none"},
+      "text": {"highReady": "FALSE", "lowReady": "TRUE", "running": "\"none\""}
+    },
+    {
+      "n": 3,
+      "action": "SubmitHigh",
+      "v": {"highReady": true, "lowReady": true, "running": "none"},
+      "text": {"highReady": "TRUE", "lowReady": "TRUE", "running": "\"none\""}
+    },
+    {
+      "n": 4,
+      "action": "RunHigh",
+      "v": {"highReady": false, "lowReady": true, "running": "high"},
+      "text": {"highReady": "FALSE", "lowReady": "TRUE", "running": "\"high\""}
+    },
+    {
+      "n": 5,
+      "action": "Finish",
+      "v": {"highReady": false, "lowReady": true, "running": "none"},
+      "text": {"highReady": "FALSE", "lowReady": "TRUE", "running": "\"none\""}
+    },
+    {
+      "n": 6,
+      "action": "SubmitHigh",
+      "v": {"highReady": true, "lowReady": true, "running": "none"},
+      "text": {"highReady": "TRUE", "lowReady": "TRUE", "running": "\"none\""}
+    }
+  ],
+  "loopTo": 4,
+  "loopAction": "RunHigh",
+  "stutter": false
+}

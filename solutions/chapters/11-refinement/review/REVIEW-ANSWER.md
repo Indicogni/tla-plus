@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-review · Answer
+
+**The flaw.** `Failover` promotes any backup that is not empty. A backup that is one sync behind is not empty, and promoting it rolls the store back: the write the primary applied, whose sync was still in flight, is gone. The design is wrong; the mapping and the intent are right.
+
+**How TLC shows it.** The teammate's `ReplicatedKV.cfg` checks only `TypeOK`, which a rolled-back store satisfies, so it passes with every action firing. The refinement check `MCReplicatedKV.cfg` fails with `KVStep`. Read with the shadow beside each state, the trace is a first write that completes, with its ack, and a second write to the other key that the primary applies. Then `Failover` promotes the backup, which has only the first write. The shadow goes from both keys written to one key written, a key returning to `NoVal`, and `AtomicKV` has no step that does that. The client had not yet been told about the second write, and that is the trap in "no data at all": the guard stops the worst rollback and allows a smaller one.
+
+**The fix.** Promote only a backup that holds everything the primary holds: replace `backup # Empty` with `backup = primary`, as the solution's `ReplicatedKV.tla` does. Both cfgs then pass, with all six actions firing and both witnesses reached. In a real system a backup cannot compare itself with a primary that has failed. The equivalent real rule is that the primary does not apply a write until the backup has it, or that clients retry every write they were not told about. The spec's guard states the condition such a mechanism has to establish.
+
+**Why the fixed model has fewer states.** After the fix, TLC reports the same distinct count as the model before the pull request, and far fewer than the teammate's. That is not a broken model. A failover that is allowed only when `backup = primary` leaves the primary's map where it was and empties the backup, which is exactly the state a `BackupCrash` reaches. In this model a safe failover reaches no new state; it reaches old states by a new route, as the crash did in lesson 11-01. The extra states of the flawed version were the rolled-back stores. Only the generated count, and the coverage line with `Failover` in it, show that the action is still there.
+
+**What the refinement check would not catch.** `AtomicKV` accepts any one-key change to a written value. A failover that rolled a key back from `v2` to `v1` would look like a write of `v1` and pass. The check caught this rollback because the lost value went back to `NoVal`. A stronger intent, one that also says what the client was told, would catch both; that is a different intent, with a client in it.
+
+**A review comment.**
+
+> `Failover` can promote a backup that is one sync behind, which silently undoes a write the primary has already applied; the guard `backup # Empty` rules out only the empty case. I found it with the chapter's refinement check against `AtomicKV`: the trace ends with a failover that takes a written key back to "never written", a step no correct store can take. Please promote only a backup that has every write the primary applied (in the model, `backup = primary`), and re-run `MCReplicatedKV.cfg`, not only `ReplicatedKV.cfg`, before merging.

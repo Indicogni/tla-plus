@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`NeverFour == big # 4` claims the big jug never holds exactly 4 cups; only the big jug can, since the small one holds at most 3. The starter's `TRUE` passed vacuously, and TLC even warned that the invariant was a constant-level formula. With the real claim, TLC refutes it, and the trace in the output is the recipe: read the action names in order. Because TLC searches breadth-first with one worker, no shorter recipe exists. The counterexample is the answer to the question, not a bug.

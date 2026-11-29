@@ -1,0 +1,11 @@
+solutions/16-specifying-agentic-systems/ai/1-dedupe-in-memory/output/ChargeAgent  ChargeAgent.cfg  (MaxTries=2)
+parse ok
+model check: invariant AtMostOnce violated; trace has 6 states (5 steps); 28 distinct states
+expected outcome met: violation AtMostOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init           status = "idle", dedupKey = 0, tries = 0, outbox = {}, inbox = {}, processed = {}, charged = 0
+  2  SubmitCharge   status: "idle" -> "inflight", dedupKey: 0 -> 1, tries: 0 -> 1, outbox: {} -> {1}
+  3  ProcessCharge  outbox: {1} -> {}, inbox: {} -> {1}, processed: {} -> {1}, charged: 0 -> 1
+  4  Crash          status: "inflight" -> "idle", dedupKey: 1 -> 0
+  5  SubmitCharge   status: "idle" -> "inflight", dedupKey: 0 -> 2, tries: 1 -> 2, outbox: {} -> {2}
+  6  ProcessCharge  outbox: {2} -> {}, inbox: {1} -> {1, 2}, processed: {1} -> {1, 2}, charged: 1 -> 2

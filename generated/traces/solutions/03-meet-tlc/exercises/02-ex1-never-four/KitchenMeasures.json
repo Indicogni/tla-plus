@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/exercises/02-ex1-never-four/KitchenMeasures",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverFour"},
+  "vars": ["small", "big"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"small": 0, "big": 0},
+      "text": {"small": "0", "big": "0"}
+    },
+    {
+      "n": 2,
+      "action": "FillBig",
+      "v": {"small": 0, "big": 7},
+      "text": {"small": "0", "big": "7"}
+    },
+    {
+      "n": 3,
+      "action": "PourBigIntoSmall",
+      "v": {"small": 3, "big": 4},
+      "text": {"small": "3", "big": "4"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/02-ex2-turnstile-trace/TurnstileTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["locked", "passed", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"locked": true, "passed": 0, "l": 0},
+      "text": {"locked": "TRUE", "passed": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchCoin",
+      "v": {"locked": false, "passed": 0, "l": 1},
+      "text": {"locked": "FALSE", "passed": "0", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchThrough",
+      "v": {"locked": true, "passed": 1, "l": 2},
+      "text": {"locked": "TRUE", "passed": "1", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchBlocked",
+      "v": {"locked": true, "passed": 1, "l": 3},
+      "text": {"locked": "TRUE", "passed": "1", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchCoin",
+      "v": {"locked": false, "passed": 1, "l": 4},
+      "text": {"locked": "FALSE", "passed": "1", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchCoin",
+      "v": {"locked": false, "passed": 1, "l": 5},
+      "text": {"locked": "FALSE", "passed": "1", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchThrough",
+      "v": {"locked": true, "passed": 2, "l": 6},
+      "text": {"locked": "TRUE", "passed": "2", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchBlocked",
+      "v": {"locked": true, "passed": 2, "l": 7},
+      "text": {"locked": "TRUE", "passed": "2", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchCoin",
+      "v": {"locked": false, "passed": 2, "l": 8},
+      "text": {"locked": "FALSE", "passed": "2", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchThrough",
+      "v": {"locked": true, "passed": 3, "l": 9},
+      "text": {"locked": "TRUE", "passed": "3", "l": "9"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/exercises/mx-names-stick/MCTaskBoard  MCTaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, None=None)
+parse ok
+model check: no violation found in 59 distinct states (89 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness BoardCleared reached (trace of 5 states)

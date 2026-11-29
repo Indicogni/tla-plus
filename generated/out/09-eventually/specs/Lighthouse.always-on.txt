@@ -1,0 +1,6 @@
+09-eventually/specs/Lighthouse.always-on  Lighthouse.always-on.cfg
+parse ok
+model check: invariant On violated; an initial state violates it
+expected outcome met: violation On
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  lamp = "off", beam = 1

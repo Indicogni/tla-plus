@@ -1,0 +1,8 @@
+solutions/02-actions-are-formulas/exercises/02-ex2-pour-a-cup/KettleNoFrame  KettleNoFrame.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by action Pour of the next-state relation. The following variables are not defined: power, temp.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  temp = "cold", water = 0, power = "off"
+  2  Fill  water: 0 -> 1
+  3  Pour  temp: "cold" -> null, water: 1 -> 0, power: "off" -> null

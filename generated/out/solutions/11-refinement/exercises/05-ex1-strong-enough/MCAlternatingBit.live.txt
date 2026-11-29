@@ -1,0 +1,6 @@
+solutions/11-refinement/exercises/05-ex1-strong-enough/MCAlternatingBit.live  MCAlternatingBit.live.cfg  (Input<-ThreeMessages, Cap=2)
+parse ok
+model check: no violation found in 107 distinct states (365 generated, depth 19)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness ShadowDone reached (trace of 12 states)

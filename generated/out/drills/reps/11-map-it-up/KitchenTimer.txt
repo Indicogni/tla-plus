@@ -1,0 +1,20 @@
+drills/reps/11-map-it-up/KitchenTimer  KitchenTimer.cfg  (Start=12)
+parse ok
+model check: temporal property AbstractSpec violated; lasso of 14 states, looping back to state 13; 26 distinct states
+expected outcome met: property AbstractSpec
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init   tens = 1, ones = 2, colon = TRUE
+   2  Tick   ones: 2 -> 1
+   3  Tick   ones: 1 -> 0
+   4  Tick   tens: 1 -> 0, ones: 0 -> 9
+   5  Tick   ones: 9 -> 8
+   6  Tick   ones: 8 -> 7
+   7  Tick   ones: 7 -> 6
+   8  Tick   ones: 6 -> 5
+   9  Tick   ones: 5 -> 4
+  10  Tick   ones: 4 -> 3
+  11  Tick   ones: 3 -> 2
+  12  Tick   ones: 2 -> 1
+  13  Tick   ones: 1 -> 0
+  14  Blink  colon: TRUE -> FALSE
+      Blink  back to state 13

@@ -1,0 +1,11 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifySplitTally  ClassifySplitTally.cfg  (Workers={w1, w2})
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NoLostAdd violated; trace has 5 states (4 steps); 12 distinct states
+expected outcome met: violation NoLostAdd
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (w1 :> "Load" @@ w2 :> "Load"), count = 0, tmp = (w1 :> 0 @@ w2 :> 0)
+  2  Load   pc: (w1 :> "Load" @@ w2 :> "Load") -> (w1 :> "Store" @@ w2 :> "Load")
+  3  Load   pc: (w1 :> "Store" @@ w2 :> "Load") -> (w1 :> "Store" @@ w2 :> "Store")
+  4  Store  pc: (w1 :> "Store" @@ w2 :> "Store") -> (w1 :> "Done" @@ w2 :> "Store"), count: 0 -> 1
+  5  Store  pc: (w1 :> "Done" @@ w2 :> "Store") -> (w1 :> "Done" @@ w2 :> "Done")

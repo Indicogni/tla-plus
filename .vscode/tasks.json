@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: MIT
+// "TLA: check this lesson" passes the open file to ./tla, which works out the lesson or exercise
+// ID from its path. Problems from SANY and TLC are printed as `  path:line:col: message`.
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TLA: check this lesson",
+      "type": "shell",
+      "command": "./tla",
+      "windows": { "command": ".\\tla.cmd" },
+      "args": ["check", "${relativeFile}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        "owner": "tla",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^\\s+(\\S+\\.(?:tla|cfg)):(\\d+):(\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      }
+    },
+    {
+      "label": "TLA: open lesson in browser",
+      "type": "shell",
+      "command": "./tla",
+      "windows": { "command": ".\\tla.cmd" },
+      "args": ["url", "${relativeFile}", "--open"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    }
+  ]
+}

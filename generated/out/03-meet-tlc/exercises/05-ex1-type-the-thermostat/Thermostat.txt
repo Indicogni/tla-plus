@@ -1,0 +1,19 @@
+03-05-ex1  Thermostat.cfg  (Target=20, Band=2)
+parse ok
+model check: deadlock reached; trace has 13 states (12 steps); 13 distinct states
+TLC warning: The invariant TypeOK is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init       temp = 20, heater = "off"
+   2  Cool       temp: 20 -> 19
+   3  Cool       temp: 19 -> 18
+   4  SwitchOn   heater: "off" -> "on"
+   5  Warm       temp: 18 -> 19
+   6  Warm       temp: 19 -> 20
+   7  Warm       temp: 20 -> 21
+   8  Warm       temp: 21 -> 22
+   9  SwitchOff  heater: "on" -> "of"
+  10  Cool       temp: 22 -> 21
+  11  Cool       temp: 21 -> 20
+  12  Cool       temp: 20 -> 19
+  13  Cool       temp: 19 -> 18

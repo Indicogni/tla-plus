@@ -1,0 +1,8 @@
+04-02-ex2  ClockRadio.mute.cfg  (Loudest=3)
+parse ok
+model check: action property MuteKeepsHour violated; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: property MuteKeepsHour
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     hr = 12, volume = 1
+  2  Advance  hr: 12 -> 1
+  3  Mute     hr: 1 -> 12, volume: 1 -> 0

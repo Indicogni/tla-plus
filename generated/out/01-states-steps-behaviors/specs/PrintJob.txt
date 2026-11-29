@@ -1,0 +1,7 @@
+01-states-steps-behaviors/specs/PrintJob  PrintJob.cfg
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 3)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Done reached (trace of 3 states)
+witness Jammed reached (trace of 3 states)

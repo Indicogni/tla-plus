@@ -1,0 +1,12 @@
+checkpoints/CP1-after-04/traces/2-two-tills/TwoTills  TwoTills.cfg  (Stock=2)
+parse ok
+model check: invariant NeverOversold violated; trace has 7 states (6 steps); 27 distinct states
+expected outcome met: violation NeverOversold
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   stock = 2, sold = 0, pc1 = "idle", pc2 = "idle", seen1 = 0, seen2 = 0
+  2  Look1  pc1: "idle" -> "selling", seen1: 0 -> 2
+  3  Look2  pc2: "idle" -> "selling", seen2: 0 -> 2
+  4  Sell1  stock: 2 -> 1, sold: 0 -> 1, pc1: "selling" -> "idle"
+  5  Look1  pc1: "idle" -> "selling", seen1: 2 -> 1
+  6  Sell1  stock: 1 -> 0, sold: 1 -> 2, pc1: "selling" -> "idle"
+  7  Sell2  stock: 0 -> 1, sold: 2 -> 3, pc2: "selling" -> "idle"

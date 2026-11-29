@@ -1,0 +1,12 @@
+solutions/12-state-space-and-evidence/exercises/04-ex2-staging-passed/Election  Election.cfg  (Nodes={n1, n2, n3, n4}, None=None)
+parse ok
+model check: invariant OneLeader violated; trace has 7 states (6 steps); 1078 distinct states
+expected outcome met: violation OneLeader
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  votedFor = (n1 :> None @@ n2 :> None @@ n3 :> None @@ n4 :> None), leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)
+  2  Vote  votedFor: (n1 :> None @@ n2 :> None @@ n3 :> None @@ n4 :> None) -> (n1 :> n1 @@ n2 :> None @@ n3 :> None @@ n4 :> None)
+  3  Vote  votedFor: (n1 :> n1 @@ n2 :> None @@ n3 :> None @@ n4 :> None) -> (n1 :> n1 @@ n2 :> n1 @@ n3 :> None @@ n4 :> None)
+  4  Vote  votedFor: (n1 :> n1 @@ n2 :> n1 @@ n3 :> None @@ n4 :> None) -> (n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> None)
+  5  Vote  votedFor: (n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> None) -> (n1 :> n1 @@ n2 :> n1 @@ n3 :> n2 @@ n4 :> n2)
+  6  Win   leader: (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE) -> (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE)
+  7  Win   leader: (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE @@ n4 :> FALSE) -> (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> FALSE @@ n4 :> FALSE)

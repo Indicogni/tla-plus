@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+The receive step now removes exactly one copy: `msgs' = msgs (-) SetToBag({"ping"})`. Before, it counted a ping and left the bag unchanged, so after one receive the ping was both counted and still in flight, and `NoVanishing` failed. With bag subtraction, every ping sent is either in the bag or counted, both pings can be in flight at once (`TwoCopies`), and all can be counted (`AllReceived`). `msgs' = EmptyBag` would remove both copies in one receive and fail `NoVanishing` as soon as two pings were in flight.

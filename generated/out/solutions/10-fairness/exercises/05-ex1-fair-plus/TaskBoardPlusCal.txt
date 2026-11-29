@@ -1,0 +1,7 @@
+solutions/10-fairness/exercises/05-ex1-fair-plus/TaskBoardPlusCal  TaskBoardPlusCal.cfg  (Workers={w1, w2}, NoOne=NoOne)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 29 distinct states (63 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness LostAndOpen reached (trace of 3 states)

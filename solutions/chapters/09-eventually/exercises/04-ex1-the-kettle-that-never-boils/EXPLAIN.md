@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+Without fairness, `Spec` allows the kettle to stop in any state, and TLC's trace stops with the kettle on and below boiling, where `Heat` is enabled. Adding `WF_vars(Next)` rules out stopping while a real step is possible, so a kettle that is on keeps heating until it boils, and `OnLeadsToBoil` passes with every action firing. The assumption is about the element, not the user: it says the kettle does not stall while it can heat. Chapter 10 is about choosing narrower assumptions than this one.

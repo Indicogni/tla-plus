@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/03-ex1-count-the-votes/LeaderElection  LeaderElection.cfg  (Servers={s1, s2, s3}, MaxTerm=2)
+parse ok
+model check: no violation found in 282 distinct states (784 generated, depth 8)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LeaderInLastTerm reached (trace of 5 states)

@@ -1,0 +1,8 @@
+10-01-ex2  MCFairLock.cfg  (A=A, B=B)
+parse ok
+model check: temporal property WFNextSpec violated; trace of 2 states, then stuttering forever; 2 distinct states
+expected outcome met: property WFNextSpec
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (A :> "idle" @@ B :> "idle"), lock = FALSE
+  2  Request  pc: (A :> "idle" @@ B :> "idle") -> (A :> "idle" @@ B :> "waiting")
+     (stutter)  nothing changes from here on, forever

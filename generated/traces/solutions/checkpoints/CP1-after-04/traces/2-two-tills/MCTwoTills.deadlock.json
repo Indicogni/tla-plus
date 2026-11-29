@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/traces/2-two-tills/MCTwoTills.deadlock",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["seen1", "stock", "seen2", "pc1", "pc2", "sold"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"seen1": 0, "stock": 2, "seen2": 0, "pc1": "idle", "pc2": "idle", "sold": 0},
+      "text": {"seen1": "0", "stock": "2", "seen2": "0", "pc1": "\"idle\"", "pc2": "\"idle\"", "sold": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Look1",
+      "v": {"seen1": 2, "stock": 2, "seen2": 0, "pc1": "selling", "pc2": "idle", "sold": 0},
+      "text": {"seen1": "2", "stock": "2", "seen2": "0", "pc1": "\"selling\"", "pc2": "\"idle\"", "sold": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Sell1",
+      "v": {"seen1": 2, "stock": 1, "seen2": 0, "pc1": "idle", "pc2": "idle", "sold": 1},
+      "text": {"seen1": "2", "stock": "1", "seen2": "0", "pc1": "\"idle\"", "pc2": "\"idle\"", "sold": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Look1",
+      "v": {"seen1": 1, "stock": 1, "seen2": 0, "pc1": "selling", "pc2": "idle", "sold": 1},
+      "text": {"seen1": "1", "stock": "1", "seen2": "0", "pc1": "\"selling\"", "pc2": "\"idle\"", "sold": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Sell1",
+      "v": {"seen1": 1, "stock": 0, "seen2": 0, "pc1": "idle", "pc2": "idle", "sold": 2},
+      "text": {"seen1": "1", "stock": "0", "seen2": "0", "pc1": "\"idle\"", "pc2": "\"idle\"", "sold": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

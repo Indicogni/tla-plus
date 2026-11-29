@@ -1,0 +1,4 @@
+solutions/checkpoints/CP2-after-08/classify/ClassifyCouriers.action  ClassifyCouriers.action.cfg  (Parcels={q1, q2}, Couriers={c1, c2}, None=None, MaxLoad=2)
+parse ok
+model check: TLC error: The invariant KeepCourier is not a state predicate (one with no primes or temporal operators).
+expected outcome met: error not a state predicate

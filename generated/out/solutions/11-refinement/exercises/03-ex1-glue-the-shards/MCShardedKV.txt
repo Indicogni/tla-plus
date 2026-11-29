@@ -1,0 +1,7 @@
+solutions/11-refinement/exercises/03-ex1-glue-the-shards/MCShardedKV  MCShardedKV.cfg  (KeysA={k1}, KeysB={k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 9 distinct states (37 generated, depth 3)
+TLC warning: The formula KVInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula KVInit holds in all states of every behavior, use INVARIANT KVInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula KVInit changes it into a temporal formula, asserting that KVInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 2 actions fired
+witness ShadowFull reached (trace of 3 states)

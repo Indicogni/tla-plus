@@ -1,0 +1,6 @@
+12-01-ex2  TaskBoard.grader.cfg  (Workers={w1, w2, w3}, Tasks={t1, t2, t3}, Nobody=Nobody)
+parse ok
+model check: no violation found in 86 distinct states (445 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllBusy reached (trace of 4 states)

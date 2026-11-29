@@ -1,0 +1,10 @@
+13-distributed-systems/specs/TwoPhaseCommit.live  TwoPhaseCommit.live.cfg  (Participants={flight, hotel})
+parse ok
+model check: temporal property EveryoneDecides violated; trace of 4 states, then stuttering forever; 85 distinct states
+expected outcome met: property EveryoneDecides
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     part = (flight :> "working" @@ hotel :> "working"), coord = "collecting", yes = {}, up = TRUE, net = {}
+  2  Refuse   part: (flight :> "working" @@ hotel :> "working") -> (flight :> "working" @@ hotel :> "aborted")
+  3  Crash    up: TRUE -> FALSE
+  4  VoteYes  part: (flight :> "working" @@ hotel :> "aborted") -> (flight :> "prepared" @@ hotel :> "aborted"), net: {} -> {[kind |-> "yes", from |-> flight]}
+     (stutter)  nothing changes from here on, forever

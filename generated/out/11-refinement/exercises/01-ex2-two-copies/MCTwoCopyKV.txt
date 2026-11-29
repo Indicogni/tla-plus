@@ -1,0 +1,6 @@
+11-01-ex2  MCTwoCopyKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  primary = (k1 :> NoVal @@ k2 :> NoVal), backup = (k1 :> NoVal @@ k2 :> NoVal)

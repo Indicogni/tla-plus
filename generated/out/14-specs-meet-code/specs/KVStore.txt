@@ -1,0 +1,6 @@
+14-specs-meet-code/specs/KVStore  KVStore.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: no violation found in 18 distinct states (55 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness DownWithData reached (trace of 3 states)

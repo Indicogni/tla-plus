@@ -1,0 +1,7 @@
+05-01-ex1  GuardedSeatBooking.cfg  (Seats={aisle, window}, Guests={g1, g2})
+parse ok
+model check: invariant CountsAgree violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation CountsAgree
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  bookings = {}
+  2  Book  bookings: {} -> {<<aisle, g1>>}

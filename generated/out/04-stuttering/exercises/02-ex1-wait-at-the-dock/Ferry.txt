@@ -1,0 +1,7 @@
+04-02-ex1  Ferry.cfg  (Capacity=2)
+parse ok
+model check: TLC error: Successor state is not completely specified by action Wait of the next-state relation. The following variable is not defined: cars.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  side = "north", cars = 0
+  2  Wait  cars: 0 -> null

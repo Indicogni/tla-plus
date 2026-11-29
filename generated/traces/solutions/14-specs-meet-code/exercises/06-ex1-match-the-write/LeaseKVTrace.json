@@ -1,0 +1,139 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/06-ex1-match-the-write/LeaseKVTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["now", "holder", "expires", "granted", "val", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"now": 0, "holder": "nobody", "expires": 0, "granted": 0, "val": 0, "l": 0},
+      "text": {"now": "0", "holder": "\"nobody\"", "expires": "0", "granted": "0", "val": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchAcquire",
+      "v": {"now": 0, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 1},
+      "text": {"now": "0", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchTick",
+      "v": {"now": 1, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 2},
+      "text": {"now": "1", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchTick",
+      "v": {"now": 2, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 3},
+      "text": {"now": "2", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "RefuseAcquire",
+      "v": {"now": 2, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 4},
+      "text": {"now": "2", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchTick",
+      "v": {"now": 3, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 5},
+      "text": {"now": "3", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchTick",
+      "v": {"now": 4, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 6},
+      "text": {"now": "4", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "RefuseRenew",
+      "v": {"now": 4, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 7},
+      "text": {"now": "4", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchTick",
+      "v": {"now": 5, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 8},
+      "text": {"now": "5", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchTick",
+      "v": {"now": 6, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 9},
+      "text": {"now": "6", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "9"}
+    },
+    {
+      "n": 11,
+      "action": "MatchAcquire",
+      "v": {"now": 6, "holder": "c2", "expires": 9, "granted": 6, "val": 0, "l": 10},
+      "text": {"now": "6", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "0", "l": "10"}
+    },
+    {
+      "n": 12,
+      "action": "RefuseAcquire",
+      "v": {"now": 6, "holder": "c2", "expires": 9, "granted": 6, "val": 0, "l": 11},
+      "text": {"now": "6", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "0", "l": "11"}
+    },
+    {
+      "n": 13,
+      "action": "RefuseAcquire",
+      "v": {"now": 6, "holder": "c2", "expires": 9, "granted": 6, "val": 0, "l": 12},
+      "text": {"now": "6", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "0", "l": "12"}
+    },
+    {
+      "n": 14,
+      "action": "MatchTick",
+      "v": {"now": 7, "holder": "c2", "expires": 9, "granted": 6, "val": 0, "l": 13},
+      "text": {"now": "7", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "0", "l": "13"}
+    },
+    {
+      "n": 15,
+      "action": "RefuseAcquire",
+      "v": {"now": 7, "holder": "c2", "expires": 9, "granted": 6, "val": 0, "l": 14},
+      "text": {"now": "7", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "0", "l": "14"}
+    },
+    {
+      "n": 16,
+      "action": "MatchTick",
+      "v": {"now": 8, "holder": "c2", "expires": 9, "granted": 6, "val": 0, "l": 15},
+      "text": {"now": "8", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "0", "l": "15"}
+    },
+    {
+      "n": 17,
+      "action": "MatchWrite",
+      "v": {"now": 8, "holder": "c2", "expires": 9, "granted": 6, "val": 2, "l": 16},
+      "text": {"now": "8", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "2", "l": "16"}
+    },
+    {
+      "n": 18,
+      "action": "MatchWrite",
+      "v": {"now": 8, "holder": "c2", "expires": 9, "granted": 6, "val": 2, "l": 17},
+      "text": {"now": "8", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "2", "l": "17"}
+    },
+    {
+      "n": 19,
+      "action": "MatchTick",
+      "v": {"now": 9, "holder": "c2", "expires": 9, "granted": 6, "val": 2, "l": 18},
+      "text": {"now": "9", "holder": "\"c2\"", "expires": "9", "granted": "6", "val": "2", "l": "18"}
+    },
+    {
+      "n": 20,
+      "action": "MatchAcquire",
+      "v": {"now": 9, "holder": "c1", "expires": 12, "granted": 9, "val": 2, "l": 19},
+      "text": {"now": "9", "holder": "\"c1\"", "expires": "12", "granted": "9", "val": "2", "l": "19"}
+    },
+    {
+      "n": 21,
+      "action": "MatchTick",
+      "v": {"now": 10, "holder": "c1", "expires": 12, "granted": 9, "val": 2, "l": 20},
+      "text": {"now": "10", "holder": "\"c1\"", "expires": "12", "granted": "9", "val": "2", "l": "20"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,14 @@
+07-pluscal/specs/BoundedBufferForever  BoundedBufferForever.cfg  (Capacity=2, Items=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: deadlock reached; trace has 8 states (7 steps); 12 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = [producer |-> "Put", consumer |-> "Take"], buf = <<>>, out = <<>>, next = 1
+  2  Put   buf: <<>> -> <<1>>, next: 1 -> 2
+  3  Put   buf: <<1>> -> <<1, 2>>, next: 2 -> 3
+  4  Take  buf: <<1, 2>> -> <<2>>, out: <<>> -> <<1>>
+  5  Put   buf: <<2>> -> <<2, 3>>, next: 3 -> 4
+  6  Put   pc: [producer |-> "Put", consumer |-> "Take"] -> [producer |-> "Done", consumer |-> "Take"]
+  7  Take  buf: <<2, 3>> -> <<3>>, out: <<1>> -> <<1, 2>>
+  8  Take  buf: <<3>> -> <<>>, out: <<1, 2>> -> <<1, 2, 3>>

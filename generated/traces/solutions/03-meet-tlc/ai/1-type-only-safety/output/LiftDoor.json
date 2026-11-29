@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/ai/1-type-only-safety/output/LiftDoor",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "DoorSafe"},
+  "vars": ["floor", "door", "moving"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"floor": 1, "door": "closed", "moving": false},
+      "text": {"floor": "1", "door": "\"closed\"", "moving": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Depart",
+      "v": {"floor": 1, "door": "closed", "moving": true},
+      "text": {"floor": "1", "door": "\"closed\"", "moving": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "OpenDoor",
+      "v": {"floor": 1, "door": "open", "moving": true},
+      "text": {"floor": "1", "door": "\"open\"", "moving": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

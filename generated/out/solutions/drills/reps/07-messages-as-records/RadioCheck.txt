@@ -1,0 +1,6 @@
+solutions/drills/reps/07-messages-as-records/RadioCheck  RadioCheck.cfg  (Stations={pier, crane})
+parse ok
+model check: no violation found in 16 distinct states (65 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllTicked reached (trace of 7 states)

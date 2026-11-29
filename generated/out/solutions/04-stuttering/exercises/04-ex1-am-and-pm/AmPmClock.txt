@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/04-ex1-am-and-pm/AmPmClock  AmPmClock.cfg
+parse ok
+model check: no violation found in 24 distinct states (25 generated, depth 24)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness ElevenPm reached (trace of 24 states)

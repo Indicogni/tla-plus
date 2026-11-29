@@ -1,0 +1,8 @@
+07-pluscal/specs/Courier  Courier.cfg  (Couriers={c1, c2}, Parcels={p1, p2}, NoParcel=NoParcel)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 27 distinct states (53 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SomeDelivered reached (trace of 3 states)
+witness SomeReturned reached (trace of 3 states)

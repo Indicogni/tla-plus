@@ -1,0 +1,4 @@
+drills/reps/10-write-the-cfg/PhoneBooths  PhoneBooths.cfg
+parse ok
+model check: TLC error: The constant parameter Free is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

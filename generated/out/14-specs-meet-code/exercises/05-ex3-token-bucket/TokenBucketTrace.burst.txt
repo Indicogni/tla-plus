@@ -1,0 +1,5 @@
+14-05-ex3  TokenBucketTrace.burst.cfg  (Burst=2, MaxTime=8)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+trace validation: no verdict: error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

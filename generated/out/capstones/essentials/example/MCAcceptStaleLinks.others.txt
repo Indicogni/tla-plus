@@ -1,0 +1,7 @@
+capstones/essentials/example/MCAcceptStaleLinks.others  MCAcceptStaleLinks.others.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: no violation found in 486 distinct states (1339 generated, depth 18)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness NewestLinkWorks reached (trace of 6 states)
+witness RaceHandled reached (trace of 7 states)

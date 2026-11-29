@@ -1,0 +1,6 @@
+05-04-ex2  InventoryLedger.cfg  (Bins={left, right}, Cap=3, MaxDelivery=2)
+parse ok
+model check: no violation found in 17 distinct states (51 generated, depth 7)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness SmallDelivery reached (trace of 2 states)

@@ -1,0 +1,6 @@
+10-fairness/specs/TaskBoard  TaskBoard.cfg  (W1=W1, W2=W2, NoOne=NoOne)
+parse ok
+model check: no violation found in 15 distinct states (29 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness LostAndOpen reached (trace of 3 states)

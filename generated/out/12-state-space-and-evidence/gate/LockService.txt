@@ -1,0 +1,4 @@
+12-gate  LockService.cfg  (Nodes={n1, n2, n3}, Free=Free)
+parse ok
+model check: no violation found in 10 distinct states (31 generated, depth 3)
+expected outcome met: coverage-gap Release

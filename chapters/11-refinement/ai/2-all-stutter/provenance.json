@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output to illustrate refinement-mapping-wrong: a mapping to a constant, under which every step is a stuttering step and the refinement holds vacuously; the witness offered is on the implementation, not on the shadow." }

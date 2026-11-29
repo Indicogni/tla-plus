@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/exercises/03-ex1-kill-the-survivor/MCTurnstile.early  MCTurnstile.early.cfg  (MaxCoins=2)
+parse ok
+model check: invariant Accounted violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation Accounted
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         credit = 0, paid = 0, entries = 0
+  2  CoinCounted  credit: 0 -> 1, paid: 0 -> 1, entries: 0 -> 1

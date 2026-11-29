@@ -1,0 +1,31 @@
+{
+  "lab": "plausible-lie",
+  "id": "02-ai1",
+  "note": "Course-written data for the Spot the Plausible Lie lab (AUTHORING 9.4). The snippets live in output/ and are untrusted fixtures; this file is not. Verdicts and traces come from generated/facts.json and generated/out under each fact_key, never from this file. 'lines' are the 1-based lines a careful reader should flag; 'answer' is shown only after the learner commits.",
+  "snippets": [
+    { "n": 1, "module": "StepLog", "file": "output/StepLog.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/StepLog",
+      "verdict": "flawed", "tag": "hallucinated-operator", "revealed_by": "sany", "lines": [7],
+      "answer": "The standard module is Sequences, with an s. SANY cannot resolve EXTENDS Sequence and stops before checking the rest of the module." },
+    { "n": 2, "module": "WaterTank", "file": "output/WaterTank.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/WaterTank",
+      "verdict": "flawed", "tag": "hallucinated-operator", "revealed_by": "sany", "lines": [16],
+      "answer": "Naturals defines no Min. SANY reports an unknown operator. Define Min yourself, or write the clamp with IF ... THEN ... ELSE." },
+    { "n": 3, "module": "TicketCounter", "file": "output/TicketCounter.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/TicketCounter",
+      "verdict": "flawed", "tag": "hallucinated-operator", "revealed_by": "sany", "lines": [16],
+      "answer": ":= is assignment in other languages. TLA+ has no assignment: an action is an equation about two states, written with =. SANY finds no definition of :=. (PlusCal, chapter 07, does use := inside an algorithm; the translator turns it into = on primed variables.)" },
+    { "n": 4, "module": "Doorbell", "file": "output/Doorbell.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/Doorbell",
+      "verdict": "flawed", "tag": "hallucinated-operator", "revealed_by": "sany", "lines": [15],
+      "answer": "TLA+ writes 'not equal' as # (or /=), never !=. SANY stops with a parse error on line 15; its raw log says it was not expecting the string \"ringing\" there." },
+    { "n": 5, "module": "Turnstile", "file": "output/Turnstile.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/Turnstile",
+      "verdict": "flawed", "tag": "missing-frame", "revealed_by": "tlc-error", "lines": [19, 20, 21, 22],
+      "answer": "Coin never mentions passed. The module parses, and TLC stops at the first Coin step: 'Successor state is not completely specified by action Coin'. The fix is UNCHANGED passed." },
+    { "n": 6, "module": "PageCounter", "file": "output/PageCounter.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/PageCounter",
+      "verdict": "flawed", "tag": "unbounded-model", "revealed_by": "tlc-error", "lines": [13],
+      "answer": "Init lets pages be any natural number. That is fine mathematics, but TLC must list every initial state, and Nat never ends: 'the right side of \\IN is not enumerable'. Line 27 uses Nat too, and that is fine: checking membership needs no listing." },
+    { "n": 7, "module": "WallClock", "file": "output/WallClock.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/WallClock",
+      "verdict": "correct", "tag": "correct", "revealed_by": "witness", "lines": [],
+      "answer": "Correct. (hour % 12) + 1 maps 12 to 1 and every other hour to the next one. It looks like an off-by-one; work through 11 and 12 by hand, then let the witness Eleven and full coverage show that TLC found no flaw in this model." },
+    { "n": 8, "module": "CookieJar", "file": "output/CookieJar.tla", "fact_key": "02-actions-are-formulas/ai/1-spot-the-hallucination/output/CookieJar",
+      "verdict": "correct", "tag": "correct", "revealed_by": "witness", "lines": [],
+      "answer": "Correct. \\div is integer division in Naturals, and both primed variables are computed from old values, so the two lines agree on how many cookies move. TLC finds no violation of NoneLost, both actions fire, and AlmostEmpty is reached." }
+  ]
+}

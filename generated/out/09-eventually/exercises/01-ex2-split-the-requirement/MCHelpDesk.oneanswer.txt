@@ -1,0 +1,6 @@
+09-01-ex2  MCHelpDesk.oneanswer.cfg  (Max=2)
+parse ok
+model check: no violation found in 6 distinct states (8 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TwoWaiting reached (trace of 3 states)

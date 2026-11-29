@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/03-ex2-two-hops/MCTwoHopChannel",
+  "id": "11-03-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ChanStep"},
+  "vars": ["sent", "outbox", "relay", "out"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": 0,
+        "outbox": {"mv": "None"},
+        "relay": {"mv": "None"},
+        "out": {"seq": []}
+      },
+      "text": {"sent": "0", "outbox": "None", "relay": "None", "out": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "sent": 1,
+        "outbox": "a",
+        "relay": {"mv": "None"},
+        "out": {"seq": []}
+      },
+      "text": {"sent": "1", "outbox": "\"a\"", "relay": "None", "out": "<<>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

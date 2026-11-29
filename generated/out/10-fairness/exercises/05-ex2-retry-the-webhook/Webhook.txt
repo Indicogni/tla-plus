@@ -1,0 +1,9 @@
+10-05-ex2  Webhook.cfg
+parse ok
+model check: temporal property Confirmed violated; trace of 2 states, then stuttering forever; 3 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification LiveSpec defined at line 61, col 1 to line 61, col 16 of module Webhook. To rule out such counterexamples, conjoin a suitable fairness constraint to LiveSpec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property Confirmed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  fired = FALSE, inflight = FALSE, confirmed = FALSE
+  2  Fire  fired: FALSE -> TRUE, inflight: FALSE -> TRUE
+     (stutter)  nothing changes from here on, forever

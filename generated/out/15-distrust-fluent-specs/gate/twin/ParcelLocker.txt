@@ -1,0 +1,6 @@
+15-gate-twin  ParcelLocker.cfg  (Parcels={p1}, Couriers={k1})
+parse ok
+model check: no violation found in 6 distinct states (13 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SomeDelivered reached (trace of 3 states)

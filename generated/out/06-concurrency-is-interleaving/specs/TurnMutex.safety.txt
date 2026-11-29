@@ -1,0 +1,6 @@
+06-concurrency-is-interleaving/specs/TurnMutex.safety  TurnMutex.safety.cfg  (Procs={p1, p2})
+parse ok
+model check: no violation found in 24 distinct states (44 generated, depth 4)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness OneInside reached (trace of 3 states)

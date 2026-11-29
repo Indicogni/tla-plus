@@ -1,0 +1,281 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/specs/AuditedCommit.peek",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "LogCap"},
+  "vars": ["part", "coord", "sent", "audit"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "working"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {"set": []},
+        "audit": {"seq": []}
+      },
+      "text": {"part": "(p1 :> \"working\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{}", "audit": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "working"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            }
+          ]
+        },
+        "audit": {
+          "seq": [
+            {
+              "seq": [
+                "yes",
+                {"mv": "p1"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"working\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{[kind |-> \"yes\", from |-> p1]}", "audit": "<<<<\"yes\", p1>>>>"}
+    },
+    {
+      "n": 3,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "ready"
+            ],
+            [
+              {"mv": "p3"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p2"}
+              }
+            }
+          ]
+        },
+        "audit": {
+          "seq": [
+            {
+              "seq": [
+                "yes",
+                {"mv": "p1"}
+              ]
+            },
+            {
+              "seq": [
+                "yes",
+                {"mv": "p2"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"ready\" @@ p3 :> \"working\")", "coord": "\"collecting\"", "sent": "{[kind |-> \"yes\", from |-> p1], [kind |-> \"yes\", from |-> p2]}", "audit": "<<<<\"yes\", p1>>, <<\"yes\", p2>>>>"}
+    },
+    {
+      "n": 4,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "ready"
+            ],
+            [
+              {"mv": "p3"},
+              "ready"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "sent": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p2"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p3"}
+              }
+            }
+          ]
+        },
+        "audit": {
+          "seq": [
+            {
+              "seq": [
+                "yes",
+                {"mv": "p1"}
+              ]
+            },
+            {
+              "seq": [
+                "yes",
+                {"mv": "p2"}
+              ]
+            },
+            {
+              "seq": [
+                "yes",
+                {"mv": "p3"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"ready\" @@ p3 :> \"ready\")", "coord": "\"collecting\"", "sent": "{ [kind |-> \"yes\", from |-> p1], [kind |-> \"yes\", from |-> p2], [kind |-> \"yes\", from |-> p3] }", "audit": "<<<<\"yes\", p1>>, <<\"yes\", p2>>, <<\"yes\", p3>>>>"}
+    },
+    {
+      "n": 5,
+      "action": "Commit",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "ready"
+            ],
+            [
+              {"mv": "p2"},
+              "ready"
+            ],
+            [
+              {"mv": "p3"},
+              "ready"
+            ]
+          ]
+        },
+        "coord": "committed",
+        "sent": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p1"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p2"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "p3"}
+              }
+            }
+          ]
+        },
+        "audit": {
+          "seq": [
+            {
+              "seq": [
+                "yes",
+                {"mv": "p1"}
+              ]
+            },
+            {
+              "seq": [
+                "yes",
+                {"mv": "p2"}
+              ]
+            },
+            {
+              "seq": [
+                "yes",
+                {"mv": "p3"}
+              ]
+            },
+            {
+              "seq": ["commit"]
+            }
+          ]
+        }
+      },
+      "text": {"part": "(p1 :> \"ready\" @@ p2 :> \"ready\" @@ p3 :> \"ready\")", "coord": "\"committed\"", "sent": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> p1], [kind |-> \"yes\", from |-> p2], [kind |-> \"yes\", from |-> p3] }", "audit": "<<<<\"yes\", p1>>, <<\"yes\", p2>>, <<\"yes\", p3>>, <<\"commit\">>>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,8 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyLine.nofair.live  ClassifyLine.nofair.live.cfg
+parse ok
+model check: temporal property GetsThrough violated; trace of 1 states, then stuttering forever; 3 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 38, col 1 to line 38, col 29 of module ClassifyLine. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property GetsThrough
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  line = "free", caller = "redialling"
+     (stutter)  nothing changes from here on, forever

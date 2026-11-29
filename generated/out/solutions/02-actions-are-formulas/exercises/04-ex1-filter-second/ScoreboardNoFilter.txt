@@ -1,0 +1,12 @@
+solutions/02-actions-are-formulas/exercises/04-ex1-filter-second/ScoreboardNoFilter  ScoreboardNoFilter.cfg
+parse ok
+model check: invariant TypeOK violated; trace has 7 states (6 steps); 7 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   score = 0
+  2  Point  score: 0 -> 1
+  3  Point  score: 1 -> 2
+  4  Point  score: 2 -> 3
+  5  Point  score: 3 -> 4
+  6  Point  score: 4 -> 5
+  7  Point  score: 5 -> 6

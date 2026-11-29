@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/traces/1-garage-log/LooseGarageTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["free", "up", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"free": 3, "up": true, "l": 0},
+      "text": {"free": "3", "up": "TRUE", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchEnter",
+      "v": {"free": 2, "up": true, "l": 1},
+      "text": {"free": "2", "up": "TRUE", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchEnter",
+      "v": {"free": 1, "up": true, "l": 2},
+      "text": {"free": "1", "up": "TRUE", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchLeave",
+      "v": {"free": 2, "up": true, "l": 3},
+      "text": {"free": "2", "up": "TRUE", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchEnter",
+      "v": {"free": 1, "up": true, "l": 4},
+      "text": {"free": "1", "up": "TRUE", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchCrash",
+      "v": {"free": 1, "up": false, "l": 5},
+      "text": {"free": "1", "up": "FALSE", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchRecover",
+      "v": {"free": 2, "up": true, "l": 6},
+      "text": {"free": "2", "up": "TRUE", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchEnter",
+      "v": {"free": 1, "up": true, "l": 7},
+      "text": {"free": "1", "up": "TRUE", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchEnter",
+      "v": {"free": 0, "up": true, "l": 8},
+      "text": {"free": "0", "up": "TRUE", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchLeave",
+      "v": {"free": 1, "up": true, "l": 9},
+      "text": {"free": "1", "up": "TRUE", "l": "9"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

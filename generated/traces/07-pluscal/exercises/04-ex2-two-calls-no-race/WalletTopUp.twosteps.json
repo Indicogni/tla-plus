@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/04-ex2-two-calls-no-race/WalletTopUp.twosteps",
+  "id": "07-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TwoSteps"},
+  "vars": ["pc", "card", "wallet", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Read"
+            ],
+            [
+              {"mv": "u2"},
+              "Read"
+            ]
+          ]
+        },
+        "card": 20,
+        "wallet": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              0
+            ],
+            [
+              {"mv": "u2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Read\" @@ u2 :> \"Read\")", "card": "20", "wallet": "0", "seen": "(u1 :> 0 @@ u2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

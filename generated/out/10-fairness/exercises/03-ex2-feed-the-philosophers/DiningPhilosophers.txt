@@ -1,0 +1,12 @@
+10-03-ex2  DiningPhilosophers.cfg  (N=3)
+parse ok
+model check: temporal property NoStarvation violated; trace of 5 states, then stuttering forever; 42 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification LiveSpec defined at line 72, col 1 to line 74, col 11 of module DiningPhilosophers. To rule out such counterexamples, conjoin a suitable fairness constraint to LiveSpec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property NoStarvation
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       state = (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking"), fork = (0 :> -1 @@ 1 :> -1 @@ 2 :> -1)
+  2  GetHungry  state: (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "thinking")
+  3  GetHungry  state: (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "hungry")
+  4  GetHungry  state: (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "hungry") -> (0 :> "hungry" @@ 1 :> "hungry" @@ 2 :> "hungry")
+  5  TakeFirst  state: (0 :> "hungry" @@ 1 :> "hungry" @@ 2 :> "hungry") -> (0 :> "holding" @@ 1 :> "hungry" @@ 2 :> "hungry"), fork: (0 :> -1 @@ 1 :> -1 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 0 @@ 2 :> -1)
+     (stutter)  nothing changes from here on, forever

@@ -1,0 +1,8 @@
+07-pluscal/specs/BoxOfficeOneLabel  BoxOfficeOneLabel.cfg  (Sellers={s1, s2}, Seats=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 4 distinct states (6 generated, depth 3)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness SoldOut reached (trace of 2 states)
+witness AllDone reached (trace of 3 states)

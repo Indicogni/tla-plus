@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/traces/1-handbook-page/MCHandbookPage  MCHandbookPage.cfg  (MaxRev=2)
+parse ok
+model check: no violation found in 9 distinct states (19 generated, depth 5)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ApprovedRevOne reached (trace of 4 states)

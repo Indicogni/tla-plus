@@ -1,0 +1,7 @@
+16-specifying-agentic-systems/specs/TaskBoard.symmetry  TaskBoard.symmetry.cfg  (Workers={w1, w2}, Tasks={t1, t2}, MaxLeases=2)
+parse ok
+model check: no violation found in 99 distinct states (207 generated, depth 11)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness FinishedPastZombie reached (trace of 5 states)
+witness AllDone reached (trace of 5 states)

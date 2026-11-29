@@ -1,0 +1,8 @@
+11-refinement/specs/MCReplicatedKV.initinv  MCReplicatedKV.initinv.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: invariant KVInit violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: violation KVInit
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          primary = (k1 :> NoVal @@ k2 :> NoVal), backup = (k1 :> NoVal @@ k2 :> NoVal), net = {}, busy = FALSE
+  2  ClientPut     net: {} -> {[type |-> "put", key |-> k1, val |-> v1]}, busy: FALSE -> TRUE
+  3  PrimaryApply  primary: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal), net: {[type |-> "put", key |-> k1, val |-> v1]} -> {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]}

@@ -1,0 +1,14 @@
+solutions/checkpoints/CP4-after-14/review/DoubleDelete  DoubleDelete.cfg  (Readers={r1}, Prices={1, 2})
+parse ok
+model check: invariant Fresh violated; trace has 9 states (8 steps); 28 distinct states
+expected outcome met: violation Fresh
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init         db = 1, cache = 1, job = "idle", reader = (r1 :> "idle"), fetched = (r1 :> 1)
+   2  WritePrice   db: 1 -> 2, job: "idle" -> "written"
+   3  Invalidate   cache: 1 -> 0, job: "written" -> "deleted"
+   4  DeleteAgain  job: "deleted" -> "idle"
+   5  Fetch        reader: (r1 :> "idle") -> (r1 :> "fetched"), fetched: (r1 :> 1) -> (r1 :> 2)
+   6  WritePrice   db: 2 -> 1, job: "idle" -> "written"
+   7  Invalidate   job: "written" -> "deleted"
+   8  DeleteAgain  job: "deleted" -> "idle"
+   9  Fill         cache: 0 -> 2, reader: (r1 :> "fetched") -> (r1 :> "idle")

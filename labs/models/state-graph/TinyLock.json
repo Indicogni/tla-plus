@@ -1,0 +1,89 @@
+{
+  "_comment": "Tier B model for the state-graph builder (AUTHORING 7.11). Its reachable set must equal TLC's for the twin named below. Schema: DECISIONS.md, chapter 01 builder.",
+  "schema": "state-graph-model/1",
+  "id": "TinyLock",
+  "title": "Tiny lock",
+  "description": "A cheap lock with two wheels that show 0 or 1. The wheels jam while the shackle is open. The code is 1-0.",
+  "twin": "01-states-steps-behaviors/specs/TinyLock",
+  "vars": [
+    {
+      "name": "a",
+      "domain": {
+        "range": [
+          0,
+          1
+        ]
+      },
+      "init": 0,
+      "note": "digit on wheel A"
+    },
+    {
+      "name": "b",
+      "domain": {
+        "range": [
+          0,
+          1
+        ]
+      },
+      "init": 0,
+      "note": "digit on wheel B"
+    },
+    {
+      "name": "shackle",
+      "domain": {
+        "values": [
+          "closed",
+          "open"
+        ]
+      },
+      "init": "closed",
+      "note": "the loop that holds the bag shut"
+    }
+  ],
+  "actions": [
+    {
+      "name": "TurnA",
+      "guard": "shackle = \"closed\"",
+      "updates": {
+        "a": {
+          "eq": "(a + 1) % 2"
+        },
+        "b": "unchanged",
+        "shackle": "unchanged"
+      }
+    },
+    {
+      "name": "TurnB",
+      "guard": "shackle = \"closed\"",
+      "updates": {
+        "a": "unchanged",
+        "b": {
+          "eq": "(b + 1) % 2"
+        },
+        "shackle": "unchanged"
+      }
+    },
+    {
+      "name": "Open",
+      "guard": "shackle = \"closed\" /\\ a = 1 /\\ b = 0",
+      "updates": {
+        "a": "unchanged",
+        "b": "unchanged",
+        "shackle": {
+          "eq": "\"open\""
+        }
+      }
+    },
+    {
+      "name": "Close",
+      "guard": "shackle = \"open\"",
+      "updates": {
+        "a": "unchanged",
+        "b": "unchanged",
+        "shackle": {
+          "eq": "\"closed\""
+        }
+      }
+    }
+  ]
+}

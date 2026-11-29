@@ -1,0 +1,11 @@
+solutions/capstones/essentials/practice/MCCustomerKeyedDedup  MCCustomerKeyedDedup.cfg  (Orders={o1, o2})
+parse ok
+model check: invariant AckedMeansCredited violated; trace has 6 states (5 steps); 42 distinct states
+expected outcome met: violation AckedMeansCredited
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    acked = {}, paid = {}, hooks = {}, acks = {}, seen = {}, credits = (o1 :> 0 @@ o2 :> 0)
+  2  Pay     paid: {} -> {o1}, hooks: {} -> {o1}
+  3  Pay     paid: {o1} -> {o1, o2}, hooks: {o1} -> {o1, o2}
+  4  Handle  hooks: {o1, o2} -> {o2}, acks: {} -> {o1}, seen: {} -> {o1}, credits: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 1 @@ o2 :> 0)
+  5  Handle  hooks: {o2} -> {}, acks: {o1} -> {o1, o2}, seen: {o1} -> {o1, o2}
+  6  GetAck  acked: {} -> {o2}, acks: {o1, o2} -> {o1}

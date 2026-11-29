@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "key": "08-messages/specs/PingSet",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoVanishing"},
+  "vars": ["sent", "msgs", "received"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": 0,
+        "msgs": {"set": []},
+        "received": 0
+      },
+      "text": {"sent": "0", "msgs": "{}", "received": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "sent": 1,
+        "msgs": {
+          "set": ["ping"]
+        },
+        "received": 0
+      },
+      "text": {"sent": "1", "msgs": "{\"ping\"}", "received": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Send",
+      "v": {
+        "sent": 2,
+        "msgs": {
+          "set": ["ping"]
+        },
+        "received": 0
+      },
+      "text": {"sent": "2", "msgs": "{\"ping\"}", "received": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

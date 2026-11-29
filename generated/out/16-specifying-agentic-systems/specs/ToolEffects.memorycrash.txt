@@ -1,0 +1,11 @@
+16-specifying-agentic-systems/specs/ToolEffects.memorycrash  ToolEffects.memorycrash.cfg  (MaxAttempts=2, KeyStore="memory", AgentCrashes=TRUE, ServiceDedupes=TRUE)
+parse ok
+model check: invariant AtMostOnce violated; trace has 6 states (5 steps); 35 distinct states
+expected outcome met: violation AtMostOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   agent = "ready", memKey = 0, logKey = 0, attempts = 0, requests = {}, replies = {}, seen = {}, charges = 0, crashed = FALSE
+  2  Send   agent: "ready" -> "waiting", memKey: 0 -> 1, attempts: 0 -> 1, requests: {} -> {1}
+  3  Serve  requests: {1} -> {}, replies: {} -> {1}, seen: {} -> {1}, charges: 0 -> 1
+  4  Crash  agent: "waiting" -> "ready", memKey: 1 -> 0, crashed: FALSE -> TRUE
+  5  Send   agent: "ready" -> "waiting", memKey: 0 -> 2, attempts: 1 -> 2, requests: {} -> {2}
+  6  Serve  requests: {2} -> {}, replies: {1} -> {1, 2}, seen: {1} -> {1, 2}, charges: 1 -> 2

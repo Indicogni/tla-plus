@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/exercises/02-ex2-one-cup-pours/KitchenMeasures",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "EmptyOrFull"},
+  "vars": ["small", "big"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"small": 0, "big": 0},
+      "text": {"small": "0", "big": "0"}
+    },
+    {
+      "n": 2,
+      "action": "FillSmall",
+      "v": {"small": 3, "big": 0},
+      "text": {"small": "3", "big": "0"}
+    },
+    {
+      "n": 3,
+      "action": "PourSmallIntoBig",
+      "v": {"small": 2, "big": 1},
+      "text": {"small": "2", "big": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

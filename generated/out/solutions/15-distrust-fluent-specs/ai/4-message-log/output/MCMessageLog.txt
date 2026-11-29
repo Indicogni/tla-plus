@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/ai/4-message-log/output/MCMessageLog  MCMessageLog.cfg  (Msgs={m1, m2})
+parse ok
+model check: no violation found in 16 distinct states (26 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness CompactedAfterUse reached (trace of 4 states)
+witness AllConsumed reached (trace of 5 states)

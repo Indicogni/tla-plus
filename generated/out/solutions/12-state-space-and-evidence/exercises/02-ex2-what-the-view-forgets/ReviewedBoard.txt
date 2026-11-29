@@ -1,0 +1,6 @@
+solutions/12-state-space-and-evidence/exercises/02-ex2-what-the-view-forgets/ReviewedBoard  ReviewedBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, Nobody=Nobody, MaxReopens=2)
+parse ok
+model check: no violation found in 126 distinct states (374 generated, depth 17)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SentBackToTheLimit reached (trace of 7 states)

@@ -1,0 +1,7 @@
+solutions/04-stuttering/exercises/03-ex1-only-by-crossing/MCFerry  MCFerry.cfg  (Capacity=2)
+parse ok
+model check: action property SideRule violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property SideRule
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   cars = 0, side = "north"
+  2  Drift  side: "north" -> "south"

@@ -1,0 +1,7 @@
+12-05-ex2  MCTokenRing.cfg  (N=3)
+parse ok
+model check: invariant Inv violated; trace has 2 states (1 steps); 33 distinct states
+expected outcome met: violation Inv
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     has = <<FALSE, FALSE, TRUE>>, net = {1}
+  2  Receive  has: <<FALSE, FALSE, TRUE>> -> <<TRUE, FALSE, TRUE>>, net: {1} -> {}

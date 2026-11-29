@@ -1,0 +1,9 @@
+checkpoints/CP1-after-04/traces/1-handbook-page/HandbookPage  HandbookPage.cfg  (MaxRev=2)
+parse ok
+model check: action property TextChangesOnlyInDraft violated; trace has 4 states (3 steps); 8 distinct states
+expected outcome met: property TextChangesOnlyInDraft
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     status = "draft", rev = 0
+  2  Submit   status: "draft" -> "review"
+  3  Approve  status: "review" -> "approved"
+  4  Edit     rev: 0 -> 1

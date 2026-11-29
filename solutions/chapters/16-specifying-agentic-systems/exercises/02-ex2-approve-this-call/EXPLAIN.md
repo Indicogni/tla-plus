@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 16-02-ex2 · Model explanation
+
+`PaidAsApproved` says that every risky entry in `audit` ran under the approval for its own call and for the amount it ran with: the entry's `grant` equals the pair of its `call` and its `amount`. The teammate's `Amend` breaks it with one model call and two amounts: the human approves 10, the model corrects the call to 1000, and the payment runs under the approval for 10. With a single amount `Amend` cannot fire at all, so the starter's model was too small in the amount, not in the budget. Comparing calls alone passes the teammate's design, and comparing amounts alone misses the sticky approval in `MCPayApproval.sticky.cfg`, where every amount is the same; the requirement needs both. It relies on `audit` recording what really ran and on the approval screen showing `pending.amount`. TLC did not check what the human read, other arguments than the amount, or budgets above two.

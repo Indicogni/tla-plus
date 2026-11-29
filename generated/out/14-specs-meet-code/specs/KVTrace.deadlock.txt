@@ -1,0 +1,24 @@
+14-specs-meet-code/specs/KVTrace.deadlock  KVTrace.deadlock.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: deadlock reached; trace has 18 states (17 steps); 18 distinct states
+trace validation: the spec stopped after matching 17 entries of 17, and with deadlock checking on, TLC reports that dead end as a deadlock
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init          store = [a |-> 0, b |-> 0], up = TRUE, l = 0
+   2  MatchPut      store: [a |-> 0, b |-> 0] -> [a |-> 0, b |-> 2], l: 0 -> 1
+   3  MatchGet      l: 1 -> 2
+   4  MatchGet      l: 2 -> 3
+   5  MatchPut      store: [a |-> 0, b |-> 2] -> [a |-> 2, b |-> 2], l: 3 -> 4
+   6  MatchFlush    l: 4 -> 5
+   7  MatchPut      l: 5 -> 6
+   8  MatchCrash    up: TRUE -> FALSE, l: 6 -> 7
+   9  MatchRecover  up: FALSE -> TRUE, l: 7 -> 8
+  10  MatchCrash    up: TRUE -> FALSE, l: 8 -> 9
+  11  MatchRecover  up: FALSE -> TRUE, l: 9 -> 10
+  12  MatchPut      l: 10 -> 11
+  13  MatchPut      store: [a |-> 2, b |-> 2] -> [a |-> 1, b |-> 2], l: 11 -> 12
+  14  MatchPut      l: 12 -> 13
+  15  MatchPut      l: 13 -> 14
+  16  MatchPut      l: 14 -> 15
+  17  MatchPut      l: 15 -> 16
+  18  MatchPut      l: 16 -> 17

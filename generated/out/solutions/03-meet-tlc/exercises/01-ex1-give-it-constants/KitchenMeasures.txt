@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/exercises/01-ex1-give-it-constants/KitchenMeasures  KitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: no violation found in 20 distinct states (75 generated, depth 10)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness FiveCups reached (trace of 9 states)

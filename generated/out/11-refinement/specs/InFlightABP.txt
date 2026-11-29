@@ -1,0 +1,8 @@
+11-refinement/specs/InFlightABP  InFlightABP.cfg  (Input<-ThreeMessages, Cap=2)
+parse ok
+model check: action property ChanStep violated; trace has 2 states (1 steps); 2 distinct states
+TLC warning: The formula ChanInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula ChanInit holds in all states of every behavior, use INVARIANT ChanInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula ChanInit changes it into a temporal formula, asserting that ChanInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property ChanStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    dataCh = <<>>, sent = 0, busy = FALSE, sbit = 0, rbit = 0, out = <<>>, ackCh = <<>>
+  2  Accept  sent: 0 -> 1, busy: FALSE -> TRUE

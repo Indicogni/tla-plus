@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/exercises/03-ex3-lossy-fifo-channel/MCLossyFifoInvent",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OnlySent"},
+  "vars": ["sent", "got", "chan", "dups"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": 0,
+        "got": {"seq": []},
+        "chan": {"seq": []},
+        "dups": 0
+      },
+      "text": {"sent": "0", "got": "<<>>", "chan": "<<>>", "dups": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Invent",
+      "v": {
+        "sent": 0,
+        "got": {
+          "seq": [1]
+        },
+        "chan": {"seq": []},
+        "dups": 0
+      },
+      "text": {"sent": "0", "got": "<<1>>", "chan": "<<>>", "dups": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

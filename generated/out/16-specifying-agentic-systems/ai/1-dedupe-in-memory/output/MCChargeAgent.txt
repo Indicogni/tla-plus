@@ -1,0 +1,4 @@
+16-ai1  MCChargeAgent.cfg  (MaxTries=2)
+parse error: Unknown operator: `Crash'.
+  chapters/16-specifying-agentic-systems/ai/1-dedupe-in-memory/output/MCChargeAgent.tla:41:12: Unknown operator: `Crash'.
+expected outcome met: parse-error Crash

@@ -1,0 +1,12 @@
+solutions/10-fairness/ai/2-sf-everywhere/output/PriorityScheduler  PriorityScheduler.cfg
+parse ok
+model check: temporal property LowRuns violated; lasso of 6 states, looping back to state 4; 8 distinct states
+expected outcome met: property LowRuns
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        highReady = FALSE, lowReady = FALSE, running = "none"
+  2  SubmitLow   lowReady: FALSE -> TRUE
+  3  SubmitHigh  highReady: FALSE -> TRUE
+  4  RunHigh     highReady: TRUE -> FALSE, running: "none" -> "high"
+  5  Finish      running: "high" -> "none"
+  6  SubmitHigh  highReady: FALSE -> TRUE
+     RunHigh     back to state 4

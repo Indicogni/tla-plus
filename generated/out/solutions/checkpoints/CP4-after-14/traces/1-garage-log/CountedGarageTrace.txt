@@ -1,0 +1,5 @@
+solutions/checkpoints/CP4-after-14/traces/1-garage-log/CountedGarageTrace  CountedGarageTrace.cfg  (Spaces=3)
+parse ok
+model check: no violation found in 6 distinct states (6 generated, depth 6)
+trace validation: the spec followed entries 1 to 5; entry 6 of 9 is the first it cannot match (trace-rejected at=6)
+expected outcome met: trace-rejected at=6

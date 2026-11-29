@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "key": "08-messages/specs/DepositLink",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoDoubleCredit"},
+  "vars": ["sent", "msgs", "credits"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sent": 0,
+        "msgs": {"set": []},
+        "credits": {
+          "seq": [0]
+        }
+      },
+      "text": {"sent": "0", "msgs": "{}", "credits": "<<0>>"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "sent": 1,
+        "msgs": {
+          "set": [1]
+        },
+        "credits": {
+          "seq": [0]
+        }
+      },
+      "text": {"sent": "1", "msgs": "{1}", "credits": "<<0>>"}
+    },
+    {
+      "n": 3,
+      "action": "Credit",
+      "v": {
+        "sent": 1,
+        "msgs": {
+          "set": [1]
+        },
+        "credits": {
+          "seq": [1]
+        }
+      },
+      "text": {"sent": "1", "msgs": "{1}", "credits": "<<1>>"}
+    },
+    {
+      "n": 4,
+      "action": "Credit",
+      "v": {
+        "sent": 1,
+        "msgs": {
+          "set": [1]
+        },
+        "credits": {
+          "seq": [2]
+        }
+      },
+      "text": {"sent": "1", "msgs": "{1}", "credits": "<<2>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,4 @@
+05-just-enough-set-theory/specs/RunawayTotal  RunawayTotal.cfg  (Bins={left, right}, Cap=2)
+parse ok
+model check: TLC error: This was a Java StackOverflowError. It was probably the result
+expected outcome met: error StackOverflowError

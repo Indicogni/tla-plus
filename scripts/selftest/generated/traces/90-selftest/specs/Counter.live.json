@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "90-selftest/specs/Counter.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyDone"},
+  "vars": ["count", "resets"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"count": 0, "resets": 0},
+      "text": {"count": "0", "resets": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Inc",
+      "v": {"count": 1, "resets": 0},
+      "text": {"count": "1", "resets": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Inc",
+      "v": {"count": 2, "resets": 0},
+      "text": {"count": "2", "resets": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Inc",
+      "v": {"count": 3, "resets": 0},
+      "text": {"count": "3", "resets": "0"}
+    },
+    {
+      "n": 5,
+      "action": "Reset",
+      "v": {"count": 0, "resets": 1},
+      "text": {"count": "0", "resets": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Inc",
+      "v": {"count": 1, "resets": 1},
+      "text": {"count": "1", "resets": "1"}
+    },
+    {
+      "n": 7,
+      "action": "Inc",
+      "v": {"count": 2, "resets": 1},
+      "text": {"count": "2", "resets": "1"}
+    },
+    {
+      "n": 8,
+      "action": "Inc",
+      "v": {"count": 3, "resets": 1},
+      "text": {"count": "3", "resets": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

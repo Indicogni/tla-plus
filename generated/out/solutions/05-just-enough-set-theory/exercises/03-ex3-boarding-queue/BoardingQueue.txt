@@ -1,0 +1,7 @@
+solutions/05-just-enough-set-theory/exercises/03-ex3-boarding-queue/BoardingQueue  BoardingQueue.cfg  (Passengers={p1, p2, p3}, MaxQueue=2)
+parse ok
+model check: no violation found in 32 distinct states (49 generated, depth 7)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness QueueFull reached (trace of 3 states)
+witness AllBoarded reached (trace of 7 states)

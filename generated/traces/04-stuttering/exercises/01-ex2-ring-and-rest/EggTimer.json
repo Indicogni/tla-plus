@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "04-stuttering/exercises/01-ex2-ring-and-rest/EggTimer",
+  "id": "04-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["left", "rung"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"left": 3, "rung": false},
+      "text": {"left": "3", "rung": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Tick",
+      "v": {"left": 2, "rung": false},
+      "text": {"left": "2", "rung": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {"left": 1, "rung": false},
+      "text": {"left": "1", "rung": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Tick",
+      "v": {"left": 0, "rung": false},
+      "text": {"left": "0", "rung": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "Ring",
+      "v": {"left": 0, "rung": true},
+      "text": {"left": "0", "rung": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

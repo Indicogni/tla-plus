@@ -1,0 +1,8 @@
+solutions/03-meet-tlc/ai/1-type-only-safety/output/LiftDoor  LiftDoor.cfg  (Floors=3)
+parse ok
+model check: invariant DoorSafe violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation DoorSafe
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      floor = 1, door = "closed", moving = FALSE
+  2  Depart    moving: FALSE -> TRUE
+  3  OpenDoor  door: "closed" -> "open"

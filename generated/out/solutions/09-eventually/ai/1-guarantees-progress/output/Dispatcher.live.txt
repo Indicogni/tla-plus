@@ -1,0 +1,12 @@
+solutions/09-eventually/ai/1-guarantees-progress/output/Dispatcher.live  Dispatcher.live.cfg  (Tickets={"t1", "t2", "t3"})
+parse ok
+model check: temporal property EveryTicketAssigned violated; trace of 5 states, then stuttering forever; 20 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 51, col 1 to line 51, col 29 of module Dispatcher. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property EveryTicketAssigned
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    status = [t1 |-> "open", t2 |-> "open", t3 |-> "open"], busy = FALSE
+  2  Assign  status: [t1 |-> "open", t2 |-> "open", t3 |-> "open"] -> [t1 |-> "open", t2 |-> "assigned", t3 |-> "open"], busy: FALSE -> TRUE
+  3  Close   status: [t1 |-> "open", t2 |-> "assigned", t3 |-> "open"] -> [t1 |-> "open", t2 |-> "closed", t3 |-> "open"], busy: TRUE -> FALSE
+  4  Assign  status: [t1 |-> "open", t2 |-> "closed", t3 |-> "open"] -> [t1 |-> "open", t2 |-> "closed", t3 |-> "assigned"], busy: FALSE -> TRUE
+  5  Close   status: [t1 |-> "open", t2 |-> "closed", t3 |-> "assigned"] -> [t1 |-> "open", t2 |-> "closed", t3 |-> "closed"], busy: TRUE -> FALSE
+     (stutter)  nothing changes from here on, forever

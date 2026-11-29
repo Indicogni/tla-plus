@@ -1,0 +1,9 @@
+solutions/capstones/essentials/practice/MCNoRetry.live  MCNoRetry.live.cfg  (Orders={o1, o2})
+parse ok
+model check: temporal property EveryPaidCredited violated; trace of 3 states, then stuttering forever; 36 distinct states
+expected outcome met: property EveryPaidCredited
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      paid = {}, hooks = {}, acks = {}, acked = {}, seen = {}, credits = (o1 :> 0 @@ o2 :> 0)
+  2  Pay       paid: {} -> {o1}, hooks: {} -> {o1}
+  3  LoseHook  hooks: {o1} -> {}
+     (stutter)  nothing changes from here on, forever

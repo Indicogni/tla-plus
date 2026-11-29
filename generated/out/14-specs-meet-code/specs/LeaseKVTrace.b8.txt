@@ -1,0 +1,5 @@
+14-specs-meet-code/specs/LeaseKVTrace.b8  LeaseKVTrace.b8.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=12, Vals={1, 2})
+parse ok
+model check: no violation found in 7 distinct states (8 generated, depth 7)
+trace validation: the spec followed entries 1 to 6; entry 7 of 21 is the first it cannot match (trace-rejected at=7)
+expected outcome met: trace-rejected at=7

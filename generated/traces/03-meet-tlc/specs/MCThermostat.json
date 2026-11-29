@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/specs/MCThermostat",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Shallow"},
+  "vars": ["temp", "heater"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"temp": 20, "heater": "off"},
+      "text": {"temp": "20", "heater": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Cool",
+      "v": {"temp": 19, "heater": "off"},
+      "text": {"temp": "19", "heater": "\"off\""}
+    },
+    {
+      "n": 3,
+      "action": "Cool",
+      "v": {"temp": 18, "heater": "off"},
+      "text": {"temp": "18", "heater": "\"off\""}
+    },
+    {
+      "n": 4,
+      "action": "SwitchOn",
+      "v": {"temp": 18, "heater": "on"},
+      "text": {"temp": "18", "heater": "\"on\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP1-after-04/traces/1-handbook-page/HandbookPage",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "TextChangesOnlyInDraft"},
+  "vars": ["status", "rev"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"status": "draft", "rev": 0},
+      "text": {"status": "\"draft\"", "rev": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Submit",
+      "v": {"status": "review", "rev": 0},
+      "text": {"status": "\"review\"", "rev": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Approve",
+      "v": {"status": "approved", "rev": 0},
+      "text": {"status": "\"approved\"", "rev": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Edit",
+      "v": {"status": "approved", "rev": 1},
+      "text": {"status": "\"approved\"", "rev": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

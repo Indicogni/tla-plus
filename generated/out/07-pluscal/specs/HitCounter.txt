@@ -1,0 +1,17 @@
+07-pluscal/specs/HitCounter  HitCounter.cfg  (Servers={s1, s2}, Requests=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant AllCounted violated; trace has 11 states (10 steps); 131 distinct states
+expected outcome met: violation AllCounted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init   pc = (s1 :> "Read" @@ s2 :> "Read"), hits = 0, seen = (s1 :> 0 @@ s2 :> 0), served = (s1 :> 0 @@ s2 :> 0)
+   2  Read   pc: (s1 :> "Read" @@ s2 :> "Read") -> (s1 :> "Write" @@ s2 :> "Read")
+   3  Write  pc: (s1 :> "Write" @@ s2 :> "Read") -> (s1 :> "Read" @@ s2 :> "Read"), hits: 0 -> 1, served: (s1 :> 0 @@ s2 :> 0) -> (s1 :> 1 @@ s2 :> 0)
+   4  Read   pc: (s1 :> "Read" @@ s2 :> "Read") -> (s1 :> "Write" @@ s2 :> "Read"), seen: (s1 :> 0 @@ s2 :> 0) -> (s1 :> 1 @@ s2 :> 0)
+   5  Read   pc: (s1 :> "Write" @@ s2 :> "Read") -> (s1 :> "Write" @@ s2 :> "Write"), seen: (s1 :> 1 @@ s2 :> 0) -> (s1 :> 1 @@ s2 :> 1)
+   6  Write  pc: (s1 :> "Write" @@ s2 :> "Write") -> (s1 :> "Read" @@ s2 :> "Write"), hits: 1 -> 2, served: (s1 :> 1 @@ s2 :> 0) -> (s1 :> 2 @@ s2 :> 0)
+   7  Read   pc: (s1 :> "Read" @@ s2 :> "Write") -> (s1 :> "Done" @@ s2 :> "Write")
+   8  Write  pc: (s1 :> "Done" @@ s2 :> "Write") -> (s1 :> "Done" @@ s2 :> "Read"), served: (s1 :> 2 @@ s2 :> 0) -> (s1 :> 2 @@ s2 :> 1)
+   9  Read   pc: (s1 :> "Done" @@ s2 :> "Read") -> (s1 :> "Done" @@ s2 :> "Write"), seen: (s1 :> 1 @@ s2 :> 1) -> (s1 :> 1 @@ s2 :> 2)
+  10  Write  pc: (s1 :> "Done" @@ s2 :> "Write") -> (s1 :> "Done" @@ s2 :> "Read"), hits: 2 -> 3, served: (s1 :> 2 @@ s2 :> 1) -> (s1 :> 2 @@ s2 :> 2)
+  11  Read   pc: (s1 :> "Done" @@ s2 :> "Read") -> (s1 :> "Done" @@ s2 :> "Done")

@@ -1,0 +1,14 @@
+10-mx  Peterson.live.cfg  (A=A, B=B)
+parse ok
+model check: temporal property NoStarvation violated; lasso of 8 states, looping back to state 5; 32 distinct states
+expected outcome met: property NoStarvation
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (A :> "idle" @@ B :> "idle"), flag = (A :> FALSE @@ B :> FALSE), turn = A
+  2  SetFlag  pc: (A :> "idle" @@ B :> "idle") -> (A :> "turn" @@ B :> "idle"), flag: (A :> FALSE @@ B :> FALSE) -> (A :> TRUE @@ B :> FALSE)
+  3  SetFlag  pc: (A :> "turn" @@ B :> "idle") -> (A :> "turn" @@ B :> "turn"), flag: (A :> TRUE @@ B :> FALSE) -> (A :> TRUE @@ B :> TRUE)
+  4  SetTurn  pc: (A :> "turn" @@ B :> "turn") -> (A :> "wait" @@ B :> "turn")
+  5  SetTurn  pc: (A :> "wait" @@ B :> "turn") -> (A :> "wait" @@ B :> "wait"), turn: A -> B
+  6  Enter    pc: (A :> "wait" @@ B :> "wait") -> (A :> "wait" @@ B :> "cs")
+  7  Exit     pc: (A :> "wait" @@ B :> "cs") -> (A :> "wait" @@ B :> "idle"), flag: (A :> TRUE @@ B :> TRUE) -> (A :> TRUE @@ B :> FALSE)
+  8  SetFlag  pc: (A :> "wait" @@ B :> "idle") -> (A :> "wait" @@ B :> "turn"), flag: (A :> TRUE @@ B :> FALSE) -> (A :> TRUE @@ B :> TRUE)
+     SetTurn(B)  back to state 5

@@ -1,0 +1,9 @@
+solutions/15-distrust-fluent-specs/ai/6-semaphore/output/MCSemaphore.live  MCSemaphore.live.cfg  (Procs={p1, p2, p3}, Permits=2)
+parse ok
+model check: temporal property WaiterGetsIn violated; trace of 2 states, then stuttering forever; 26 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 52, col 1 to line 52, col 29 of module Semaphore. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property WaiterGetsIn
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (p1 :> "idle" @@ p2 :> "idle" @@ p3 :> "idle"), free = 2
+  2  Request  pc: (p1 :> "idle" @@ p2 :> "idle" @@ p3 :> "idle") -> (p1 :> "waiting" @@ p2 :> "idle" @@ p3 :> "idle")
+     (stutter)  nothing changes from here on, forever

@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Site (AUTHORING §9, §10): build with its own lint (front matter, prose, CSP, token contrast,
+# accent hue distance, links, byte budgets), an independent scan of the built HTML/JS/CSS, the
+# security headers on a local serve, and axe-core in the light and dark themes.
+# axe-core is a CI-only dev dependency pinned with an integrity hash (npm ci --ignore-scripts).
+# Required status check: "site".
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    name: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Build (site lint; contrast, hue distance, links and byte budgets fail the build)
+        run: node site/build.mjs
+
+      - name: Site unit tests
+        if: ${{ !cancelled() }}
+        run: node --test site/test/*.test.mjs
+
+      - name: Built-output scan (external src/href, inline script or style, eval, root paths)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/html-scan.mjs --dist dist
+
+      - name: Security headers on a local static serve
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/headers-check.mjs --dist dist
+
+      - name: Install axe-core (CI-only, lockfile with integrity, no install scripts)
+        id: axe
+        if: ${{ !cancelled() }}
+        working-directory: scripts/ci/a11y
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: axe-core, light and dark themes (WCAG 2.2 AA)
+        if: ${{ !cancelled() && steps.axe.outcome == 'success' }}
+        run: node scripts/ci/a11y/run-axe.mjs --dist dist

@@ -1,0 +1,253 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/05-ex2-one-task-per-claim/TaskBoard",
+  "id": "08-05-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOrphan"},
+  "vars": ["claims", "grants", "owner", "holding"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "claims": {"set": []},
+        "grants": {"set": []},
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"claims": "{}", "grants": "{}", "owner": "(t1 :> None @@ t2 :> None @@ t3 :> None)", "holding": "(w1 :> None @@ w2 :> None)"}
+    },
+    {
+      "n": 2,
+      "action": "Claim",
+      "v": {
+        "claims": {
+          "set": [
+            {"mv": "w1"}
+          ]
+        },
+        "grants": {"set": []},
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"claims": "{w1}", "grants": "{}", "owner": "(t1 :> None @@ t2 :> None @@ t3 :> None)", "holding": "(w1 :> None @@ w2 :> None)"}
+    },
+    {
+      "n": 3,
+      "action": "Assign",
+      "v": {
+        "claims": {
+          "set": [
+            {"mv": "w1"}
+          ]
+        },
+        "grants": {
+          "set": [
+            {
+              "rec": {
+                "worker": {"mv": "w1"},
+                "task": {"mv": "t1"}
+              }
+            }
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"claims": "{w1}", "grants": "{[worker |-> w1, task |-> t1]}", "owner": "(t1 :> w1 @@ t2 :> None @@ t3 :> None)", "holding": "(w1 :> None @@ w2 :> None)"}
+    },
+    {
+      "n": 4,
+      "action": "Assign",
+      "v": {
+        "claims": {
+          "set": [
+            {"mv": "w1"}
+          ]
+        },
+        "grants": {
+          "set": [
+            {
+              "rec": {
+                "worker": {"mv": "w1"},
+                "task": {"mv": "t1"}
+              }
+            },
+            {
+              "rec": {
+                "worker": {"mv": "w1"},
+                "task": {"mv": "t2"}
+              }
+            }
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"claims": "{w1}", "grants": "{[worker |-> w1, task |-> t1], [worker |-> w1, task |-> t2]}", "owner": "(t1 :> w1 @@ t2 :> w1 @@ t3 :> None)", "holding": "(w1 :> None @@ w2 :> None)"}
+    },
+    {
+      "n": 5,
+      "action": "Start",
+      "v": {
+        "claims": {
+          "set": [
+            {"mv": "w1"}
+          ]
+        },
+        "grants": {
+          "set": [
+            {
+              "rec": {
+                "worker": {"mv": "w1"},
+                "task": {"mv": "t1"}
+              }
+            },
+            {
+              "rec": {
+                "worker": {"mv": "w1"},
+                "task": {"mv": "t2"}
+              }
+            }
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "t1"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        }
+      },
+      "text": {"claims": "{w1}", "grants": "{[worker |-> w1, task |-> t1], [worker |-> w1, task |-> t2]}", "owner": "(t1 :> w1 @@ t2 :> w1 @@ t3 :> None)", "holding": "(w1 :> t1 @@ w2 :> None)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

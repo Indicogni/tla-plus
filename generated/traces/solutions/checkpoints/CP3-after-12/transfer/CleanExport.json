@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/transfer/CleanExport",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["copied"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"copied": 0},
+      "text": {"copied": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Copy",
+      "v": {"copied": 1},
+      "text": {"copied": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Copy",
+      "v": {"copied": 2},
+      "text": {"copied": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Copy",
+      "v": {"copied": 3},
+      "text": {"copied": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

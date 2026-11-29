@@ -1,0 +1,10 @@
+10-fairness/specs/DiningPhilosophers.wfhunger.live  DiningPhilosophers.wfhunger.live.cfg  (N=3)
+parse ok
+model check: temporal property HungryAgain violated; lasso of 4 states, looping back to state 1; 42 distinct states
+expected outcome met: property HungryAgain
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        state = (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking"), fork = (0 :> -1 @@ 1 :> -1 @@ 2 :> -1)
+  2  GetHungry   state: (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "thinking")
+  3  TakeFirst   state: (0 :> "thinking" @@ 1 :> "hungry" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "holding" @@ 2 :> "thinking"), fork: (0 :> -1 @@ 1 :> -1 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 1 @@ 2 :> -1)
+  4  TakeSecond  state: (0 :> "thinking" @@ 1 :> "holding" @@ 2 :> "thinking") -> (0 :> "thinking" @@ 1 :> "eating" @@ 2 :> "thinking"), fork: (0 :> -1 @@ 1 :> 1 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 1 @@ 2 :> 1)
+     PutDown(1)  back to state 1

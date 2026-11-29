@@ -1,0 +1,6 @@
+solutions/04-stuttering/review/MCScoreboard  MCScoreboard.cfg  (MaxScore=2)
+parse ok
+model check: no violation found in 36 distinct states (70 generated, depth 8)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness HomeLeadsLate reached (trace of 4 states)

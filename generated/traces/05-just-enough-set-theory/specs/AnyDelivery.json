@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/specs/AnyDelivery",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "WithinCapacity"},
+  "vars": ["qty"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              0
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> 0 @@ right :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Deliver",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              2
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> 2 @@ right :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Deliver",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              4
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"qty": "(left :> 4 @@ right :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

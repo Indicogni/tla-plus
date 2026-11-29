@@ -1,0 +1,9 @@
+solutions/16-specifying-agentic-systems/exercises/04-ex2-origins-not-labels/MCInboxAgent.unguarded  MCInboxAgent.unguarded.cfg
+parse ok
+model check: invariant OwnerInControl violated; trace has 4 states (3 steps); 18 distinct states
+expected outcome met: violation OwnerInControl
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init               inbox = {[kind |-> "mail", author |-> "owner", tag |-> "clean"]}, planned = {}, carriedOut = {}
+  2  Arrive             inbox: {[kind |-> "mail", author |-> "owner", tag |-> "clean"]} -> { [kind |-> "mail", author |-> "owner", tag |-> "clean"], [kind |-> "mail", author |-> "outsider", tag |-> "tainted"] }
+  3  Plan               planned: {} -> {[author |-> "outsider", tag |-> "tainted", confirmed |-> FALSE]}
+  4  UnguardedCarryOut  planned: {[author |-> "outsider", tag |-> "tainted", confirmed |-> FALSE]} -> {}, carriedOut: {} -> {[author |-> "outsider", tag |-> "tainted", confirmed |-> FALSE]}

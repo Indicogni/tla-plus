@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/review/IceMaker.fixed",
+  "id": "03-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["tray", "bin"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tray": "empty", "bin": 0},
+      "text": {"tray": "\"empty\"", "bin": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Fill",
+      "v": {"tray": "water", "bin": 0},
+      "text": {"tray": "\"water\"", "bin": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Freeze",
+      "v": {"tray": "ice", "bin": 0},
+      "text": {"tray": "\"ice\"", "bin": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Harvest",
+      "v": {"tray": "empty", "bin": 1},
+      "text": {"tray": "\"empty\"", "bin": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Fill",
+      "v": {"tray": "water", "bin": 1},
+      "text": {"tray": "\"water\"", "bin": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Freeze",
+      "v": {"tray": "ice", "bin": 1},
+      "text": {"tray": "\"ice\"", "bin": "1"}
+    },
+    {
+      "n": 7,
+      "action": "Harvest",
+      "v": {"tray": "empty", "bin": 2},
+      "text": {"tray": "\"empty\"", "bin": "2"}
+    },
+    {
+      "n": 8,
+      "action": "Fill",
+      "v": {"tray": "water", "bin": 2},
+      "text": {"tray": "\"water\"", "bin": "2"}
+    },
+    {
+      "n": 9,
+      "action": "Freeze",
+      "v": {"tray": "ice", "bin": 2},
+      "text": {"tray": "\"ice\"", "bin": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

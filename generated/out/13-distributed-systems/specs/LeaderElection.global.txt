@@ -1,0 +1,12 @@
+13-distributed-systems/specs/LeaderElection.global  LeaderElection.global.cfg  (Servers={s1, s2, s3}, MaxTerm=2)
+parse ok
+model check: invariant AtMostOneLeader violated; trace has 7 states (6 steps); 243 distinct states
+expected outcome met: violation AtMostOneLeader
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          term = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0), role = (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "follower"), votedFor = (s1 :> "none" @@ s2 :> "none" @@ s3 :> "none"), votes = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+  2  Timeout       term: (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0), role: (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "follower") -> (s1 :> "candidate" @@ s2 :> "follower" @@ s3 :> "follower"), votedFor: (s1 :> "none" @@ s2 :> "none" @@ s3 :> "none") -> (s1 :> s1 @@ s2 :> "none" @@ s3 :> "none"), votes: (s1 :> {} @@ s2 :> {} @@ s3 :> {}) -> (s1 :> {s1} @@ s2 :> {} @@ s3 :> {})
+  3  GrantVote     term: (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 0), votedFor: (s1 :> s1 @@ s2 :> "none" @@ s3 :> "none") -> (s1 :> s1 @@ s2 :> s1 @@ s3 :> "none"), votes: (s1 :> {s1} @@ s2 :> {} @@ s3 :> {}) -> (s1 :> {s1, s2} @@ s2 :> {} @@ s3 :> {})
+  4  Timeout       term: (s1 :> 1 @@ s2 :> 1 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 2 @@ s3 :> 0), role: (s1 :> "candidate" @@ s2 :> "follower" @@ s3 :> "follower") -> (s1 :> "candidate" @@ s2 :> "candidate" @@ s3 :> "follower"), votedFor: (s1 :> s1 @@ s2 :> s1 @@ s3 :> "none") -> (s1 :> s1 @@ s2 :> s2 @@ s3 :> "none"), votes: (s1 :> {s1, s2} @@ s2 :> {} @@ s3 :> {}) -> (s1 :> {s1, s2} @@ s2 :> {s2} @@ s3 :> {})
+  5  GrantVote     term: (s1 :> 1 @@ s2 :> 2 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 2 @@ s3 :> 2), votedFor: (s1 :> s1 @@ s2 :> s2 @@ s3 :> "none") -> (s1 :> s1 @@ s2 :> s2 @@ s3 :> s2), votes: (s1 :> {s1, s2} @@ s2 :> {s2} @@ s3 :> {}) -> (s1 :> {s1, s2} @@ s2 :> {s2, s3} @@ s3 :> {})
+  6  BecomeLeader  role: (s1 :> "candidate" @@ s2 :> "candidate" @@ s3 :> "follower") -> (s1 :> "leader" @@ s2 :> "candidate" @@ s3 :> "follower")
+  7  BecomeLeader  role: (s1 :> "leader" @@ s2 :> "candidate" @@ s3 :> "follower") -> (s1 :> "leader" @@ s2 :> "leader" @@ s3 :> "follower")

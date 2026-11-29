@@ -1,0 +1,145 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/specs/LeaseLock",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverlap"},
+  "vars": ["holder", "serverLeft", "clientLeft", "drift"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "holder": "none",
+        "serverLeft": 0,
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"holder": "\"none\"", "serverLeft": "0", "clientLeft": "(c1 :> 0 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {
+        "holder": {"mv": "c1"},
+        "serverLeft": 3,
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              3
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"holder": "c1", "serverLeft": "3", "clientLeft": "(c1 :> 3 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {
+        "holder": {"mv": "c1"},
+        "serverLeft": 2,
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"holder": "c1", "serverLeft": "2", "clientLeft": "(c1 :> 2 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Tick",
+      "v": {
+        "holder": {"mv": "c1"},
+        "serverLeft": 1,
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"holder": "c1", "serverLeft": "1", "clientLeft": "(c1 :> 1 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 5,
+      "action": "SlowTick",
+      "v": {
+        "holder": {"mv": "c1"},
+        "serverLeft": 0,
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 1
+      },
+      "text": {"holder": "c1", "serverLeft": "0", "clientLeft": "(c1 :> 1 @@ c2 :> 0)", "drift": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Acquire",
+      "v": {
+        "holder": {"mv": "c2"},
+        "serverLeft": 3,
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              3
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"holder": "c2", "serverLeft": "3", "clientLeft": "(c1 :> 1 @@ c2 :> 3)", "drift": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,9 @@
+drills/reps/05-count-with-a-filter/Sauna  Sauna.cfg  (Guests={g1, g2, g3}, Seats=2)
+parse ok
+model check: invariant NotOvercrowded violated; trace has 4 states (3 steps); 8 distinct states
+expected outcome met: violation NotOvercrowded
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   where = (g1 :> "pool" @@ g2 :> "pool" @@ g3 :> "pool")
+  2  Enter  where: (g1 :> "pool" @@ g2 :> "pool" @@ g3 :> "pool") -> (g1 :> "sauna" @@ g2 :> "pool" @@ g3 :> "pool")
+  3  Enter  where: (g1 :> "sauna" @@ g2 :> "pool" @@ g3 :> "pool") -> (g1 :> "sauna" @@ g2 :> "sauna" @@ g3 :> "pool")
+  4  Enter  where: (g1 :> "sauna" @@ g2 :> "sauna" @@ g3 :> "pool") -> (g1 :> "sauna" @@ g2 :> "sauna" @@ g3 :> "sauna")

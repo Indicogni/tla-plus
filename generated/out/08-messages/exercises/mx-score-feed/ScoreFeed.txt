@@ -1,0 +1,7 @@
+08-mx  ScoreFeed.cfg  (Updates=3)
+parse ok
+model check: no violation found in 10 distinct states (14 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ThreeInFlight reached (trace of 4 states)
+witness FinalShown reached (trace of 7 states)

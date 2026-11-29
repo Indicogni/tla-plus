@@ -1,0 +1,6 @@
+00-the-bug-your-tests-wont-find/specs/Transfer.explore  Transfer.explore.cfg  (Start=100, Amt1=30, Amt2=50)
+parse ok
+model check: no violation found in 32 distinct states (43 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LostUpdate reached (trace of 7 states)

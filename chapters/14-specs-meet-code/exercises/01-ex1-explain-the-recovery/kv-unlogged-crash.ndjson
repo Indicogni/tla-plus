@@ -1,0 +1,5 @@
+{"#":"Hand-written for exercises 14-01-ex1 and 14-03-ex1: the second crash was never logged. SPDX-License-Identifier: MIT"}
+{"op":"crash"}
+{"op":"recover"}
+{"op":"recover"}
+{"op":"put","k":"a","v":1}

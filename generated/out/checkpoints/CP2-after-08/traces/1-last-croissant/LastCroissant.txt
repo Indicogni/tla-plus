@@ -1,0 +1,14 @@
+checkpoints/CP2-after-08/traces/1-last-croissant/LastCroissant  LastCroissant.cfg  (Baristas={b1, b2}, Stock=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NeverOversold violated; trace has 8 states (7 steps); 26 distinct states
+expected outcome met: violation NeverOversold
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    pc = (b1 :> "Look" @@ b2 :> "Look"), stock = 1, sold = 0, locked = FALSE, saw = (b1 :> 0 @@ b2 :> 0)
+  2  Look    pc: (b1 :> "Look" @@ b2 :> "Look") -> (b1 :> "Lock" @@ b2 :> "Look"), saw: (b1 :> 0 @@ b2 :> 0) -> (b1 :> 1 @@ b2 :> 0)
+  3  Lock    pc: (b1 :> "Lock" @@ b2 :> "Look") -> (b1 :> "Sell" @@ b2 :> "Look"), locked: FALSE -> TRUE
+  4  Look    pc: (b1 :> "Sell" @@ b2 :> "Look") -> (b1 :> "Sell" @@ b2 :> "Lock"), saw: (b1 :> 1 @@ b2 :> 0) -> (b1 :> 1 @@ b2 :> 1)
+  5  Sell    pc: (b1 :> "Sell" @@ b2 :> "Lock") -> (b1 :> "Unlock" @@ b2 :> "Lock"), stock: 1 -> 0, sold: 0 -> 1
+  6  Unlock  pc: (b1 :> "Unlock" @@ b2 :> "Lock") -> (b1 :> "Done" @@ b2 :> "Lock"), locked: TRUE -> FALSE
+  7  Lock    pc: (b1 :> "Done" @@ b2 :> "Lock") -> (b1 :> "Done" @@ b2 :> "Sell"), locked: FALSE -> TRUE
+  8  Sell    pc: (b1 :> "Done" @@ b2 :> "Sell") -> (b1 :> "Done" @@ b2 :> "Unlock"), stock: 0 -> -1, sold: 1 -> 2

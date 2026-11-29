@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`W == entries > 0`: somebody got through. The real turnstile reaches it after a coin and a push, and checking `NotW` as an invariant on `Spec` turns that into a violation whose trace is the evidence. The jammed turnstile has no `Push`, so `entries` stays at zero, and the same check passes there. No invariant could tell the two apart, because the jammed one has only fewer behaviors. A witness can, because it asks for a state to exist rather than for every state to be good.

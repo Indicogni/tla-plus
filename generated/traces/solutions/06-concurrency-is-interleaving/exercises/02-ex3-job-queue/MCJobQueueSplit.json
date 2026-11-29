@@ -1,0 +1,272 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/exercises/02-ex3-job-queue/MCJobQueueSplit",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoJobTwice"},
+  "vars": ["pc", "queue", "job", "runs"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [1, 2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"take\" @@ w2 :> \"take\")", "queue": "<<1, 2, 3>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 0, 0>>"}
+    },
+    {
+      "n": 2,
+      "action": "ReadHead",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "remove"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [1, 2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              1
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"remove\" @@ w2 :> \"take\")", "queue": "<<1, 2, 3>>", "job": "(w1 :> 1 @@ w2 :> 0)", "runs": "<<0, 0, 0>>"}
+    },
+    {
+      "n": 3,
+      "action": "ReadHead",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "remove"
+            ],
+            [
+              {"mv": "w2"},
+              "remove"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [1, 2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              1
+            ],
+            [
+              {"mv": "w2"},
+              1
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"remove\" @@ w2 :> \"remove\")", "queue": "<<1, 2, 3>>", "job": "(w1 :> 1 @@ w2 :> 1)", "runs": "<<0, 0, 0>>"}
+    },
+    {
+      "n": 4,
+      "action": "RemoveHead",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "run"
+            ],
+            [
+              {"mv": "w2"},
+              "remove"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              1
+            ],
+            [
+              {"mv": "w2"},
+              1
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"run\" @@ w2 :> \"remove\")", "queue": "<<2, 3>>", "job": "(w1 :> 1 @@ w2 :> 1)", "runs": "<<0, 0, 0>>"}
+    },
+    {
+      "n": 5,
+      "action": "Run",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "remove"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              1
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [1, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"take\" @@ w2 :> \"remove\")", "queue": "<<2, 3>>", "job": "(w1 :> 0 @@ w2 :> 1)", "runs": "<<1, 0, 0>>"}
+    },
+    {
+      "n": 6,
+      "action": "RemoveHead",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "run"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              1
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [1, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"take\" @@ w2 :> \"run\")", "queue": "<<3>>", "job": "(w1 :> 0 @@ w2 :> 1)", "runs": "<<1, 0, 0>>"}
+    },
+    {
+      "n": 7,
+      "action": "Run",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        },
+        "queue": {
+          "seq": [3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [2, 0, 0]
+        }
+      },
+      "text": {"pc": "(w1 :> \"take\" @@ w2 :> \"take\")", "queue": "<<3>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<2, 0, 0>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

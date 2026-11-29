@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Indicogni LLC
+//
+// The course dev container (AUTHORING.md §12.9): the base image is pinned by digest; Java and
+// tla2tools.jar come from scripts/get-tools.sh, checked against the SHA-256 values in tools.lock.
+// No added capabilities, no seccomp changes, no forwarded ports, no `curl | bash`.
+{
+  "name": "Every Possible Future (TLA+)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-22-bookworm@sha256:48796309693b0f696394668b323afb5fb0b6907d31e20e1f8db19488659d4f65",
+  "containerEnv": {
+    "TLA_JAVA": "${containerWorkspaceFolder}/.tools/jdk/bin/java"
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "scripts/get-tools.sh --jdk --telemetry-opt-out && ./tla doctor",
+  "customizations": {
+    "vscode": {
+      "extensions": ["tlaplus.vscode-ide"],
+      "settings": {
+        "tlaplus.mcp.port": -1
+      }
+    },
+    "codespaces": {
+      "openFiles": ["START.md"]
+    }
+  }
+}

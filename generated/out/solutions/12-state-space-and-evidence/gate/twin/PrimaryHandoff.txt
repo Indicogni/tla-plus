@@ -1,0 +1,7 @@
+solutions/12-state-space-and-evidence/gate/twin/PrimaryHandoff  PrimaryHandoff.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: no violation found in 9 distinct states (36 generated, depth 6)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness HandoffWithRival reached (trace of 4 states)
+witness HandoffToWithdrawn reached (trace of 6 states)

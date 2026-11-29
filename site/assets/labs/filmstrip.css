@@ -1,0 +1,61 @@
+/* SPDX-License-Identifier: MIT */
+/* Filmstrip & Shadow (AUTHORING.md §9.3-§9.6). Loaded by assets/labs/filmstrip.js.
+   Every colour is a course token; shape and words carry each status as well. */
+
+.fs [hidden] { display: none !important; }
+.fs-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.fs-head .verdict { margin: 0 0 .5rem; }
+.fs-about { flex: 1 1 20rem; margin: 0 0 .5rem; font-size: .88rem; color: var(--muted); }
+.fs-ctl { align-items: center; }
+.fs-watch { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.fs-watch legend { float: left; margin-right: .75rem; padding: 0; line-height: 2.75rem; }
+.fs-check { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: .9rem; cursor: pointer; }
+.fs-check input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+.fs-count { margin: 0 0 .5rem; font: .82rem var(--mono); color: var(--muted); }
+
+/* The strip: cards on a rail with sprocket holes, scrolling sideways inside its own box. */
+.fs-strip { position: relative; display: flex; align-items: stretch; gap: .9rem; list-style: none; margin: 0; padding: 1.1rem .9rem 1.1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  background: var(--wash); border: 1px solid var(--rule); border-radius: 10px; border-top: 6px dotted var(--rule); border-bottom: 6px dotted var(--rule); }
+.fs-frame, .fs-tail { position: relative; flex: none; width: 11.5rem; padding: .5rem .65rem .6rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; scroll-snap-align: start; font: .8rem/1.5 var(--mono); }
+.fs-frame { cursor: pointer; outline: none; }
+.fs-frame:hover { border-color: var(--muted); }
+.fs-frame.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.fs-frame:focus-visible { box-shadow: 0 0 0 3px var(--ink); }
+.fs-frame.stut { border-style: dashed; }
+.fs-frame + .fs-frame::before, .fs-frame + .fs-tail::before { content: ""; position: absolute; left: -.95rem; top: 1.15rem; width: .95rem; border-top: 2px solid var(--muted); }
+.fs-in { display: block; margin: 0 0 .3rem; font: 600 .74rem var(--mono); color: var(--accent); overflow-wrap: anywhere; }
+.fs-in.stut { color: var(--muted); font-style: italic; }
+.fs-fh { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; margin: 0 0 .25rem; }
+.fs-k { font: 600 .68rem/1.6 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.fs-act { font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+.fs-many { margin: 0 0 .3rem; padding: .1rem .4rem; background: var(--mark); border-radius: 4px; font-size: .72rem; }
+.fs-vars { list-style: none; margin: 0; padding: 0; }
+.fs-v { overflow-wrap: anywhere; }
+.fs-n { font-weight: 600; }
+.fs-v.ch .fs-val { font-weight: 700; }
+.fs-v.ch { background: var(--mark); margin: 0 -.3rem; padding: 0 .3rem; border-radius: 3px; }
+.fs-eq, .fs-old, .fs-hid { color: var(--muted); }
+.fs-hid { margin: .3rem 0 0; font-size: .72rem; font-style: italic; }
+/* The shadow sits under its card, offset like a real one. */
+.fs-shadow { margin: .55rem -.65rem -.6rem; padding: .4rem .65rem .5rem; background: var(--code); border-top: 1px dashed var(--muted); border-radius: 0 0 8px 8px; }
+.fs-shadow.moved { border-top: 2px solid var(--accent); }
+.fs-sh { display: flex; justify-content: space-between; margin: 0 0 .15rem; }
+.fs-st { font: 600 .7rem var(--mono); color: var(--muted); }
+.fs-shadow.moved .fs-st { color: var(--accent); }
+.fs-tail { width: 10rem; border-style: dashed; border-color: var(--accent); background: var(--paper); font-family: var(--sans); }
+.fs-tail.cut { border-color: var(--muted); }
+.fs-tail .small { margin: 0; color: var(--muted); }
+
+/* Filming your own behavior */
+.fs-next { margin: .9rem 0 0; }
+.fs-next > .lbl { margin: 0 0 .35rem; }
+.fs-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fs-choice { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; height: auto; padding: .35rem .8rem; text-transform: none; letter-spacing: 0; font: .82rem var(--mono); text-align: left; }
+.fs-diff { color: var(--muted); }
+.fs-next .small { margin: .4rem 0 0; }
+
+@media (max-width: 760px) {
+  .fs-frame, .fs-tail { width: 9.5rem; }
+  .fs-strip { padding: .9rem .6rem; }
+  .fs-watch legend { float: none; line-height: 1.6; width: 100%; }
+}

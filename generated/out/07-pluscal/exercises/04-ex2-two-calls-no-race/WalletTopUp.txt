@@ -1,0 +1,13 @@
+07-04-ex2  WalletTopUp.cfg  (TopUps={u1, u2}, Start=20, Amount=5)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant MoneyConserved violated; trace has 7 states (6 steps); 27 distinct states
+expected outcome met: violation MoneyConserved
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    pc = (u1 :> "Read" @@ u2 :> "Read"), card = 20, wallet = 0, seen = (u1 :> 0 @@ u2 :> 0)
+  2  Read    pc: (u1 :> "Read" @@ u2 :> "Read") -> (u1 :> "Debit" @@ u2 :> "Read"), seen: (u1 :> 0 @@ u2 :> 0) -> (u1 :> 20 @@ u2 :> 0)
+  3  Read    pc: (u1 :> "Debit" @@ u2 :> "Read") -> (u1 :> "Debit" @@ u2 :> "Debit"), seen: (u1 :> 20 @@ u2 :> 0) -> (u1 :> 20 @@ u2 :> 20)
+  4  Debit   pc: (u1 :> "Debit" @@ u2 :> "Debit") -> (u1 :> "Credit" @@ u2 :> "Debit"), card: 20 -> 15
+  5  Credit  pc: (u1 :> "Credit" @@ u2 :> "Debit") -> (u1 :> "Done" @@ u2 :> "Debit"), wallet: 0 -> 5
+  6  Debit   pc: (u1 :> "Done" @@ u2 :> "Debit") -> (u1 :> "Done" @@ u2 :> "Credit")
+  7  Credit  pc: (u1 :> "Done" @@ u2 :> "Credit") -> (u1 :> "Done" @@ u2 :> "Done"), wallet: 5 -> 10

@@ -1,0 +1,5 @@
+03-meet-tlc/specs/Thermostat.assume  Thermostat.assume.cfg  (Target=20, Band=0)
+parse ok
+model check: TLC error: Assumption line 19, col 8 to line 19, col 25 of module Thermostat is false.
+  chapters/03-meet-tlc/specs/Thermostat.tla:19:8: Assumption line 19, col 8 to line 19, col 25 of module Thermostat is false.
+expected outcome met: error Assumption

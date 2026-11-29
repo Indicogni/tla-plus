@@ -1,0 +1,11 @@
+07-mx  MCKeyCabinet.lowercase.cfg  (Clerks={c1, c2}, Keys={k1, k2, k3}, NoKey=NoKey)
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 22 distinct states
+TLC warning: The invariant TypeOK is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init           pc = (c1 :> "HandOut" @@ c2 :> "HandOut"), cabinet = {k1, k2, k3}, key = (c1 :> NoKey @@ c2 :> NoKey)
+  2  HandOut        pc: (c1 :> "HandOut" @@ c2 :> "HandOut") -> (c1 :> "PutBack" @@ c2 :> "HandOut"), cabinet: {k1, k2, k3} -> {k2, k3}, key: (c1 :> NoKey @@ c2 :> NoKey) -> (c1 :> k1 @@ c2 :> NoKey)
+  3  LowercaseDone  pc: (c1 :> "PutBack" @@ c2 :> "HandOut") -> (c1 :> "done" @@ c2 :> "HandOut"), cabinet: {k2, k3} -> {k1, k2, k3}, key: (c1 :> k1 @@ c2 :> NoKey) -> (c1 :> NoKey @@ c2 :> NoKey)
+  4  HandOut        pc: (c1 :> "done" @@ c2 :> "HandOut") -> (c1 :> "done" @@ c2 :> "PutBack"), cabinet: {k1, k2, k3} -> {k2, k3}, key: (c1 :> NoKey @@ c2 :> NoKey) -> (c1 :> NoKey @@ c2 :> k1)
+  5  LowercaseDone  pc: (c1 :> "done" @@ c2 :> "PutBack") -> (c1 :> "done" @@ c2 :> "done"), cabinet: {k2, k3} -> {k1, k2, k3}, key: (c1 :> NoKey @@ c2 :> k1) -> (c1 :> NoKey @@ c2 :> NoKey)

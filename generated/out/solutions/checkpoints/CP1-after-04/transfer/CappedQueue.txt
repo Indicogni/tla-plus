@@ -1,0 +1,10 @@
+solutions/checkpoints/CP1-after-04/transfer/CappedQueue  CappedQueue.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by the next-state action. The following variable is not defined: jobs.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   jobs = 0
+  2  Queue  jobs: 0 -> 1
+  3  Queue  jobs: 1 -> 2
+  4  Queue  jobs: 2 -> 3
+  5  Queue  jobs: 3 -> null

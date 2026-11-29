@@ -1,0 +1,7 @@
+solutions/capstones/sharded-kv/spec/ShardedKV  ShardedKV.cfg  (Keys={k1, k2}, Nodes={n1, n2}, Vals={1, 2}, Clients={c1}, MaxMoves=3, None=None)
+parse ok
+model check: no violation found in 195636 distinct states (453708 generated, depth 20)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness CarriedAcross reached (trace of 5 states)
+witness CameBack reached (trace of 5 states)

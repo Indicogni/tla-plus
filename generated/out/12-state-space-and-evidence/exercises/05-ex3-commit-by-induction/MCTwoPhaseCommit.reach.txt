@@ -1,0 +1,7 @@
+12-05-ex3  MCTwoPhaseCommit.reach.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 99 distinct states (297 generated, depth 8)
+TLC warning: The invariant IndInv is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllCommitted reached (trace of 8 states)

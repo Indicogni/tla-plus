@@ -1,0 +1,6 @@
+06-03-ex1  CoarseBankTransfer.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  acct = [a |-> 10, b |-> 10], pc = <<"debit", "debit">>

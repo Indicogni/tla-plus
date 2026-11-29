@@ -1,0 +1,7 @@
+02-actions-are-formulas/specs/TrafficLight  TrafficLight.cfg
+parse ok
+model check: no violation found in 4 distinct states (6 generated, depth 3)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Walking reached (trace of 2 states)
+witness Amber reached (trace of 3 states)

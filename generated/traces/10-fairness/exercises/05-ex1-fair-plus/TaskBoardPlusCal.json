@@ -1,0 +1,223 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/05-ex1-fair-plus/TaskBoardPlusCal",
+  "id": "10-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyClaimed"},
+  "vars": ["pc", "net", "owner"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Claim"
+            ],
+            [
+              {"mv": "w2"},
+              "Claim"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {"set": []},
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Claim\" @@ w2 :> \"Claim\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{}", "owner": "NoOne"}
+    },
+    {
+      "n": 2,
+      "action": "Claim",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Claim"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "w2"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Claim\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{w2}", "owner": "NoOne"}
+    },
+    {
+      "n": 3,
+      "action": "Claim",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Resend"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "w1"},
+            {"mv": "w2"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Resend\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{w1, w2}", "owner": "NoOne"}
+    },
+    {
+      "n": 4,
+      "action": "Drop",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Resend"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "w2"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Resend\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{w2}", "owner": "NoOne"}
+    },
+    {
+      "n": 5,
+      "action": "Resend",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Resend"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "w1"},
+            {"mv": "w2"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Resend\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{w1, w2}", "owner": "NoOne"}
+    },
+    {
+      "n": 6,
+      "action": "Drop",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Resend"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "w1"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Resend\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{w1}", "owner": "NoOne"}
+    },
+    {
+      "n": 7,
+      "action": "Drop",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Resend"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {"set": []},
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Resend\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{}", "owner": "NoOne"}
+    },
+    {
+      "n": 8,
+      "action": "Resend",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Resend"
+            ],
+            [
+              {"mv": "w2"},
+              "Resend"
+            ],
+            ["courier", "Deliver"],
+            ["network", "Drop"]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "w2"}
+          ]
+        },
+        "owner": {"mv": "NoOne"}
+      },
+      "text": {"pc": "( w1 :> \"Resend\" @@ w2 :> \"Resend\" @@ \"courier\" :> \"Deliver\" @@ \"network\" :> \"Drop\" )", "net": "{w2}", "owner": "NoOne"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "Resend(w1)",
+  "stutter": false
+}

@@ -1,0 +1,5 @@
+solutions/capstones/agent-orchestrator/spec/MCOrchestratorTrace.nodedupe  MCOrchestratorTrace.nodedupe.cfg  (Tasks={"t1", "t2", "t3"}, Workers={"w1", "w2"}, Budget=5, MaxCrashes=1)
+parse ok
+model check: no violation found in 13 distinct states (13 generated, depth 13)
+trace validation: the spec followed entries 1 to 12; entry 13 of 18 is the first it cannot match (trace-rejected at=13)
+expected outcome met: trace-rejected at=13

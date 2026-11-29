@@ -1,0 +1,4 @@
+02-ai1  StepLog.cfg
+parse error: cannot find module Sequence (only this folder and the standard modules are searched)
+  chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/output/StepLog.tla:0:0: cannot find module Sequence (only this folder and the standard modules are searched)
+expected outcome met: parse-error Sequence

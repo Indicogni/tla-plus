@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/classify/ClassifyDial.induct",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverThree"},
+  "vars": ["pos"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"pos": 1},
+      "text": {"pos": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Turn",
+      "v": {"pos": 3},
+      "text": {"pos": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

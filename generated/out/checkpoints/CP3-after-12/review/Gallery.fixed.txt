@@ -1,0 +1,12 @@
+checkpoints/CP3-after-12/review/Gallery.fixed  Gallery.fixed.cfg  (Max=2)
+parse ok
+model check: invariant NeverOverFull violated; trace has 7 states (6 steps); 44 distinct states
+expected outcome met: violation NeverOverFull
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    count = 0, inside = 0, gate = [north |-> "idle", south |-> "idle"], seen = [north |-> 0, south |-> 0]
+  2  Arrive  gate: [north |-> "idle", south |-> "idle"] -> [north |-> "checking", south |-> "idle"]
+  3  Admit   count: 0 -> 1, inside: 0 -> 1, gate: [north |-> "checking", south |-> "idle"] -> [north |-> "idle", south |-> "idle"]
+  4  Arrive  gate: [north |-> "idle", south |-> "idle"] -> [north |-> "checking", south |-> "idle"], seen: [north |-> 0, south |-> 0] -> [north |-> 1, south |-> 0]
+  5  Arrive  gate: [north |-> "checking", south |-> "idle"] -> [north |-> "checking", south |-> "checking"], seen: [north |-> 1, south |-> 0] -> [north |-> 1, south |-> 1]
+  6  Admit   count: 1 -> 2, inside: 1 -> 2, gate: [north |-> "checking", south |-> "checking"] -> [north |-> "idle", south |-> "checking"]
+  7  Admit   inside: 2 -> 3, gate: [north |-> "idle", south |-> "checking"] -> [north |-> "idle", south |-> "idle"]

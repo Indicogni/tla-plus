@@ -1,0 +1,228 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP2-after-08/review/RideDispatch.fixed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneDriverPerRider"},
+  "vars": ["assigned", "stage", "shown"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "assigned": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              {"mv": "NoDriver"}
+            ],
+            [
+              {"mv": "r2"},
+              {"mv": "NoDriver"}
+            ]
+          ]
+        },
+        "stage": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              "idle"
+            ],
+            [
+              {"mv": "d2"},
+              "idle"
+            ]
+          ]
+        },
+        "shown": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              {"mv": "NoRider"}
+            ],
+            [
+              {"mv": "d2"},
+              {"mv": "NoRider"}
+            ]
+          ]
+        }
+      },
+      "text": {"assigned": "(r1 :> NoDriver @@ r2 :> NoDriver)", "stage": "(d1 :> \"idle\" @@ d2 :> \"idle\")", "shown": "(d1 :> NoRider @@ d2 :> NoRider)"}
+    },
+    {
+      "n": 2,
+      "action": "See",
+      "v": {
+        "assigned": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              {"mv": "NoDriver"}
+            ],
+            [
+              {"mv": "r2"},
+              {"mv": "NoDriver"}
+            ]
+          ]
+        },
+        "stage": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              "offered"
+            ],
+            [
+              {"mv": "d2"},
+              "idle"
+            ]
+          ]
+        },
+        "shown": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              {"mv": "r1"}
+            ],
+            [
+              {"mv": "d2"},
+              {"mv": "NoRider"}
+            ]
+          ]
+        }
+      },
+      "text": {"assigned": "(r1 :> NoDriver @@ r2 :> NoDriver)", "stage": "(d1 :> \"offered\" @@ d2 :> \"idle\")", "shown": "(d1 :> r1 @@ d2 :> NoRider)"}
+    },
+    {
+      "n": 3,
+      "action": "See",
+      "v": {
+        "assigned": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              {"mv": "NoDriver"}
+            ],
+            [
+              {"mv": "r2"},
+              {"mv": "NoDriver"}
+            ]
+          ]
+        },
+        "stage": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              "offered"
+            ],
+            [
+              {"mv": "d2"},
+              "offered"
+            ]
+          ]
+        },
+        "shown": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              {"mv": "r1"}
+            ],
+            [
+              {"mv": "d2"},
+              {"mv": "r1"}
+            ]
+          ]
+        }
+      },
+      "text": {"assigned": "(r1 :> NoDriver @@ r2 :> NoDriver)", "stage": "(d1 :> \"offered\" @@ d2 :> \"offered\")", "shown": "(d1 :> r1 @@ d2 :> r1)"}
+    },
+    {
+      "n": 4,
+      "action": "Accept",
+      "v": {
+        "assigned": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              {"mv": "d1"}
+            ],
+            [
+              {"mv": "r2"},
+              {"mv": "NoDriver"}
+            ]
+          ]
+        },
+        "stage": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              "driving"
+            ],
+            [
+              {"mv": "d2"},
+              "offered"
+            ]
+          ]
+        },
+        "shown": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              {"mv": "r1"}
+            ],
+            [
+              {"mv": "d2"},
+              {"mv": "r1"}
+            ]
+          ]
+        }
+      },
+      "text": {"assigned": "(r1 :> d1 @@ r2 :> NoDriver)", "stage": "(d1 :> \"driving\" @@ d2 :> \"offered\")", "shown": "(d1 :> r1 @@ d2 :> r1)"}
+    },
+    {
+      "n": 5,
+      "action": "Accept",
+      "v": {
+        "assigned": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              {"mv": "d2"}
+            ],
+            [
+              {"mv": "r2"},
+              {"mv": "NoDriver"}
+            ]
+          ]
+        },
+        "stage": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              "driving"
+            ],
+            [
+              {"mv": "d2"},
+              "driving"
+            ]
+          ]
+        },
+        "shown": {
+          "fn": [
+            [
+              {"mv": "d1"},
+              {"mv": "r1"}
+            ],
+            [
+              {"mv": "d2"},
+              {"mv": "r1"}
+            ]
+          ]
+        }
+      },
+      "text": {"assigned": "(r1 :> d2 @@ r2 :> NoDriver)", "stage": "(d1 :> \"driving\" @@ d2 :> \"driving\")", "shown": "(d1 :> r1 @@ d2 :> r1)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

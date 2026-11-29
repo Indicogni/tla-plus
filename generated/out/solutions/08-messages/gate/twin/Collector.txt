@@ -1,0 +1,6 @@
+solutions/08-messages/gate/twin/Collector  Collector.cfg  (Readings={r1, r2})
+parse ok
+model check: no violation found in 16 distinct states (58 generated, depth 7)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness AllCounted reached (trace of 5 states)

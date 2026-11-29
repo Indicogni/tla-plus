@@ -1,0 +1,12 @@
+solutions/06-concurrency-is-interleaving/exercises/02-ex3-job-queue/MCJobQueueSplit  MCJobQueueSplit.cfg  (Workers={w1, w2}, NumJobs=3)
+parse ok
+model check: invariant NoJobTwice violated; trace has 7 states (6 steps); 37 distinct states
+expected outcome met: violation NoJobTwice
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        pc = (w1 :> "take" @@ w2 :> "take"), queue = <<1, 2, 3>>, job = (w1 :> 0 @@ w2 :> 0), runs = <<0, 0, 0>>
+  2  ReadHead    pc: (w1 :> "take" @@ w2 :> "take") -> (w1 :> "remove" @@ w2 :> "take"), job: (w1 :> 0 @@ w2 :> 0) -> (w1 :> 1 @@ w2 :> 0)
+  3  ReadHead    pc: (w1 :> "remove" @@ w2 :> "take") -> (w1 :> "remove" @@ w2 :> "remove"), job: (w1 :> 1 @@ w2 :> 0) -> (w1 :> 1 @@ w2 :> 1)
+  4  RemoveHead  pc: (w1 :> "remove" @@ w2 :> "remove") -> (w1 :> "run" @@ w2 :> "remove"), queue: <<1, 2, 3>> -> <<2, 3>>
+  5  Run         pc: (w1 :> "run" @@ w2 :> "remove") -> (w1 :> "take" @@ w2 :> "remove"), job: (w1 :> 1 @@ w2 :> 1) -> (w1 :> 0 @@ w2 :> 1), runs: <<0, 0, 0>> -> <<1, 0, 0>>
+  6  RemoveHead  pc: (w1 :> "take" @@ w2 :> "remove") -> (w1 :> "take" @@ w2 :> "run"), queue: <<2, 3>> -> <<3>>
+  7  Run         pc: (w1 :> "take" @@ w2 :> "run") -> (w1 :> "take" @@ w2 :> "take"), job: (w1 :> 0 @@ w2 :> 1) -> (w1 :> 0 @@ w2 :> 0), runs: <<1, 0, 0>> -> <<2, 0, 0>>

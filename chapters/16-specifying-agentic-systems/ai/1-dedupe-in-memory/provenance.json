@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output. A dedupe-in-memory fix whose model has no crash, with a message that treats the passing check as proof of at-most-once charging. Illustrates model-too-small and overclaimed-evidence." }

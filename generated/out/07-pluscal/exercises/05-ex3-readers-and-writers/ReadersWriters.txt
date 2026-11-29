@@ -1,0 +1,5 @@
+07-05-ex3  ReadersWriters.cfg
+PlusCal translated (translation up to date)
+parse ok
+model check: TLC error: The constant parameter Writers is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

@@ -1,0 +1,8 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyTill  ClassifyTill.cfg
+parse ok
+model check: action property ReceiptsStep violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: property ReceiptsStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  last = "none"
+  2  Sell  last: "none" -> "tea"
+  3  Sell  last: "tea" -> "cake"

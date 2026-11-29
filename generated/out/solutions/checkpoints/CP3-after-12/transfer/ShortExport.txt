@@ -1,0 +1,8 @@
+solutions/checkpoints/CP3-after-12/transfer/ShortExport  ShortExport.cfg  (Rows=3)
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  copied = 0
+  2  Copy  copied: 0 -> 1
+  3  Copy  copied: 1 -> 2

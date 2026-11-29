@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/specs/LooseAlarm",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "RingsAtSeven"},
+  "vars": ["hour", "alarm"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"hour": 12, "alarm": "off"},
+      "text": {"hour": "12", "alarm": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Tick",
+      "v": {"hour": 1, "alarm": "ringing"},
+      "text": {"hour": "1", "alarm": "\"ringing\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

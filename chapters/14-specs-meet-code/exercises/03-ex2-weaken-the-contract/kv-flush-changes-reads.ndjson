@@ -1,0 +1,4 @@
+{"#":"Hand-written for exercise 14-03-ex2: a flush changes what a read returns. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"a","v":1}
+{"op":"flush","n":1}
+{"op":"get","k":"a","v":2}

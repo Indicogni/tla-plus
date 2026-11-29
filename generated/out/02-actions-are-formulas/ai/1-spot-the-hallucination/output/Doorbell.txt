@@ -1,0 +1,4 @@
+02-ai1  Doorbell.cfg
+parse error: Was expecting "==== or more Module body"
+  chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/output/Doorbell.tla:0:0: Was expecting "==== or more Module body"
+expected outcome met: parse-error Module body

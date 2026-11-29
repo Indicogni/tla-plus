@@ -1,0 +1,11 @@
+solutions/09-eventually/ai/1-guarantees-progress/output/MCDispatcher.stall  MCDispatcher.stall.cfg  (Tickets={"t1", "t2", "t3"})
+parse ok
+model check: temporal property EveryTicketAssigned violated; trace of 5 states, then stuttering forever; 20 distinct states
+expected outcome met: property EveryTicketAssigned
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    status = [t1 |-> "open", t2 |-> "open", t3 |-> "open"], busy = FALSE
+  2  Assign  status: [t1 |-> "open", t2 |-> "open", t3 |-> "open"] -> [t1 |-> "open", t2 |-> "assigned", t3 |-> "open"], busy: FALSE -> TRUE
+  3  Close   status: [t1 |-> "open", t2 |-> "assigned", t3 |-> "open"] -> [t1 |-> "open", t2 |-> "closed", t3 |-> "open"], busy: TRUE -> FALSE
+  4  Assign  status: [t1 |-> "open", t2 |-> "closed", t3 |-> "open"] -> [t1 |-> "open", t2 |-> "closed", t3 |-> "assigned"], busy: FALSE -> TRUE
+  5  Close   status: [t1 |-> "open", t2 |-> "closed", t3 |-> "assigned"] -> [t1 |-> "open", t2 |-> "closed", t3 |-> "closed"], busy: TRUE -> FALSE
+     (stutter)  nothing changes from here on, forever

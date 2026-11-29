@@ -1,0 +1,10 @@
+12-state-space-and-evidence/specs/AuditedCommit.peek  AuditedCommit.peek.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: invariant LogCap violated; trace has 5 states (4 steps); 215 distinct states
+expected outcome met: violation LogCap
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     part = (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working"), coord = "collecting", sent = {}, audit = <<>>
+  2  VoteYes  part: (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working") -> (p1 :> "ready" @@ p2 :> "working" @@ p3 :> "working"), sent: {} -> {[kind |-> "yes", from |-> p1]}, audit: <<>> -> <<<<"yes", p1>>>>
+  3  VoteYes  part: (p1 :> "ready" @@ p2 :> "working" @@ p3 :> "working") -> (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "working"), sent: {[kind |-> "yes", from |-> p1]} -> {[kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2]}, audit: <<<<"yes", p1>>>> -> <<<<"yes", p1>>, <<"yes", p2>>>>
+  4  VoteYes  part: (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "working") -> (p1 :> "ready" @@ p2 :> "ready" @@ p3 :> "ready"), sent: {[kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2]} -> { [kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2], [kind |-> "yes", from |-> p3] }, audit: <<<<"yes", p1>>, <<"yes", p2>>>> -> <<<<"yes", p1>>, <<"yes", p2>>, <<"yes", p3>>>>
+  5  Commit   coord: "collecting" -> "committed", sent: { [kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2], [kind |-> "yes", from |-> p3] } -> { [kind |-> "commit"], [kind |-> "yes", from |-> p1], [kind |-> "yes", from |-> p2], [kind |-> "yes", from |-> p3] }, audit: <<<<"yes", p1>>, <<"yes", p2>>, <<"yes", p3>>>> -> <<<<"yes", p1>>, <<"yes", p2>>, <<"yes", p3>>, <<"commit">>>>

@@ -1,0 +1,15 @@
+\* SPDX-License-Identifier: MIT
+\* Copyright (c) 2026 Indicogni LLC
+----------------------------- MODULE CanalLockProps -----------------------------
+(* Your properties for drill D1. The grader checks them on your spec, on the
+   reference spec, and on every mutant. *)
+EXTENDS CanalLock
+
+\* >>> GAP g1 (drill): the waterway authority's safety rules, as one state predicate.
+Safety == TRUE                               \* GAP
+\* <<< GAP g1
+
+\* >>> GAP g2 (drill): every boat gets up.
+Liveness == TRUE                             \* GAP
+\* <<< GAP g2
+=============================================================================

@@ -1,0 +1,6 @@
+06-03-ex2  LikeCounter.cfg  (Servers={s1, s2})
+parse ok
+model check: no violation found in 9 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllDone reached (trace of 5 states)

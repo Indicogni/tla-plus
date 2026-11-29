@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/05-ex2-retry-the-webhook/Webhook",
+  "id": "10-05-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Confirmed"},
+  "vars": ["fired", "inflight", "confirmed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"fired": false, "inflight": false, "confirmed": false},
+      "text": {"fired": "FALSE", "inflight": "FALSE", "confirmed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Fire",
+      "v": {"fired": true, "inflight": true, "confirmed": false},
+      "text": {"fired": "TRUE", "inflight": "TRUE", "confirmed": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

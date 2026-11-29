@@ -1,0 +1,4 @@
+capstones/essentials/practice/PaidWebhookProps.live  PaidWebhookProps.live.cfg  (Orders={o1, o2})
+parse ok
+model check: TLC error: current state is not a legal state
+expected outcome met: error current state is not a legal state

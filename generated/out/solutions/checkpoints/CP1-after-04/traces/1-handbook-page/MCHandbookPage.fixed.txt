@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/traces/1-handbook-page/MCHandbookPage.fixed  MCHandbookPage.fixed.cfg  (MaxRev=2)
+parse ok
+model check: no violation found in 9 distinct states (17 generated, depth 5)
+expected outcome met: pass
+coverage: DraftEdit, Reformat, Submit, Approve, Reject, Withdraw fired
+witness ApprovedRevOne reached (trace of 4 states)

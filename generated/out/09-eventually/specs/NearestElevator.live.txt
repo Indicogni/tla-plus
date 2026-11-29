@@ -1,0 +1,13 @@
+09-eventually/specs/NearestElevator.live  NearestElevator.live.cfg  (Floors=3)
+parse ok
+model check: temporal property EveryCallAnswered violated; lasso of 7 states, looping back to state 2; 36 distinct states
+expected outcome met: property EveryCallAnswered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    floor = 1, queue = <<>>
+  2  Call    queue: <<>> -> <<3>>
+  3  Call    queue: <<3>> -> <<3, 2>>
+  4  Move    floor: 1 -> 2
+  5  Arrive  queue: <<3, 2>> -> <<3>>
+  6  Call    queue: <<3>> -> <<3, 1>>
+  7  Move    floor: 2 -> 1
+     Arrive  back to state 2

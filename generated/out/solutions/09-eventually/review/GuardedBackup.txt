@@ -1,0 +1,8 @@
+solutions/09-eventually/review/GuardedBackup  GuardedBackup.cfg
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       owner = [disk |-> "none", net |-> "none"], pc = [db |-> "start", files |-> "start"]
+  2  TakeFirst  owner: [disk |-> "none", net |-> "none"] -> [disk |-> "db", net |-> "none"], pc: [db |-> "start", files |-> "start"] -> [db |-> "half", files |-> "start"]
+  3  TakeFirst  owner: [disk |-> "db", net |-> "none"] -> [disk |-> "db", net |-> "files"], pc: [db |-> "half", files |-> "start"] -> [db |-> "half", files |-> "half"]

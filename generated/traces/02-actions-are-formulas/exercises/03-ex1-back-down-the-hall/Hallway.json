@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/03-ex1-back-down-the-hall/Hallway",
+  "id": "02-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["tile"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tile": 0},
+      "text": {"tile": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Roll",
+      "v": {"tile": 1},
+      "text": {"tile": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Roll",
+      "v": {"tile": 2},
+      "text": {"tile": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Roll",
+      "v": {"tile": 3},
+      "text": {"tile": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

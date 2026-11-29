@@ -1,0 +1,8 @@
+05-review  QuorumCommit.three.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: invariant Durable violated; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: violation Durable
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    acked = {}, committed = FALSE
+  2  Ack     acked: {} -> {r1}
+  3  Commit  committed: FALSE -> TRUE

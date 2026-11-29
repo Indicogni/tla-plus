@@ -1,0 +1,14 @@
+03-meet-tlc/specs/DriftingThermostat.comfort  DriftingThermostat.comfort.cfg  (Target=20, Band=2)
+parse ok
+model check: invariant Comfortable violated; trace has 9 states (8 steps); 9 distinct states
+expected outcome met: violation Comfortable
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init      temp = 20, heater = "off"
+   2  Cool      temp: 20 -> 19
+   3  Cool      temp: 19 -> 18
+   4  SwitchOn  heater: "off" -> "on"
+   5  Warm      temp: 18 -> 19
+   6  Warm      temp: 19 -> 20
+   7  Warm      temp: 20 -> 21
+   8  Warm      temp: 21 -> 22
+   9  Warm      temp: 22 -> 23

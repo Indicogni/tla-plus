@@ -1,0 +1,7 @@
+solutions/07-pluscal/gate/twin/PrintSpooler  PrintSpooler.cfg  (Docs={d1, d2, d3}, Printers={p1, p2}, Slots=2, NoDoc=NoDoc)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 193 distinct states (566 generated, depth 14)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness AllPrinted reached (trace of 10 states)

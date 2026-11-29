@@ -1,0 +1,6 @@
+16-specifying-agentic-systems/specs/StickyApproval  StickyApproval.cfg  (Tools={"search", "pay"}, Risky={"pay"}, Budget=1)
+parse ok
+model check: no violation found in 10 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness PaidWithApproval reached (trace of 4 states)

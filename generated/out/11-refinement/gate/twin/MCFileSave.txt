@@ -1,0 +1,4 @@
+11-gate-twin  MCFileSave.cfg  (Contents={c1, c2}, None=None)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

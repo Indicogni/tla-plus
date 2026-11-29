@@ -1,0 +1,6 @@
+09-review  MCBackup.jam.cfg
+parse ok
+model check: no violation found in 4 distinct states (8 generated, depth 4)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness OneBackupDone reached (trace of 4 states)

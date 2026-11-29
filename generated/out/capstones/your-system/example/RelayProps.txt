@@ -1,0 +1,7 @@
+capstones/your-system/example/RelayProps  RelayProps.cfg  (Events={e1, e2, e3})
+parse ok
+model check: no violation found in 1000 distinct states (7202 generated, depth 16)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness AllConfirmed reached (trace of 10 states)
+witness AckLost reached (trace of 4 states)

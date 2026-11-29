@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/05-ex1-one-key-per-payment/PaymentRetry  PaymentRetry.cfg  (Orders={o1, o2}, MaxTries=2)
+parse ok
+model check: no violation found in 49 distinct states (211 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness PaidAfterRetry reached (trace of 5 states)
+witness AllPaid reached (trace of 7 states)

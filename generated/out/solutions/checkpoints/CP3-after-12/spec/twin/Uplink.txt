@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/spec/twin/Uplink  Uplink.cfg
+parse ok
+model check: no violation found in 10 distinct states (21 generated, depth 6)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Confirmed reached (trace of 4 states)

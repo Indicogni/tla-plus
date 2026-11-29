@@ -1,0 +1,11 @@
+solutions/15-distrust-fluent-specs/exercises/05-ex2-a-witness-no-constraint-can-fake/MCWallet  MCWallet.cfg  (MaxAttempts=2)
+parse ok
+model check: invariant NoRealWork violated; trace has 6 states (5 steps); 17 distinct states
+expected outcome met: violation NoRealWork
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     attempts = 0, client = "idle", reps = 0, reqs = 0, charges = 0, seen = FALSE
+  2  Send     attempts: 0 -> 1, client: "idle" -> "waiting", reqs: 0 -> 1
+  3  Charge   reps: 0 -> 1, reqs: 1 -> 0, charges: 0 -> 1, seen: FALSE -> TRUE
+  4  Timeout  client: "waiting" -> "timedout"
+  5  Retry    attempts: 1 -> 2, client: "timedout" -> "waiting", reqs: 0 -> 1
+  6  Receive  client: "waiting" -> "done", reps: 1 -> 0

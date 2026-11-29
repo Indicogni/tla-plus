@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/03-ex1-back-down-the-hall/HallwayNoGuard",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["tile"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tile": 0},
+      "text": {"tile": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Roll",
+      "v": {"tile": -1},
+      "text": {"tile": "-1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

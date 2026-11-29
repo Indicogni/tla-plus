@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "key": "07-pluscal/review/ReleasePointer",
+  "id": "07-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoBrokenDownload"},
+  "vars": ["pc", "stored", "latest", "got", "want"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"publisher": "Point", "client": "Resolve"}
+        },
+        "stored": {
+          "set": ["v1"]
+        },
+        "latest": "v1",
+        "got": "none",
+        "want": "none"
+      },
+      "text": {"pc": "[publisher |-> \"Point\", client |-> \"Resolve\"]", "stored": "{\"v1\"}", "latest": "\"v1\"", "got": "\"none\"", "want": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "Point",
+      "v": {
+        "pc": {
+          "rec": {"publisher": "Upload", "client": "Resolve"}
+        },
+        "stored": {
+          "set": ["v1"]
+        },
+        "latest": "v2",
+        "got": "none",
+        "want": "none"
+      },
+      "text": {"pc": "[publisher |-> \"Upload\", client |-> \"Resolve\"]", "stored": "{\"v1\"}", "latest": "\"v2\"", "got": "\"none\"", "want": "\"none\""}
+    },
+    {
+      "n": 3,
+      "action": "Resolve",
+      "v": {
+        "pc": {
+          "rec": {"publisher": "Upload", "client": "Fetch"}
+        },
+        "stored": {
+          "set": ["v1"]
+        },
+        "latest": "v2",
+        "got": "none",
+        "want": "v2"
+      },
+      "text": {"pc": "[publisher |-> \"Upload\", client |-> \"Fetch\"]", "stored": "{\"v1\"}", "latest": "\"v2\"", "got": "\"none\"", "want": "\"v2\""}
+    },
+    {
+      "n": 4,
+      "action": "Fetch",
+      "v": {
+        "pc": {
+          "rec": {"publisher": "Upload", "client": "Done"}
+        },
+        "stored": {
+          "set": ["v1"]
+        },
+        "latest": "v2",
+        "got": "missing",
+        "want": "v2"
+      },
+      "text": {"pc": "[publisher |-> \"Upload\", client |-> \"Done\"]", "stored": "{\"v1\"}", "latest": "\"v2\"", "got": "\"missing\"", "want": "\"v2\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,11 @@
+solutions/03-meet-tlc/exercises/04-ex2-spill-a-cup/KitchenMeasures  KitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: invariant EmptyOrFull violated; trace has 6 states (5 steps); 19 distinct states
+expected outcome met: violation EmptyOrFull
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init              small = 0, big = 0
+  2  FillSmall         small: 0 -> 3
+  3  FillBig           big: 0 -> 7
+  4  SpillOne          big: 7 -> 6
+  5  PourSmallIntoBig  small: 3 -> 2, big: 6 -> 7
+  6  SpillOne          big: 7 -> 6

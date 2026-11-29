@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/specs/SentinelChart",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["seat"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {"mv": "aisle"},
+              {"mv": "Free"}
+            ],
+            [
+              {"mv": "middle"},
+              {"mv": "Free"}
+            ],
+            [
+              {"mv": "window"},
+              {"mv": "Free"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "(aisle :> Free @@ middle :> Free @@ window :> Free)"}
+    },
+    {
+      "n": 2,
+      "action": "Book",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {"mv": "aisle"},
+              {"mv": "g1"}
+            ],
+            [
+              {"mv": "middle"},
+              {"mv": "Free"}
+            ],
+            [
+              {"mv": "window"},
+              {"mv": "Free"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "(aisle :> g1 @@ middle :> Free @@ window :> Free)"}
+    },
+    {
+      "n": 3,
+      "action": "Cancel",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {"mv": "aisle"},
+              0
+            ],
+            [
+              {"mv": "middle"},
+              {"mv": "Free"}
+            ],
+            [
+              {"mv": "window"},
+              {"mv": "Free"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "(aisle :> 0 @@ middle :> Free @@ window :> Free)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

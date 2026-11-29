@@ -1,0 +1,4 @@
+15-ai2  RateLimiter.cfg  (Capacity=2, MaxRefills=2)
+parse error: Unknown operator: `Min'.
+  chapters/15-distrust-fluent-specs/ai/2-rate-limiter/output/RateLimiter.tla:40:18: Unknown operator: `Min'.
+expected outcome met: parse-error Min

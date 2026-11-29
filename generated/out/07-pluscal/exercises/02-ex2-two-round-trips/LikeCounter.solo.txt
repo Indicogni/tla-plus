@@ -1,0 +1,7 @@
+07-02-ex2  LikeCounter.solo.cfg  (Servers={s1})
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 2 distinct states (3 generated, depth 2)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness EveryLike reached (trace of 2 states)

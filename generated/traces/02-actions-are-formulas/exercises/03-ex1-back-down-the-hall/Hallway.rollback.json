@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/03-ex1-back-down-the-hall/Hallway.rollback",
+  "id": "02-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CanRollBack"},
+  "vars": ["tile"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tile": 0},
+      "text": {"tile": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Roll",
+      "v": {"tile": 1},
+      "text": {"tile": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

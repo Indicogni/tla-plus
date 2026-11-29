@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output to illustrate assumes-fifo: a spec that models the link as a queue, and a pull request description that never says the link keeps order, then concludes the protocol is safe." }

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/04-ex3-car-park/CarPark",
+  "id": "02-04-ex3",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["cars", "barrier", "sign"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "barrier": "down", "sign": "free"},
+      "text": {"cars": "0", "barrier": "\"down\"", "sign": "\"free\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

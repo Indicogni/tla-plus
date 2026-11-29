@@ -1,0 +1,12 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M1  MCMutants.M1.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Call<-CallM1)
+parse ok
+model check: invariant OnceOnly violated; trace has 7 states (6 steps); 162 distinct states
+expected outcome met: violation OnceOnly
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      status = (t1 :> "queued" @@ t2 :> "queued"), approved = {}, spent = 0, wire = {}, key = (t1 :> 0 @@ t2 :> 0), owner = (t1 :> "none" @@ t2 :> "none"), seen = {}, effects = (t1 :> 0 @@ t2 :> 0), crashes = 0
+  2  Dispatch  status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> w1 @@ t2 :> "none")
+  3  Approve   approved: {} -> {t1}
+  4  CallM1    spent: 0 -> 1, wire: {} -> {<<t1, 1>>}, key: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+  5  Execute   wire: {<<t1, 1>>} -> {}, seen: {} -> {1}, effects: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+  6  CallM1    spent: 1 -> 2, wire: {} -> {<<t1, 2>>}, key: (t1 :> 1 @@ t2 :> 0) -> (t1 :> 2 @@ t2 :> 0)
+  7  Execute   wire: {<<t1, 2>>} -> {}, seen: {1} -> {1, 2}, effects: (t1 :> 1 @@ t2 :> 0) -> (t1 :> 2 @@ t2 :> 0)

@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyRetry  ClassifyRetry.cfg
+parse ok
+model check: no violation found in 6 distinct states (10 generated, depth 4)
+expected outcome met: pass
+coverage: Retry, Reply fired
+witness RepliedAfterTwo reached (trace of 4 states)

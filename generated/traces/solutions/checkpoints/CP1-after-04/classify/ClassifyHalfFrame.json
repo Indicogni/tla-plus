@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/classify/ClassifyHalfFrame",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["x", "y"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"x": 0, "y": 0},
+      "text": {"x": "0", "y": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Bump",
+      "v": {
+        "x": 1,
+        "y": {"mv": "null"}
+      },
+      "text": {"x": "1", "y": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

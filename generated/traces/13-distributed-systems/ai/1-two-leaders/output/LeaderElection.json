@@ -1,0 +1,561 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/ai/1-two-leaders/output/LeaderElection",
+  "id": "13-ai1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOneLeaderPerTerm"},
+  "vars": ["term", "role", "votedFor", "votes"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ],
+            [
+              {"mv": "s3"},
+              0
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "follower"
+            ],
+            [
+              {"mv": "s2"},
+              "follower"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "none"
+            ],
+            [
+              {"mv": "s2"},
+              "none"
+            ],
+            [
+              {"mv": "s3"},
+              "none"
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"set": []}
+            ],
+            [
+              {"mv": "s2"},
+              {"set": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)", "role": "(s1 :> \"follower\" @@ s2 :> \"follower\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> \"none\" @@ s2 :> \"none\" @@ s3 :> \"none\")", "votes": "(s1 :> {} @@ s2 :> {} @@ s3 :> {})"}
+    },
+    {
+      "n": 2,
+      "action": "Timeout",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ],
+            [
+              {"mv": "s3"},
+              0
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "candidate"
+            ],
+            [
+              {"mv": "s2"},
+              "follower"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "s2"},
+              "none"
+            ],
+            [
+              {"mv": "s3"},
+              "none"
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "set": [
+                  {"mv": "s1"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {"set": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)", "role": "(s1 :> \"candidate\" @@ s2 :> \"follower\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> s1 @@ s2 :> \"none\" @@ s3 :> \"none\")", "votes": "(s1 :> {s1} @@ s2 :> {} @@ s3 :> {})"}
+    },
+    {
+      "n": 3,
+      "action": "Timeout",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              1
+            ],
+            [
+              {"mv": "s3"},
+              0
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "candidate"
+            ],
+            [
+              {"mv": "s2"},
+              "candidate"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "s2"},
+              {"mv": "s2"}
+            ],
+            [
+              {"mv": "s3"},
+              "none"
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "set": [
+                  {"mv": "s1"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "set": [
+                  {"mv": "s2"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 1 @@ s3 :> 0)", "role": "(s1 :> \"candidate\" @@ s2 :> \"candidate\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> s1 @@ s2 :> s2 @@ s3 :> \"none\")", "votes": "(s1 :> {s1} @@ s2 :> {s2} @@ s3 :> {})"}
+    },
+    {
+      "n": 4,
+      "action": "GrantVote",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              1
+            ],
+            [
+              {"mv": "s3"},
+              1
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "candidate"
+            ],
+            [
+              {"mv": "s2"},
+              "candidate"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "s2"},
+              {"mv": "s2"}
+            ],
+            [
+              {"mv": "s3"},
+              {"mv": "s1"}
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "set": [
+                  {"mv": "s1"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "set": [
+                  {"mv": "s2"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)", "role": "(s1 :> \"candidate\" @@ s2 :> \"candidate\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> s1 @@ s2 :> s2 @@ s3 :> s1)", "votes": "(s1 :> {s1, s3} @@ s2 :> {s2} @@ s3 :> {})"}
+    },
+    {
+      "n": 5,
+      "action": "GrantVote",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              1
+            ],
+            [
+              {"mv": "s3"},
+              1
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "candidate"
+            ],
+            [
+              {"mv": "s2"},
+              "candidate"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "s2"},
+              {"mv": "s2"}
+            ],
+            [
+              {"mv": "s3"},
+              {"mv": "s2"}
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "set": [
+                  {"mv": "s1"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "set": [
+                  {"mv": "s2"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)", "role": "(s1 :> \"candidate\" @@ s2 :> \"candidate\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)", "votes": "(s1 :> {s1, s3} @@ s2 :> {s2, s3} @@ s3 :> {})"}
+    },
+    {
+      "n": 6,
+      "action": "BecomeLeader",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              1
+            ],
+            [
+              {"mv": "s3"},
+              1
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "candidate"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "s2"},
+              {"mv": "s2"}
+            ],
+            [
+              {"mv": "s3"},
+              {"mv": "s2"}
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "set": [
+                  {"mv": "s1"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "set": [
+                  {"mv": "s2"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)", "role": "(s1 :> \"leader\" @@ s2 :> \"candidate\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)", "votes": "(s1 :> {s1, s3} @@ s2 :> {s2, s3} @@ s3 :> {})"}
+    },
+    {
+      "n": 7,
+      "action": "BecomeLeader",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              1
+            ],
+            [
+              {"mv": "s3"},
+              1
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "votedFor": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "s2"},
+              {"mv": "s2"}
+            ],
+            [
+              {"mv": "s3"},
+              {"mv": "s2"}
+            ]
+          ]
+        },
+        "votes": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "set": [
+                  {"mv": "s1"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "set": [
+                  {"mv": "s2"},
+                  {"mv": "s3"}
+                ]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {"set": []}
+            ]
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "votedFor": "(s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)", "votes": "(s1 :> {s1, s3} @@ s2 :> {s2, s3} @@ s3 :> {})"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

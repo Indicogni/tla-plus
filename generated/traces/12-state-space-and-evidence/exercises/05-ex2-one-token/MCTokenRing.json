@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/05-ex2-one-token/MCTokenRing",
+  "id": "12-05-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Inv"},
+  "vars": ["has", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "has": {
+          "seq": [false, false, true]
+        },
+        "net": {
+          "set": [1]
+        }
+      },
+      "text": {"has": "<<FALSE, FALSE, TRUE>>", "net": "{1}"}
+    },
+    {
+      "n": 2,
+      "action": "Receive",
+      "v": {
+        "has": {
+          "seq": [true, false, true]
+        },
+        "net": {"set": []}
+      },
+      "text": {"has": "<<TRUE, FALSE, TRUE>>", "net": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

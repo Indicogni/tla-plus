@@ -1,0 +1,6 @@
+11-refinement/specs/AtomicKV  AtomicKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 9 distinct states (37 generated, depth 3)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness AllWritten reached (trace of 3 states)

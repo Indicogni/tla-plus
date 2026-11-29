@@ -1,0 +1,11 @@
+solutions/drills/reps/12-labels-are-atomicity/CanteenCard  CanteenCard.cfg  (Tills={left, right}, Credit=3, Price=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NeverOverdrawn violated; trace has 5 states (4 steps); 10 distinct states
+expected outcome met: violation NeverOverdrawn
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = (left :> "Buy" @@ right :> "Buy"), balance = 3
+  2  Buy   pc: (left :> "Buy" @@ right :> "Buy") -> (left :> "Pay" @@ right :> "Buy")
+  3  Buy   pc: (left :> "Pay" @@ right :> "Buy") -> (left :> "Pay" @@ right :> "Pay")
+  4  Pay   pc: (left :> "Pay" @@ right :> "Pay") -> (left :> "Done" @@ right :> "Pay"), balance: 3 -> 1
+  5  Pay   pc: (left :> "Done" @@ right :> "Pay") -> (left :> "Done" @@ right :> "Done"), balance: 1 -> -1

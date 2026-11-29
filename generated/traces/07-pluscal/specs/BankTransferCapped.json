@@ -1,0 +1,211 @@
+{
+  "v": 1,
+  "key": "07-pluscal/specs/BankTransferCapped",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "alice", "bob", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "Read"
+            ],
+            [
+              {"mv": "t2"},
+              "Read"
+            ]
+          ]
+        },
+        "alice": 10,
+        "bob": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(t1 :> \"Read\" @@ t2 :> \"Read\")", "alice": "10", "bob": "0", "seen": "(t1 :> 0 @@ t2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "Debit"
+            ],
+            [
+              {"mv": "t2"},
+              "Read"
+            ]
+          ]
+        },
+        "alice": 10,
+        "bob": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              10
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(t1 :> \"Debit\" @@ t2 :> \"Read\")", "alice": "10", "bob": "0", "seen": "(t1 :> 10 @@ t2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Debit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "Credit"
+            ],
+            [
+              {"mv": "t2"},
+              "Read"
+            ]
+          ]
+        },
+        "alice": 7,
+        "bob": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              10
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(t1 :> \"Credit\" @@ t2 :> \"Read\")", "alice": "7", "bob": "0", "seen": "(t1 :> 10 @@ t2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Credit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "Done"
+            ],
+            [
+              {"mv": "t2"},
+              "Read"
+            ]
+          ]
+        },
+        "alice": 7,
+        "bob": 3,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              10
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(t1 :> \"Done\" @@ t2 :> \"Read\")", "alice": "7", "bob": "3", "seen": "(t1 :> 10 @@ t2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "Read",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "Done"
+            ],
+            [
+              {"mv": "t2"},
+              "Debit"
+            ]
+          ]
+        },
+        "alice": 7,
+        "bob": 3,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              10
+            ],
+            [
+              {"mv": "t2"},
+              7
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(t1 :> \"Done\" @@ t2 :> \"Debit\")", "alice": "7", "bob": "3", "seen": "(t1 :> 10 @@ t2 :> 7)"}
+    },
+    {
+      "n": 6,
+      "action": "Debit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "Done"
+            ],
+            [
+              {"mv": "t2"},
+              "Credit"
+            ]
+          ]
+        },
+        "alice": 4,
+        "bob": 3,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              10
+            ],
+            [
+              {"mv": "t2"},
+              7
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(t1 :> \"Done\" @@ t2 :> \"Credit\")", "alice": "4", "bob": "3", "seen": "(t1 :> 10 @@ t2 :> 7)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

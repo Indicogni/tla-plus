@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "key": "08-messages/review/MCOrderTracking",
+  "id": "08-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "DisplayNeverBackwards"},
+  "vars": ["shown", "bus", "emitted", "best"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "shown": "none",
+        "bus": {"set": []},
+        "emitted": 0,
+        "best": 0
+      },
+      "text": {"shown": "\"none\"", "bus": "{}", "emitted": "0", "best": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Emit",
+      "v": {
+        "shown": "none",
+        "bus": {
+          "set": ["packed"]
+        },
+        "emitted": 1,
+        "best": 0
+      },
+      "text": {"shown": "\"none\"", "bus": "{\"packed\"}", "emitted": "1", "best": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Emit",
+      "v": {
+        "shown": "none",
+        "bus": {
+          "set": ["packed", "shipped"]
+        },
+        "emitted": 2,
+        "best": 0
+      },
+      "text": {"shown": "\"none\"", "bus": "{\"packed\", \"shipped\"}", "emitted": "2", "best": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Process",
+      "v": {
+        "shown": "shipped",
+        "bus": {
+          "set": ["packed"]
+        },
+        "emitted": 2,
+        "best": 2
+      },
+      "text": {"shown": "\"shipped\"", "bus": "{\"packed\"}", "emitted": "2", "best": "2"}
+    },
+    {
+      "n": 5,
+      "action": "Process",
+      "v": {
+        "shown": "packed",
+        "bus": {"set": []},
+        "emitted": 2,
+        "best": 2
+      },
+      "text": {"shown": "\"packed\"", "bus": "{}", "emitted": "2", "best": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

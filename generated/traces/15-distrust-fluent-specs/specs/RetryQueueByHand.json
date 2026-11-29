@@ -1,0 +1,199 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/specs/RetryQueueByHand",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AttemptsBounded"},
+  "vars": ["status", "tries"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              "queued"
+            ],
+            [
+              {"mv": "j2"},
+              "queued"
+            ]
+          ]
+        },
+        "tries": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              0
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(j1 :> \"queued\" @@ j2 :> \"queued\")", "tries": "(j1 :> 0 @@ j2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "StartJob",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              "running"
+            ],
+            [
+              {"mv": "j2"},
+              "queued"
+            ]
+          ]
+        },
+        "tries": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              1
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(j1 :> \"running\" @@ j2 :> \"queued\")", "tries": "(j1 :> 1 @@ j2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "RetryJob",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              "queued"
+            ],
+            [
+              {"mv": "j2"},
+              "queued"
+            ]
+          ]
+        },
+        "tries": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              1
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(j1 :> \"queued\" @@ j2 :> \"queued\")", "tries": "(j1 :> 1 @@ j2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "StartJob",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              "running"
+            ],
+            [
+              {"mv": "j2"},
+              "queued"
+            ]
+          ]
+        },
+        "tries": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              2
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(j1 :> \"running\" @@ j2 :> \"queued\")", "tries": "(j1 :> 2 @@ j2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "RetryJob",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              "queued"
+            ],
+            [
+              {"mv": "j2"},
+              "queued"
+            ]
+          ]
+        },
+        "tries": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              2
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(j1 :> \"queued\" @@ j2 :> \"queued\")", "tries": "(j1 :> 2 @@ j2 :> 0)"}
+    },
+    {
+      "n": 6,
+      "action": "StartJob",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              "running"
+            ],
+            [
+              {"mv": "j2"},
+              "queued"
+            ]
+          ]
+        },
+        "tries": {
+          "fn": [
+            [
+              {"mv": "j1"},
+              3
+            ],
+            [
+              {"mv": "j2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(j1 :> \"running\" @@ j2 :> \"queued\")", "tries": "(j1 :> 3 @@ j2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

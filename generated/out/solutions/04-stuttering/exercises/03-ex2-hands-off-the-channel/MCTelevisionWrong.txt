@@ -1,0 +1,7 @@
+solutions/04-stuttering/exercises/03-ex2-hands-off-the-channel/MCTelevisionWrong  MCTelevisionWrong.cfg  (Channels=3, Loudest=2)
+parse ok
+model check: action property WideRule violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: property WideRule
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     power = FALSE, channel = 1, volume = 1
+  2  PowerOn  power: FALSE -> TRUE

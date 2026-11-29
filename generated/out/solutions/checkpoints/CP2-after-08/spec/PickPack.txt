@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/spec/PickPack  PickPack.cfg  (Orders={o1, o2}, Pickers={p1, p2}, NoOne=NoOne)
+parse ok
+model check: no violation found in 62 distinct states (105 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness ShippedWhileBusy reached (trace of 7 states)

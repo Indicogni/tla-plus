@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/6-semaphore/output/MCSemaphore.noenter",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "free"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ],
+            [
+              {"mv": "p3"},
+              "idle"
+            ]
+          ]
+        },
+        "free": 2
+      },
+      "text": {"pc": "(p1 :> \"idle\" @@ p2 :> \"idle\" @@ p3 :> \"idle\")", "free": "2"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "waiting"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ],
+            [
+              {"mv": "p3"},
+              "idle"
+            ]
+          ]
+        },
+        "free": 2
+      },
+      "text": {"pc": "(p1 :> \"waiting\" @@ p2 :> \"idle\" @@ p3 :> \"idle\")", "free": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "waiting"
+            ],
+            [
+              {"mv": "p2"},
+              "waiting"
+            ],
+            [
+              {"mv": "p3"},
+              "idle"
+            ]
+          ]
+        },
+        "free": 2
+      },
+      "text": {"pc": "(p1 :> \"waiting\" @@ p2 :> \"waiting\" @@ p3 :> \"idle\")", "free": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "waiting"
+            ],
+            [
+              {"mv": "p2"},
+              "waiting"
+            ],
+            [
+              {"mv": "p3"},
+              "waiting"
+            ]
+          ]
+        },
+        "free": 2
+      },
+      "text": {"pc": "(p1 :> \"waiting\" @@ p2 :> \"waiting\" @@ p3 :> \"waiting\")", "free": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

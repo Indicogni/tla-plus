@@ -1,0 +1,6 @@
+10-fairness/specs/Elevator  Elevator.cfg  (Top=3)
+parse ok
+model check: no violation found in 55 distinct states (105 generated, depth 12)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness BusyMiddle reached (trace of 6 states)

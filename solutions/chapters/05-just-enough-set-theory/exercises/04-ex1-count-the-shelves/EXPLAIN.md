@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`Total` takes one bin out of `S` with `CHOOSE`, counts it, and adds the total of the rest, stopping at the empty set. `CHOOSE` is safe here because addition does not care which bin comes first: every choice gives the same sum. With the recursion in place, TLC finds no violation of `LedgerMatches` with two bins and `Cap = 2`, every action fires and `AllFull` is reached. A recursive call on `S` itself never reaches the empty set, and TLC stops with a stack overflow error instead of a verdict (`specs/RunawayTotal.tla`).

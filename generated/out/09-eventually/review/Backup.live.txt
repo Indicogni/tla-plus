@@ -1,0 +1,9 @@
+09-review  Backup.live.cfg
+parse ok
+model check: temporal property EventuallyBothDone violated; trace of 3 states, then stuttering forever; 13 distinct states
+expected outcome met: property EventuallyBothDone
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       owner = [disk |-> "none", net |-> "none"], pc = [db |-> "start", files |-> "start"]
+  2  TakeFirst  owner: [disk |-> "none", net |-> "none"] -> [disk |-> "db", net |-> "none"], pc: [db |-> "start", files |-> "start"] -> [db |-> "half", files |-> "start"]
+  3  TakeFirst  owner: [disk |-> "db", net |-> "none"] -> [disk |-> "db", net |-> "files"], pc: [db |-> "half", files |-> "start"] -> [db |-> "half", files |-> "half"]
+     (stutter)  nothing changes from here on, forever

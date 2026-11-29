@@ -1,0 +1,4 @@
+14-gate  BinTrace.cfg
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

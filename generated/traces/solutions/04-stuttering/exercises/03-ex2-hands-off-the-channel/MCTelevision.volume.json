@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/04-stuttering/exercises/03-ex2-hands-off-the-channel/MCTelevision.volume",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ChannelRule"},
+  "vars": ["power", "channel", "volume"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"power": false, "channel": 1, "volume": 1},
+      "text": {"power": "FALSE", "channel": "1", "volume": "1"}
+    },
+    {
+      "n": 2,
+      "action": "PowerOn",
+      "v": {"power": true, "channel": 1, "volume": 1},
+      "text": {"power": "TRUE", "channel": "1", "volume": "1"}
+    },
+    {
+      "n": 3,
+      "action": "ChannelUp",
+      "v": {"power": true, "channel": 2, "volume": 1},
+      "text": {"power": "TRUE", "channel": "2", "volume": "1"}
+    },
+    {
+      "n": 4,
+      "action": "ForgetfulVolumeUp",
+      "v": {"power": true, "channel": 1, "volume": 2},
+      "text": {"power": "TRUE", "channel": "1", "volume": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

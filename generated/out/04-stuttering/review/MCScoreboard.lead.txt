@@ -1,0 +1,7 @@
+04-review  MCScoreboard.lead.cfg  (MaxScore=2)
+parse ok
+model check: action property LeagueRule violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property LeagueRule
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     home = 1, away = 0, half = 1, clock = "stopped"
+  2  EndHalf  home: 1 -> 0, half: 1 -> 2

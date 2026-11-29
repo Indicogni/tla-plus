@@ -1,0 +1,126 @@
+{
+  "v": 1,
+  "key": "solutions/07-pluscal/exercises/mx-type-the-translation/MCKeyCabinet.emptyhand",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["cabinet", "key", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "cabinet": {
+          "set": [
+            {"mv": "k1"},
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoKey"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "HandOut"
+            ],
+            [
+              {"mv": "c2"},
+              "HandOut"
+            ]
+          ]
+        }
+      },
+      "text": {"cabinet": "{k1, k2, k3}", "key": "(c1 :> NoKey @@ c2 :> NoKey)", "pc": "(c1 :> \"HandOut\" @@ c2 :> \"HandOut\")"}
+    },
+    {
+      "n": 2,
+      "action": "HandOut",
+      "v": {
+        "cabinet": {
+          "set": [
+            {"mv": "k2"},
+            {"mv": "k3"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "k1"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "PutBack"
+            ],
+            [
+              {"mv": "c2"},
+              "HandOut"
+            ]
+          ]
+        }
+      },
+      "text": {"cabinet": "{k2, k3}", "key": "(c1 :> k1 @@ c2 :> NoKey)", "pc": "(c1 :> \"PutBack\" @@ c2 :> \"HandOut\")"}
+    },
+    {
+      "n": 3,
+      "action": "EmptyHand",
+      "v": {
+        "cabinet": {
+          "set": [
+            {"mv": "k2"},
+            {"mv": "k3"},
+            {"mv": "NoKey"}
+          ]
+        },
+        "key": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoKey"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoKey"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Done"
+            ],
+            [
+              {"mv": "c2"},
+              "HandOut"
+            ]
+          ]
+        }
+      },
+      "text": {"cabinet": "{k2, k3, NoKey}", "key": "(c1 :> NoKey @@ c2 :> NoKey)", "pc": "(c1 :> \"Done\" @@ c2 :> \"HandOut\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

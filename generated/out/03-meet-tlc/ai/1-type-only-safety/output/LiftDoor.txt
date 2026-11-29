@@ -1,0 +1,7 @@
+03-ai1  LiftDoor.cfg  (Floors=3)
+parse ok
+model check: no violation found in 12 distinct states (30 generated, depth 6)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness AtTop reached (trace of 4 states)
+witness DoorOpen reached (trace of 2 states)

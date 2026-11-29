@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "key": "solutions/11-refinement/exercises/mx-printed-once/MCReceiptPrinter.half",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PrintedOnce"},
+  "vars": ["copies", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "net": {"set": []}
+      },
+      "text": {"copies": "(o1 :> 0 @@ o2 :> 0)", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        }
+      },
+      "text": {"copies": "(o1 :> 0 @@ o2 :> 0)", "net": "{o1}"}
+    },
+    {
+      "n": 3,
+      "action": "HalfCarefulPrint",
+      "v": {
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        }
+      },
+      "text": {"copies": "(o1 :> 1 @@ o2 :> 0)", "net": "{o1}"}
+    },
+    {
+      "n": 4,
+      "action": "HalfCarefulPrint",
+      "v": {
+        "copies": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              2
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "net": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        }
+      },
+      "text": {"copies": "(o1 :> 2 @@ o2 :> 0)", "net": "{o1}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/specs/ToolEffects.memorycrash",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOnce"},
+  "vars": ["agent", "memKey", "logKey", "attempts", "requests", "replies", "seen", "charges", "crashed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "agent": "ready",
+        "memKey": 0,
+        "logKey": 0,
+        "attempts": 0,
+        "requests": {"set": []},
+        "replies": {"set": []},
+        "seen": {"set": []},
+        "charges": 0,
+        "crashed": false
+      },
+      "text": {"agent": "\"ready\"", "memKey": "0", "logKey": "0", "attempts": "0", "requests": "{}", "replies": "{}", "seen": "{}", "charges": "0", "crashed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "agent": "waiting",
+        "memKey": 1,
+        "logKey": 0,
+        "attempts": 1,
+        "requests": {
+          "set": [1]
+        },
+        "replies": {"set": []},
+        "seen": {"set": []},
+        "charges": 0,
+        "crashed": false
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "1", "logKey": "0", "attempts": "1", "requests": "{1}", "replies": "{}", "seen": "{}", "charges": "0", "crashed": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Serve",
+      "v": {
+        "agent": "waiting",
+        "memKey": 1,
+        "logKey": 0,
+        "attempts": 1,
+        "requests": {"set": []},
+        "replies": {
+          "set": [1]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "charges": 1,
+        "crashed": false
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "1", "logKey": "0", "attempts": "1", "requests": "{}", "replies": "{1}", "seen": "{1}", "charges": "1", "crashed": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Crash",
+      "v": {
+        "agent": "ready",
+        "memKey": 0,
+        "logKey": 0,
+        "attempts": 1,
+        "requests": {"set": []},
+        "replies": {
+          "set": [1]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "charges": 1,
+        "crashed": true
+      },
+      "text": {"agent": "\"ready\"", "memKey": "0", "logKey": "0", "attempts": "1", "requests": "{}", "replies": "{1}", "seen": "{1}", "charges": "1", "crashed": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Send",
+      "v": {
+        "agent": "waiting",
+        "memKey": 2,
+        "logKey": 0,
+        "attempts": 2,
+        "requests": {
+          "set": [2]
+        },
+        "replies": {
+          "set": [1]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "charges": 1,
+        "crashed": true
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "2", "logKey": "0", "attempts": "2", "requests": "{2}", "replies": "{1}", "seen": "{1}", "charges": "1", "crashed": "TRUE"}
+    },
+    {
+      "n": 6,
+      "action": "Serve",
+      "v": {
+        "agent": "waiting",
+        "memKey": 2,
+        "logKey": 0,
+        "attempts": 2,
+        "requests": {"set": []},
+        "replies": {
+          "set": [1, 2]
+        },
+        "seen": {
+          "set": [1, 2]
+        },
+        "charges": 2,
+        "crashed": true
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "2", "logKey": "0", "attempts": "2", "requests": "{}", "replies": "{1, 2}", "seen": "{1, 2}", "charges": "2", "crashed": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

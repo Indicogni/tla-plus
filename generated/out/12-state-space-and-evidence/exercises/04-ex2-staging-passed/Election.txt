@@ -1,0 +1,6 @@
+12-04-ex2  Election.cfg  (Nodes={n1, n2, n3}, None=None)
+parse ok
+model check: no violation found in 94 distinct states (250 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Elected reached (trace of 4 states)

@@ -1,0 +1,9 @@
+{"#":"Turnstile controller log, evening shift. SPDX-License-Identifier: MIT"}
+{"ev":"coin"}
+{"ev":"push","through":true,"count":1}
+{"ev":"push","through":false}
+{"ev":"coin"}
+{"ev":"push","through":true,"count":2}
+{"ev":"push","through":true,"count":3}
+{"ev":"coin"}
+{"ev":"push","through":true,"count":4}

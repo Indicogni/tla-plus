@@ -1,0 +1,11 @@
+09-mx  Tally.live.cfg
+parse ok
+model check: temporal property EventuallyTwo violated; trace of 5 states, then stuttering forever; 13 distinct states
+expected outcome met: property EventuallyTwo
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   tally = 0, note = [c1 |-> 0, c2 |-> 0], pc = [c1 |-> "read", c2 |-> "read"], lock = "free"
+  2  Read   pc: [c1 |-> "read", c2 |-> "read"] -> [c1 |-> "read", c2 |-> "write"]
+  3  Read   pc: [c1 |-> "read", c2 |-> "write"] -> [c1 |-> "write", c2 |-> "write"]
+  4  Write  tally: 0 -> 1, pc: [c1 |-> "write", c2 |-> "write"] -> [c1 |-> "done", c2 |-> "write"]
+  5  Write  pc: [c1 |-> "done", c2 |-> "write"] -> [c1 |-> "done", c2 |-> "done"]
+     (stutter)  nothing changes from here on, forever

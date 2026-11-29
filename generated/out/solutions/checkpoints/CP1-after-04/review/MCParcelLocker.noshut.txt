@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/review/MCParcelLocker.noshut  MCParcelLocker.noshut.cfg
+parse ok
+model check: no violation found in 8 distinct states (10 generated, depth 7)
+expected outcome met: pass
+coverage: CourierOpens, Drop, CustomerOpens, TakeAnyDoor, ShutOnlyEmpty fired
+witness Collected reached (trace of 6 states)

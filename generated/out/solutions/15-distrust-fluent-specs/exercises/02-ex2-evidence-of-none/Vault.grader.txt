@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/02-ex2-evidence-of-none/Vault.grader  Vault.grader.cfg  (Keys={k1, k2})
+parse ok
+model check: no violation found in 5 distinct states (11 generated, depth 4)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Opened reached (trace of 4 states)

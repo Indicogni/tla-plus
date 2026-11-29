@@ -1,0 +1,108 @@
+{
+  "v": 1,
+  "key": "solutions/drills/reps/04-at-most-one/SingleTrack",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneOnTrack"},
+  "vars": ["pos"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "waiting"
+            ],
+            [
+              {"mv": "t2"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"waiting\" @@ t2 :> \"waiting\")"}
+    },
+    {
+      "n": 2,
+      "action": "Look",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "clear"
+            ],
+            [
+              {"mv": "t2"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"clear\" @@ t2 :> \"waiting\")"}
+    },
+    {
+      "n": 3,
+      "action": "Look",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "clear"
+            ],
+            [
+              {"mv": "t2"},
+              "clear"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"clear\" @@ t2 :> \"clear\")"}
+    },
+    {
+      "n": 4,
+      "action": "Go",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "track"
+            ],
+            [
+              {"mv": "t2"},
+              "clear"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"track\" @@ t2 :> \"clear\")"}
+    },
+    {
+      "n": 5,
+      "action": "Go",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "track"
+            ],
+            [
+              {"mv": "t2"},
+              "track"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"track\" @@ t2 :> \"track\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

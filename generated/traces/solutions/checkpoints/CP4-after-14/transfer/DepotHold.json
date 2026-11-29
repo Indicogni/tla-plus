@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/transfer/DepotHold",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["depot", "service"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "depot": {
+          "fn": [
+            [
+              {"mv": "north"},
+              "asked"
+            ],
+            [
+              {"mv": "south"},
+              "asked"
+            ]
+          ]
+        },
+        "service": "collecting"
+      },
+      "text": {"depot": "(north :> \"asked\" @@ south :> \"asked\")", "service": "\"collecting\""}
+    },
+    {
+      "n": 2,
+      "action": "Hold",
+      "v": {
+        "depot": {
+          "fn": [
+            [
+              {"mv": "north"},
+              "holding"
+            ],
+            [
+              {"mv": "south"},
+              "asked"
+            ]
+          ]
+        },
+        "service": "collecting"
+      },
+      "text": {"depot": "(north :> \"holding\" @@ south :> \"asked\")", "service": "\"collecting\""}
+    },
+    {
+      "n": 3,
+      "action": "Hold",
+      "v": {
+        "depot": {
+          "fn": [
+            [
+              {"mv": "north"},
+              "holding"
+            ],
+            [
+              {"mv": "south"},
+              "holding"
+            ]
+          ]
+        },
+        "service": "collecting"
+      },
+      "text": {"depot": "(north :> \"holding\" @@ south :> \"holding\")", "service": "\"collecting\""}
+    },
+    {
+      "n": 4,
+      "action": "Crash",
+      "v": {
+        "depot": {
+          "fn": [
+            [
+              {"mv": "north"},
+              "holding"
+            ],
+            [
+              {"mv": "south"},
+              "holding"
+            ]
+          ]
+        },
+        "service": "crashed"
+      },
+      "text": {"depot": "(north :> \"holding\" @@ south :> \"holding\")", "service": "\"crashed\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

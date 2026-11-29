@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/04-ex2-only-at-the-code/WeakClaims.twowheels  WeakClaims.twowheels.cfg
+parse ok
+model check: no violation found in 30 distinct states (169 generated, depth 4)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness Opened reached (trace of 3 states)

@@ -1,0 +1,10 @@
+solutions/checkpoints/CP1-after-04/traces/2-two-tills/MCTwoTills.deadlock  MCTwoTills.deadlock.cfg  (Stock=2)
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 26 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   seen1 = 0, stock = 2, seen2 = 0, pc1 = "idle", pc2 = "idle", sold = 0
+  2  Look1  seen1: 0 -> 2, pc1: "idle" -> "selling"
+  3  Sell1  stock: 2 -> 1, pc1: "selling" -> "idle", sold: 0 -> 1
+  4  Look1  seen1: 2 -> 1, pc1: "idle" -> "selling"
+  5  Sell1  stock: 1 -> 0, pc1: "selling" -> "idle", sold: 1 -> 2

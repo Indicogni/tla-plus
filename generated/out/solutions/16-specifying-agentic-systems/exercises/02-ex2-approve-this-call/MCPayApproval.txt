@@ -1,0 +1,6 @@
+solutions/16-specifying-agentic-systems/exercises/02-ex2-approve-this-call/MCPayApproval  MCPayApproval.cfg  (Amounts={10, 1000}, Budget=2)
+parse ok
+model check: no violation found in 93 distinct states (154 generated, depth 8)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness PaidTwoAmounts reached (trace of 7 states)

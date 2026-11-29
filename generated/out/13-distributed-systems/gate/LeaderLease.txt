@@ -1,0 +1,4 @@
+13-gate  LeaderLease.cfg  (Nodes={n1, n2}, Duration=2, MaxCrashes=1)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

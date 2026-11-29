@@ -1,0 +1,7 @@
+02-03-ex1  Hallway.rollback.cfg
+parse ok
+model check: invariant CanRollBack violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation CanRollBack
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  tile = 0
+  2  Roll  tile: 0 -> 1

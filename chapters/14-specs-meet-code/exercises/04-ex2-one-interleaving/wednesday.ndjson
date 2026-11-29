@@ -1,0 +1,5 @@
+{"#":"Counter service log, Wednesday. SPDX-License-Identifier: MIT"}
+{"op":"read","w":"w1","x":0}
+{"op":"write","w":"w1","x":1}
+{"op":"read","w":"w2","x":0}
+{"op":"write","w":"w2","x":1}

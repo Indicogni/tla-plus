@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/transfer/DepotHold.safety  DepotHold.safety.cfg  (Depots={north, south})
+parse ok
+model check: no violation found in 34 distinct states (62 generated, depth 7)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness BlockedHolding reached (trace of 3 states)

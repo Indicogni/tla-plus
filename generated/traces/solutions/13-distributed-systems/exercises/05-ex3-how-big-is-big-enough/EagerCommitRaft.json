@@ -1,0 +1,694 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/05-ex3-how-big-is-big-enough/EagerCommitRaft",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "StateMachineSafety"},
+  "vars": ["term", "role", "log", "committed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ],
+            [
+              {"mv": "s3"},
+              0
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "follower"
+            ],
+            [
+              {"mv": "s2"},
+              "follower"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s2"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)", "role": "(s1 :> \"follower\" @@ s2 :> \"follower\" @@ s3 :> \"follower\")", "log": "(s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)", "committed": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Elect",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              1
+            ],
+            [
+              {"mv": "s3"},
+              0
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "follower"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s2"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 1 @@ s3 :> 0)", "role": "(s1 :> \"leader\" @@ s2 :> \"follower\" @@ s3 :> \"follower\")", "log": "(s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)", "committed": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Elect",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              2
+            ],
+            [
+              {"mv": "s3"},
+              2
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s2"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 2 @@ s3 :> 2)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)", "committed": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "ClientRequest",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              1
+            ],
+            [
+              {"mv": "s2"},
+              2
+            ],
+            [
+              {"mv": "s3"},
+              2
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [1]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 1 @@ s2 :> 2 @@ s3 :> 2)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<1>> @@ s2 :> <<>> @@ s3 :> <<>>)", "committed": "{}"}
+    },
+    {
+      "n": 5,
+      "action": "Elect",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              3
+            ],
+            [
+              {"mv": "s2"},
+              2
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [1]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "s3"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 3 @@ s2 :> 2 @@ s3 :> 3)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<1>> @@ s2 :> <<>> @@ s3 :> <<>>)", "committed": "{}"}
+    },
+    {
+      "n": 6,
+      "action": "ClientRequest",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              3
+            ],
+            [
+              {"mv": "s2"},
+              2
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [1]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 3 @@ s2 :> 2 @@ s3 :> 3)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<>>)", "committed": "{}"}
+    },
+    {
+      "n": 7,
+      "action": "Replicate",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              3
+            ],
+            [
+              {"mv": "s2"},
+              2
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [1]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {
+                "seq": [1]
+              }
+            ]
+          ]
+        },
+        "committed": {"set": []}
+      },
+      "text": {"term": "(s1 :> 3 @@ s2 :> 2 @@ s3 :> 3)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<1>>)", "committed": "{}"}
+    },
+    {
+      "n": 8,
+      "action": "Commit",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              3
+            ],
+            [
+              {"mv": "s2"},
+              2
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "leader"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [1]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {
+                "seq": [1]
+              }
+            ]
+          ]
+        },
+        "committed": {
+          "set": [
+            {
+              "seq": [1, 1]
+            }
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 3 @@ s2 :> 2 @@ s3 :> 3)", "role": "(s1 :> \"leader\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<1>>)", "committed": "{<<1, 1>>}"}
+    },
+    {
+      "n": 9,
+      "action": "Elect",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              4
+            ],
+            [
+              {"mv": "s2"},
+              4
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "follower"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [1]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {
+                "seq": [1]
+              }
+            ]
+          ]
+        },
+        "committed": {
+          "set": [
+            {
+              "seq": [1, 1]
+            }
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 4 @@ s2 :> 4 @@ s3 :> 3)", "role": "(s1 :> \"follower\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<1>>)", "committed": "{<<1, 1>>}"}
+    },
+    {
+      "n": 10,
+      "action": "Replicate",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              4
+            ],
+            [
+              {"mv": "s2"},
+              4
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "follower"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {
+                "seq": [1]
+              }
+            ]
+          ]
+        },
+        "committed": {
+          "set": [
+            {
+              "seq": [1, 1]
+            }
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 4 @@ s2 :> 4 @@ s3 :> 3)", "role": "(s1 :> \"follower\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<2>> @@ s2 :> <<2>> @@ s3 :> <<1>>)", "committed": "{<<1, 1>>}"}
+    },
+    {
+      "n": 11,
+      "action": "Commit",
+      "v": {
+        "term": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              4
+            ],
+            [
+              {"mv": "s2"},
+              4
+            ],
+            [
+              {"mv": "s3"},
+              3
+            ]
+          ]
+        },
+        "role": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "follower"
+            ],
+            [
+              {"mv": "s2"},
+              "leader"
+            ],
+            [
+              {"mv": "s3"},
+              "follower"
+            ]
+          ]
+        },
+        "log": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s2"},
+              {
+                "seq": [2]
+              }
+            ],
+            [
+              {"mv": "s3"},
+              {
+                "seq": [1]
+              }
+            ]
+          ]
+        },
+        "committed": {
+          "set": [
+            {
+              "seq": [1, 1]
+            },
+            {
+              "seq": [1, 2]
+            }
+          ]
+        }
+      },
+      "text": {"term": "(s1 :> 4 @@ s2 :> 4 @@ s3 :> 3)", "role": "(s1 :> \"follower\" @@ s2 :> \"leader\" @@ s3 :> \"follower\")", "log": "(s1 :> <<2>> @@ s2 :> <<2>> @@ s3 :> <<1>>)", "committed": "{<<1, 1>>, <<1, 2>>}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

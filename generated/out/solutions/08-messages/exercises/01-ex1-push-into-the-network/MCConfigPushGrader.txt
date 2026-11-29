@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/01-ex1-push-into-the-network/MCConfigPushGrader  MCConfigPushGrader.cfg  (N=3)
+parse ok
+model check: no violation found in 21 distinct states (32 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LatestApplied reached (trace of 5 states)
+witness TwoInFlight reached (trace of 3 states)

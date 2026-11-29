@@ -1,0 +1,91 @@
+{
+  "v": 1,
+  "key": "solutions/12-state-space-and-evidence/ai/1-faster-and-wrong/output/MCTaskBoardDeps",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "InOrder"},
+  "vars": ["status", "owner"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "todo"
+            ],
+            [
+              {"mv": "t2"},
+              "todo"
+            ],
+            [
+              {"mv": "t3"},
+              "todo"
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "Nobody"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "Nobody"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "Nobody"}
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"todo\" @@ t2 :> \"todo\" @@ t3 :> \"todo\")", "owner": "(t1 :> Nobody @@ t2 :> Nobody @@ t3 :> Nobody)"}
+    },
+    {
+      "n": 2,
+      "action": "Claim",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "todo"
+            ],
+            [
+              {"mv": "t2"},
+              "todo"
+            ],
+            [
+              {"mv": "t3"},
+              "doing"
+            ]
+          ]
+        },
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "Nobody"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "Nobody"}
+            ],
+            [
+              {"mv": "t3"},
+              {"mv": "w1"}
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"todo\" @@ t2 :> \"todo\" @@ t3 :> \"doing\")", "owner": "(t1 :> Nobody @@ t2 :> Nobody @@ t3 :> w1)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

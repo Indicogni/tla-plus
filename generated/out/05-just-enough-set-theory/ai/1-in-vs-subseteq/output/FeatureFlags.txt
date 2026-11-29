@@ -1,0 +1,7 @@
+05-ai1  FeatureFlags.cfg  (Flags={darkMode, legacyTheme, betaSearch}, Conflicting={darkMode, legacyTheme})
+parse ok
+model check: no violation found in 8 distinct states (25 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness SomeFlagOn reached (trace of 2 states)
+witness TwoFlagsOn reached (trace of 3 states)

@@ -1,0 +1,6 @@
+solutions/14-specs-meet-code/gate/twin/GarageTrace  GarageTrace.cfg
+parse ok
+model check: no violation found in 9 distinct states (9 generated, depth 9)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Accepted reached (trace of 9 states)

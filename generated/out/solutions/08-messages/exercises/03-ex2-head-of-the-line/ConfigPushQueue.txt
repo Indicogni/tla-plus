@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/03-ex2-head-of-the-line/ConfigPushQueue  ConfigPushQueue.cfg  (N=2)
+parse ok
+model check: no violation found in 6 distinct states (8 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LatestApplied reached (trace of 5 states)
+witness AllDelivered reached (trace of 5 states)

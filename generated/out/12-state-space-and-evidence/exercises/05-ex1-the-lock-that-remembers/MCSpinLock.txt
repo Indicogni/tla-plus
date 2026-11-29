@@ -1,0 +1,7 @@
+12-05-ex1  MCSpinLock.cfg
+parse ok
+model check: invariant Inv violated; trace has 2 states (1 steps); 10 distinct states
+expected outcome met: violation Inv
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = [a |-> "idle", b |-> "inside"], lock = "free"
+  2  Acquire  pc: [a |-> "idle", b |-> "inside"] -> [a |-> "inside", b |-> "inside"], lock: "free" -> "a"

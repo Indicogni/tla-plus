@@ -1,0 +1,9 @@
+solutions/09-eventually/exercises/02-ex2-dishwasher-program/MCDishwasher.nodry  MCDishwasher.nodry.cfg
+parse ok
+model check: temporal property WashLeadsToDry violated; trace of 3 states, then stuttering forever; 3 distinct states
+expected outcome met: property WashLeadsToDry
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        stage = "fill"
+  2  Fill        stage: "fill" -> "wash"
+  3  SkipToDone  stage: "wash" -> "done"
+     (stutter)   nothing changes from here on, forever

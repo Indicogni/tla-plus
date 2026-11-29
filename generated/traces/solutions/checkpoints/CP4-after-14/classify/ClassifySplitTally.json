@@ -1,0 +1,173 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/classify/ClassifySplitTally",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoLostAdd"},
+  "vars": ["pc", "count", "tmp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Load"
+            ],
+            [
+              {"mv": "w2"},
+              "Load"
+            ]
+          ]
+        },
+        "count": 0,
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(w1 :> \"Load\" @@ w2 :> \"Load\")", "count": "0", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Load",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Store"
+            ],
+            [
+              {"mv": "w2"},
+              "Load"
+            ]
+          ]
+        },
+        "count": 0,
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(w1 :> \"Store\" @@ w2 :> \"Load\")", "count": "0", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Load",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Store"
+            ],
+            [
+              {"mv": "w2"},
+              "Store"
+            ]
+          ]
+        },
+        "count": 0,
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(w1 :> \"Store\" @@ w2 :> \"Store\")", "count": "0", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Store",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Done"
+            ],
+            [
+              {"mv": "w2"},
+              "Store"
+            ]
+          ]
+        },
+        "count": 1,
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(w1 :> \"Done\" @@ w2 :> \"Store\")", "count": "1", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "Store",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Done"
+            ],
+            [
+              {"mv": "w2"},
+              "Done"
+            ]
+          ]
+        },
+        "count": 1,
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(w1 :> \"Done\" @@ w2 :> \"Done\")", "count": "1", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

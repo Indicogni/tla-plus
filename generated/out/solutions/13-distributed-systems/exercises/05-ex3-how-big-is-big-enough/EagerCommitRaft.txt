@@ -1,0 +1,16 @@
+solutions/13-distributed-systems/exercises/05-ex3-how-big-is-big-enough/EagerCommitRaft  EagerCommitRaft.cfg  (Servers={s1, s2, s3}, MaxTerm=4, MaxLog=1)
+parse ok
+model check: invariant StateMachineSafety violated; trace has 11 states (10 steps); 2319 distinct states
+expected outcome met: violation StateMachineSafety
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init           term = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0), role = (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "follower"), log = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>), committed = {}
+   2  Elect          term: (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 0), role: (s1 :> "follower" @@ s2 :> "follower" @@ s3 :> "follower") -> (s1 :> "leader" @@ s2 :> "follower" @@ s3 :> "follower")
+   3  Elect          term: (s1 :> 1 @@ s2 :> 1 @@ s3 :> 0) -> (s1 :> 1 @@ s2 :> 2 @@ s3 :> 2), role: (s1 :> "leader" @@ s2 :> "follower" @@ s3 :> "follower") -> (s1 :> "leader" @@ s2 :> "leader" @@ s3 :> "follower")
+   4  ClientRequest  log: (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>) -> (s1 :> <<1>> @@ s2 :> <<>> @@ s3 :> <<>>)
+   5  Elect          term: (s1 :> 1 @@ s2 :> 2 @@ s3 :> 2) -> (s1 :> 3 @@ s2 :> 2 @@ s3 :> 3)
+   6  ClientRequest  log: (s1 :> <<1>> @@ s2 :> <<>> @@ s3 :> <<>>) -> (s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<>>)
+   7  Replicate      log: (s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<>>) -> (s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<1>>)
+   8  Commit         committed: {} -> {<<1, 1>>}
+   9  Elect          term: (s1 :> 3 @@ s2 :> 2 @@ s3 :> 3) -> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 3), role: (s1 :> "leader" @@ s2 :> "leader" @@ s3 :> "follower") -> (s1 :> "follower" @@ s2 :> "leader" @@ s3 :> "follower")
+  10  Replicate      log: (s1 :> <<1>> @@ s2 :> <<2>> @@ s3 :> <<1>>) -> (s1 :> <<2>> @@ s2 :> <<2>> @@ s3 :> <<1>>)
+  11  Commit         committed: {<<1, 1>>} -> {<<1, 1>>, <<1, 2>>}

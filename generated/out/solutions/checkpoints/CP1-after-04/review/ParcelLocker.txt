@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/review/ParcelLocker  ParcelLocker.cfg
+parse ok
+model check: no violation found in 9 distinct states (12 generated, depth 7)
+expected outcome met: pass
+coverage: CourierOpens, Drop, CustomerOpens, Take, Shut fired
+witness Collected reached (trace of 6 states)

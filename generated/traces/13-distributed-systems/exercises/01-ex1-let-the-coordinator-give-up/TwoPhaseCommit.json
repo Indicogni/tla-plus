@@ -1,0 +1,132 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/exercises/01-ex1-let-the-coordinator-give-up/TwoPhaseCommit",
+  "id": "13-01-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["part", "coord", "yes", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {"set": []}
+      },
+      "text": {"part": "(flight :> \"working\" @@ hotel :> \"working\")", "coord": "\"collecting\"", "yes": "{}", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"working\")", "coord": "\"collecting\"", "yes": "{}", "net": "{[kind |-> \"yes\", from |-> flight]}"}
+    },
+    {
+      "n": 3,
+      "action": "Refuse",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"aborted\")", "coord": "\"collecting\"", "yes": "{}", "net": "{[kind |-> \"yes\", from |-> flight]}"}
+    },
+    {
+      "n": 4,
+      "action": "Tally",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {
+          "set": [
+            {"mv": "flight"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"aborted\")", "coord": "\"collecting\"", "yes": "{flight}", "net": "{[kind |-> \"yes\", from |-> flight]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/02-ex1-label-the-loop/LabelRoll  LabelRoll.cfg  (Stations={s1, s2}, RollSize=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 7 distinct states (12 generated, depth 6)
+expected outcome met: pass
+coverage: Print fired
+witness RollEmpty reached (trace of 4 states)

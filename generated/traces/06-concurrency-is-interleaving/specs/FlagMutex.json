@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/specs/FlagMutex",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["flag", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "pc": "(p1 :> \"idle\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Want",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              true
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "wait"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> TRUE @@ p2 :> FALSE)", "pc": "(p1 :> \"wait\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Want",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              true
+            ],
+            [
+              {"mv": "p2"},
+              true
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "wait"
+            ],
+            [
+              {"mv": "p2"},
+              "wait"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> TRUE @@ p2 :> TRUE)", "pc": "(p1 :> \"wait\" @@ p2 :> \"wait\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

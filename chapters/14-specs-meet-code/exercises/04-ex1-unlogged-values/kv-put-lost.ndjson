@@ -1,0 +1,3 @@
+{"#":"Hand-written for exercise 14-04-ex1: a read that sees no value after a put. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"a"}
+{"op":"get","k":"a","v":0}

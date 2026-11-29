@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/03-ex1-wait-for-the-printer/LabelPrinter",
+  "id": "07-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OnePrinting"},
+  "vars": ["pc", "holder"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "Claim"
+            ],
+            [
+              {"mv": "p2"},
+              "Claim"
+            ]
+          ]
+        },
+        "holder": {"mv": "Nobody"}
+      },
+      "text": {"pc": "(p1 :> \"Claim\" @@ p2 :> \"Claim\")", "holder": "Nobody"}
+    },
+    {
+      "n": 2,
+      "action": "Claim",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "Print"
+            ],
+            [
+              {"mv": "p2"},
+              "Claim"
+            ]
+          ]
+        },
+        "holder": {"mv": "p1"}
+      },
+      "text": {"pc": "(p1 :> \"Print\" @@ p2 :> \"Claim\")", "holder": "p1"}
+    },
+    {
+      "n": 3,
+      "action": "Claim",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "Print"
+            ],
+            [
+              {"mv": "p2"},
+              "Print"
+            ]
+          ]
+        },
+        "holder": {"mv": "p2"}
+      },
+      "text": {"pc": "(p1 :> \"Print\" @@ p2 :> \"Print\")", "holder": "p2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

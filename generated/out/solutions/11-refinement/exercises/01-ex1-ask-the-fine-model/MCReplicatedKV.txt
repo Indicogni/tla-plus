@@ -1,0 +1,6 @@
+solutions/11-refinement/exercises/01-ex1-ask-the-fine-model/MCReplicatedKV  MCReplicatedKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 129 distinct states (249 generated, depth 11)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness BackupFull reached (trace of 8 states)

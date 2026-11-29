@@ -1,0 +1,82 @@
+{
+  "_comment": "Tier B model for the state-graph builder (AUTHORING 7.11). Its reachable set must equal TLC's for the twin named below. Schema: DECISIONS.md, chapter 01 builder.",
+  "schema": "state-graph-model/1",
+  "id": "TrafficLight",
+  "title": "Traffic light",
+  "description": "A car light that cycles red, green, yellow, and a walk signal that may come on only while the cars face red. Cars get green only after the walk signal is off.",
+  "twin": "01-states-steps-behaviors/specs/TrafficLight",
+  "vars": [
+    {
+      "name": "light",
+      "domain": {
+        "values": [
+          "red",
+          "green",
+          "yellow"
+        ]
+      },
+      "init": "red",
+      "note": "the car light"
+    },
+    {
+      "name": "walk",
+      "domain": {
+        "bool": true
+      },
+      "init": false,
+      "note": "TRUE while the pedestrian signal says walk"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Go",
+      "guard": "light = \"red\" /\\ walk = FALSE",
+      "updates": {
+        "light": {
+          "eq": "\"green\""
+        },
+        "walk": "unchanged"
+      }
+    },
+    {
+      "name": "Slow",
+      "guard": "light = \"green\"",
+      "updates": {
+        "light": {
+          "eq": "\"yellow\""
+        },
+        "walk": "unchanged"
+      }
+    },
+    {
+      "name": "Stop",
+      "guard": "light = \"yellow\"",
+      "updates": {
+        "light": {
+          "eq": "\"red\""
+        },
+        "walk": "unchanged"
+      }
+    },
+    {
+      "name": "Walk",
+      "guard": "light = \"red\" /\\ walk = FALSE",
+      "updates": {
+        "light": "unchanged",
+        "walk": {
+          "eq": "TRUE"
+        }
+      }
+    },
+    {
+      "name": "EndWalk",
+      "guard": "walk = TRUE",
+      "updates": {
+        "light": "unchanged",
+        "walk": {
+          "eq": "FALSE"
+        }
+      }
+    }
+  ]
+}

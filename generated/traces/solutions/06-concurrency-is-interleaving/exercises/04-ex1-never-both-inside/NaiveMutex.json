@@ -1,0 +1,230 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/exercises/04-ex1-never-both-inside/NaiveMutex",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "MutualExclusion"},
+  "vars": ["flag", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "pc": "(p1 :> \"idle\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Want",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "check"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "pc": "(p1 :> \"check\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "set"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "pc": "(p1 :> \"set\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 4,
+      "action": "Want",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "set"
+            ],
+            [
+              {"mv": "p2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "pc": "(p1 :> \"set\" @@ p2 :> \"check\")"}
+    },
+    {
+      "n": 5,
+      "action": "Check",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              false
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "set"
+            ],
+            [
+              {"mv": "p2"},
+              "set"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> FALSE @@ p2 :> FALSE)", "pc": "(p1 :> \"set\" @@ p2 :> \"set\")"}
+    },
+    {
+      "n": 6,
+      "action": "Set",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              true
+            ],
+            [
+              {"mv": "p2"},
+              false
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "inside"
+            ],
+            [
+              {"mv": "p2"},
+              "set"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> TRUE @@ p2 :> FALSE)", "pc": "(p1 :> \"inside\" @@ p2 :> \"set\")"}
+    },
+    {
+      "n": 7,
+      "action": "Set",
+      "v": {
+        "flag": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              true
+            ],
+            [
+              {"mv": "p2"},
+              true
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "inside"
+            ],
+            [
+              {"mv": "p2"},
+              "inside"
+            ]
+          ]
+        }
+      },
+      "text": {"flag": "(p1 :> TRUE @@ p2 :> TRUE)", "pc": "(p1 :> \"inside\" @@ p2 :> \"inside\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

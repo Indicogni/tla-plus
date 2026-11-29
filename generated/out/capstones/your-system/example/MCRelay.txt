@@ -1,0 +1,7 @@
+capstones/your-system/example/MCRelay  MCRelay.cfg  (Events={e1, e2, e3})
+parse ok
+model check: no violation found in 1000 distinct states (7202 generated, depth 16)
+TLC warning: The formula PromiseInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula PromiseInit holds in all states of every behavior, use INVARIANT PromiseInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula PromiseInit changes it into a temporal formula, asserting that PromiseInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ShadowAllDelivered reached (trace of 10 states)

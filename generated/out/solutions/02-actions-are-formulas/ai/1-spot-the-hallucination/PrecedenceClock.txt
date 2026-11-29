@@ -1,0 +1,4 @@
+solutions/02-actions-are-formulas/ai/1-spot-the-hallucination/PrecedenceClock  PrecedenceClock.cfg
+parse error: Precedence conflict between ops % in block line 16, col 21 to line 16, col 21 of module PrecedenceClock and +.
+  solutions/chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/PrecedenceClock.tla:0:0: Precedence conflict between ops % in block line 16, col 21 to line 16, col 21 of module PrecedenceClock and +.
+expected outcome met: parse-error Precedence conflict

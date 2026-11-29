@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "09-eventually/specs/Lighthouse.always-on",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "On"},
+  "vars": ["lamp", "beam"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"lamp": "off", "beam": 1},
+      "text": {"lamp": "\"off\"", "beam": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

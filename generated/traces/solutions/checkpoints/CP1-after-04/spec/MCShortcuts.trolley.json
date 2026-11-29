@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP1-after-04/spec/MCShortcuts.trolley",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OneAtATime"},
+  "vars": ["shed", "docked", "sign", "riding"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"shed": 1, "docked": 3, "sign": "bikes", "riding": 0},
+      "text": {"shed": "1", "docked": "3", "sign": "\"bikes\"", "riding": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Rent",
+      "v": {"shed": 1, "docked": 2, "sign": "bikes", "riding": 1},
+      "text": {"shed": "1", "docked": "2", "sign": "\"bikes\"", "riding": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Rent",
+      "v": {"shed": 1, "docked": 1, "sign": "bikes", "riding": 2},
+      "text": {"shed": "1", "docked": "1", "sign": "\"bikes\"", "riding": "2"}
+    },
+    {
+      "n": 4,
+      "action": "ReportBroken",
+      "v": {"shed": 2, "docked": 1, "sign": "bikes", "riding": 1},
+      "text": {"shed": "2", "docked": "1", "sign": "\"bikes\"", "riding": "1"}
+    },
+    {
+      "n": 5,
+      "action": "TrolleyRepair",
+      "v": {"shed": 0, "docked": 3, "sign": "bikes", "riding": 1},
+      "text": {"shed": "0", "docked": "3", "sign": "\"bikes\"", "riding": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

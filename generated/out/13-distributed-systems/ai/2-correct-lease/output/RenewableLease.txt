@@ -1,0 +1,7 @@
+13-ai2  RenewableLease.cfg  (Clients={c1, c2}, Term=3, MaxLag=1, Guard=1)
+parse ok
+model check: no violation found in 16 distinct states (53 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness ActingWhileLagged reached (trace of 3 states)
+witness ExpiredWithoutDrop reached (trace of 5 states)

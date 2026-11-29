@@ -1,0 +1,8 @@
+07-pluscal/specs/BoundedBuffer  BoundedBuffer.cfg  (Capacity=2, Items=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 14 distinct states (20 generated, depth 9)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BufferFull reached (trace of 3 states)
+witness AllDelivered reached (trace of 7 states)

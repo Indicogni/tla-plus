@@ -1,0 +1,8 @@
+11-04-ex1  LockstepKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: action property CKStep violated; trace has 2 states (1 steps); 2 distinct states
+TLC warning: The formula CKInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula CKInit holds in all states of every behavior, use INVARIANT CKInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula CKInit changes it into a temporal formula, asserting that CKInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property CKStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          clock = "tick", primary = (k1 :> NoVal @@ k2 :> NoVal), backup = (k1 :> NoVal @@ k2 :> NoVal), net = {}, busy = FALSE
+  2  LockstepNext  clock: "tick" -> "tock", net: {} -> {[type |-> "put", key |-> k1, val |-> v1]}, busy: FALSE -> TRUE

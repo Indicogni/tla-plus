@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/04-stuttering/exercises/03-ex1-only-by-crossing/MCFerry",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "SideRule"},
+  "vars": ["cars", "side"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "side": "north"},
+      "text": {"cars": "0", "side": "\"north\""}
+    },
+    {
+      "n": 2,
+      "action": "Drift",
+      "v": {"cars": 0, "side": "south"},
+      "text": {"cars": "0", "side": "\"south\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,6 @@
+03-review  IceMaker.cfg  (BinSize=2)
+parse ok
+model check: no violation found in 9 distinct states (9 generated, depth 9)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BinFull reached (trace of 7 states)

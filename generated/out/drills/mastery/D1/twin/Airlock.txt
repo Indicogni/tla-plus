@@ -1,0 +1,4 @@
+drills/mastery/D1/twin/Airlock  Airlock.cfg
+parse ok
+model check: TLC error: The constant parameter Crew is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

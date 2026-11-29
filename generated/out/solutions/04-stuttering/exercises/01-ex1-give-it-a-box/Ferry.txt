@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/01-ex1-give-it-a-box/Ferry  Ferry.cfg  (Capacity=2)
+parse ok
+model check: no violation found in 6 distinct states (13 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness FullSouth reached (trace of 4 states)

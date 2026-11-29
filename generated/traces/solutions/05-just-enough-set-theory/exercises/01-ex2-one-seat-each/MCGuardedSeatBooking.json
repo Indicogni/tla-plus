@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/exercises/01-ex2-one-seat-each/MCGuardedSeatBooking",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneSeatPerGuest"},
+  "vars": ["bookings"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "bookings": {"set": []}
+      },
+      "text": {"bookings": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "LooseBook",
+      "v": {
+        "bookings": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "aisle"},
+                {"mv": "g1"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"bookings": "{<<aisle, g1>>}"}
+    },
+    {
+      "n": 3,
+      "action": "LooseBook",
+      "v": {
+        "bookings": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "aisle"},
+                {"mv": "g1"}
+              ]
+            },
+            {
+              "seq": [
+                {"mv": "window"},
+                {"mv": "g1"}
+              ]
+            }
+          ]
+        }
+      },
+      "text": {"bookings": "{<<aisle, g1>>, <<window, g1>>}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

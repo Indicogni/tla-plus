@@ -1,0 +1,12 @@
+10-fairness/specs/SloppyPhilosophers.sf  SloppyPhilosophers.sf.cfg  (N=3)
+parse ok
+model check: invariant EatersHoldForks violated; trace has 7 states (6 steps); 45 distinct states
+expected outcome met: violation EatersHoldForks
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        state = (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking"), fork = (0 :> -1 @@ 1 :> -1 @@ 2 :> -1)
+  2  GetHungry   state: (0 :> "thinking" @@ 1 :> "thinking" @@ 2 :> "thinking") -> (0 :> "hungry" @@ 1 :> "thinking" @@ 2 :> "thinking")
+  3  GetHungry   state: (0 :> "hungry" @@ 1 :> "thinking" @@ 2 :> "thinking") -> (0 :> "hungry" @@ 1 :> "thinking" @@ 2 :> "hungry")
+  4  TakeFirst   state: (0 :> "hungry" @@ 1 :> "thinking" @@ 2 :> "hungry") -> (0 :> "holding" @@ 1 :> "thinking" @@ 2 :> "hungry"), fork: (0 :> -1 @@ 1 :> -1 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 0 @@ 2 :> -1)
+  5  TakeFirst   state: (0 :> "holding" @@ 1 :> "thinking" @@ 2 :> "hungry") -> (0 :> "holding" @@ 1 :> "thinking" @@ 2 :> "holding"), fork: (0 :> -1 @@ 1 :> 0 @@ 2 :> -1) -> (0 :> -1 @@ 1 :> 0 @@ 2 :> 2)
+  6  TakeSecond  state: (0 :> "holding" @@ 1 :> "thinking" @@ 2 :> "holding") -> (0 :> "eating" @@ 1 :> "thinking" @@ 2 :> "holding"), fork: (0 :> -1 @@ 1 :> 0 @@ 2 :> 2) -> (0 :> 0 @@ 1 :> 0 @@ 2 :> 2)
+  7  TakeSecond  state: (0 :> "eating" @@ 1 :> "thinking" @@ 2 :> "holding") -> (0 :> "eating" @@ 1 :> "thinking" @@ 2 :> "eating"), fork: (0 :> 0 @@ 1 :> 0 @@ 2 :> 2) -> (0 :> 2 @@ 1 :> 0 @@ 2 :> 2)

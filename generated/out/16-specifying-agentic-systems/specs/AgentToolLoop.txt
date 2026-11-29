@@ -1,0 +1,7 @@
+16-specifying-agentic-systems/specs/AgentToolLoop  AgentToolLoop.cfg  (Tools={"search", "pay"}, Risky={"pay"}, Budget=2)
+parse ok
+model check: no violation found in 35 distinct states (48 generated, depth 8)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness PaidWithApproval reached (trace of 4 states)
+witness BudgetSpent reached (trace of 6 states)

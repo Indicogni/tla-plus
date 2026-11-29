@@ -1,0 +1,10 @@
+{"#":"UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains."}
+{"#":"Run 2 of the agent's relay build, written by the build's own logger. SPDX-License-Identifier: MIT"}
+{"op":"send","id":"o1"}
+{"op":"apply","id":"o1"}
+{"op":"send","id":"o2"}
+{"op":"apply","id":"o2"}
+{"op":"confirm","id":"o2"}
+{"op":"send","id":"o1"}
+{"op":"apply","id":"o1"}
+{"op":"confirm","id":"o1"}

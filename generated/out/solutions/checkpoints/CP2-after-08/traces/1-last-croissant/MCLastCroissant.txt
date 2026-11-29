@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/traces/1-last-croissant/MCLastCroissant  MCLastCroissant.cfg  (Baristas={b1, b2}, Stock=1)
+parse ok
+model check: no violation found in 31 distinct states (40 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Oversold reached (trace of 8 states)

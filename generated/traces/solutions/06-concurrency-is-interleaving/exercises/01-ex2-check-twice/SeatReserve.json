@@ -1,0 +1,153 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/exercises/01-ex2-check-twice/SeatReserve",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverbooking"},
+  "vars": ["sold", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "check"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"check\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "recheck"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"recheck\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 3,
+      "action": "Recheck",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"book\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 4,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "recheck"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"book\" @@ c2 :> \"recheck\")"}
+    },
+    {
+      "n": 5,
+      "action": "Recheck",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "book"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"book\" @@ c2 :> \"book\")"}
+    },
+    {
+      "n": 6,
+      "action": "Book",
+      "v": {
+        "sold": 1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "book"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "1", "pc": "(c1 :> \"done\" @@ c2 :> \"book\")"}
+    },
+    {
+      "n": 7,
+      "action": "Book",
+      "v": {
+        "sold": 2,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "done"
+            ],
+            [
+              {"mv": "c2"},
+              "done"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "2", "pc": "(c1 :> \"done\" @@ c2 :> \"done\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

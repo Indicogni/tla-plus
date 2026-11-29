@@ -1,0 +1,118 @@
+{
+  "v": 1,
+  "key": "07-pluscal/specs/BoxOfficeCheckThenSell",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOversell"},
+  "vars": ["pc", "sold", "printed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Check"
+            ],
+            [
+              {"mv": "s2"},
+              "Check"
+            ]
+          ]
+        },
+        "sold": 0,
+        "printed": 0
+      },
+      "text": {"pc": "(s1 :> \"Check\" @@ s2 :> \"Check\")", "sold": "0", "printed": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Sell"
+            ],
+            [
+              {"mv": "s2"},
+              "Check"
+            ]
+          ]
+        },
+        "sold": 0,
+        "printed": 0
+      },
+      "text": {"pc": "(s1 :> \"Sell\" @@ s2 :> \"Check\")", "sold": "0", "printed": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Sell"
+            ],
+            [
+              {"mv": "s2"},
+              "Sell"
+            ]
+          ]
+        },
+        "sold": 0,
+        "printed": 0
+      },
+      "text": {"pc": "(s1 :> \"Sell\" @@ s2 :> \"Sell\")", "sold": "0", "printed": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Sell",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Done"
+            ],
+            [
+              {"mv": "s2"},
+              "Sell"
+            ]
+          ]
+        },
+        "sold": 1,
+        "printed": 1
+      },
+      "text": {"pc": "(s1 :> \"Done\" @@ s2 :> \"Sell\")", "sold": "1", "printed": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Sell",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Done"
+            ],
+            [
+              {"mv": "s2"},
+              "Done"
+            ]
+          ]
+        },
+        "sold": 2,
+        "printed": 2
+      },
+      "text": {"pc": "(s1 :> \"Done\" @@ s2 :> \"Done\")", "sold": "2", "printed": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

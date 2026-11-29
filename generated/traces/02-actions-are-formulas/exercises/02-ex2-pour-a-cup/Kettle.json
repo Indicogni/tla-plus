@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/02-ex2-pour-a-cup/Kettle",
+  "id": "02-02-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["power", "water", "temp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"power": "off", "water": 0, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "0", "temp": "\"cold\""}
+    },
+    {
+      "n": 2,
+      "action": "Fill",
+      "v": {"power": "off", "water": 1, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "1", "temp": "\"cold\""}
+    },
+    {
+      "n": 3,
+      "action": "Fill",
+      "v": {"power": "off", "water": 2, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "2", "temp": "\"cold\""}
+    },
+    {
+      "n": 4,
+      "action": "SwitchOn",
+      "v": {"power": "on", "water": 2, "temp": "cold"},
+      "text": {"power": "\"on\"", "water": "2", "temp": "\"cold\""}
+    },
+    {
+      "n": 5,
+      "action": "Boil",
+      "v": {"power": "off", "water": 2, "temp": "hot"},
+      "text": {"power": "\"off\"", "water": "2", "temp": "\"hot\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

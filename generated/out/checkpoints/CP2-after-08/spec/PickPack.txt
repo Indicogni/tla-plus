@@ -1,0 +1,4 @@
+checkpoints/CP2-after-08/spec/PickPack  PickPack.cfg  (Orders={o1, o2}, Pickers={p1, p2}, NoOne=NoOne)
+parse ok
+model check: TLC error: The value of Spec is equal to FALSE
+expected outcome met: error value of Spec is equal to FALSE

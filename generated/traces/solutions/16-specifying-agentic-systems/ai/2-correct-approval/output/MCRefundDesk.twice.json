@@ -1,0 +1,233 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/ai/2-correct-approval/output/MCRefundDesk.twice",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PaidOnce"},
+  "vars": ["stage", "size", "approver", "payouts"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "stage": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "new"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ]
+          ]
+        },
+        "size": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "unset"
+            ],
+            [
+              {"mv": "r2"},
+              "unset"
+            ]
+          ]
+        },
+        "approver": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "none"
+            ],
+            [
+              {"mv": "r2"},
+              "none"
+            ]
+          ]
+        },
+        "payouts": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              0
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"stage": "(r1 :> \"new\" @@ r2 :> \"new\")", "size": "(r1 :> \"unset\" @@ r2 :> \"unset\")", "approver": "(r1 :> \"none\" @@ r2 :> \"none\")", "payouts": "(r1 :> 0 @@ r2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Propose",
+      "v": {
+        "stage": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "approved"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ]
+          ]
+        },
+        "size": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "small"
+            ],
+            [
+              {"mv": "r2"},
+              "unset"
+            ]
+          ]
+        },
+        "approver": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "auto"
+            ],
+            [
+              {"mv": "r2"},
+              "none"
+            ]
+          ]
+        },
+        "payouts": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              0
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"stage": "(r1 :> \"approved\" @@ r2 :> \"new\")", "size": "(r1 :> \"small\" @@ r2 :> \"unset\")", "approver": "(r1 :> \"auto\" @@ r2 :> \"none\")", "payouts": "(r1 :> 0 @@ r2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "RepeatPay",
+      "v": {
+        "stage": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "approved"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ]
+          ]
+        },
+        "size": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "small"
+            ],
+            [
+              {"mv": "r2"},
+              "unset"
+            ]
+          ]
+        },
+        "approver": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "auto"
+            ],
+            [
+              {"mv": "r2"},
+              "none"
+            ]
+          ]
+        },
+        "payouts": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"stage": "(r1 :> \"approved\" @@ r2 :> \"new\")", "size": "(r1 :> \"small\" @@ r2 :> \"unset\")", "approver": "(r1 :> \"auto\" @@ r2 :> \"none\")", "payouts": "(r1 :> 1 @@ r2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "RepeatPay",
+      "v": {
+        "stage": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "approved"
+            ],
+            [
+              {"mv": "r2"},
+              "new"
+            ]
+          ]
+        },
+        "size": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "small"
+            ],
+            [
+              {"mv": "r2"},
+              "unset"
+            ]
+          ]
+        },
+        "approver": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "auto"
+            ],
+            [
+              {"mv": "r2"},
+              "none"
+            ]
+          ]
+        },
+        "payouts": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"stage": "(r1 :> \"approved\" @@ r2 :> \"new\")", "size": "(r1 :> \"small\" @@ r2 :> \"unset\")", "approver": "(r1 :> \"auto\" @@ r2 :> \"none\")", "payouts": "(r1 :> 2 @@ r2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

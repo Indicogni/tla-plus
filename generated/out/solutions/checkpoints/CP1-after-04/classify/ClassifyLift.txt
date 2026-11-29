@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyLift  ClassifyLift.cfg  (Top=2)
+parse ok
+model check: no violation found in 6 distinct states (11 generated, depth 4)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness OpenAtTop reached (trace of 4 states)

@@ -1,0 +1,9 @@
+solutions/16-specifying-agentic-systems/exercises/mx-the-reply-that-never-comes/ToolChannel.down  ToolChannel.down.cfg  (ToolUp=FALSE)
+parse ok
+model check: temporal property EventuallyAnswered violated; lasso of 3 states, looping back to state 2; 3 distinct states
+expected outcome met: property EventuallyAnswered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         req = TRUE, resp = FALSE, answered = FALSE, lost = FALSE
+  2  LoseRequest  req: TRUE -> FALSE, lost: FALSE -> TRUE
+  3  Resend       req: FALSE -> TRUE
+     LoseRequest  back to state 2

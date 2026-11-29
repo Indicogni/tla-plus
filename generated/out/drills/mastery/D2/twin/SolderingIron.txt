@@ -1,0 +1,4 @@
+drills/mastery/D2/twin/SolderingIron  SolderingIron.cfg
+parse ok
+model check: TLC error: The constant parameter N is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

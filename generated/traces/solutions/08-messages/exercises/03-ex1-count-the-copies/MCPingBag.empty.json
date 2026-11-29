@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/exercises/03-ex1-count-the-copies/MCPingBag.empty",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoVanishing"},
+  "vars": ["msgs", "received", "sent"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "msgs": {"seq": []},
+        "received": 0,
+        "sent": 0
+      },
+      "text": {"msgs": "<<>>", "received": "0", "sent": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "msgs": {
+          "rec": {"ping": 1}
+        },
+        "received": 0,
+        "sent": 1
+      },
+      "text": {"msgs": "[ping |-> 1]", "received": "0", "sent": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Send",
+      "v": {
+        "msgs": {
+          "rec": {"ping": 2}
+        },
+        "received": 0,
+        "sent": 2
+      },
+      "text": {"msgs": "[ping |-> 2]", "received": "0", "sent": "2"}
+    },
+    {
+      "n": 4,
+      "action": "EmptyingReceive",
+      "v": {
+        "msgs": {"seq": []},
+        "received": 1,
+        "sent": 2
+      },
+      "text": {"msgs": "<<>>", "received": "1", "sent": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

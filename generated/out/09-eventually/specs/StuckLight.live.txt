@@ -1,0 +1,9 @@
+09-eventually/specs/StuckLight.live  StuckLight.live.cfg
+parse ok
+model check: temporal property EWKeepsGettingGreen violated; lasso of 3 states, looping back to state 1; 3 distinct states
+expected outcome met: property EWKeepsGettingGreen
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  light = [NS |-> "red", EW |-> "red"], turn = "NS"
+  2  Go    light: [NS |-> "red", EW |-> "red"] -> [NS |-> "green", EW |-> "red"]
+  3  Slow  light: [NS |-> "green", EW |-> "red"] -> [NS |-> "yellow", EW |-> "red"]
+     Stop("NS")  back to state 1

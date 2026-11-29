@@ -1,0 +1,4 @@
+15-distrust-fluent-specs/specs/MCRetryQueueMutants.e  MCRetryQueueMutants.e.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: no violation found in 64 distinct states (161 generated, depth 11)
+expected outcome met: pass

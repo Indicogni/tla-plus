@@ -1,0 +1,8 @@
+07-pluscal/specs/BoxOfficeSellThenPrint  BoxOfficeSellThenPrint.cfg  (Sellers={s1, s2}, Seats=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 8 distinct states (12 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SoldOut reached (trace of 2 states)
+witness AllDone reached (trace of 4 states)

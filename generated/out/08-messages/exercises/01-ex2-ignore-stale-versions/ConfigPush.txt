@@ -1,0 +1,10 @@
+08-01-ex2  ConfigPush.cfg  (N=2)
+parse ok
+model check: invariant FinalIsLatest violated; trace has 5 states (4 steps); 8 distinct states
+expected outcome met: violation FinalIsLatest
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   sent = 0, msgs = {}, current = 0
+  2  Push   sent: 0 -> 1, msgs: {} -> {1}
+  3  Push   sent: 1 -> 2, msgs: {1} -> {1, 2}
+  4  Apply  msgs: {1, 2} -> {1}, current: 0 -> 2
+  5  Apply  msgs: {1} -> {}, current: 2 -> 1

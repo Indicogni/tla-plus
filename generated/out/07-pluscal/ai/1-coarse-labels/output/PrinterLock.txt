@@ -1,0 +1,7 @@
+07-ai1  PrinterLock.cfg  (Workers={w1, w2})
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 5 distinct states (7 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Printing reached (trace of 2 states)

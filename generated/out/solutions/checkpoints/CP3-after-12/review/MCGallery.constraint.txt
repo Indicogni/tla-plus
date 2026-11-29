@@ -1,0 +1,8 @@
+solutions/checkpoints/CP3-after-12/review/MCGallery.constraint  MCGallery.constraint.cfg  (Max=2)
+parse ok
+model check: invariant NotBothChecking violated; trace has 3 states (2 steps); 4 distinct states
+expected outcome met: violation NotBothChecking
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    gate = [north |-> "idle", south |-> "idle"], seen = [north |-> 0, south |-> 0], count = 0, inside = 0
+  2  Arrive  gate: [north |-> "idle", south |-> "idle"] -> [north |-> "checking", south |-> "idle"]
+  3  Arrive  gate: [north |-> "checking", south |-> "idle"] -> [north |-> "checking", south |-> "checking"]

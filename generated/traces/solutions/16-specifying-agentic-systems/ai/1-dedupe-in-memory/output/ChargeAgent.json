@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/ai/1-dedupe-in-memory/output/ChargeAgent",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOnce"},
+  "vars": ["status", "dedupKey", "tries", "outbox", "inbox", "processed", "charged"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": "idle",
+        "dedupKey": 0,
+        "tries": 0,
+        "outbox": {"set": []},
+        "inbox": {"set": []},
+        "processed": {"set": []},
+        "charged": 0
+      },
+      "text": {"status": "\"idle\"", "dedupKey": "0", "tries": "0", "outbox": "{}", "inbox": "{}", "processed": "{}", "charged": "0"}
+    },
+    {
+      "n": 2,
+      "action": "SubmitCharge",
+      "v": {
+        "status": "inflight",
+        "dedupKey": 1,
+        "tries": 1,
+        "outbox": {
+          "set": [1]
+        },
+        "inbox": {"set": []},
+        "processed": {"set": []},
+        "charged": 0
+      },
+      "text": {"status": "\"inflight\"", "dedupKey": "1", "tries": "1", "outbox": "{1}", "inbox": "{}", "processed": "{}", "charged": "0"}
+    },
+    {
+      "n": 3,
+      "action": "ProcessCharge",
+      "v": {
+        "status": "inflight",
+        "dedupKey": 1,
+        "tries": 1,
+        "outbox": {"set": []},
+        "inbox": {
+          "set": [1]
+        },
+        "processed": {
+          "set": [1]
+        },
+        "charged": 1
+      },
+      "text": {"status": "\"inflight\"", "dedupKey": "1", "tries": "1", "outbox": "{}", "inbox": "{1}", "processed": "{1}", "charged": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Crash",
+      "v": {
+        "status": "idle",
+        "dedupKey": 0,
+        "tries": 1,
+        "outbox": {"set": []},
+        "inbox": {
+          "set": [1]
+        },
+        "processed": {
+          "set": [1]
+        },
+        "charged": 1
+      },
+      "text": {"status": "\"idle\"", "dedupKey": "0", "tries": "1", "outbox": "{}", "inbox": "{1}", "processed": "{1}", "charged": "1"}
+    },
+    {
+      "n": 5,
+      "action": "SubmitCharge",
+      "v": {
+        "status": "inflight",
+        "dedupKey": 2,
+        "tries": 2,
+        "outbox": {
+          "set": [2]
+        },
+        "inbox": {
+          "set": [1]
+        },
+        "processed": {
+          "set": [1]
+        },
+        "charged": 1
+      },
+      "text": {"status": "\"inflight\"", "dedupKey": "2", "tries": "2", "outbox": "{2}", "inbox": "{1}", "processed": "{1}", "charged": "1"}
+    },
+    {
+      "n": 6,
+      "action": "ProcessCharge",
+      "v": {
+        "status": "inflight",
+        "dedupKey": 2,
+        "tries": 2,
+        "outbox": {"set": []},
+        "inbox": {
+          "set": [1, 2]
+        },
+        "processed": {
+          "set": [1, 2]
+        },
+        "charged": 2
+      },
+      "text": {"status": "\"inflight\"", "dedupKey": "2", "tries": "2", "outbox": "{}", "inbox": "{1, 2}", "processed": "{1, 2}", "charged": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

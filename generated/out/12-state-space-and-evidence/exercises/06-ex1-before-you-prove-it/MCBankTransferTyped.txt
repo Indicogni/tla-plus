@@ -1,0 +1,7 @@
+12-06-ex1  MCBankTransferTyped.cfg  (Start=2, MaxAmount=2)
+parse ok
+model check: invariant StepInv violated; trace has 2 states (1 steps); 37 distinct states
+expected outcome met: violation StepInv
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   balance = [checking |-> 0, savings |-> 2], inFlight = 2, payee = "none"
+  2  Debit  balance: [checking |-> 0, savings |-> 2] -> [checking |-> 0, savings |-> 1], inFlight: 2 -> 1, payee: "none" -> "checking"

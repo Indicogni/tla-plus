@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of agent output to illustrate overclaimed-evidence: passing sequential tests, a test named for concurrency that runs nothing concurrently, and a correct fact (single dictionary operations are atomic) used to support a wrong conclusion." }

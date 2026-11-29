@@ -1,0 +1,8 @@
+solutions/checkpoints/CP2-after-08/transfer/CarParkGates  CarParkGates.cfg  (Gates={g1, g2}, Free=10)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 13 distinct states (18 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness EndsAtTwoLess reached (trace of 5 states)
+witness EndsAtOneLess reached (trace of 5 states)

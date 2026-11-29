@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/classify/ClassifyAck.boxed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AckedIsDurable"},
+  "vars": ["acked", "onDisk"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"acked": false, "onDisk": false},
+      "text": {"acked": "FALSE", "onDisk": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Ack",
+      "v": {"acked": true, "onDisk": false},
+      "text": {"acked": "TRUE", "onDisk": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

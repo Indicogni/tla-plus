@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP2-after-08/classify/ClassifyCouriers.any",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverSplit"},
+  "vars": ["courier", "load", "done"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "courier": {
+          "fn": [
+            [
+              {"mv": "q1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "q2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "load": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"courier": "(q1 :> None @@ q2 :> None)", "load": "(c1 :> 0 @@ c2 :> 0)", "done": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Assign",
+      "v": {
+        "courier": {
+          "fn": [
+            [
+              {"mv": "q1"},
+              {"mv": "c1"}
+            ],
+            [
+              {"mv": "q2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "load": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"courier": "(q1 :> c1 @@ q2 :> None)", "load": "(c1 :> 1 @@ c2 :> 0)", "done": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Assign",
+      "v": {
+        "courier": {
+          "fn": [
+            [
+              {"mv": "q1"},
+              {"mv": "c1"}
+            ],
+            [
+              {"mv": "q2"},
+              {"mv": "c2"}
+            ]
+          ]
+        },
+        "load": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              1
+            ]
+          ]
+        },
+        "done": {"set": []}
+      },
+      "text": {"courier": "(q1 :> c1 @@ q2 :> c2)", "load": "(c1 :> 1 @@ c2 :> 1)", "done": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

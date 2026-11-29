@@ -1,0 +1,12 @@
+solutions/10-fairness/ai/3-correct-fair-lock/output/MCQueueLock.jump  MCQueueLock.jump.cfg  (P1=P1, P2=P2, P3=P3)
+parse ok
+model check: temporal property NoStarvation violated; lasso of 6 states, looping back to state 4; 31 distinct states
+expected outcome met: property NoStarvation
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         pc = (P1 :> "idle" @@ P2 :> "idle" @@ P3 :> "idle"), lock = FALSE, queue = <<>>
+  2  Request      pc: (P1 :> "idle" @@ P2 :> "idle" @@ P3 :> "idle") -> (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "idle"), queue: <<>> -> <<P1>>
+  3  Request      pc: (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "idle") -> (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "waiting"), queue: <<P1>> -> <<P1, P3>>
+  4  JumpAcquire  pc: (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "waiting") -> (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "cs"), lock: FALSE -> TRUE, queue: <<P1, P3>> -> <<P1>>
+  5  Release      pc: (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "cs") -> (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "idle"), lock: TRUE -> FALSE
+  6  Request      pc: (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "idle") -> (P1 :> "waiting" @@ P2 :> "idle" @@ P3 :> "waiting"), queue: <<P1>> -> <<P1, P3>>
+     JumpAcquire(P3)  back to state 4

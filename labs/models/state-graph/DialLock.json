@@ -1,0 +1,116 @@
+{
+  "_comment": "Tier B model for the state-graph builder (AUTHORING 7.11). Its reachable set must equal TLC's for the twin named below. Schema: DECISIONS.md, chapter 01 builder.",
+  "schema": "state-graph-model/1",
+  "id": "DialLock",
+  "title": "Dial lock",
+  "description": "A luggage lock with three wheels and a shackle. A wheel clicks forward one digit and wraps round; the shackle opens only at the code 2-0-1, and closes at any time.",
+  "twin": "01-states-steps-behaviors/specs/DialLock",
+  "vars": [
+    {
+      "name": "a",
+      "domain": {
+        "range": [
+          0,
+          2
+        ]
+      },
+      "init": 0,
+      "note": "digit on wheel A"
+    },
+    {
+      "name": "b",
+      "domain": {
+        "range": [
+          0,
+          2
+        ]
+      },
+      "init": 0,
+      "note": "digit on wheel B"
+    },
+    {
+      "name": "c",
+      "domain": {
+        "range": [
+          0,
+          2
+        ]
+      },
+      "init": 0,
+      "note": "digit on wheel C"
+    },
+    {
+      "name": "shackle",
+      "domain": {
+        "values": [
+          "closed",
+          "open"
+        ]
+      },
+      "init": "closed",
+      "note": "the loop that holds the bag shut"
+    }
+  ],
+  "actions": [
+    {
+      "name": "TurnA",
+      "guard": "TRUE",
+      "updates": {
+        "a": {
+          "eq": "(a + 1) % 3"
+        },
+        "b": "unchanged",
+        "c": "unchanged",
+        "shackle": "unchanged"
+      }
+    },
+    {
+      "name": "TurnB",
+      "guard": "TRUE",
+      "updates": {
+        "a": "unchanged",
+        "b": {
+          "eq": "(b + 1) % 3"
+        },
+        "c": "unchanged",
+        "shackle": "unchanged"
+      }
+    },
+    {
+      "name": "TurnC",
+      "guard": "TRUE",
+      "updates": {
+        "a": "unchanged",
+        "b": "unchanged",
+        "c": {
+          "eq": "(c + 1) % 3"
+        },
+        "shackle": "unchanged"
+      }
+    },
+    {
+      "name": "Open",
+      "guard": "shackle = \"closed\" /\\ a = 2 /\\ b = 0 /\\ c = 1",
+      "updates": {
+        "a": "unchanged",
+        "b": "unchanged",
+        "c": "unchanged",
+        "shackle": {
+          "eq": "\"open\""
+        }
+      }
+    },
+    {
+      "name": "Close",
+      "guard": "shackle = \"open\"",
+      "updates": {
+        "a": "unchanged",
+        "b": "unchanged",
+        "c": "unchanged",
+        "shackle": {
+          "eq": "\"closed\""
+        }
+      }
+    }
+  ]
+}

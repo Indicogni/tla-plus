@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/02-ex2-pour-a-cup/Kettle  Kettle.cfg
+parse ok
+model check: no violation found in 8 distinct states (13 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness PouredItAll reached (trace of 5 states)

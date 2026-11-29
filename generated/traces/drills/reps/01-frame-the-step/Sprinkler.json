@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "key": "drills/reps/01-frame-the-step/Sprinkler",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["zone", "valve", "watered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "zone": 1,
+        "valve": "closed",
+        "watered": {"set": []}
+      },
+      "text": {"zone": "1", "valve": "\"closed\"", "watered": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "MoveOn",
+      "v": {
+        "zone": 2,
+        "valve": {"mv": "null"},
+        "watered": {"mv": "null"}
+      },
+      "text": {"zone": "2", "valve": "null", "watered": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

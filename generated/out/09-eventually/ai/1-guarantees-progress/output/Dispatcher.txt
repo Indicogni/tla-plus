@@ -1,0 +1,7 @@
+09-ai1  Dispatcher.cfg  (Tickets={"t1", "t2", "t3"})
+parse ok
+model check: no violation found in 20 distinct states (26 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllClosed reached (trace of 7 states)
+witness Working reached (trace of 2 states)

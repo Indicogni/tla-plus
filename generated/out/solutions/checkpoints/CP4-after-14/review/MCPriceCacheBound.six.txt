@@ -1,0 +1,12 @@
+solutions/checkpoints/CP4-after-14/review/MCPriceCacheBound.six  MCPriceCacheBound.six.cfg  (Readers={r1}, Prices={1, 2}, MaxSteps=6)
+parse ok
+model check: invariant FreshWithin violated; trace has 7 states (6 steps); 17 distinct states
+expected outcome met: violation FreshWithin
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        db = 1, cache = 1, job = "idle", reader = (r1 :> "idle"), fetched = (r1 :> 1)
+  2  WritePrice  db: 1 -> 2, job: "idle" -> "written"
+  3  Invalidate  cache: 1 -> 0, job: "written" -> "idle"
+  4  Fetch       reader: (r1 :> "idle") -> (r1 :> "fetched"), fetched: (r1 :> 1) -> (r1 :> 2)
+  5  WritePrice  db: 2 -> 1, job: "idle" -> "written"
+  6  Invalidate  job: "written" -> "idle"
+  7  Fill        cache: 0 -> 2, reader: (r1 :> "fetched") -> (r1 :> "idle")

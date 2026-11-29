@@ -1,0 +1,6 @@
+checkpoints/CP3-after-12/traces/1-deploy-slot/DeploySlot  DeploySlot.cfg
+parse ok
+model check: no violation found in 8 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BothBusy reached (trace of 3 states)

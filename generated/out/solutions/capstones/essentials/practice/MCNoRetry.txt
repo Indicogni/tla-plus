@@ -1,0 +1,10 @@
+solutions/capstones/essentials/practice/MCNoRetry  MCNoRetry.cfg  (Orders={o1, o2})
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 32 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      paid = {}, hooks = {}, acks = {}, acked = {}, seen = {}, credits = (o1 :> 0 @@ o2 :> 0)
+  2  Pay       paid: {} -> {o1}, hooks: {} -> {o1}
+  3  Pay       paid: {o1} -> {o1, o2}, hooks: {o1} -> {o1, o2}
+  4  LoseHook  hooks: {o1, o2} -> {o2}
+  5  LoseHook  hooks: {o2} -> {}

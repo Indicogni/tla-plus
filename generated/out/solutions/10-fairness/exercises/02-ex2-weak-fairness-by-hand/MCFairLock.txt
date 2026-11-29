@@ -1,0 +1,6 @@
+solutions/10-fairness/exercises/02-ex2-weak-fairness-by-hand/MCFairLock  MCFairLock.cfg  (A=A, B=B)
+parse ok
+model check: no violation found in 8 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Contended reached (trace of 4 states)

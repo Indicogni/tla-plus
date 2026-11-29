@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "10-fairness/ai/2-sf-everywhere/output/MCPriorityScheduler",
+  "id": "10-ai2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Spec"},
+  "vars": ["highReady", "lowReady", "running"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"highReady": false, "lowReady": false, "running": "none"},
+      "text": {"highReady": "FALSE", "lowReady": "FALSE", "running": "\"none\""}
+    },
+    {
+      "n": 2,
+      "action": "SubmitLow",
+      "v": {"highReady": false, "lowReady": true, "running": "none"},
+      "text": {"highReady": "FALSE", "lowReady": "TRUE", "running": "\"none\""}
+    },
+    {
+      "n": 3,
+      "action": "RunLow",
+      "v": {"highReady": false, "lowReady": false, "running": "low"},
+      "text": {"highReady": "FALSE", "lowReady": "FALSE", "running": "\"low\""}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "Finish",
+  "stutter": false
+}

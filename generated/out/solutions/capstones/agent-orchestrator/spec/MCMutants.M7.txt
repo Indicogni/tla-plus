@@ -1,0 +1,18 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M7  MCMutants.M7.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1)
+parse ok
+model check: temporal property Liveness violated; trace of 12 states, then stuttering forever; 1890 distinct states
+expected outcome met: property Liveness
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init      status = (t1 :> "queued" @@ t2 :> "queued"), approved = {}, spent = 0, wire = {}, key = (t1 :> 0 @@ t2 :> 0), owner = (t1 :> "none" @@ t2 :> "none"), seen = {}, effects = (t1 :> 0 @@ t2 :> 0), crashes = 0
+   2  Dispatch  status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "queued" @@ t2 :> "working"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> "none" @@ t2 :> w1)
+   3  Crash     status: (t1 :> "queued" @@ t2 :> "working") -> (t1 :> "queued" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> w1) -> (t1 :> "none" @@ t2 :> "none"), crashes: 0 -> 1
+   4  Dispatch  status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> w2 @@ t2 :> "none")
+   5  Cancel    status: (t1 :> "working" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "cancelled")
+   6  Approve   approved: {} -> {t1}
+   7  Call      spent: 0 -> 1, wire: {} -> {<<t1, 1>>}, key: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 1 @@ t2 :> 0)
+   8  Lose      wire: {<<t1, 1>>} -> {}
+   9  Call      spent: 1 -> 2, wire: {} -> {<<t1, 1>>}
+  10  Lose      wire: {<<t1, 1>>} -> {}
+  11  Call      spent: 2 -> 3, wire: {} -> {<<t1, 1>>}
+  12  Lose      wire: {<<t1, 1>>} -> {}
+      (stutter)  nothing changes from here on, forever

@@ -1,0 +1,5 @@
+14-06-ex1  LeaseKVTrace.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=12, Vals={1, 2})
+parse ok
+model check: no violation found in 16 distinct states (17 generated, depth 16)
+trace validation: the spec followed entries 1 to 15; entry 16 of 20 is the first it cannot match (trace-rejected at=16)
+expected outcome met: trace-rejected at=16

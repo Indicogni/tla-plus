@@ -1,0 +1,11 @@
+15-distrust-fluent-specs/specs/RetryQueueByHand  RetryQueueByHand.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: invariant AttemptsBounded violated; trace has 6 states (5 steps); 37 distinct states
+expected outcome met: violation AttemptsBounded
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      status = (j1 :> "queued" @@ j2 :> "queued"), tries = (j1 :> 0 @@ j2 :> 0)
+  2  StartJob  status: (j1 :> "queued" @@ j2 :> "queued") -> (j1 :> "running" @@ j2 :> "queued"), tries: (j1 :> 0 @@ j2 :> 0) -> (j1 :> 1 @@ j2 :> 0)
+  3  RetryJob  status: (j1 :> "running" @@ j2 :> "queued") -> (j1 :> "queued" @@ j2 :> "queued")
+  4  StartJob  status: (j1 :> "queued" @@ j2 :> "queued") -> (j1 :> "running" @@ j2 :> "queued"), tries: (j1 :> 1 @@ j2 :> 0) -> (j1 :> 2 @@ j2 :> 0)
+  5  RetryJob  status: (j1 :> "running" @@ j2 :> "queued") -> (j1 :> "queued" @@ j2 :> "queued")
+  6  StartJob  status: (j1 :> "queued" @@ j2 :> "queued") -> (j1 :> "running" @@ j2 :> "queued"), tries: (j1 :> 2 @@ j2 :> 0) -> (j1 :> 3 @@ j2 :> 0)

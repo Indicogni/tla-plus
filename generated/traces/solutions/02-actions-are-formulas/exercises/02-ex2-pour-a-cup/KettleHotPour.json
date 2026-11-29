@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/02-ex2-pour-a-cup/KettleHotPour",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverDry"},
+  "vars": ["power", "water", "temp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"power": "off", "water": 0, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "0", "temp": "\"cold\""}
+    },
+    {
+      "n": 2,
+      "action": "Fill",
+      "v": {"power": "off", "water": 1, "temp": "cold"},
+      "text": {"power": "\"off\"", "water": "1", "temp": "\"cold\""}
+    },
+    {
+      "n": 3,
+      "action": "SwitchOn",
+      "v": {"power": "on", "water": 1, "temp": "cold"},
+      "text": {"power": "\"on\"", "water": "1", "temp": "\"cold\""}
+    },
+    {
+      "n": 4,
+      "action": "Pour",
+      "v": {"power": "on", "water": 0, "temp": "cold"},
+      "text": {"power": "\"on\"", "water": "0", "temp": "\"cold\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

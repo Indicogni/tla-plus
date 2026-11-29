@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/ai/2-correct-lease/output/MCRenewableLease.nogrant  MCRenewableLease.nogrant.cfg  (Clients={c1, c2}, Term=3, MaxLag=1, Guard=1)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  localTicks = (c1 :> 0 @@ c2 :> 0), owner = "noone", srvTicks = 0, lag = 0

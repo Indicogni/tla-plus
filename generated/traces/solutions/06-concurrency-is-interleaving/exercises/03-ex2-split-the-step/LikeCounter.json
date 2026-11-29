@@ -1,0 +1,173 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/exercises/03-ex2-split-the-step/LikeCounter",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoLostLike"},
+  "vars": ["count", "seen", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "count": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "read"
+            ],
+            [
+              {"mv": "s2"},
+              "read"
+            ]
+          ]
+        }
+      },
+      "text": {"count": "0", "seen": "(s1 :> 0 @@ s2 :> 0)", "pc": "(s1 :> \"read\" @@ s2 :> \"read\")"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "count": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "write"
+            ],
+            [
+              {"mv": "s2"},
+              "read"
+            ]
+          ]
+        }
+      },
+      "text": {"count": "0", "seen": "(s1 :> 0 @@ s2 :> 0)", "pc": "(s1 :> \"write\" @@ s2 :> \"read\")"}
+    },
+    {
+      "n": 3,
+      "action": "Read",
+      "v": {
+        "count": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "write"
+            ],
+            [
+              {"mv": "s2"},
+              "write"
+            ]
+          ]
+        }
+      },
+      "text": {"count": "0", "seen": "(s1 :> 0 @@ s2 :> 0)", "pc": "(s1 :> \"write\" @@ s2 :> \"write\")"}
+    },
+    {
+      "n": 4,
+      "action": "Write",
+      "v": {
+        "count": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "done"
+            ],
+            [
+              {"mv": "s2"},
+              "write"
+            ]
+          ]
+        }
+      },
+      "text": {"count": "1", "seen": "(s1 :> 0 @@ s2 :> 0)", "pc": "(s1 :> \"done\" @@ s2 :> \"write\")"}
+    },
+    {
+      "n": 5,
+      "action": "Write",
+      "v": {
+        "count": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "done"
+            ],
+            [
+              {"mv": "s2"},
+              "done"
+            ]
+          ]
+        }
+      },
+      "text": {"count": "1", "seen": "(s1 :> 0 @@ s2 :> 0)", "pc": "(s1 :> \"done\" @@ s2 :> \"done\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

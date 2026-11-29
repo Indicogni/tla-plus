@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/essentials/practice/MCNoRetry.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryPaidCredited"},
+  "vars": ["paid", "hooks", "acks", "acked", "seen", "credits"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "paid": {"set": []},
+        "hooks": {"set": []},
+        "acks": {"set": []},
+        "acked": {"set": []},
+        "seen": {"set": []},
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{}", "hooks": "{}", "acks": "{}", "acked": "{}", "seen": "{}", "credits": "(o1 :> 0 @@ o2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Pay",
+      "v": {
+        "paid": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "hooks": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "acks": {"set": []},
+        "acked": {"set": []},
+        "seen": {"set": []},
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{o1}", "hooks": "{o1}", "acks": "{}", "acked": "{}", "seen": "{}", "credits": "(o1 :> 0 @@ o2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "LoseHook",
+      "v": {
+        "paid": {
+          "set": [
+            {"mv": "o1"}
+          ]
+        },
+        "hooks": {"set": []},
+        "acks": {"set": []},
+        "acked": {"set": []},
+        "seen": {"set": []},
+        "credits": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"paid": "{o1}", "hooks": "{}", "acks": "{}", "acked": "{}", "seen": "{}", "credits": "(o1 :> 0 @@ o2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

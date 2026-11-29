@@ -1,0 +1,7 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyHalfFrame  ClassifyHalfFrame.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by the next-state action. The following variable is not defined: y.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  x = 0, y = 0
+  2  Bump  x: 0 -> 1, y: 0 -> null

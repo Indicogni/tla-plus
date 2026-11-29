@@ -1,0 +1,9 @@
+90-selftest/specs/Counter.broken  Counter.broken.cfg  (Max=3, MaxResets=2)
+parse ok
+model check: invariant NeverMax violated; trace has 4 states (3 steps); 4 distinct states
+expected outcome met: violation NeverMax
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  count = 0, resets = 0
+  2  Inc   count: 0 -> 1
+  3  Inc   count: 1 -> 2
+  4  Inc   count: 2 -> 3

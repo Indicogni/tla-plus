@@ -1,0 +1,10 @@
+08-messages/specs/NaiveRetry  NaiveRetry.cfg  (Orders={o1, o2}, MaxTries=2)
+parse ok
+model check: invariant NoDoubleCharge violated; trace has 5 states (4 steps); 23 distinct states
+expected outcome met: violation NoDoubleCharge
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     tries = (o1 :> 0 @@ o2 :> 0), requests = {}, replies = {}, charged = (o1 :> 0 @@ o2 :> 0), keysSeen = {}, paid = {}
+  2  Request  tries: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 1 @@ o2 :> 0), requests: {} -> {[order |-> o1, key |-> <<o1, 1>>]}
+  3  Request  tries: (o1 :> 1 @@ o2 :> 0) -> (o1 :> 2 @@ o2 :> 0), requests: {[order |-> o1, key |-> <<o1, 1>>]} -> {[order |-> o1, key |-> <<o1, 1>>], [order |-> o1, key |-> <<o1, 2>>]}
+  4  Charge   replies: {} -> {<<o1, 1>>}, charged: (o1 :> 0 @@ o2 :> 0) -> (o1 :> 1 @@ o2 :> 0), keysSeen: {} -> {<<o1, 1>>}
+  5  Charge   replies: {<<o1, 1>>} -> {<<o1, 1>>, <<o1, 2>>}, charged: (o1 :> 1 @@ o2 :> 0) -> (o1 :> 2 @@ o2 :> 0), keysSeen: {<<o1, 1>>} -> {<<o1, 1>>, <<o1, 2>>}

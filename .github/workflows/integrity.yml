@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Integrity (AUTHORING §10, §12): workflow lint, secret and PII scans, licence headers, prose,
+# AI fixtures, Python, GAP regions, front matter and directives. No Java needed; fast.
+# Required status check: "integrity".
+name: integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integrity-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  integrity:
+    name: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EVENT_NAME: ${{ github.event_name }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out (full history, for the secret scan and the pull-request diff)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Fetch pinned tools (SHA-256 checked against tools.lock and scripts/ci/ci-tools.lock)
+        id: tools
+        run: |
+          scripts/get-tools.sh --gitleaks
+          scripts/ci/get-ci-tools.sh actionlint zizmor
+
+      - name: actionlint
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: .tools/bin/actionlint -color
+
+      - name: zizmor
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: .tools/bin/zizmor --offline --no-progress .github/workflows
+
+      - name: Workflow shared settings (AUTHORING §10)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/workflow-lint.mjs
+
+      - name: gitleaks (pinned binary)
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            .tools/bin/gitleaks git --redact --no-banner --exit-code 1 --log-opts="${BASE_SHA}..${HEAD_SHA}" .
+          else
+            .tools/bin/gitleaks git --redact --no-banner --exit-code 1 .
+          fi
+
+      - name: PII scan (files and commit messages)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            node scripts/ci/pii-scan.mjs --commits "${BASE_SHA}..${HEAD_SHA}"
+          else
+            node scripts/ci/pii-scan.mjs
+          fi
+
+      - name: SPDX and licence by path
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/spdx-check.mjs
+
+      - name: Prose lint and AUDIT-LOG entries
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            node scripts/ci/prose-lint.mjs --base "$BASE_SHA"
+          else
+            node scripts/ci/prose-lint.mjs
+          fi
+
+      - name: AI fixture lint (§12.6)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/ai-fixture-lint.mjs
+
+      - name: Python lint (§7.12)
+        if: ${{ !cancelled() }}
+        run: python3 -I scripts/ci/python-lint.py
+
+      - name: GAP regions and solution overlay (§7.5)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/gap-check.mjs
+
+      - name: Front matter, directives and substitutions (§7.3, §7.4, §7.10)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/front-matter.mjs
+
+      - name: Lint self-test (each lint still catches what it exists for)
+        if: ${{ !cancelled() }}
+        run: scripts/ci/selftest.sh

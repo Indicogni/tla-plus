@@ -1,0 +1,158 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/02-ex2-approve-this-call/MCPayApproval.sticky",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PaidAsApproved"},
+  "vars": ["phase", "pending", "grant", "calls", "audit"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "phase": "model",
+        "pending": {
+          "rec": {"tool": "none", "amount": 0}
+        },
+        "grant": {
+          "rec": {"amount": 0, "call": 0}
+        },
+        "calls": 0,
+        "audit": {"seq": []}
+      },
+      "text": {"phase": "\"model\"", "pending": "[tool |-> \"none\", amount |-> 0]", "grant": "[amount |-> 0, call |-> 0]", "calls": "0", "audit": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "StickyModel",
+      "v": {
+        "phase": "approval",
+        "pending": {
+          "rec": {"tool": "pay", "amount": 10}
+        },
+        "grant": {
+          "rec": {"amount": 0, "call": 0}
+        },
+        "calls": 1,
+        "audit": {"seq": []}
+      },
+      "text": {"phase": "\"approval\"", "pending": "[tool |-> \"pay\", amount |-> 10]", "grant": "[amount |-> 0, call |-> 0]", "calls": "1", "audit": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "Approve",
+      "v": {
+        "phase": "tool",
+        "pending": {
+          "rec": {"tool": "pay", "amount": 10}
+        },
+        "grant": {
+          "rec": {"amount": 10, "call": 1}
+        },
+        "calls": 1,
+        "audit": {"seq": []}
+      },
+      "text": {"phase": "\"tool\"", "pending": "[tool |-> \"pay\", amount |-> 10]", "grant": "[amount |-> 10, call |-> 1]", "calls": "1", "audit": "<<>>"}
+    },
+    {
+      "n": 4,
+      "action": "StickyRunTool",
+      "v": {
+        "phase": "model",
+        "pending": {
+          "rec": {"tool": "none", "amount": 0}
+        },
+        "grant": {
+          "rec": {"amount": 10, "call": 1}
+        },
+        "calls": 1,
+        "audit": {
+          "seq": [
+            {
+              "rec": {
+                "tool": "pay",
+                "amount": 10,
+                "grant": {
+                  "rec": {"amount": 10, "call": 1}
+                },
+                "call": 1
+              }
+            }
+          ]
+        }
+      },
+      "text": {"phase": "\"model\"", "pending": "[tool |-> \"none\", amount |-> 0]", "grant": "[amount |-> 10, call |-> 1]", "calls": "1", "audit": "<< [ tool |-> \"pay\", amount |-> 10, grant |-> [amount |-> 10, call |-> 1], call |-> 1 ] >>"}
+    },
+    {
+      "n": 5,
+      "action": "StickyModel",
+      "v": {
+        "phase": "tool",
+        "pending": {
+          "rec": {"tool": "pay", "amount": 10}
+        },
+        "grant": {
+          "rec": {"amount": 10, "call": 1}
+        },
+        "calls": 2,
+        "audit": {
+          "seq": [
+            {
+              "rec": {
+                "tool": "pay",
+                "amount": 10,
+                "grant": {
+                  "rec": {"amount": 10, "call": 1}
+                },
+                "call": 1
+              }
+            }
+          ]
+        }
+      },
+      "text": {"phase": "\"tool\"", "pending": "[tool |-> \"pay\", amount |-> 10]", "grant": "[amount |-> 10, call |-> 1]", "calls": "2", "audit": "<< [ tool |-> \"pay\", amount |-> 10, grant |-> [amount |-> 10, call |-> 1], call |-> 1 ] >>"}
+    },
+    {
+      "n": 6,
+      "action": "StickyRunTool",
+      "v": {
+        "phase": "model",
+        "pending": {
+          "rec": {"tool": "none", "amount": 0}
+        },
+        "grant": {
+          "rec": {"amount": 10, "call": 1}
+        },
+        "calls": 2,
+        "audit": {
+          "seq": [
+            {
+              "rec": {
+                "tool": "pay",
+                "amount": 10,
+                "grant": {
+                  "rec": {"amount": 10, "call": 1}
+                },
+                "call": 1
+              }
+            },
+            {
+              "rec": {
+                "tool": "pay",
+                "amount": 10,
+                "grant": {
+                  "rec": {"amount": 10, "call": 1}
+                },
+                "call": 2
+              }
+            }
+          ]
+        }
+      },
+      "text": {"phase": "\"model\"", "pending": "[tool |-> \"none\", amount |-> 0]", "grant": "[amount |-> 10, call |-> 1]", "calls": "2", "audit": "<< [ tool |-> \"pay\", amount |-> 10, grant |-> [amount |-> 10, call |-> 1], call |-> 1 ], [ tool |-> \"pay\", amount |-> 10, grant |-> [amount |-> 10, call |-> 1], call |-> 2 ] >>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

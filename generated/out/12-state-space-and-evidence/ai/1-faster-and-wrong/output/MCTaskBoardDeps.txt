@@ -1,0 +1,6 @@
+12-ai1  MCTaskBoardDeps.cfg  (Workers={w1, w2}, Tasks={t1, t2, t3}, Nobody=Nobody, First=t1, Second=t3)
+parse ok
+model check: no violation found in 9 distinct states (31 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllDone reached (trace of 7 states)

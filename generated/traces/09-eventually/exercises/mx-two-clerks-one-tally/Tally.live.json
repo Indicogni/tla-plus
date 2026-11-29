@@ -1,0 +1,88 @@
+{
+  "v": 1,
+  "key": "09-eventually/exercises/mx-two-clerks-one-tally/Tally.live",
+  "id": "09-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyTwo"},
+  "vars": ["tally", "note", "pc", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "tally": 0,
+        "note": {
+          "rec": {"c1": 0, "c2": 0}
+        },
+        "pc": {
+          "rec": {"c1": "read", "c2": "read"}
+        },
+        "lock": "free"
+      },
+      "text": {"tally": "0", "note": "[c1 |-> 0, c2 |-> 0]", "pc": "[c1 |-> \"read\", c2 |-> \"read\"]", "lock": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "tally": 0,
+        "note": {
+          "rec": {"c1": 0, "c2": 0}
+        },
+        "pc": {
+          "rec": {"c1": "read", "c2": "write"}
+        },
+        "lock": "free"
+      },
+      "text": {"tally": "0", "note": "[c1 |-> 0, c2 |-> 0]", "pc": "[c1 |-> \"read\", c2 |-> \"write\"]", "lock": "\"free\""}
+    },
+    {
+      "n": 3,
+      "action": "Read",
+      "v": {
+        "tally": 0,
+        "note": {
+          "rec": {"c1": 0, "c2": 0}
+        },
+        "pc": {
+          "rec": {"c1": "write", "c2": "write"}
+        },
+        "lock": "free"
+      },
+      "text": {"tally": "0", "note": "[c1 |-> 0, c2 |-> 0]", "pc": "[c1 |-> \"write\", c2 |-> \"write\"]", "lock": "\"free\""}
+    },
+    {
+      "n": 4,
+      "action": "Write",
+      "v": {
+        "tally": 1,
+        "note": {
+          "rec": {"c1": 0, "c2": 0}
+        },
+        "pc": {
+          "rec": {"c1": "done", "c2": "write"}
+        },
+        "lock": "free"
+      },
+      "text": {"tally": "1", "note": "[c1 |-> 0, c2 |-> 0]", "pc": "[c1 |-> \"done\", c2 |-> \"write\"]", "lock": "\"free\""}
+    },
+    {
+      "n": 5,
+      "action": "Write",
+      "v": {
+        "tally": 1,
+        "note": {
+          "rec": {"c1": 0, "c2": 0}
+        },
+        "pc": {
+          "rec": {"c1": "done", "c2": "done"}
+        },
+        "lock": "free"
+      },
+      "text": {"tally": "1", "note": "[c1 |-> 0, c2 |-> 0]", "pc": "[c1 |-> \"done\", c2 |-> \"done\"]", "lock": "\"free\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

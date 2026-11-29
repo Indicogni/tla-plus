@@ -1,0 +1,7 @@
+02-ai1  Turnstile.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by action Coin of the next-state relation. The following variable is not defined: passed.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  arm = "locked", passed = 0
+  2  Coin  arm: "locked" -> "unlocked", passed: 0 -> null

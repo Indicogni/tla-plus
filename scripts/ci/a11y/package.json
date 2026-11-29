@@ -1,0 +1,10 @@
+{
+  "name": "tla-plus-ci-a11y",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CI-only dev dependency for the accessibility check in site.yml (AUTHORING 9.6, 10). Installed with npm ci --ignore-scripts; never shipped.",
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "4.14.0"
+  }
+}

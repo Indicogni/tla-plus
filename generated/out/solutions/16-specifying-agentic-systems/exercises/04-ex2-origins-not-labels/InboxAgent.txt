@@ -1,0 +1,8 @@
+solutions/16-specifying-agentic-systems/exercises/04-ex2-origins-not-labels/InboxAgent  InboxAgent.cfg
+parse ok
+model check: no violation found in 72 distinct states (303 generated, depth 11)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ConfirmedOutsiderAction reached (trace of 5 states)
+witness OutsiderTodoSeen reached (trace of 3 states)
+witness OwnerActionRan reached (trace of 3 states)

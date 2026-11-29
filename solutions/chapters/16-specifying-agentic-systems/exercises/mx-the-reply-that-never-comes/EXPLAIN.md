@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 16-mx · Model explanation
+
+`Resend` sends the request again when nothing is on the wire and no answer has come. Weak fairness on `Deliver` and `Receive` is not enough, because a loss disables each of them before it is taken; they are enabled only infinitely often, so they need strong fairness, while weak fairness suffices for `Resend`, which stays enabled once nothing is on the wire. Strong fairness on `Deliver` says the network does not lose every copy forever, which is an assumption about the network. It is safe here only because the tool has no side effects; a payment tool would need the keys from 16-03. With the tool down, the same fairness still allows a run with no answer, which shows it assumes something about the network and not the answer itself. TLC checked a model with one request and no time.

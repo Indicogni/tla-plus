@@ -1,0 +1,9 @@
+15-review  MCCacheFill.cfg  (MaxVersion=2)
+parse ok
+model check: invariant Coherent violated; trace has 4 states (3 steps); 8 distinct states
+expected outcome met: violation Coherent
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   cache = 3, fetched = 0, rpc = "idle", db = 0
+  2  Fetch  rpc: "idle" -> "fetched"
+  3  Write  db: 0 -> 1
+  4  Fill   cache: 3 -> 0, rpc: "fetched" -> "idle"

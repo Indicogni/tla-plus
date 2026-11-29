@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/classify/ClassifyRetry.swapped",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["phase", "retries"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"phase": "waiting", "retries": 0},
+      "text": {"phase": "\"waiting\"", "retries": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Reply",
+      "v": {"phase": "done", "retries": 0},
+      "text": {"phase": "\"done\"", "retries": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,4 @@
+12-02-ex2  ReviewedBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, Nobody=Nobody, MaxReopens=2)
+parse ok
+model check: no violation found in 5 distinct states (17 generated, depth 2)
+expected outcome met: coverage-gap Reopen

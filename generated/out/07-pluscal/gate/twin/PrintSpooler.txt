@@ -1,0 +1,8 @@
+07-gate-twin  PrintSpooler.cfg  (Docs={d1, d2, d3}, Printers={p1, p2}, Slots=2, NoDoc=NoDoc)
+PlusCal translated (translation up to date)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+TLC warning: The invariant TypeOK is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = (p1 :> "Grab" @@ p2 :> "Grab" @@ "spooler" :> "Spool"), tray = {}, spooled = {}, printed = {}, sealed = FALSE, doc = (p1 :> NoDoc @@ p2 :> NoDoc)

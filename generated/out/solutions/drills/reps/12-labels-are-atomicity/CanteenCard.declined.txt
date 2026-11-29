@@ -1,0 +1,7 @@
+solutions/drills/reps/12-labels-are-atomicity/CanteenCard.declined  CanteenCard.declined.cfg  (Tills={left}, Credit=1, Price=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 2 distinct states (3 generated, depth 2)
+expected outcome met: pass
+coverage: Buy fired
+witness Declined reached (trace of 2 states)

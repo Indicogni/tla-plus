@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/traces/2-loyalty-points/MCLoyaltyPoints  MCLoyaltyPoints.cfg  (Purchases={u1, u2}, NoId=NoId)
+parse ok
+model check: no violation found in 12 distinct states (17 generated, depth 6)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness ShortestBreak reached (trace of 6 states)

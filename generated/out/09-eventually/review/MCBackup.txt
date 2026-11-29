@@ -1,0 +1,6 @@
+09-review  MCBackup.cfg
+parse ok
+model check: no violation found in 13 distinct states (28 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness OneBackupDone reached (trace of 4 states)

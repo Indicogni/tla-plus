@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/06-ex2-same-source/AgentLeaseTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "LK!NoRenewAfterExpiry"},
+  "vars": ["now", "holder", "expires", "granted", "val", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"now": 0, "holder": "nobody", "expires": 0, "granted": 0, "val": 0, "l": 0},
+      "text": {"now": "0", "holder": "\"nobody\"", "expires": "0", "granted": "0", "val": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchAcquire",
+      "v": {"now": 0, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 1},
+      "text": {"now": "0", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchTick",
+      "v": {"now": 1, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 2},
+      "text": {"now": "1", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchTick",
+      "v": {"now": 2, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 3},
+      "text": {"now": "2", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchRefused",
+      "v": {"now": 2, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 4},
+      "text": {"now": "2", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchTick",
+      "v": {"now": 3, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 5},
+      "text": {"now": "3", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchTick",
+      "v": {"now": 4, "holder": "c2", "expires": 3, "granted": 0, "val": 0, "l": 6},
+      "text": {"now": "4", "holder": "\"c2\"", "expires": "3", "granted": "0", "val": "0", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchRenew",
+      "v": {"now": 4, "holder": "c2", "expires": 7, "granted": 0, "val": 0, "l": 7},
+      "text": {"now": "4", "holder": "\"c2\"", "expires": "7", "granted": "0", "val": "0", "l": "7"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

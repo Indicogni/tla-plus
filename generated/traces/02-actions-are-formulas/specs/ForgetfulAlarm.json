@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/specs/ForgetfulAlarm",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["hour", "alarm"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"hour": 12, "alarm": "off"},
+      "text": {"hour": "12", "alarm": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Tick",
+      "v": {
+        "hour": 1,
+        "alarm": {"mv": "null"}
+      },
+      "text": {"hour": "1", "alarm": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

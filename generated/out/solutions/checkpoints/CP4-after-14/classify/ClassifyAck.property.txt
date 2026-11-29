@@ -1,0 +1,7 @@
+solutions/checkpoints/CP4-after-14/classify/ClassifyAck.property  ClassifyAck.property.cfg
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 3)
+TLC warning: The formula AckedIsDurable is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula AckedIsDurable holds in all states of every behavior, use INVARIANT AckedIsDurable instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula AckedIsDurable changes it into a temporal formula, asserting that AckedIsDurable holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Acked reached (trace of 2 states)

@@ -1,0 +1,7 @@
+02-04-ex2  MCDialLock.forced.cfg
+parse ok
+model check: invariant RejectsForced violated; trace has 2 states (1 steps); 8 distinct states
+expected outcome met: violation RejectsForced
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   open = FALSE, a = 0, b = 0, c = 0
+  2  Force  open: FALSE -> TRUE

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+The guard `count < Max` is the only thing that stops `Inc` from running away. Without it, every state has an `Inc` successor, so BFS reaches `count = Max + 1` and `InBounds` fails there. With it, `Inc` is disabled at `Max` and only `Reset` can move the counter. The witness `AtMax` shows that the guarded spec still reaches the top after its last reset, so the pass is not vacuous.

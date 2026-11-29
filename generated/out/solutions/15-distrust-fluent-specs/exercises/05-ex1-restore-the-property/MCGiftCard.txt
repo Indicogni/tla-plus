@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/05-ex1-restore-the-property/MCGiftCard  MCGiftCard.cfg  (Tills={t1, t2}, Balance=1)
+parse ok
+model check: no violation found in 4 distinct states (6 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Spent reached (trace of 2 states)

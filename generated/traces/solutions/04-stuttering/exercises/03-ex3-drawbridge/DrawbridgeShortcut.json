@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/04-stuttering/exercises/03-ex3-drawbridge/DrawbridgeShortcut",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "BridgeBehindGates"},
+  "vars": ["bridge", "gates", "boats"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"bridge": "down", "gates": "open", "boats": 0},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "0"}
+    },
+    {
+      "n": 2,
+      "action": "ArriveBoat",
+      "v": {"bridge": "down", "gates": "open", "boats": 1},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "1"}
+    },
+    {
+      "n": 3,
+      "action": "CloseGates",
+      "v": {"bridge": "down", "gates": "closed", "boats": 1},
+      "text": {"bridge": "\"down\"", "gates": "\"closed\"", "boats": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Raise",
+      "v": {"bridge": "up", "gates": "closed", "boats": 1},
+      "text": {"bridge": "\"up\"", "gates": "\"closed\"", "boats": "1"}
+    },
+    {
+      "n": 5,
+      "action": "LowerAndOpen",
+      "v": {"bridge": "down", "gates": "open", "boats": 1},
+      "text": {"bridge": "\"down\"", "gates": "\"open\"", "boats": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

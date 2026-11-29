@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/specs/SeatChart.samefree",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOneSeat"},
+  "vars": ["seat"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "seat": {
+          "fn": [
+            [
+              {"mv": "aisle"},
+              {"mv": "g1"}
+            ],
+            [
+              {"mv": "middle"},
+              {"mv": "g1"}
+            ],
+            [
+              {"mv": "window"},
+              {"mv": "g1"}
+            ]
+          ]
+        }
+      },
+      "text": {"seat": "(aisle :> g1 @@ middle :> g1 @@ window :> g1)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

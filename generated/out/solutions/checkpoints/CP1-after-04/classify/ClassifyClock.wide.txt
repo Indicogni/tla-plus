@@ -1,0 +1,7 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyClock.wide  ClassifyClock.wide.cfg  (Minutes=3)
+parse ok
+model check: action property HourOnEveryStep violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: property HourOnEveryStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  hr = 12, min = 0
+  2  Tick  min: 0 -> 1

@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/04-ex2-only-at-the-code/MCDialLock.forced  MCDialLock.forced.cfg
+parse ok
+model check: no violation found in 53 distinct states (215 generated, depth 5)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Opened reached (trace of 2 states)

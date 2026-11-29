@@ -1,0 +1,6 @@
+03-meet-tlc/specs/DriftingThermostat  DriftingThermostat.cfg  (Target=20, Band=2)
+parse ok
+model check: no violation found in 12 distinct states (14 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness HeaterRuns reached (trace of 4 states)

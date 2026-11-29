@@ -1,0 +1,8 @@
+05-just-enough-set-theory/specs/AnyDelivery  AnyDelivery.cfg  (Bins={left, right}, Cap=3, MaxDelivery=2)
+parse ok
+model check: invariant WithinCapacity violated; trace has 3 states (2 steps); 9 distinct states
+expected outcome met: violation WithinCapacity
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     qty = (left :> 0 @@ right :> 0)
+  2  Deliver  qty: (left :> 0 @@ right :> 0) -> (left :> 2 @@ right :> 0)
+  3  Deliver  qty: (left :> 2 @@ right :> 0) -> (left :> 4 @@ right :> 0)

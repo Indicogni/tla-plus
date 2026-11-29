@@ -1,0 +1,8 @@
+05-just-enough-set-theory/specs/SeatBooking  SeatBooking.cfg  (Seats={aisle, window}, Guests={g1, g2})
+parse ok
+model check: invariant NoDoubleBooking violated; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: violation NoDoubleBooking
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  bookings = {}
+  2  Book  bookings: {} -> {<<aisle, g1>>}
+  3  Book  bookings: {<<aisle, g1>>} -> {<<aisle, g1>>, <<aisle, g2>>}

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`Key(o, t) == o`: one idempotency key per order, the same on every try. A retry now sends a record that is already in `requests`, so to the server a retry and a network duplicate are the same thing, and its rule of one charge per key gives one charge per order. `NoDoubleCharge` and `PaidMeansCharged` hold, an order is paid after a retry (`PaidAfterRetry`), and every order is paid (`AllPaid`). A single key for all orders would fail `PaidMeansCharged`: the second order would get the first order's reply without being charged.

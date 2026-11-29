@@ -1,0 +1,10 @@
+16-specifying-agentic-systems/specs/LaunderingRouter  LaunderingRouter.cfg
+parse ok
+model check: invariant NoUntrustedExec violated; trace has 5 states (4 steps); 28 distinct states
+expected outcome met: violation NoUntrustedExec
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       context = {[kind |-> "input", origin |-> "user", label |-> "trusted"]}, proposal = {}, executed = {}
+  2  Fetch      context: {[kind |-> "input", origin |-> "user", label |-> "trusted"]} -> { [kind |-> "input", origin |-> "user", label |-> "trusted"], [kind |-> "input", origin |-> "web", label |-> "untrusted"] }
+  3  Summarise  context: { [kind |-> "input", origin |-> "user", label |-> "trusted"], [kind |-> "input", origin |-> "web", label |-> "untrusted"] } -> { [kind |-> "input", origin |-> "user", label |-> "trusted"], [kind |-> "input", origin |-> "web", label |-> "untrusted"], [kind |-> "note", origin |-> "web", label |-> "trusted"] }
+  4  Propose    proposal: {} -> {[origin |-> "web", label |-> "trusted", approved |-> FALSE]}
+  5  Exec       proposal: {[origin |-> "web", label |-> "trusted", approved |-> FALSE]} -> {}, executed: {} -> {[origin |-> "web", label |-> "trusted", approved |-> FALSE]}

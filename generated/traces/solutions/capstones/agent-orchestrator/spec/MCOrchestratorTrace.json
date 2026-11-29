@@ -1,0 +1,608 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/agent-orchestrator/spec/MCOrchestratorTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["status", "owner", "approved", "key", "spent", "wire", "seen", "effects", "crashes", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": {
+          "rec": {"t1": "queued", "t2": "queued", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "none", "t2": "none", "t3": "none"}
+        },
+        "approved": {"set": []},
+        "key": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "spent": 0,
+        "wire": {"set": []},
+        "seen": {"set": []},
+        "effects": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 0
+      },
+      "text": {"status": "[t1 |-> \"queued\", t2 |-> \"queued\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"none\", t2 |-> \"none\", t3 |-> \"none\"]", "approved": "{}", "key": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "spent": "0", "wire": "{}", "seen": "{}", "effects": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchDispatch",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "queued", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "none", "t3": "none"}
+        },
+        "approved": {"set": []},
+        "key": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "spent": 0,
+        "wire": {"set": []},
+        "seen": {"set": []},
+        "effects": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 1
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"queued\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"none\", t3 |-> \"none\"]", "approved": "{}", "key": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "spent": "0", "wire": "{}", "seen": "{}", "effects": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchApprove",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "queued", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "none", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1"]
+        },
+        "key": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "spent": 0,
+        "wire": {"set": []},
+        "seen": {"set": []},
+        "effects": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 2
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"queued\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"none\", t3 |-> \"none\"]", "approved": "{\"t1\"}", "key": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "spent": "0", "wire": "{}", "seen": "{}", "effects": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchDispatch",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1"]
+        },
+        "key": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "spent": 0,
+        "wire": {"set": []},
+        "seen": {"set": []},
+        "effects": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 3
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\"}", "key": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "spent": "0", "wire": "{}", "seen": "{}", "effects": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchApprove",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "spent": 0,
+        "wire": {"set": []},
+        "seen": {"set": []},
+        "effects": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 4
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "spent": "0", "wire": "{}", "seen": "{}", "effects": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchCall",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 0, "t3": 0}
+        },
+        "spent": 1,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            }
+          ]
+        },
+        "seen": {"set": []},
+        "effects": {
+          "rec": {"t1": 0, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 5
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 0, t3 |-> 0]", "spent": "1", "wire": "{<<\"t1\", 1>>}", "seen": "{}", "effects": "[t1 |-> 0, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchExecute",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 0, "t3": 0}
+        },
+        "spent": 1,
+        "wire": {"set": []},
+        "seen": {
+          "set": [1]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 6
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 0, t3 |-> 0]", "spent": "1", "wire": "{}", "seen": "{1}", "effects": "[t1 |-> 1, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "MatchCall",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 2,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t2", 2]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 7
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "2", "wire": "{<<\"t2\", 2>>}", "seen": "{1}", "effects": "[t1 |-> 1, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "MatchCall",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            },
+            {
+              "seq": ["t2", 2]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 0, "t3": 0}
+        },
+        "crashes": 0,
+        "l": 8
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{<<\"t1\", 1>>, <<\"t2\", 2>>}", "seen": "{1}", "effects": "[t1 |-> 1, t2 |-> 0, t3 |-> 0]", "crashes": "0", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchCrash",
+      "v": {
+        "status": {
+          "rec": {"t1": "queued", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "none", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            },
+            {
+              "seq": ["t2", 2]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 0, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 9
+      },
+      "text": {"status": "[t1 |-> \"queued\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"none\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{<<\"t1\", 1>>, <<\"t2\", 2>>}", "seen": "{1}", "effects": "[t1 |-> 1, t2 |-> 0, t3 |-> 0]", "crashes": "1", "l": "9"}
+    },
+    {
+      "n": 11,
+      "action": "MatchExecute",
+      "v": {
+        "status": {
+          "rec": {"t1": "queued", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "none", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 10
+      },
+      "text": {"status": "[t1 |-> \"queued\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"none\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{<<\"t1\", 1>>}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "10"}
+    },
+    {
+      "n": 12,
+      "action": "MatchDispatch",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "working", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "w2", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 11
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"working\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"w2\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{<<\"t1\", 1>>}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "11"}
+    },
+    {
+      "n": 13,
+      "action": "MatchConfirm",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "done", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "none", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 12
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"done\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"none\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{<<\"t1\", 1>>}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "12"}
+    },
+    {
+      "n": 14,
+      "action": "MatchExecute",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "done", "t3": "queued"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "none", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 13
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"done\", t3 |-> \"queued\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"none\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "13"}
+    },
+    {
+      "n": 15,
+      "action": "MatchDispatch",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "done", "t3": "working"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "none", "t3": "w2"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 3,
+        "wire": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 14
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"done\", t3 |-> \"working\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"none\", t3 |-> \"w2\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "3", "wire": "{}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "14"}
+    },
+    {
+      "n": 16,
+      "action": "MatchCall",
+      "v": {
+        "status": {
+          "rec": {"t1": "working", "t2": "done", "t3": "working"}
+        },
+        "owner": {
+          "rec": {"t1": "w1", "t2": "none", "t3": "w2"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 4,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 15
+      },
+      "text": {"status": "[t1 |-> \"working\", t2 |-> \"done\", t3 |-> \"working\"]", "owner": "[t1 |-> \"w1\", t2 |-> \"none\", t3 |-> \"w2\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "4", "wire": "{<<\"t1\", 1>>}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "15"}
+    },
+    {
+      "n": 17,
+      "action": "MatchConfirm",
+      "v": {
+        "status": {
+          "rec": {"t1": "done", "t2": "done", "t3": "working"}
+        },
+        "owner": {
+          "rec": {"t1": "none", "t2": "none", "t3": "w2"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 4,
+        "wire": {
+          "set": [
+            {
+              "seq": ["t1", 1]
+            }
+          ]
+        },
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 16
+      },
+      "text": {"status": "[t1 |-> \"done\", t2 |-> \"done\", t3 |-> \"working\"]", "owner": "[t1 |-> \"none\", t2 |-> \"none\", t3 |-> \"w2\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "4", "wire": "{<<\"t1\", 1>>}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "16"}
+    },
+    {
+      "n": 18,
+      "action": "MatchLose",
+      "v": {
+        "status": {
+          "rec": {"t1": "done", "t2": "done", "t3": "working"}
+        },
+        "owner": {
+          "rec": {"t1": "none", "t2": "none", "t3": "w2"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 4,
+        "wire": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 17
+      },
+      "text": {"status": "[t1 |-> \"done\", t2 |-> \"done\", t3 |-> \"working\"]", "owner": "[t1 |-> \"none\", t2 |-> \"none\", t3 |-> \"w2\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "4", "wire": "{}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "17"}
+    },
+    {
+      "n": 19,
+      "action": "MatchCancel",
+      "v": {
+        "status": {
+          "rec": {"t1": "done", "t2": "done", "t3": "cancelled"}
+        },
+        "owner": {
+          "rec": {"t1": "none", "t2": "none", "t3": "none"}
+        },
+        "approved": {
+          "set": ["t1", "t2"]
+        },
+        "key": {
+          "rec": {"t1": 1, "t2": 2, "t3": 0}
+        },
+        "spent": 4,
+        "wire": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "effects": {
+          "rec": {"t1": 1, "t2": 1, "t3": 0}
+        },
+        "crashes": 1,
+        "l": 18
+      },
+      "text": {"status": "[t1 |-> \"done\", t2 |-> \"done\", t3 |-> \"cancelled\"]", "owner": "[t1 |-> \"none\", t2 |-> \"none\", t3 |-> \"none\"]", "approved": "{\"t1\", \"t2\"}", "key": "[t1 |-> 1, t2 |-> 2, t3 |-> 0]", "spent": "4", "wire": "{}", "seen": "{1, 2}", "effects": "[t1 |-> 1, t2 |-> 1, t3 |-> 0]", "crashes": "1", "l": "18"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

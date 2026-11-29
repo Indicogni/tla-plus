@@ -1,0 +1,8 @@
+06-04-ex1  MCNaiveMutex.cfg  (Procs={p1, p2})
+parse ok
+model check: no violation found in 24 distinct states (48 generated, depth 6)
+TLC warning: The invariant MutualExclusion is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+coverage: all 6 actions fired
+witness InsideWhileOtherWaits reached (trace of 5 states)
+witness InsideWhileOtherAtSet reached (trace of 6 states)

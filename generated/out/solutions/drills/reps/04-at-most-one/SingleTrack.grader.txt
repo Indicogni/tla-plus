@@ -1,0 +1,6 @@
+solutions/drills/reps/04-at-most-one/SingleTrack.grader  SingleTrack.grader.cfg  (Trains={t1, t2})
+parse ok
+model check: no violation found in 15 distinct states (19 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllGone reached (trace of 7 states)

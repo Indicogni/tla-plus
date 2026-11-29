@@ -1,0 +1,4 @@
+solutions/04-stuttering/review/ScoreboardGuarded.lead  ScoreboardGuarded.lead.cfg  (MaxScore=2)
+parse ok
+model check: no violation found in 12 distinct states (20 generated, depth 6)
+expected outcome met: coverage-gap GuardedEndHalf

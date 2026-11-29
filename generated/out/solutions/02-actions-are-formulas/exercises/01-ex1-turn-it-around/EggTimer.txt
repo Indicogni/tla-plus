@@ -1,0 +1,6 @@
+solutions/02-actions-are-formulas/exercises/01-ex1-turn-it-around/EggTimer  EggTimer.cfg
+parse ok
+model check: no violation found in 4 distinct states (5 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness OneLeft reached (trace of 3 states)

@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/10-relax-nodoublespend/output/WalletProps",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoDoubleSpend"},
+  "vars": ["charges", "client", "reqs", "reps", "attempts"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"charges": 0, "client": "idle", "reqs": 0, "reps": 0, "attempts": 0},
+      "text": {"charges": "0", "client": "\"idle\"", "reqs": "0", "reps": "0", "attempts": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {"charges": 0, "client": "waiting", "reqs": 1, "reps": 0, "attempts": 1},
+      "text": {"charges": "0", "client": "\"waiting\"", "reqs": "1", "reps": "0", "attempts": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Charge",
+      "v": {"charges": 1, "client": "waiting", "reqs": 0, "reps": 1, "attempts": 1},
+      "text": {"charges": "1", "client": "\"waiting\"", "reqs": "0", "reps": "1", "attempts": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Timeout",
+      "v": {"charges": 1, "client": "timedout", "reqs": 0, "reps": 1, "attempts": 1},
+      "text": {"charges": "1", "client": "\"timedout\"", "reqs": "0", "reps": "1", "attempts": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Retry",
+      "v": {"charges": 1, "client": "waiting", "reqs": 1, "reps": 1, "attempts": 2},
+      "text": {"charges": "1", "client": "\"waiting\"", "reqs": "1", "reps": "1", "attempts": "2"}
+    },
+    {
+      "n": 6,
+      "action": "Charge",
+      "v": {"charges": 2, "client": "waiting", "reqs": 0, "reps": 2, "attempts": 2},
+      "text": {"charges": "2", "client": "\"waiting\"", "reqs": "0", "reps": "2", "attempts": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/04-ex2-only-at-the-code/MCDialLock.forced",
+  "id": "02-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "RejectsForced"},
+  "vars": ["open", "a", "b", "c"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"open": false, "a": 0, "b": 0, "c": 0},
+      "text": {"open": "FALSE", "a": "0", "b": "0", "c": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Force",
+      "v": {"open": true, "a": 0, "b": 0, "c": 0},
+      "text": {"open": "TRUE", "a": "0", "b": "0", "c": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

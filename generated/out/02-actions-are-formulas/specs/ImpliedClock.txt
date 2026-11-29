@@ -1,0 +1,6 @@
+02-actions-are-formulas/specs/ImpliedClock  ImpliedClock.cfg
+parse ok
+model check: no violation found in 12 distinct states (13 generated, depth 12)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness ElevenOClock reached (trace of 12 states)

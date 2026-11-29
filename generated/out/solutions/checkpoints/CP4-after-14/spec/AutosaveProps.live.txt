@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/spec/AutosaveProps.live  AutosaveProps.live.cfg  (Clients={c1, c2}, MaxCrashes=1)
+parse ok
+model check: no violation found in 921 distinct states (4998 generated, depth 21)
+expected outcome met: pass
+coverage: all 8 actions fired
+witness AllSaved reached (trace of 9 states)

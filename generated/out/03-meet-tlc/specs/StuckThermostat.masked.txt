@@ -1,0 +1,4 @@
+03-meet-tlc/specs/StuckThermostat.masked  StuckThermostat.masked.cfg  (Target=20, Band=2)
+parse ok
+model check: no violation found in 3 distinct states (3 generated, depth 3)
+expected outcome met: coverage-gap SwitchOn

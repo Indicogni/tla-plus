@@ -1,0 +1,6 @@
+13-05-ex1  MCRaftLite.quiet.cfg  (Servers={s1, s2, s3}, MaxTerm=2, MaxLog=2)
+parse ok
+model check: no violation found in 1969 distinct states (5092 generated, depth 14)
+TLC warning: The invariant LeaderCompleteness is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass
+witness CommittedThenSecondLeader reached (trace of 6 states)

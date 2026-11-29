@@ -1,0 +1,13 @@
+07-pluscal/specs/BankTransferPlusCal.money  BankTransferPlusCal.money.cfg  (Transfers={t1, t2}, Start=10, Amount=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant MoneyConserved violated; trace has 7 states (6 steps); 27 distinct states
+expected outcome met: violation MoneyConserved
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    pc = (t1 :> "Read" @@ t2 :> "Read"), alice = 10, bob = 0, seen = (t1 :> 0 @@ t2 :> 0)
+  2  Read    pc: (t1 :> "Read" @@ t2 :> "Read") -> (t1 :> "Debit" @@ t2 :> "Read"), seen: (t1 :> 0 @@ t2 :> 0) -> (t1 :> 10 @@ t2 :> 0)
+  3  Read    pc: (t1 :> "Debit" @@ t2 :> "Read") -> (t1 :> "Debit" @@ t2 :> "Debit"), seen: (t1 :> 10 @@ t2 :> 0) -> (t1 :> 10 @@ t2 :> 10)
+  4  Debit   pc: (t1 :> "Debit" @@ t2 :> "Debit") -> (t1 :> "Credit" @@ t2 :> "Debit"), alice: 10 -> 7
+  5  Credit  pc: (t1 :> "Credit" @@ t2 :> "Debit") -> (t1 :> "Done" @@ t2 :> "Debit"), bob: 0 -> 3
+  6  Debit   pc: (t1 :> "Done" @@ t2 :> "Debit") -> (t1 :> "Done" @@ t2 :> "Credit")
+  7  Credit  pc: (t1 :> "Done" @@ t2 :> "Credit") -> (t1 :> "Done" @@ t2 :> "Done"), bob: 3 -> 6

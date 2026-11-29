@@ -1,0 +1,285 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP2-after-08/traces/1-last-croissant/LastCroissant",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverOversold"},
+  "vars": ["pc", "stock", "sold", "locked", "saw"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Look"
+            ],
+            [
+              {"mv": "b2"},
+              "Look"
+            ]
+          ]
+        },
+        "stock": 1,
+        "sold": 0,
+        "locked": false,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              0
+            ],
+            [
+              {"mv": "b2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Look\" @@ b2 :> \"Look\")", "stock": "1", "sold": "0", "locked": "FALSE", "saw": "(b1 :> 0 @@ b2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Look",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Lock"
+            ],
+            [
+              {"mv": "b2"},
+              "Look"
+            ]
+          ]
+        },
+        "stock": 1,
+        "sold": 0,
+        "locked": false,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Lock\" @@ b2 :> \"Look\")", "stock": "1", "sold": "0", "locked": "FALSE", "saw": "(b1 :> 1 @@ b2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Lock",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Sell"
+            ],
+            [
+              {"mv": "b2"},
+              "Look"
+            ]
+          ]
+        },
+        "stock": 1,
+        "sold": 0,
+        "locked": true,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Sell\" @@ b2 :> \"Look\")", "stock": "1", "sold": "0", "locked": "TRUE", "saw": "(b1 :> 1 @@ b2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Look",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Sell"
+            ],
+            [
+              {"mv": "b2"},
+              "Lock"
+            ]
+          ]
+        },
+        "stock": 1,
+        "sold": 0,
+        "locked": true,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Sell\" @@ b2 :> \"Lock\")", "stock": "1", "sold": "0", "locked": "TRUE", "saw": "(b1 :> 1 @@ b2 :> 1)"}
+    },
+    {
+      "n": 5,
+      "action": "Sell",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Unlock"
+            ],
+            [
+              {"mv": "b2"},
+              "Lock"
+            ]
+          ]
+        },
+        "stock": 0,
+        "sold": 1,
+        "locked": true,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Unlock\" @@ b2 :> \"Lock\")", "stock": "0", "sold": "1", "locked": "TRUE", "saw": "(b1 :> 1 @@ b2 :> 1)"}
+    },
+    {
+      "n": 6,
+      "action": "Unlock",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Done"
+            ],
+            [
+              {"mv": "b2"},
+              "Lock"
+            ]
+          ]
+        },
+        "stock": 0,
+        "sold": 1,
+        "locked": false,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Done\" @@ b2 :> \"Lock\")", "stock": "0", "sold": "1", "locked": "FALSE", "saw": "(b1 :> 1 @@ b2 :> 1)"}
+    },
+    {
+      "n": 7,
+      "action": "Lock",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Done"
+            ],
+            [
+              {"mv": "b2"},
+              "Sell"
+            ]
+          ]
+        },
+        "stock": 0,
+        "sold": 1,
+        "locked": true,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Done\" @@ b2 :> \"Sell\")", "stock": "0", "sold": "1", "locked": "TRUE", "saw": "(b1 :> 1 @@ b2 :> 1)"}
+    },
+    {
+      "n": 8,
+      "action": "Sell",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              "Done"
+            ],
+            [
+              {"mv": "b2"},
+              "Unlock"
+            ]
+          ]
+        },
+        "stock": -1,
+        "sold": 2,
+        "locked": true,
+        "saw": {
+          "fn": [
+            [
+              {"mv": "b1"},
+              1
+            ],
+            [
+              {"mv": "b2"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(b1 :> \"Done\" @@ b2 :> \"Unlock\")", "stock": "-1", "sold": "2", "locked": "TRUE", "saw": "(b1 :> 1 @@ b2 :> 1)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

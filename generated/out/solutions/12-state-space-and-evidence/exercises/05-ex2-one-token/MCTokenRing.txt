@@ -1,0 +1,6 @@
+solutions/12-state-space-and-evidence/exercises/05-ex2-one-token/MCTokenRing  MCTokenRing.cfg  (N=3)
+parse ok
+model check: no violation found in 6 distinct states (12 generated, depth 1)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness InFlight reached (trace of 1 states)

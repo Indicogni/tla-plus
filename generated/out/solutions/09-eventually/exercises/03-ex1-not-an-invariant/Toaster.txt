@@ -1,0 +1,6 @@
+solutions/09-eventually/exercises/03-ex1-not-an-invariant/Toaster  Toaster.cfg
+parse ok
+model check: no violation found in 2 distinct states (3 generated, depth 2)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness Toasting reached (trace of 2 states)

@@ -1,0 +1,6 @@
+02-actions-are-formulas/specs/AlarmClock  AlarmClock.cfg
+parse ok
+model check: no violation found in 25 distinct states (51 generated, depth 13)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Ringing reached (trace of 10 states)

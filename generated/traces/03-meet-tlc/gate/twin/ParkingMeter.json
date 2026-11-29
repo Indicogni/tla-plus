@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/gate/twin/ParkingMeter",
+  "id": "03-gate-twin",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["paid", "cashbox", "tickets", "paper"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"paid": 0, "cashbox": 0, "tickets": 0, "paper": 2},
+      "text": {"paid": "0", "cashbox": "0", "tickets": "0", "paper": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

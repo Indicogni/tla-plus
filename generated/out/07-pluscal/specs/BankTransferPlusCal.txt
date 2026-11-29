@@ -1,0 +1,7 @@
+07-pluscal/specs/BankTransferPlusCal  BankTransferPlusCal.cfg  (Transfers={t1, t2}, Start=10, Amount=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 28 distinct states (42 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness BothDone reached (trace of 7 states)

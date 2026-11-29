@@ -1,0 +1,6 @@
+15-04-ex1  MCClaimReal.cfg  (Capacity=2)
+parse ok
+model check: invariant ClaimRunsOut violated; an initial state violates it
+expected outcome met: violation ClaimRunsOut
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  step = 1, buf = <<>>, next = 1

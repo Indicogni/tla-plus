@@ -1,0 +1,7 @@
+16-specifying-agentic-systems/specs/ToolEffects  ToolEffects.cfg  (MaxAttempts=2, KeyStore="log", AgentCrashes=TRUE, ServiceDedupes=TRUE)
+parse ok
+model check: no violation found in 36 distinct states (83 generated, depth 7)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness ChargedAfterRetry reached (trace of 6 states)
+witness ChargedAfterCrash reached (trace of 5 states)

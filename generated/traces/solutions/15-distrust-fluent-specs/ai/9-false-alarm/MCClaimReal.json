@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/9-false-alarm/MCClaimReal",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["step", "count", "lock", "pc", "tmp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "count": 0,
+        "lock": {"mv": "NoOne"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "1", "count": "0", "lock": "NoOne", "pc": "(w1 :> \"idle\" @@ w2 :> \"idle\")", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "ScriptStep",
+      "v": {
+        "step": 2,
+        "count": 0,
+        "lock": {"mv": "w1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "locked"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "2", "count": "0", "lock": "w1", "pc": "(w1 :> \"locked\" @@ w2 :> \"idle\")", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "ScriptStep",
+      "v": {
+        "step": 3,
+        "count": 0,
+        "lock": {"mv": "w1"},
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "read"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "3", "count": "0", "lock": "w1", "pc": "(w1 :> \"read\" @@ w2 :> \"idle\")", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

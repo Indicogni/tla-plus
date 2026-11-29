@@ -1,0 +1,254 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/exercises/05-ex1-one-key-per-payment/SharedKeyPayment",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PaidMeansCharged"},
+  "vars": ["tries", "requests", "replies", "charged", "keysSeen", "paid"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "tries": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "requests": {"set": []},
+        "replies": {"set": []},
+        "charged": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "keysSeen": {"set": []},
+        "paid": {"set": []}
+      },
+      "text": {"tries": "(o1 :> 0 @@ o2 :> 0)", "requests": "{}", "replies": "{}", "charged": "(o1 :> 0 @@ o2 :> 0)", "keysSeen": "{}", "paid": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "tries": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "requests": {
+          "set": [
+            {
+              "rec": {
+                "order": {"mv": "o1"},
+                "key": 1
+              }
+            }
+          ]
+        },
+        "replies": {"set": []},
+        "charged": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "keysSeen": {"set": []},
+        "paid": {"set": []}
+      },
+      "text": {"tries": "(o1 :> 1 @@ o2 :> 0)", "requests": "{[order |-> o1, key |-> 1]}", "replies": "{}", "charged": "(o1 :> 0 @@ o2 :> 0)", "keysSeen": "{}", "paid": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "tries": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              1
+            ]
+          ]
+        },
+        "requests": {
+          "set": [
+            {
+              "rec": {
+                "order": {"mv": "o1"},
+                "key": 1
+              }
+            },
+            {
+              "rec": {
+                "order": {"mv": "o2"},
+                "key": 1
+              }
+            }
+          ]
+        },
+        "replies": {"set": []},
+        "charged": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              0
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "keysSeen": {"set": []},
+        "paid": {"set": []}
+      },
+      "text": {"tries": "(o1 :> 1 @@ o2 :> 1)", "requests": "{[order |-> o1, key |-> 1], [order |-> o2, key |-> 1]}", "replies": "{}", "charged": "(o1 :> 0 @@ o2 :> 0)", "keysSeen": "{}", "paid": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "Charge",
+      "v": {
+        "tries": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              1
+            ]
+          ]
+        },
+        "requests": {
+          "set": [
+            {
+              "rec": {
+                "order": {"mv": "o1"},
+                "key": 1
+              }
+            },
+            {
+              "rec": {
+                "order": {"mv": "o2"},
+                "key": 1
+              }
+            }
+          ]
+        },
+        "replies": {
+          "set": [1]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "keysSeen": {
+          "set": [1]
+        },
+        "paid": {"set": []}
+      },
+      "text": {"tries": "(o1 :> 1 @@ o2 :> 1)", "requests": "{[order |-> o1, key |-> 1], [order |-> o2, key |-> 1]}", "replies": "{1}", "charged": "(o1 :> 1 @@ o2 :> 0)", "keysSeen": "{1}", "paid": "{}"}
+    },
+    {
+      "n": 5,
+      "action": "GetReply",
+      "v": {
+        "tries": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              1
+            ]
+          ]
+        },
+        "requests": {
+          "set": [
+            {
+              "rec": {
+                "order": {"mv": "o1"},
+                "key": 1
+              }
+            },
+            {
+              "rec": {
+                "order": {"mv": "o2"},
+                "key": 1
+              }
+            }
+          ]
+        },
+        "replies": {
+          "set": [1]
+        },
+        "charged": {
+          "fn": [
+            [
+              {"mv": "o1"},
+              1
+            ],
+            [
+              {"mv": "o2"},
+              0
+            ]
+          ]
+        },
+        "keysSeen": {
+          "set": [1]
+        },
+        "paid": {
+          "set": [
+            {"mv": "o2"}
+          ]
+        }
+      },
+      "text": {"tries": "(o1 :> 1 @@ o2 :> 1)", "requests": "{[order |-> o1, key |-> 1], [order |-> o2, key |-> 1]}", "replies": "{1}", "charged": "(o1 :> 1 @@ o2 :> 0)", "keysSeen": "{1}", "paid": "{o2}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

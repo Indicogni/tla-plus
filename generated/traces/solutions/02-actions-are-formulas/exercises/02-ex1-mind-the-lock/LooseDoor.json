@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/02-ex1-mind-the-lock/LooseDoor",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "BoltedShut"},
+  "vars": ["door", "bolt"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"door": "shut", "bolt": "drawn"},
+      "text": {"door": "\"shut\"", "bolt": "\"drawn\""}
+    },
+    {
+      "n": 2,
+      "action": "Open",
+      "v": {"door": "open", "bolt": "thrown"},
+      "text": {"door": "\"open\"", "bolt": "\"thrown\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/7-drawbridge/output/MCDrawbridge.nocaroff",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["cars", "bridge", "boatPassed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "bridge": "down", "boatPassed": false},
+      "text": {"cars": "0", "bridge": "\"down\"", "boatPassed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "CarOn",
+      "v": {"cars": 1, "bridge": "down", "boatPassed": false},
+      "text": {"cars": "1", "bridge": "\"down\"", "boatPassed": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "CarOn",
+      "v": {"cars": 2, "bridge": "down", "boatPassed": false},
+      "text": {"cars": "2", "bridge": "\"down\"", "boatPassed": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

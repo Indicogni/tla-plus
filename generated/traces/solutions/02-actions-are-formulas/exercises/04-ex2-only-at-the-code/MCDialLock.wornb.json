@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/04-ex2-only-at-the-code/MCDialLock.wornb",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OpenOnlyAtCode"},
+  "vars": ["open", "a", "b", "c"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"open": false, "a": 0, "b": 0, "c": 0},
+      "text": {"open": "FALSE", "a": "0", "b": "0", "c": "0"}
+    },
+    {
+      "n": 2,
+      "action": "TurnA",
+      "v": {"open": false, "a": 2, "b": 0, "c": 0},
+      "text": {"open": "FALSE", "a": "2", "b": "0", "c": "0"}
+    },
+    {
+      "n": 3,
+      "action": "TurnB",
+      "v": {"open": false, "a": 2, "b": 1, "c": 0},
+      "text": {"open": "FALSE", "a": "2", "b": "1", "c": "0"}
+    },
+    {
+      "n": 4,
+      "action": "TurnC",
+      "v": {"open": false, "a": 2, "b": 1, "c": 1},
+      "text": {"open": "FALSE", "a": "2", "b": "1", "c": "1"}
+    },
+    {
+      "n": 5,
+      "action": "WornB",
+      "v": {"open": true, "a": 2, "b": 1, "c": 1},
+      "text": {"open": "TRUE", "a": "2", "b": "1", "c": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

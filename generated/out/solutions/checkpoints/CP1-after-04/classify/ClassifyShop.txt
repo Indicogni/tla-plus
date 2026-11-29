@@ -1,0 +1,7 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyShop  ClassifyShop.cfg  (Stock=2)
+parse ok
+model check: invariant TypeOK violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  stock = 2, sold = 0
+  2  Sell  sold: 0 -> 1

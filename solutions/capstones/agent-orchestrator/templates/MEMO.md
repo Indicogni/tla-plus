@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Memo: the agent orchestrator (model answer)
+
+A model answer, written by the course. Yours should be about this long and no longer.
+
+**To:** the teammate who thinks our integration tests were enough.
+
+## What we checked
+
+We wrote the pipeline as a TLA+ spec: planner, workers, human approval, deploy tool, budget, lost requests, crashes, cancellation. TLC checked every behavior of a small model, two tasks, two workers, a budget of three calls and one crash, for five requirements: no task deployed twice, none without approval, the budget never exceeded, done means deployed and cancelled means not, and every task ends. TLC found no violation in that model, every action fired, and every witness was reached: a task finished while a retry under its already-run key was still in flight; every task finished after a crash; the whole budget spent with an approved task cancelled undeployed. In the same model TLC found no violation of `Refinement`: each step is a step of the business ledger or changes nothing on it (safety only: the ledger spec has no fairness, so liveness is not carried over).
+
+## The bug a test would have missed
+
+Implementation B keeps the idempotency key on each request instead of on the task. Every test where nothing goes wrong passes. Now let one reply get lost: the worker cannot tell whether its deploy ran, so it retries, and the retry carries a new key. The tool, doing its job, sees a key it has never seen and deploys again. In log `orch_b-seed4`, task `t3` is deployed three times. Trace validation rejects the log at the first retry, the call that carries key 2, before any money moves twice. A test would have needed a lost reply at exactly the wrong moment, and nobody writes that test until after the invoice.
+
+## My predictions
+
+<!-- lint-allow: number reason=records 9 and 19 are the @expect lines of MCOrchestratorTrace.b4.cfg and MCOrchestratorTrace.agent177.cfg in solutions/capstones/agent-orchestrator/spec/ -->
+Written before the trace cfgs ran. `orch_b-seed4`: rejected at the second `"ran":true` for `t3`. Seed 177 of the agent: rejected at the deploy after the cancel. Seed 14: accepted. Two of the three were wrong in the same way: the TraceSpec pins the key on every `call` and checks `Cancel`'s guard on every `cancel`, so it refuses the record where the code goes wrong (record 9, the retry; record 19, the cancel), one step before the record where the money goes.
+
+## The two implementations
+
+`orch_a-seed2` is accepted, including a crash in the middle of a task and a retry that the tool recognised. `orch_b-seed4` is rejected at record 9, the retry with a fresh key. A has one accepted log; the contract's acceptance asks for a range of seeds before it ships. B is rejected on its first committed log and should not ship.
+
+## The AI handoff
+
+We gave the contract to a coding agent. Its planner is good work, mostly: keys in the durable row, budget counting retries, stateless workers.
+
+- **What the spec caught.** The agent's log for seed 177 is rejected at record 19: the planner cancels `t2` while a retry for it is still on its way. The next record is that retry deploying. We would have paid for a task we had cancelled.
+- **What no log showed.** A `PREAPPROVED` set that lets tasks skip human approval. It is empty in every run, so no log could show it; we found it by reading the code against the contract. Any run that used it would be rejected at its first call.
+- **What the agent asked us to change.** Remove the in-flight condition from `Cancel` in the spec, because "the tool drops requests for cancelled tasks". The contract promises no such behaviour, and the simulator, which models the contract's tool, runs the request. We made the change in a copy of the spec: TLC's counterexample ends with the planner cancelling a task whose last call is still on its way, and that call deploying. Relying on an unstated tool feature is drift. We said no, asked for the one-line code fix, and raised the tool's behaviour with its owner as an assumption to confirm, not as a reason to weaken `Cancel`.
+- **What we tightened.** The contract now says the tool does not drop requests for cancelled tasks, and that only a human's approval record approves a task.
+
+## What this does not buy us
+
+The spec assumes the tool deduplicates by key and that an expired request never runs; if either is false, our results do not apply. TLC searched a small model, and a bug that needs three tasks or two crashes was out of its reach. Trace validation covers the runs that happened, nothing else. And none of this says anything about whether the agents write good code. It checks the harness, not the model inside it.

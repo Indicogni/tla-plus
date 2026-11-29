@@ -1,0 +1,14 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 10-ai1 · Answer
+
+**Verdict: flawed.** Tag: `wrong-fairness`.
+
+**What the message got wrong.** It says `WF_vars(Enter(t))` means "a train waiting at the signal can't be overlooked forever". Weak fairness says less: a train whose `Enter` is enabled *continuously* eventually enters. A train at the signal can enter only while the section is free. If trains from the other end keep arriving, entering and leaving, the section is busy once per round, so the waiting train's `Enter` is enabled, then disabled, then enabled again, for ever. Weak fairness asks nothing of an action like that. The message also told you to run `SingleTrack.cfg` to confirm, and that cfg refutes the claim.
+
+**What revealed it.** The assistant's own cfg. `SingleTrack.cfg` reports `EveryTrainCrosses` violated with a lasso, not a stutter. In the loop, one train waits at the signal in every state while the other goes round arrive, enter, leave. The waiting train's `Enter` is enabled in the states where the section is free and disabled in the state where the other train is on it. That is lesson 10-03's flicker.
+
+**The repair.** Change one conjunct: `\A t \in Trains : SF_vars(Enter(t))`. Strong fairness asks for an action that is enabled infinitely often, and the waiting train's `Enter` is enabled once per round. `WF_vars(Leave(t))` stays weak: a train on the section can always leave, so its `Leave` is enabled continuously until it happens. `Arrive` keeps no fairness, as the message rightly said. The repaired file is `output/SingleTrack.tla` in this folder; TLC finds no violation of `OneAtATime` or `EveryTrainCrosses`, with every action firing and `OneWaits` reached, and `MCSingleTrack.cfg` confirms the repair assumes no more than strong fairness on entering and leaving.
+
+**What the repair claims about the world.** Strong fairness on `Enter` is a promise that the signalling system does not keep giving the section to the same end for ever while a train waits at the other. A real interlocking keeps it by design, for example by alternating directions when both ends have a train, or by queueing requests. A signalling system that always favours one direction does not keep it, and then the starvation is real. Lesson 10-05 makes this point about locks: the honest fix is a mechanism, and the strong fairness is only the spec's record of it.
+
+**Two sentences for the notes.** The message treated weak fairness on `Enter` as "never overlooked", but the waiting train's `Enter` is disabled every time the other train is on the section, so weak fairness allows it to wait for ever, and the assistant's own cfg shows the lasso. Strong fairness on `Enter` fixes the spec, and it is true of the real railway only if the interlocking alternates or queues directions instead of always serving the busier end.

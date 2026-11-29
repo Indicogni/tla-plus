@@ -1,0 +1,6 @@
+solutions/capstones/essentials/practice/PaidWebhookProps.live  PaidWebhookProps.live.cfg  (Orders={o1, o2})
+parse ok
+model check: no violation found in 100 distinct states (362 generated, depth 11)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness BothSettled reached (trace of 7 states)

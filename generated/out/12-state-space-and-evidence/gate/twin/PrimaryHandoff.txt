@@ -1,0 +1,4 @@
+12-gate-twin  PrimaryHandoff.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: no violation found in 9 distinct states (27 generated, depth 2)
+expected outcome met: coverage-gap TakeOver

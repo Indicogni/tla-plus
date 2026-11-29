@@ -1,0 +1,8 @@
+capstones/essentials/example/MCClockOnArrival  MCClockOnArrival.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: temporal property LinksDie violated; trace of 2 states, then stuttering forever; 735 distinct states
+expected outcome met: property LinksDie
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     issued = 0, link = <<"unissued", "unissued">>, inbox = {}, tab = (a :> "idle" @@ b :> "idle"), pick = (a :> 0 @@ b :> 0), changes = <<0, 0>>, raced = {}
+  2  Request  issued: 0 -> 1, link: <<"unissued", "unissued">> -> <<"live", "unissued">>
+     (stutter)  nothing changes from here on, forever

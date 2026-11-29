@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "key": "98-fixture-every-directive/specs/TeaTimer",
+  "id": "98-01",
+  "jar": "fdffef24",
+  "verdict": {
+    "kind": "violation",
+    "name": "NeverRunsLong"
+  },
+  "vars": [
+    "left",
+    "running"
+  ],
+  "states": [
+    {
+      "n": 1,
+      "action": "Initial predicate",
+      "v": {
+        "left": 0,
+        "running": false
+      },
+      "text": {
+        "left": "0",
+        "running": "FALSE"
+      }
+    },
+    {
+      "n": 2,
+      "action": "AddMinute",
+      "v": {
+        "left": 1,
+        "running": false
+      },
+      "text": {
+        "left": "1",
+        "running": "FALSE"
+      }
+    },
+    {
+      "n": 3,
+      "action": "AddMinute",
+      "v": {
+        "left": 2,
+        "running": false
+      },
+      "text": {
+        "left": "2",
+        "running": "FALSE"
+      }
+    },
+    {
+      "n": 4,
+      "action": "AddMinute",
+      "v": {
+        "left": 3,
+        "running": false
+      },
+      "text": {
+        "left": "3",
+        "running": "FALSE"
+      }
+    },
+    {
+      "n": 5,
+      "action": "Start",
+      "v": {
+        "left": 3,
+        "running": true
+      },
+      "text": {
+        "left": "3",
+        "running": "TRUE"
+      }
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,6 @@
+solutions/04-stuttering/exercises/03-ex2-hands-off-the-channel/Television  Television.cfg  (Channels=3, Loudest=2)
+parse ok
+model check: no violation found in 18 distinct states (49 generated, depth 5)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ParkedLoud reached (trace of 5 states)

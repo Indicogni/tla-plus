@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "01-states-steps-behaviors/specs/WalkAnyLight.unsafe",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoWalkOnGreen"},
+  "vars": ["light", "walk"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"light": "red", "walk": false},
+      "text": {"light": "\"red\"", "walk": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Go",
+      "v": {"light": "green", "walk": false},
+      "text": {"light": "\"green\"", "walk": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Walk",
+      "v": {"light": "green", "walk": true},
+      "text": {"light": "\"green\"", "walk": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

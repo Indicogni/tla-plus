@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "key": "drills/reps/11-map-it-up/KitchenTimer",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "AbstractSpec"},
+  "vars": ["tens", "ones", "colon"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tens": 1, "ones": 2, "colon": true},
+      "text": {"tens": "1", "ones": "2", "colon": "TRUE"}
+    },
+    {
+      "n": 2,
+      "action": "Tick",
+      "v": {"tens": 1, "ones": 1, "colon": true},
+      "text": {"tens": "1", "ones": "1", "colon": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {"tens": 1, "ones": 0, "colon": true},
+      "text": {"tens": "1", "ones": "0", "colon": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 9, "colon": true},
+      "text": {"tens": "0", "ones": "9", "colon": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 8, "colon": true},
+      "text": {"tens": "0", "ones": "8", "colon": "TRUE"}
+    },
+    {
+      "n": 6,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 7, "colon": true},
+      "text": {"tens": "0", "ones": "7", "colon": "TRUE"}
+    },
+    {
+      "n": 7,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 6, "colon": true},
+      "text": {"tens": "0", "ones": "6", "colon": "TRUE"}
+    },
+    {
+      "n": 8,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 5, "colon": true},
+      "text": {"tens": "0", "ones": "5", "colon": "TRUE"}
+    },
+    {
+      "n": 9,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 4, "colon": true},
+      "text": {"tens": "0", "ones": "4", "colon": "TRUE"}
+    },
+    {
+      "n": 10,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 3, "colon": true},
+      "text": {"tens": "0", "ones": "3", "colon": "TRUE"}
+    },
+    {
+      "n": 11,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 2, "colon": true},
+      "text": {"tens": "0", "ones": "2", "colon": "TRUE"}
+    },
+    {
+      "n": 12,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 1, "colon": true},
+      "text": {"tens": "0", "ones": "1", "colon": "TRUE"}
+    },
+    {
+      "n": 13,
+      "action": "Tick",
+      "v": {"tens": 0, "ones": 0, "colon": true},
+      "text": {"tens": "0", "ones": "0", "colon": "TRUE"}
+    },
+    {
+      "n": 14,
+      "action": "Blink",
+      "v": {"tens": 0, "ones": 0, "colon": false},
+      "text": {"tens": "0", "ones": "0", "colon": "FALSE"}
+    }
+  ],
+  "loopTo": 13,
+  "loopAction": "Blink",
+  "stutter": false
+}

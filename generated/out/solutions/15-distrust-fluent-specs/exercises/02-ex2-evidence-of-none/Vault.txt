@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/02-ex2-evidence-of-none/Vault  Vault.cfg  (Keys={k1, k2, k3})
+parse ok
+model check: no violation found in 9 distinct states (27 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Opened reached (trace of 5 states)

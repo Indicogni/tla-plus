@@ -1,0 +1,14 @@
+capstones/essentials/example/MCTwoStepReset  MCTwoStepReset.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: invariant AtMostOnce violated; trace has 9 states (8 steps); 279 distinct states
+expected outcome met: violation AtMostOnce
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     issued = 0, link = <<"unissued", "unissued">>, inbox = {}, tab = (a :> "idle" @@ b :> "idle"), pick = (a :> 0 @@ b :> 0), changes = <<0, 0>>, raced = {}
+   2  Request  issued: 0 -> 1, link: <<"unissued", "unissued">> -> <<"live", "unissued">>
+   3  Deliver  inbox: {} -> {1}
+   4  Submit   tab: (a :> "idle" @@ b :> "idle") -> (a :> "waiting" @@ b :> "idle"), pick: (a :> 0 @@ b :> 0) -> (a :> 1 @@ b :> 0)
+   5  Submit   tab: (a :> "waiting" @@ b :> "idle") -> (a :> "waiting" @@ b :> "waiting"), pick: (a :> 1 @@ b :> 0) -> (a :> 1 @@ b :> 1), raced: {} -> {1}
+   6  Check    tab: (a :> "waiting" @@ b :> "waiting") -> (a :> "checked" @@ b :> "waiting")
+   7  Check    tab: (a :> "checked" @@ b :> "waiting") -> (a :> "checked" @@ b :> "checked")
+   8  Commit   link: <<"live", "unissued">> -> <<"used", "unissued">>, tab: (a :> "checked" @@ b :> "checked") -> (a :> "changed" @@ b :> "checked"), changes: <<0, 0>> -> <<1, 0>>
+   9  Commit   tab: (a :> "changed" @@ b :> "checked") -> (a :> "changed" @@ b :> "changed"), changes: <<1, 0>> -> <<2, 0>>

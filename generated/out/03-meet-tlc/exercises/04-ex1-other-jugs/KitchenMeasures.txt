@@ -1,0 +1,14 @@
+03-04-ex1  KitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: invariant NeverFive violated; trace has 9 states (8 steps); 18 distinct states
+expected outcome met: violation NeverFive
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init              small = 0, big = 0
+   2  FillBig           big: 0 -> 7
+   3  PourBigIntoSmall  small: 0 -> 3, big: 7 -> 4
+   4  EmptySmall        small: 3 -> 0
+   5  PourBigIntoSmall  small: 0 -> 3, big: 4 -> 1
+   6  EmptySmall        small: 3 -> 0
+   7  PourBigIntoSmall  small: 0 -> 1, big: 1 -> 0
+   8  FillBig           big: 0 -> 7
+   9  PourBigIntoSmall  small: 1 -> 3, big: 7 -> 5

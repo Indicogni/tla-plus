@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/exercises/04-ex1-other-jugs/KitchenMeasures  KitchenMeasures.cfg  (Small=4, Big=6)
+parse ok
+model check: no violation found in 10 distinct states (35 generated, depth 5)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness BothFull reached (trace of 3 states)

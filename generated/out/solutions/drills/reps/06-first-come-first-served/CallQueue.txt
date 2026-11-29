@@ -1,0 +1,6 @@
+solutions/drills/reps/06-first-come-first-served/CallQueue  CallQueue.cfg  (Callers={ana, ben, cai})
+parse ok
+model check: no violation found in 49 distinct states (67 generated, depth 7)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AllAnswered reached (trace of 7 states)

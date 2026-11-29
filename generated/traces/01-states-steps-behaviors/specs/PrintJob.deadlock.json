@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "01-states-steps-behaviors/specs/PrintJob.deadlock",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["status"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"status": "queued"},
+      "text": {"status": "\"queued\""}
+    },
+    {
+      "n": 2,
+      "action": "Start",
+      "v": {"status": "printing"},
+      "text": {"status": "\"printing\""}
+    },
+    {
+      "n": 3,
+      "action": "Finish",
+      "v": {"status": "done"},
+      "text": {"status": "\"done\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

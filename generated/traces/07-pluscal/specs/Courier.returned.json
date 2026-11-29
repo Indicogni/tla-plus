@@ -1,0 +1,132 @@
+{
+  "v": 1,
+  "key": "07-pluscal/specs/Courier.returned",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverReturned"},
+  "vars": ["pc", "waiting", "delivered", "returned", "parcel"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Take"
+            ],
+            [
+              {"mv": "c2"},
+              "Take"
+            ]
+          ]
+        },
+        "waiting": {
+          "set": [
+            {"mv": "p1"},
+            {"mv": "p2"}
+          ]
+        },
+        "delivered": {"set": []},
+        "returned": {"set": []},
+        "parcel": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoParcel"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoParcel"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"Take\" @@ c2 :> \"Take\")", "waiting": "{p1, p2}", "delivered": "{}", "returned": "{}", "parcel": "(c1 :> NoParcel @@ c2 :> NoParcel)"}
+    },
+    {
+      "n": 2,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Deliver"
+            ],
+            [
+              {"mv": "c2"},
+              "Take"
+            ]
+          ]
+        },
+        "waiting": {
+          "set": [
+            {"mv": "p2"}
+          ]
+        },
+        "delivered": {"set": []},
+        "returned": {"set": []},
+        "parcel": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "p1"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoParcel"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"Deliver\" @@ c2 :> \"Take\")", "waiting": "{p2}", "delivered": "{}", "returned": "{}", "parcel": "(c1 :> p1 @@ c2 :> NoParcel)"}
+    },
+    {
+      "n": 3,
+      "action": "Deliver",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "Done"
+            ],
+            [
+              {"mv": "c2"},
+              "Take"
+            ]
+          ]
+        },
+        "waiting": {
+          "set": [
+            {"mv": "p2"}
+          ]
+        },
+        "delivered": {"set": []},
+        "returned": {
+          "set": [
+            {"mv": "p1"}
+          ]
+        },
+        "parcel": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              {"mv": "NoParcel"}
+            ],
+            [
+              {"mv": "c2"},
+              {"mv": "NoParcel"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(c1 :> \"Done\" @@ c2 :> \"Take\")", "waiting": "{p2}", "delivered": "{}", "returned": "{p1}", "parcel": "(c1 :> NoParcel @@ c2 :> NoParcel)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

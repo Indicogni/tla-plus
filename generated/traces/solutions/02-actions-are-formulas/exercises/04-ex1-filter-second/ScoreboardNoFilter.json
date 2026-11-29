@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/04-ex1-filter-second/ScoreboardNoFilter",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TypeOK"},
+  "vars": ["score"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"score": 0},
+      "text": {"score": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Point",
+      "v": {"score": 1},
+      "text": {"score": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Point",
+      "v": {"score": 2},
+      "text": {"score": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Point",
+      "v": {"score": 3},
+      "text": {"score": "3"}
+    },
+    {
+      "n": 5,
+      "action": "Point",
+      "v": {"score": 4},
+      "text": {"score": "4"}
+    },
+    {
+      "n": 6,
+      "action": "Point",
+      "v": {"score": 5},
+      "text": {"score": "5"}
+    },
+    {
+      "n": 7,
+      "action": "Point",
+      "v": {"score": 6},
+      "text": {"score": "6"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

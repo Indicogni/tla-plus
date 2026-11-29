@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyClock  ClassifyClock.cfg  (Minutes=3)
+parse ok
+model check: no violation found in 36 distinct states (37 generated, depth 36)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness HourMoved reached (trace of 4 states)

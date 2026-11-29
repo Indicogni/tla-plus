@@ -1,0 +1,133 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/03-ex1-pass-the-microphone/Microphone",
+  "id": "10-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryoneSpeaks"},
+  "vars": ["hand", "mic"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "hand": {
+          "fn": [
+            [
+              {"mv": "S1"},
+              "down"
+            ],
+            [
+              {"mv": "S2"},
+              "down"
+            ]
+          ]
+        },
+        "mic": "free"
+      },
+      "text": {"hand": "(S1 :> \"down\" @@ S2 :> \"down\")", "mic": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "RaiseHand",
+      "v": {
+        "hand": {
+          "fn": [
+            [
+              {"mv": "S1"},
+              "raised"
+            ],
+            [
+              {"mv": "S2"},
+              "down"
+            ]
+          ]
+        },
+        "mic": "free"
+      },
+      "text": {"hand": "(S1 :> \"raised\" @@ S2 :> \"down\")", "mic": "\"free\""}
+    },
+    {
+      "n": 3,
+      "action": "RaiseHand",
+      "v": {
+        "hand": {
+          "fn": [
+            [
+              {"mv": "S1"},
+              "raised"
+            ],
+            [
+              {"mv": "S2"},
+              "raised"
+            ]
+          ]
+        },
+        "mic": "free"
+      },
+      "text": {"hand": "(S1 :> \"raised\" @@ S2 :> \"raised\")", "mic": "\"free\""}
+    },
+    {
+      "n": 4,
+      "action": "TakeMic",
+      "v": {
+        "hand": {
+          "fn": [
+            [
+              {"mv": "S1"},
+              "raised"
+            ],
+            [
+              {"mv": "S2"},
+              "speaking"
+            ]
+          ]
+        },
+        "mic": "taken"
+      },
+      "text": {"hand": "(S1 :> \"raised\" @@ S2 :> \"speaking\")", "mic": "\"taken\""}
+    },
+    {
+      "n": 5,
+      "action": "HandBack",
+      "v": {
+        "hand": {
+          "fn": [
+            [
+              {"mv": "S1"},
+              "raised"
+            ],
+            [
+              {"mv": "S2"},
+              "down"
+            ]
+          ]
+        },
+        "mic": "free"
+      },
+      "text": {"hand": "(S1 :> \"raised\" @@ S2 :> \"down\")", "mic": "\"free\""}
+    },
+    {
+      "n": 6,
+      "action": "RaiseHand",
+      "v": {
+        "hand": {
+          "fn": [
+            [
+              {"mv": "S1"},
+              "raised"
+            ],
+            [
+              {"mv": "S2"},
+              "raised"
+            ]
+          ]
+        },
+        "mic": "free"
+      },
+      "text": {"hand": "(S1 :> \"raised\" @@ S2 :> \"raised\")", "mic": "\"free\""}
+    }
+  ],
+  "loopTo": 4,
+  "loopAction": "TakeMic(S2)",
+  "stutter": false
+}

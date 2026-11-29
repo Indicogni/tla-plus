@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/specs/PositiveFirst",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["x"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"x": 0},
+      "text": {"x": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/04-ex2-one-interleaving/CounterTrace",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["x", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"x": 0, "l": 0},
+      "text": {"x": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchRead",
+      "v": {"x": 0, "l": 1},
+      "text": {"x": "0", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchWrite",
+      "v": {"x": 1, "l": 2},
+      "text": {"x": "1", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchRead",
+      "v": {"x": 1, "l": 3},
+      "text": {"x": "1", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchWrite",
+      "v": {"x": 2, "l": 4},
+      "text": {"x": "2", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchRead",
+      "v": {"x": 2, "l": 5},
+      "text": {"x": "2", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchWrite",
+      "v": {"x": 3, "l": 6},
+      "text": {"x": "3", "l": "6"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

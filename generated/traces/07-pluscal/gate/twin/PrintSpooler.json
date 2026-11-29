@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "07-pluscal/gate/twin/PrintSpooler",
+  "id": "07-gate-twin",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "tray", "spooled", "printed", "sealed", "doc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "Grab"
+            ],
+            [
+              {"mv": "p2"},
+              "Grab"
+            ],
+            ["spooler", "Spool"]
+          ]
+        },
+        "tray": {"set": []},
+        "spooled": {"set": []},
+        "printed": {"set": []},
+        "sealed": false,
+        "doc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              {"mv": "NoDoc"}
+            ],
+            [
+              {"mv": "p2"},
+              {"mv": "NoDoc"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(p1 :> \"Grab\" @@ p2 :> \"Grab\" @@ \"spooler\" :> \"Spool\")", "tray": "{}", "spooled": "{}", "printed": "{}", "sealed": "FALSE", "doc": "(p1 :> NoDoc @@ p2 :> NoDoc)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

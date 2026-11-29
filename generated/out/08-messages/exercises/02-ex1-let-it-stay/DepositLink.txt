@@ -1,0 +1,6 @@
+08-02-ex1  DepositLink.cfg  (N=2)
+parse ok
+model check: no violation found in 7 distinct states (10 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllCredited reached (trace of 5 states)

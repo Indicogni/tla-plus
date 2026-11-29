@@ -1,0 +1,108 @@
+{
+  "v": 1,
+  "key": "solutions/08-messages/exercises/03-ex3-lossy-fifo-channel/MCLossyFifoAnyOrder",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OrderKept"},
+  "vars": ["got", "chan", "sent", "dups"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "got": {"seq": []},
+        "chan": {"seq": []},
+        "sent": 0,
+        "dups": 0
+      },
+      "text": {"got": "<<>>", "chan": "<<>>", "sent": "0", "dups": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "got": {"seq": []},
+        "chan": {
+          "seq": [1]
+        },
+        "sent": 1,
+        "dups": 0
+      },
+      "text": {"got": "<<>>", "chan": "<<1>>", "sent": "1", "dups": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Send",
+      "v": {
+        "got": {"seq": []},
+        "chan": {
+          "seq": [1, 2]
+        },
+        "sent": 2,
+        "dups": 0
+      },
+      "text": {"got": "<<>>", "chan": "<<1, 2>>", "sent": "2", "dups": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Receive",
+      "v": {
+        "got": {
+          "seq": [1]
+        },
+        "chan": {
+          "seq": [2]
+        },
+        "sent": 2,
+        "dups": 0
+      },
+      "text": {"got": "<<1>>", "chan": "<<2>>", "sent": "2", "dups": "0"}
+    },
+    {
+      "n": 5,
+      "action": "Send",
+      "v": {
+        "got": {
+          "seq": [1]
+        },
+        "chan": {
+          "seq": [2, 3]
+        },
+        "sent": 3,
+        "dups": 0
+      },
+      "text": {"got": "<<1>>", "chan": "<<2, 3>>", "sent": "3", "dups": "0"}
+    },
+    {
+      "n": 6,
+      "action": "ReceiveAny",
+      "v": {
+        "got": {
+          "seq": [1, 3]
+        },
+        "chan": {
+          "seq": [2]
+        },
+        "sent": 3,
+        "dups": 0
+      },
+      "text": {"got": "<<1, 3>>", "chan": "<<2>>", "sent": "3", "dups": "0"}
+    },
+    {
+      "n": 7,
+      "action": "Receive",
+      "v": {
+        "got": {
+          "seq": [1, 3, 2]
+        },
+        "chan": {"seq": []},
+        "sent": 3,
+        "dups": 0
+      },
+      "text": {"got": "<<1, 3, 2>>", "chan": "<<>>", "sent": "3", "dups": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

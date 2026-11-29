@@ -1,0 +1,4 @@
+capstones/sharded-kv/spec/ShardedKVProps.symmetry  ShardedKVProps.symmetry.cfg  (Keys={k1, k2}, Nodes={n1, n2}, Vals={1, 2}, Clients={c1}, MaxMoves=3, None=None)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

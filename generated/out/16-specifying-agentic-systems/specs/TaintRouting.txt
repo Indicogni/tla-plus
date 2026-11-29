@@ -1,0 +1,8 @@
+16-specifying-agentic-systems/specs/TaintRouting  TaintRouting.cfg
+parse ok
+model check: no violation found in 72 distinct states (303 generated, depth 11)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ApprovedWebCommand reached (trace of 5 states)
+witness WebNoteSeen reached (trace of 3 states)
+witness UserCommandRan reached (trace of 3 states)

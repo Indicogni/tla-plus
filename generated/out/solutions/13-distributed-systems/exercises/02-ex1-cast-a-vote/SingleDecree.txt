@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/02-ex1-cast-a-vote/SingleDecree  SingleDecree.cfg  (Acceptors={a1, a2, a3}, Values={v1, v2}, MaxBallot=2)
+parse ok
+model check: no violation found in 867 distinct states (3406 generated, depth 13)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ChosenTwice reached (trace of 10 states)

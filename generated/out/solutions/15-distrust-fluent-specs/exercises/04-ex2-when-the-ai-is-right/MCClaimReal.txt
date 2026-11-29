@@ -1,0 +1,9 @@
+solutions/15-distrust-fluent-specs/exercises/04-ex2-when-the-ai-is-right/MCClaimReal  MCClaimReal.cfg  (Cars={c1, c2}, c1=c1, c2=c2)
+parse ok
+model check: invariant CountMatches violated; trace has 4 states (3 steps); 4 distinct states
+expected outcome met: violation CountMatches
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        step = 1, inside = {}, count = 0
+  2  ScriptStep  step: 1 -> 2, inside: {} -> {c1}, count: 0 -> 1
+  3  ScriptStep  step: 2 -> 3, inside: {c1} -> {}, count: 1 -> 0
+  4  ScriptStep  step: 3 -> 4, count: 0 -> -1

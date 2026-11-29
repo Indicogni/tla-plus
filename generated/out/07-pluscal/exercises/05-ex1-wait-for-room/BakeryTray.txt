@@ -1,0 +1,10 @@
+07-05-ex1  BakeryTray.cfg  (Slots=2, Loaves=3)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant FitsOnTray violated; trace has 4 states (3 steps); 5 distinct states
+expected outcome met: violation FitsOnTray
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = [oven |-> "Bake", assistant |-> "Sell"], tray = <<>>, sold = <<>>, next = 1
+  2  Bake  tray: <<>> -> <<1>>, next: 1 -> 2
+  3  Bake  tray: <<1>> -> <<1, 2>>, next: 2 -> 3
+  4  Bake  tray: <<1, 2>> -> <<1, 2, 3>>, next: 3 -> 4

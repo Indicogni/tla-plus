@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/review/MCRetryingAgent.fixed  MCRetryingAgent.fixed.cfg  (Replies={"tool", "answer", "malformed"}, Budget=2)
+parse ok
+model check: no violation found in 18 distinct states (25 generated, depth 6)
+expected outcome met: pass
+coverage: CallModel, Repair, RunTool, OutOfBudget, Halt fired
+witness AnsweredAfterRepair reached (trace of 4 states)
+witness BudgetSpent reached (trace of 6 states)

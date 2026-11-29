@@ -1,0 +1,6 @@
+solutions/11-refinement/gate/twin/FileSave  FileSave.cfg  (Contents={c1, c2}, None=None)
+parse ok
+model check: no violation found in 36 distinct states (85 generated, depth 7)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Saved reached (trace of 4 states)

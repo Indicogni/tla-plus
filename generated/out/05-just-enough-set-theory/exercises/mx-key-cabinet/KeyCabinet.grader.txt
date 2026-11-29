@@ -1,0 +1,8 @@
+05-mx  KeyCabinet.grader.cfg  (Keys={van, store}, Staff={s1, s2}, Hook=Hook)
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  holder = (van :> Hook @@ store :> Hook)
+  2  Take  holder: (van :> Hook @@ store :> Hook) -> (van :> s1 @@ store :> Hook)
+  3  Take  holder: (van :> s1 @@ store :> Hook) -> (van :> s1 @@ store :> s2)

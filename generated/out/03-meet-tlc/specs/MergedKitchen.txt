@@ -1,0 +1,4 @@
+03-meet-tlc/specs/MergedKitchen  MergedKitchen.cfg  (Small=3, Big=7)
+parse ok
+model check: no violation found in 0 distinct states (0 generated, depth 0)
+expected outcome met: coverage-gap FillSmall

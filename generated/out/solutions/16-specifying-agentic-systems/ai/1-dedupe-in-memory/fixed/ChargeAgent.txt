@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/ai/1-dedupe-in-memory/fixed/ChargeAgent  ChargeAgent.cfg  (MaxTries=2)
+parse ok
+model check: no violation found in 26 distinct states (60 generated, depth 7)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness ConfirmedAfterRetry reached (trace of 6 states)
+witness Abandoned reached (trace of 6 states)

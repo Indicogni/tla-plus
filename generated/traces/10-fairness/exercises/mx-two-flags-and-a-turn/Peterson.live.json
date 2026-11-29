@@ -1,0 +1,269 @@
+{
+  "v": 1,
+  "key": "10-fairness/exercises/mx-two-flags-and-a-turn/Peterson.live",
+  "id": "10-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoStarvation"},
+  "vars": ["pc", "flag", "turn"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              false
+            ],
+            [
+              {"mv": "B"},
+              false
+            ]
+          ]
+        },
+        "turn": {"mv": "A"}
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "flag": "(A :> FALSE @@ B :> FALSE)", "turn": "A"}
+    },
+    {
+      "n": 2,
+      "action": "SetFlag",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "turn"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              false
+            ]
+          ]
+        },
+        "turn": {"mv": "A"}
+      },
+      "text": {"pc": "(A :> \"turn\" @@ B :> \"idle\")", "flag": "(A :> TRUE @@ B :> FALSE)", "turn": "A"}
+    },
+    {
+      "n": 3,
+      "action": "SetFlag",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "turn"
+            ],
+            [
+              {"mv": "B"},
+              "turn"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "A"}
+      },
+      "text": {"pc": "(A :> \"turn\" @@ B :> \"turn\")", "flag": "(A :> TRUE @@ B :> TRUE)", "turn": "A"}
+    },
+    {
+      "n": 4,
+      "action": "SetTurn",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "wait"
+            ],
+            [
+              {"mv": "B"},
+              "turn"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "A"}
+      },
+      "text": {"pc": "(A :> \"wait\" @@ B :> \"turn\")", "flag": "(A :> TRUE @@ B :> TRUE)", "turn": "A"}
+    },
+    {
+      "n": 5,
+      "action": "SetTurn",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "wait"
+            ],
+            [
+              {"mv": "B"},
+              "wait"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "B"}
+      },
+      "text": {"pc": "(A :> \"wait\" @@ B :> \"wait\")", "flag": "(A :> TRUE @@ B :> TRUE)", "turn": "B"}
+    },
+    {
+      "n": 6,
+      "action": "Enter",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "wait"
+            ],
+            [
+              {"mv": "B"},
+              "cs"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "B"}
+      },
+      "text": {"pc": "(A :> \"wait\" @@ B :> \"cs\")", "flag": "(A :> TRUE @@ B :> TRUE)", "turn": "B"}
+    },
+    {
+      "n": 7,
+      "action": "Exit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "wait"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              false
+            ]
+          ]
+        },
+        "turn": {"mv": "B"}
+      },
+      "text": {"pc": "(A :> \"wait\" @@ B :> \"idle\")", "flag": "(A :> TRUE @@ B :> FALSE)", "turn": "B"}
+    },
+    {
+      "n": 8,
+      "action": "SetFlag",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "wait"
+            ],
+            [
+              {"mv": "B"},
+              "turn"
+            ]
+          ]
+        },
+        "flag": {
+          "fn": [
+            [
+              {"mv": "A"},
+              true
+            ],
+            [
+              {"mv": "B"},
+              true
+            ]
+          ]
+        },
+        "turn": {"mv": "B"}
+      },
+      "text": {"pc": "(A :> \"wait\" @@ B :> \"turn\")", "flag": "(A :> TRUE @@ B :> TRUE)", "turn": "B"}
+    }
+  ],
+  "loopTo": 5,
+  "loopAction": "SetTurn(B)",
+  "stutter": false
+}

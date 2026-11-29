@@ -1,0 +1,9 @@
+solutions/drills/reps/08-leads-to/Doorbell  Doorbell.cfg
+parse ok
+model check: temporal property RingAnswered violated; trace of 2 states, then stuttering forever; 3 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 47, col 1 to line 47, col 29 of module Doorbell. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property RingAnswered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  ringing = FALSE, door = "shut"
+  2  Ring  ringing: FALSE -> TRUE
+     (stutter)  nothing changes from here on, forever

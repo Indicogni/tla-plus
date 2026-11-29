@@ -1,0 +1,6 @@
+09-02-ex2  MCDishwasher.never.cfg
+parse ok
+model check: no violation found in 3 distinct states (4 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Washing reached (trace of 2 states)

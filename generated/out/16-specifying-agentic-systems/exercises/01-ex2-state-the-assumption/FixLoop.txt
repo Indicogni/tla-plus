@@ -1,0 +1,9 @@
+16-01-ex2  FixLoop.cfg  (Patches={"passing", "failing"})
+parse ok
+model check: temporal property EventuallyMerged violated; lasso of 3 states, looping back to state 2; 5 distinct states
+expected outcome met: property EventuallyMerged
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        phase = "write", patch = "none"
+  2  WritePatch  phase: "write" -> "test", patch: "none" -> "failing"
+  3  RunTests    phase: "test" -> "write"
+     WritePatch  back to state 2

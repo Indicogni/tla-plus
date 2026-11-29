@@ -1,0 +1,44 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/01-ex2-two-copies/TwoCopyKV",
+  "id": "11-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["primary", "backup"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "primary": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "backup": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        }
+      },
+      "text": {"primary": "(k1 :> NoVal @@ k2 :> NoVal)", "backup": "(k1 :> NoVal @@ k2 :> NoVal)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

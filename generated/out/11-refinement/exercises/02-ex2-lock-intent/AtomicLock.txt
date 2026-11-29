@@ -1,0 +1,6 @@
+11-02-ex2  AtomicLock.cfg  (Clients={c1, c2}, None=None)
+parse ok
+model check: deadlock reached; an initial state violates it; 2 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  holder = c1

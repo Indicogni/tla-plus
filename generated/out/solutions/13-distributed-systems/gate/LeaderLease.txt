@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/gate/LeaderLease  LeaderLease.cfg  (Nodes={n1, n2}, Duration=2, MaxCrashes=1)
+parse ok
+model check: no violation found in 32 distinct states (103 generated, depth 6)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness LeaderAfterCrash reached (trace of 3 states)

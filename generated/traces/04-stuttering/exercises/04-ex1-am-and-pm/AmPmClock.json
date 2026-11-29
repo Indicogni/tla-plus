@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "04-stuttering/exercises/04-ex1-am-and-pm/AmPmClock",
+  "id": "04-04-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "HalfRule"},
+  "vars": ["hr", "half"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"hr": 12, "half": "am"},
+      "text": {"hr": "12", "half": "\"am\""}
+    },
+    {
+      "n": 2,
+      "action": "Advance",
+      "v": {"hr": 1, "half": "pm"},
+      "text": {"hr": "1", "half": "\"pm\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

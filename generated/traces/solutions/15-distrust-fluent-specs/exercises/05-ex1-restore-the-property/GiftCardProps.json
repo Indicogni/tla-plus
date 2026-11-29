@@ -1,0 +1,113 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/05-ex1-restore-the-property/GiftCardProps",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverdraft"},
+  "vars": ["balance", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "balance": 1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "idle"
+            ],
+            [
+              {"mv": "t2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"balance": "1", "pc": "(t1 :> \"idle\" @@ t2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "balance": 1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "checked"
+            ],
+            [
+              {"mv": "t2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"balance": "1", "pc": "(t1 :> \"checked\" @@ t2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "balance": 1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "checked"
+            ],
+            [
+              {"mv": "t2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"balance": "1", "pc": "(t1 :> \"checked\" @@ t2 :> \"checked\")"}
+    },
+    {
+      "n": 4,
+      "action": "Debit",
+      "v": {
+        "balance": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "done"
+            ],
+            [
+              {"mv": "t2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"balance": "0", "pc": "(t1 :> \"done\" @@ t2 :> \"checked\")"}
+    },
+    {
+      "n": 5,
+      "action": "Debit",
+      "v": {
+        "balance": -1,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "done"
+            ],
+            [
+              {"mv": "t2"},
+              "done"
+            ]
+          ]
+        }
+      },
+      "text": {"balance": "-1", "pc": "(t1 :> \"done\" @@ t2 :> \"done\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

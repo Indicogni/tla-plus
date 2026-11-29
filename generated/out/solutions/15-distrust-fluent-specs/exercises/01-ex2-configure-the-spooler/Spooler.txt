@@ -1,0 +1,10 @@
+solutions/15-distrust-fluent-specs/exercises/01-ex2-configure-the-spooler/Spooler  Spooler.cfg  (Jobs={j1, j2})
+parse ok
+model check: invariant OnePrinting violated; trace has 5 states (4 steps); 11 distinct states
+expected outcome met: violation OnePrinting
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    queued = {}, printing = {}, printed = {}
+  2  Submit  queued: {} -> {j1}
+  3  Submit  queued: {j1} -> {j1, j2}
+  4  Start   queued: {j1, j2} -> {j2}, printing: {} -> {j1}
+  5  Start   queued: {j2} -> {}, printing: {j1} -> {j1, j2}

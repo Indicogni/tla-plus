@@ -1,0 +1,113 @@
+{
+  "v": 1,
+  "key": "solutions/07-pluscal/ai/1-coarse-labels/output/PrinterLock",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "MutualExclusion"},
+  "vars": ["pc", "busy"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Check"
+            ],
+            [
+              {"mv": "w2"},
+              "Check"
+            ]
+          ]
+        },
+        "busy": false
+      },
+      "text": {"pc": "(w1 :> \"Check\" @@ w2 :> \"Check\")", "busy": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Take"
+            ],
+            [
+              {"mv": "w2"},
+              "Check"
+            ]
+          ]
+        },
+        "busy": false
+      },
+      "text": {"pc": "(w1 :> \"Take\" @@ w2 :> \"Check\")", "busy": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Take"
+            ],
+            [
+              {"mv": "w2"},
+              "Take"
+            ]
+          ]
+        },
+        "busy": false
+      },
+      "text": {"pc": "(w1 :> \"Take\" @@ w2 :> \"Take\")", "busy": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Print"
+            ],
+            [
+              {"mv": "w2"},
+              "Take"
+            ]
+          ]
+        },
+        "busy": true
+      },
+      "text": {"pc": "(w1 :> \"Print\" @@ w2 :> \"Take\")", "busy": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Take",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Print"
+            ],
+            [
+              {"mv": "w2"},
+              "Print"
+            ]
+          ]
+        },
+        "busy": true
+      },
+      "text": {"pc": "(w1 :> \"Print\" @@ w2 :> \"Print\")", "busy": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+solutions/06-concurrency-is-interleaving/exercises/01-ex2-check-twice/MCSeatReserve  MCSeatReserve.cfg  (Clients={c1, c2}, Seats=1)
+parse ok
+model check: no violation found in 15 distinct states (22 generated, depth 6)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SoldOut reached (trace of 4 states)
+witness TurnedAwayLate reached (trace of 6 states)

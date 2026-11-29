@@ -1,0 +1,2574 @@
+{
+  "v": 1,
+  "key": "solutions/capstones/sharded-kv/spec/MCShardedKVTrace.a12",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "TraceUnfinished"},
+  "vars": ["owner", "version", "data", "serving", "installed", "net", "pending", "reply", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 0,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {
+              "set": ["k1"]
+            },
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "net": {"set": []},
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "l": 0
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "0", "data": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "serving": "[n1 |-> {\"k1\"}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "net": "{}", "pending": "[c1 |-> None]", "reply": "[c1 |-> None]", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 0,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {
+              "set": ["k1"]
+            },
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "net": {"set": []},
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "l": 1
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "0", "data": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "serving": "[n1 |-> {\"k1\"}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "net": "{}", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "reply": "[c1 |-> None]", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 0,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {
+              "set": ["k1"]
+            },
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "net": {"set": []},
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "l": 2
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "0", "data": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "serving": "[n1 |-> {\"k1\"}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "net": "{}", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "reply": "[c1 |-> None]", "l": "2"}
+    },
+    {
+      "n": 4,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 0,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {
+              "set": ["k1"]
+            },
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "net": {"set": []},
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 3
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "0", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "serving": "[n1 |-> {\"k1\"}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "net": "{}", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "3"}
+    },
+    {
+      "n": 5,
+      "action": "MatchMove",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 1,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 0, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 4
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "1", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 0, k2 |-> 0]]", "net": "{[key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1]}", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "4"}
+    },
+    {
+      "n": 6,
+      "action": "MatchInstall",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 1,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 5
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "1", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{[key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1]}", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "5"}
+    },
+    {
+      "n": 7,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 1,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 6
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "1", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{[key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1]}", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "6"}
+    },
+    {
+      "n": 8,
+      "action": "Ignore",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 1,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 7
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "1", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{[key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1]}", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "7"}
+    },
+    {
+      "n": 9,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 1,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 8
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "1", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{[key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1]}", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "8"}
+    },
+    {
+      "n": 10,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 1,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 9
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "1", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{[key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1]}", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "9"}
+    },
+    {
+      "n": 11,
+      "action": "MatchMove",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 2,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 1, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 0, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 10
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "2", "data": "[n1 |-> [k1 |-> 1, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 0, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "10"}
+    },
+    {
+      "n": 12,
+      "action": "MatchInstall",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 2,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {
+              "set": ["k1"]
+            },
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 11
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "2", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {\"k1\"}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "11"}
+    },
+    {
+      "n": 13,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n1", "k2": "n2"}
+        },
+        "version": 2,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {
+              "set": ["k1"]
+            },
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 12
+      },
+      "text": {"owner": "[k1 |-> \"n1\", k2 |-> \"n2\"]", "version": "2", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {\"k1\"}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "12"}
+    },
+    {
+      "n": 14,
+      "action": "MatchMove",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 13
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "13"}
+    },
+    {
+      "n": 15,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 14
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "14"}
+    },
+    {
+      "n": 16,
+      "action": "MatchInstall",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 15
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "15"}
+    },
+    {
+      "n": 17,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 16
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "16"}
+    },
+    {
+      "n": 18,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 17
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "17"}
+    },
+    {
+      "n": 19,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 18
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "18"}
+    },
+    {
+      "n": 20,
+      "action": "Ignore",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 19
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 2]]", "l": "19"}
+    },
+    {
+      "n": 21,
+      "action": "MatchGet",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 20
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 2]]", "l": "20"}
+    },
+    {
+      "n": 22,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 21
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 2]]", "l": "21"}
+    },
+    {
+      "n": 23,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 0}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 2}
+            }
+          }
+        },
+        "l": 22
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 0]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 2]]", "l": "22"}
+    },
+    {
+      "n": 24,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 23
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "23"}
+    },
+    {
+      "n": 25,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 24
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "24"}
+    },
+    {
+      "n": 26,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 25
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "25"}
+    },
+    {
+      "n": 27,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 26
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "26"}
+    },
+    {
+      "n": 28,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 2, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 27
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 2, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "27"}
+    },
+    {
+      "n": 29,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 28
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "28"}
+    },
+    {
+      "n": 30,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 29
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "29"}
+    },
+    {
+      "n": 31,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 30
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k1\", val |-> 1]]", "l": "30"}
+    },
+    {
+      "n": 32,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 31
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "31"}
+    },
+    {
+      "n": 33,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 32
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "32"}
+    },
+    {
+      "n": 34,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 33
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "33"}
+    },
+    {
+      "n": 35,
+      "action": "Refuse",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 2}
+            }
+          }
+        },
+        "l": 34
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 2]]", "l": "34"}
+    },
+    {
+      "n": 36,
+      "action": "MatchGet",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 35
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 1]]", "l": "35"}
+    },
+    {
+      "n": 37,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 2}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 1}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 36
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 2]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 1]]", "reply": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 1]]", "l": "36"}
+    },
+    {
+      "n": 38,
+      "action": "MatchPut",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 1}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 1}
+            }
+          }
+        },
+        "l": 37
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 1]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 1]]", "l": "37"}
+    },
+    {
+      "n": 39,
+      "action": "MatchAsk",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 1}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 0}
+            }
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "put", "key": "k2", "val": 1}
+            }
+          }
+        },
+        "l": 38
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 1]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 0]]", "reply": "[c1 |-> [op |-> \"put\", key |-> \"k2\", val |-> 1]]", "l": "38"}
+    },
+    {
+      "n": 40,
+      "action": "MatchGet",
+      "v": {
+        "owner": {
+          "rec": {"k1": "n2", "k2": "n2"}
+        },
+        "version": 3,
+        "data": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 1, "k2": 1}
+            }
+          }
+        },
+        "serving": {
+          "rec": {
+            "n1": {"set": []},
+            "n2": {
+              "set": ["k1", "k2"]
+            }
+          }
+        },
+        "installed": {
+          "rec": {
+            "n1": {
+              "rec": {"k1": 2, "k2": 0}
+            },
+            "n2": {
+              "rec": {"k1": 3, "k2": 0}
+            }
+          }
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {"key": "k1", "val": 1, "from": "n1", "to": "n2", "ver": 1}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n1", "to": "n2", "ver": 3}
+            },
+            {
+              "rec": {"key": "k1", "val": 2, "from": "n2", "to": "n1", "ver": 2}
+            }
+          ]
+        },
+        "pending": {
+          "rec": {
+            "c1": {"mv": "None"}
+          }
+        },
+        "reply": {
+          "rec": {
+            "c1": {
+              "rec": {"op": "get", "key": "k1", "val": 1}
+            }
+          }
+        },
+        "l": 39
+      },
+      "text": {"owner": "[k1 |-> \"n2\", k2 |-> \"n2\"]", "version": "3", "data": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 1, k2 |-> 1]]", "serving": "[n1 |-> {}, n2 |-> {\"k1\", \"k2\"}]", "installed": "[n1 |-> [k1 |-> 2, k2 |-> 0], n2 |-> [k1 |-> 3, k2 |-> 0]]", "net": "{ [key |-> \"k1\", val |-> 1, from |-> \"n1\", to |-> \"n2\", ver |-> 1], [key |-> \"k1\", val |-> 2, from |-> \"n1\", to |-> \"n2\", ver |-> 3], [key |-> \"k1\", val |-> 2, from |-> \"n2\", to |-> \"n1\", ver |-> 2] }", "pending": "[c1 |-> None]", "reply": "[c1 |-> [op |-> \"get\", key |-> \"k1\", val |-> 1]]", "l": "39"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

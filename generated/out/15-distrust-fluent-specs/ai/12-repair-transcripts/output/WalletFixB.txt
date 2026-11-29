@@ -1,0 +1,4 @@
+15-ai12  WalletFixB.cfg  (MaxAttempts=2)
+parse ok
+model check: no violation found in 12 distinct states (15 generated, depth 8)
+expected outcome met: coverage-gap LoseReply

@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP2-after-08/traces/2-loyalty-points/LoyaltyPoints",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneStampPerPurchase"},
+  "vars": ["net", "lastId", "stamps"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "net": {"set": []},
+        "lastId": {"mv": "NoId"},
+        "stamps": {"seq": []}
+      },
+      "text": {"net": "{}", "lastId": "NoId", "stamps": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Report",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "id": {"mv": "u1"}
+              }
+            }
+          ]
+        },
+        "lastId": {"mv": "NoId"},
+        "stamps": {"seq": []}
+      },
+      "text": {"net": "{[id |-> u1]}", "lastId": "NoId", "stamps": "<<>>"}
+    },
+    {
+      "n": 3,
+      "action": "Report",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "id": {"mv": "u1"}
+              }
+            },
+            {
+              "rec": {
+                "id": {"mv": "u2"}
+              }
+            }
+          ]
+        },
+        "lastId": {"mv": "NoId"},
+        "stamps": {"seq": []}
+      },
+      "text": {"net": "{[id |-> u1], [id |-> u2]}", "lastId": "NoId", "stamps": "<<>>"}
+    },
+    {
+      "n": 4,
+      "action": "Award",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "id": {"mv": "u1"}
+              }
+            },
+            {
+              "rec": {
+                "id": {"mv": "u2"}
+              }
+            }
+          ]
+        },
+        "lastId": {"mv": "u1"},
+        "stamps": {
+          "seq": [
+            {"mv": "u1"}
+          ]
+        }
+      },
+      "text": {"net": "{[id |-> u1], [id |-> u2]}", "lastId": "u1", "stamps": "<<u1>>"}
+    },
+    {
+      "n": 5,
+      "action": "Award",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "id": {"mv": "u1"}
+              }
+            },
+            {
+              "rec": {
+                "id": {"mv": "u2"}
+              }
+            }
+          ]
+        },
+        "lastId": {"mv": "u2"},
+        "stamps": {
+          "seq": [
+            {"mv": "u1"},
+            {"mv": "u2"}
+          ]
+        }
+      },
+      "text": {"net": "{[id |-> u1], [id |-> u2]}", "lastId": "u2", "stamps": "<<u1, u2>>"}
+    },
+    {
+      "n": 6,
+      "action": "Award",
+      "v": {
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "id": {"mv": "u1"}
+              }
+            },
+            {
+              "rec": {
+                "id": {"mv": "u2"}
+              }
+            }
+          ]
+        },
+        "lastId": {"mv": "u1"},
+        "stamps": {
+          "seq": [
+            {"mv": "u1"},
+            {"mv": "u2"},
+            {"mv": "u1"}
+          ]
+        }
+      },
+      "text": {"net": "{[id |-> u1], [id |-> u2]}", "lastId": "u1", "stamps": "<<u1, u2, u1>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

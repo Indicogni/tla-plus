@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "07-pluscal/gate/JobPool",
+  "id": "07-gate",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["pc", "pool", "submitted", "done", "closed", "job"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "Take"
+            ],
+            [
+              {"mv": "w2"},
+              "Take"
+            ],
+            ["submitter", "Submit"]
+          ]
+        },
+        "pool": {"set": []},
+        "submitted": {"set": []},
+        "done": {"set": []},
+        "closed": false,
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "NoJob"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "NoJob"}
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(w1 :> \"Take\" @@ w2 :> \"Take\" @@ \"submitter\" :> \"Submit\")", "pool": "{}", "submitted": "{}", "done": "{}", "closed": "FALSE", "job": "(w1 :> NoJob @@ w2 :> NoJob)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

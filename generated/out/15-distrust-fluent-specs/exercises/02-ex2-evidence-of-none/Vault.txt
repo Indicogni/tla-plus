@@ -1,0 +1,4 @@
+15-02-ex2  Vault.cfg
+parse ok
+model check: TLC error: The constant parameter Keys is not assigned a value by the configuration file.
+expected outcome met: error Keys is not assigned

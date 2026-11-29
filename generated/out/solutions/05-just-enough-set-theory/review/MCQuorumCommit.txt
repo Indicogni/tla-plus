@@ -1,0 +1,7 @@
+solutions/05-just-enough-set-theory/review/MCQuorumCommit  MCQuorumCommit.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: no violation found in 12 distinct states (24 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness WriteCommitted reached (trace of 4 states)
+witness EarlyCommit reached (trace of 4 states)

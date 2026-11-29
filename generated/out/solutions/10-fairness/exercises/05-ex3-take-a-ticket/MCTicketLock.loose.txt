@@ -1,0 +1,10 @@
+solutions/10-fairness/exercises/05-ex3-take-a-ticket/MCTicketLock.loose  MCTicketLock.loose.cfg  (A=A, B=B, Size=3)
+parse ok
+model check: invariant Mutex violated; trace has 5 states (4 steps); 15 distinct states
+expected outcome met: violation Mutex
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        pc = (A :> "idle" @@ B :> "idle"), ticket = (A :> 0 @@ B :> 0), nextTicket = 0, serving = 0
+  2  TakeTicket  pc: (A :> "idle" @@ B :> "idle") -> (A :> "waiting" @@ B :> "idle"), nextTicket: 0 -> 1
+  3  LooseEnter  pc: (A :> "waiting" @@ B :> "idle") -> (A :> "cs" @@ B :> "idle")
+  4  TakeTicket  pc: (A :> "cs" @@ B :> "idle") -> (A :> "cs" @@ B :> "waiting"), ticket: (A :> 0 @@ B :> 0) -> (A :> 0 @@ B :> 1), nextTicket: 1 -> 2
+  5  LooseEnter  pc: (A :> "cs" @@ B :> "waiting") -> (A :> "cs" @@ B :> "cs")

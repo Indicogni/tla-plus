@@ -1,0 +1,4 @@
+04-gate  Stopwatch.cfg  (MaxTime=3)
+parse ok
+model check: TLC error: The configuration file did not specify the next state predicate.
+expected outcome met: error did not specify the next state predicate

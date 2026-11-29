@@ -1,0 +1,6 @@
+solutions/16-specifying-agentic-systems/exercises/03-ex2-name-the-environment/Payments  Payments.cfg  (MaxAttempts=2, ServiceDedupes=TRUE)
+parse ok
+model check: no violation found in 18 distinct states (31 generated, depth 7)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ChargedAfterRetry reached (trace of 6 states)

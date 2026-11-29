@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/spec/twin/LabSamples  LabSamples.cfg  (Samples={s1, s2}, Techs={t1, t2}, Nobody=Nobody)
+parse ok
+model check: no violation found in 62 distinct states (105 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness ReportedWhileBusy reached (trace of 7 states)

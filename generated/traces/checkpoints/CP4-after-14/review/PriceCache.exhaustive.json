@@ -1,0 +1,195 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP4-after-14/review/PriceCache.exhaustive",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Fresh"},
+  "vars": ["db", "cache", "job", "reader", "fetched"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "db": 1,
+        "cache": 1,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "cache": "1", "job": "\"idle\"", "reader": "(r1 :> \"idle\")", "fetched": "(r1 :> 1)"}
+    },
+    {
+      "n": 2,
+      "action": "WritePrice",
+      "v": {
+        "db": 2,
+        "cache": 1,
+        "job": "written",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"db": "2", "cache": "1", "job": "\"written\"", "reader": "(r1 :> \"idle\")", "fetched": "(r1 :> 1)"}
+    },
+    {
+      "n": 3,
+      "action": "Invalidate",
+      "v": {
+        "db": 2,
+        "cache": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ]
+          ]
+        }
+      },
+      "text": {"db": "2", "cache": "0", "job": "\"idle\"", "reader": "(r1 :> \"idle\")", "fetched": "(r1 :> 1)"}
+    },
+    {
+      "n": 4,
+      "action": "Fetch",
+      "v": {
+        "db": 2,
+        "cache": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "fetched"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ]
+          ]
+        }
+      },
+      "text": {"db": "2", "cache": "0", "job": "\"idle\"", "reader": "(r1 :> \"fetched\")", "fetched": "(r1 :> 2)"}
+    },
+    {
+      "n": 5,
+      "action": "WritePrice",
+      "v": {
+        "db": 1,
+        "cache": 0,
+        "job": "written",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "fetched"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "cache": "0", "job": "\"written\"", "reader": "(r1 :> \"fetched\")", "fetched": "(r1 :> 2)"}
+    },
+    {
+      "n": 6,
+      "action": "Invalidate",
+      "v": {
+        "db": 1,
+        "cache": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "fetched"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "cache": "0", "job": "\"idle\"", "reader": "(r1 :> \"fetched\")", "fetched": "(r1 :> 2)"}
+    },
+    {
+      "n": 7,
+      "action": "Fill",
+      "v": {
+        "db": 1,
+        "cache": 2,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "cache": "2", "job": "\"idle\"", "reader": "(r1 :> \"idle\")", "fetched": "(r1 :> 2)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

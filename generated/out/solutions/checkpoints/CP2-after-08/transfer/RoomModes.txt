@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/transfer/RoomModes  RoomModes.cfg  (Rooms={hall, kitchen, study, bedroom})
+parse ok
+model check: no violation found in 81 distinct states (649 generated, depth 5)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness Mixed reached (trace of 3 states)

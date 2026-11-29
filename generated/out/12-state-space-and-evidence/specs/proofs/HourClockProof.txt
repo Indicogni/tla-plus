@@ -1,0 +1,4 @@
+12-state-space-and-evidence/specs/proofs/HourClockProof  HourClockProof.cfg
+parse error: cannot find module TLAPS (only this folder and the standard modules are searched)
+  chapters/12-state-space-and-evidence/specs/proofs/HourClockProof.tla:0:0: cannot find module TLAPS (only this folder and the standard modules are searched)
+expected outcome met: parse-error TLAPS

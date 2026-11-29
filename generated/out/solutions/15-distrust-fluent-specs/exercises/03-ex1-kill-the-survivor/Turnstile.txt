@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/03-ex1-kill-the-survivor/Turnstile  Turnstile.cfg  (MaxCoins=2)
+parse ok
+model check: no violation found in 6 distinct states (8 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness AllIn reached (trace of 5 states)

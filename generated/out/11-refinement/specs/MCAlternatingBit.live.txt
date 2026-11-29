@@ -1,0 +1,9 @@
+11-refinement/specs/MCAlternatingBit.live  MCAlternatingBit.live.cfg  (Input<-ThreeMessages, Cap=2)
+parse ok
+model check: temporal property ChanLiveness violated; trace of 2 states, then stuttering forever; 107 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 115, col 1 to line 115, col 29 of module AlternatingBit. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property ChanLiveness
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    busy = FALSE, rbit = 0, sbit = 0, sent = 0, out = <<>>, dataCh = <<>>, ackCh = <<>>
+  2  Accept  busy: FALSE -> TRUE, sent: 0 -> 1
+     (stutter)  nothing changes from here on, forever

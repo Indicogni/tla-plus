@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "key": "10-fairness/review/MailRelay",
+  "id": "10-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Delivered"},
+  "vars": ["pending"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pending": {
+          "fn": [
+            [
+              {"mv": "EU"},
+              false
+            ],
+            [
+              {"mv": "US"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"pending": "(EU :> FALSE @@ US :> FALSE)"}
+    },
+    {
+      "n": 2,
+      "action": "Enqueue",
+      "v": {
+        "pending": {
+          "fn": [
+            [
+              {"mv": "EU"},
+              true
+            ],
+            [
+              {"mv": "US"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"pending": "(EU :> TRUE @@ US :> FALSE)"}
+    },
+    {
+      "n": 3,
+      "action": "Enqueue",
+      "v": {
+        "pending": {
+          "fn": [
+            [
+              {"mv": "EU"},
+              true
+            ],
+            [
+              {"mv": "US"},
+              true
+            ]
+          ]
+        }
+      },
+      "text": {"pending": "(EU :> TRUE @@ US :> TRUE)"}
+    },
+    {
+      "n": 4,
+      "action": "Forward",
+      "v": {
+        "pending": {
+          "fn": [
+            [
+              {"mv": "EU"},
+              true
+            ],
+            [
+              {"mv": "US"},
+              false
+            ]
+          ]
+        }
+      },
+      "text": {"pending": "(EU :> TRUE @@ US :> FALSE)"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "Enqueue(US)",
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/04-ex2-two-calls-no-race/WalletTopUp  WalletTopUp.cfg  (TopUps={u1, u2}, Start=20, Amount=5)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 9 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: Debit, Credit fired
+witness BothDone reached (trace of 5 states)

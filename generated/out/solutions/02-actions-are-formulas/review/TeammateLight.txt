@@ -1,0 +1,8 @@
+solutions/02-actions-are-formulas/review/TeammateLight  TeammateLight.cfg
+parse ok
+model check: invariant OneRoadRed violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation OneRoadRed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  ns = "red", ew = "red"
+  2  NSGo  ns: "red" -> "green"
+  3  EWGo  ew: "red" -> "green"

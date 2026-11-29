@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/exercises/04-ex1-replay-the-claim/MCClaimAsClaimed",
+  "id": "15-04-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ClaimRunsOut"},
+  "vars": ["step", "buf", "next"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "buf": {"seq": []},
+        "next": 1
+      },
+      "text": {"step": "1", "buf": "<<>>", "next": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

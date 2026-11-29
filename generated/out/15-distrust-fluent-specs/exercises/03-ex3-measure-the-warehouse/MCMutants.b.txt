@@ -1,0 +1,5 @@
+15-03-ex3  MCMutants.b.cfg  (Orders={o1, o2, o3}, Stock=2, NoOrder=NoOrder)
+parse ok
+model check: no violation found in 210 distinct states (526 generated, depth 10)
+TLC warning: The invariant Safety is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass

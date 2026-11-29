@@ -1,0 +1,11 @@
+solutions/07-pluscal/exercises/02-ex2-two-round-trips/LikeCounter  LikeCounter.cfg  (Servers={s1, s2})
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant AllCounted violated; trace has 5 states (4 steps); 12 distinct states
+expected outcome met: violation AllCounted
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (s1 :> "Read" @@ s2 :> "Read"), likes = 0, seen = (s1 :> 0 @@ s2 :> 0)
+  2  Read   pc: (s1 :> "Read" @@ s2 :> "Read") -> (s1 :> "Write" @@ s2 :> "Read")
+  3  Read   pc: (s1 :> "Write" @@ s2 :> "Read") -> (s1 :> "Write" @@ s2 :> "Write")
+  4  Write  pc: (s1 :> "Write" @@ s2 :> "Write") -> (s1 :> "Done" @@ s2 :> "Write"), likes: 0 -> 1
+  5  Write  pc: (s1 :> "Done" @@ s2 :> "Write") -> (s1 :> "Done" @@ s2 :> "Done")

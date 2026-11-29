@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/specs/Relay",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyFinished"},
+  "vars": ["baton", "finished"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "baton": {"mv": "r1"},
+        "finished": false
+      },
+      "text": {"baton": "r1", "finished": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Grab",
+      "v": {
+        "baton": {"mv": "r2"},
+        "finished": false
+      },
+      "text": {"baton": "r2", "finished": "FALSE"}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "Grab(r1)",
+  "stutter": false
+}

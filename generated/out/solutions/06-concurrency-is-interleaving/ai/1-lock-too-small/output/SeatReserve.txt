@@ -1,0 +1,13 @@
+solutions/06-concurrency-is-interleaving/ai/1-lock-too-small/output/SeatReserve  SeatReserve.cfg  (Clients={c1, c2}, Seats=1)
+parse ok
+model check: invariant NoOverbooking violated; trace has 8 states (7 steps); 22 distinct states
+expected outcome met: violation NoOverbooking
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     sold = 0, mutex = FALSE, pc = (c1 :> "check" @@ c2 :> "check")
+  2  Check    pc: (c1 :> "check" @@ c2 :> "check") -> (c1 :> "lock" @@ c2 :> "check")
+  3  Acquire  mutex: FALSE -> TRUE, pc: (c1 :> "lock" @@ c2 :> "check") -> (c1 :> "book" @@ c2 :> "check")
+  4  Check    pc: (c1 :> "book" @@ c2 :> "check") -> (c1 :> "book" @@ c2 :> "lock")
+  5  Book     sold: 0 -> 1, pc: (c1 :> "book" @@ c2 :> "lock") -> (c1 :> "unlock" @@ c2 :> "lock")
+  6  Release  mutex: TRUE -> FALSE, pc: (c1 :> "unlock" @@ c2 :> "lock") -> (c1 :> "done" @@ c2 :> "lock")
+  7  Acquire  mutex: FALSE -> TRUE, pc: (c1 :> "done" @@ c2 :> "lock") -> (c1 :> "done" @@ c2 :> "book")
+  8  Book     sold: 1 -> 2, pc: (c1 :> "done" @@ c2 :> "book") -> (c1 :> "done" @@ c2 :> "unlock")

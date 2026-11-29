@@ -1,0 +1,11 @@
+00-ai1  Transfer.cfg  (Start=100, Amt1=30, Amt2=50)
+parse ok
+model check: invariant NoFreeMoney violated; trace has 6 states (5 steps); 26 distinct states
+expected outcome met: violation NoFreeMoney
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    balance = 100, paid = 0, pc = <<"read", "read">>, seen = <<0, 0>>
+  2  Read    pc: <<"read", "read">> -> <<"debit", "read">>, seen: <<0, 0>> -> <<100, 0>>
+  3  Read    pc: <<"debit", "read">> -> <<"debit", "debit">>, seen: <<100, 0>> -> <<100, 100>>
+  4  Debit   balance: 100 -> 50, pc: <<"debit", "debit">> -> <<"debit", "credit">>
+  5  Debit   balance: 50 -> 70, pc: <<"debit", "credit">> -> <<"credit", "credit">>
+  6  Credit  paid: 0 -> 50, pc: <<"credit", "credit">> -> <<"credit", "done">>

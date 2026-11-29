@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/exercises/01-ex1-three-clients/SeatReserve.grader",
+  "id": "06-01-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["sold", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "check"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"check\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "check"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"book\" @@ c2 :> \"check\")"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "sold": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "book"
+            ],
+            [
+              {"mv": "c2"},
+              "book"
+            ]
+          ]
+        }
+      },
+      "text": {"sold": "0", "pc": "(c1 :> \"book\" @@ c2 :> \"book\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

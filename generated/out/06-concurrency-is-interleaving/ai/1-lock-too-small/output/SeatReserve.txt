@@ -1,0 +1,6 @@
+06-ai1  SeatReserve.cfg  (Clients={c1, c2}, Seats=2)
+parse ok
+model check: no violation found in 21 distinct states (30 generated, depth 9)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness SoldOut reached (trace of 8 states)

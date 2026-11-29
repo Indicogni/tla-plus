@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/02-ex2-dishwasher-program/MCRinseDishwasher",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "WashLeadsToDry"},
+  "vars": ["rinsed", "stage"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"rinsed": false, "stage": "fill"},
+      "text": {"rinsed": "FALSE", "stage": "\"fill\""}
+    },
+    {
+      "n": 2,
+      "action": "RinseFill",
+      "v": {"rinsed": false, "stage": "wash"},
+      "text": {"rinsed": "FALSE", "stage": "\"wash\""}
+    },
+    {
+      "n": 3,
+      "action": "RinseWash",
+      "v": {"rinsed": false, "stage": "drain"},
+      "text": {"rinsed": "FALSE", "stage": "\"drain\""}
+    },
+    {
+      "n": 4,
+      "action": "FirstDrain",
+      "v": {"rinsed": false, "stage": "dry"},
+      "text": {"rinsed": "FALSE", "stage": "\"dry\""}
+    },
+    {
+      "n": 5,
+      "action": "SecondWash",
+      "v": {"rinsed": true, "stage": "wash"},
+      "text": {"rinsed": "TRUE", "stage": "\"wash\""}
+    },
+    {
+      "n": 6,
+      "action": "RinseWash",
+      "v": {"rinsed": true, "stage": "drain"},
+      "text": {"rinsed": "TRUE", "stage": "\"drain\""}
+    },
+    {
+      "n": 7,
+      "action": "LastDrain",
+      "v": {"rinsed": true, "stage": "done"},
+      "text": {"rinsed": "TRUE", "stage": "\"done\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

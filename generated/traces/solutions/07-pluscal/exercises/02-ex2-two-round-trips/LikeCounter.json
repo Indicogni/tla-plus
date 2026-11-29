@@ -1,0 +1,173 @@
+{
+  "v": 1,
+  "key": "solutions/07-pluscal/exercises/02-ex2-two-round-trips/LikeCounter",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AllCounted"},
+  "vars": ["pc", "likes", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Read"
+            ],
+            [
+              {"mv": "s2"},
+              "Read"
+            ]
+          ]
+        },
+        "likes": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"Read\" @@ s2 :> \"Read\")", "likes": "0", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Write"
+            ],
+            [
+              {"mv": "s2"},
+              "Read"
+            ]
+          ]
+        },
+        "likes": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"Write\" @@ s2 :> \"Read\")", "likes": "0", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Read",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Write"
+            ],
+            [
+              {"mv": "s2"},
+              "Write"
+            ]
+          ]
+        },
+        "likes": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"Write\" @@ s2 :> \"Write\")", "likes": "0", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Write",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Done"
+            ],
+            [
+              {"mv": "s2"},
+              "Write"
+            ]
+          ]
+        },
+        "likes": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"Done\" @@ s2 :> \"Write\")", "likes": "1", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "Write",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "Done"
+            ],
+            [
+              {"mv": "s2"},
+              "Done"
+            ]
+          ]
+        },
+        "likes": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"Done\" @@ s2 :> \"Done\")", "likes": "1", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

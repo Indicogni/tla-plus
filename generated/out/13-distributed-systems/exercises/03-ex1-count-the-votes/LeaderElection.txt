@@ -1,0 +1,4 @@
+13-03-ex1  LeaderElection.cfg  (Servers={s1, s2, s3}, MaxTerm=2)
+parse ok
+model check: no violation found in 147 distinct states (451 generated, depth 7)
+expected outcome met: coverage-gap BecomeLeader

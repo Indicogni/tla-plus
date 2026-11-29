@@ -1,0 +1,5 @@
+05-just-enough-set-theory/specs/ReusedLetName  ReusedLetName.cfg  (Bins={left, right}, Cap=2)
+parse error: Operator qty already defined or declared.
+  chapters/05-just-enough-set-theory/specs/ReusedLetName.tla:36:9: Operator qty already defined or declared.
+  chapters/05-just-enough-set-theory/specs/ReusedLetName.tla:36:9: Multiply-defined symbol 'qty': this definition or declaration conflicts with the one at line 15, col 5 to line 15, col 7 of module ReusedLetName.
+expected outcome met: parse-error already defined or declared

@@ -1,0 +1,9 @@
+solutions/15-distrust-fluent-specs/exercises/02-ex2-evidence-of-none/MCVault  MCVault.cfg  (Keys={k1, k2, k3})
+parse ok
+model check: invariant Safe violated; trace has 4 states (3 steps); 9 distinct states
+expected outcome met: violation Safe
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       door = "closed", turned = {}
+  2  TurnKey    turned: {} -> {k1}
+  3  TurnKey    turned: {k1} -> {k1, k2}
+  4  OpenEarly  door: "closed" -> "open"

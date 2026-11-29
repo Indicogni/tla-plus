@@ -1,0 +1,12 @@
+09-eventually/specs/BoundedBuffer.nofair  BoundedBuffer.nofair.cfg  (Items=3, Cap=2)
+parse ok
+model check: temporal property EventuallyDone violated; trace of 6 states, then stuttering forever; 9 distinct states
+expected outcome met: property EventuallyDone
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  buf = 0, made = 0, taken = 0
+  2  Put   buf: 0 -> 1, made: 0 -> 1
+  3  Put   buf: 1 -> 2, made: 1 -> 2
+  4  Take  buf: 2 -> 1, taken: 0 -> 1
+  5  Put   buf: 1 -> 2, made: 2 -> 3
+  6  Take  buf: 2 -> 1, taken: 1 -> 2
+     (stutter)  nothing changes from here on, forever

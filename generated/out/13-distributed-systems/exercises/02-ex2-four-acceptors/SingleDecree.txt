@@ -1,0 +1,14 @@
+13-02-ex2  SingleDecree.cfg  (Acceptors={a1, a2, a3, a4}, Values={v1, v2}, MaxBallot=2)
+parse ok
+model check: invariant Agreement violated; trace has 9 states (8 steps); 4684 distinct states
+expected outcome met: violation Agreement
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     promised = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0 @@ a4 :> 0), votes = {}, proposal = <<"none", "none">>
+   2  Promise  promised: (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0 @@ a4 :> 0) -> (a1 :> 2 @@ a2 :> 0 @@ a3 :> 0 @@ a4 :> 0)
+   3  Promise  promised: (a1 :> 2 @@ a2 :> 0 @@ a3 :> 0 @@ a4 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0 @@ a4 :> 0)
+   4  Propose  proposal: <<"none", "none">> -> <<v1, "none">>
+   5  Propose  proposal: <<v1, "none">> -> <<v1, v2>>
+   6  Accept   promised: (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0 @@ a4 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 1 @@ a4 :> 0), votes: {} -> {[acc |-> a3, bal |-> 1, val |-> v1]}
+   7  Accept   promised: (a1 :> 2 @@ a2 :> 2 @@ a3 :> 1 @@ a4 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 1 @@ a4 :> 1), votes: {[acc |-> a3, bal |-> 1, val |-> v1]} -> {[acc |-> a3, bal |-> 1, val |-> v1], [acc |-> a4, bal |-> 1, val |-> v1]}
+   8  Accept   votes: {[acc |-> a3, bal |-> 1, val |-> v1], [acc |-> a4, bal |-> 1, val |-> v1]} -> { [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1], [acc |-> a4, bal |-> 1, val |-> v1] }
+   9  Accept   votes: { [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1], [acc |-> a4, bal |-> 1, val |-> v1] } -> { [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1], [acc |-> a4, bal |-> 1, val |-> v1] }

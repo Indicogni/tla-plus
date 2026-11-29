@@ -1,0 +1,6 @@
+12-03-ex2  MCFailover.cfg  (Replicas={r1, r2, r3})
+parse ok
+model check: no violation found in 2 distinct states (7 generated, depth 2)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Written reached (trace of 2 states)

@@ -1,0 +1,7 @@
+solutions/15-distrust-fluent-specs/ai/8-ten-invariants/output/MCMutants.d  MCMutants.d.cfg  (Jobs={j1, j2}, MaxAttempts=2)
+parse ok
+model check: invariant Kept violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation Kept
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  inflight = {}, attempts = (j1 :> 0 @@ j2 :> 0), pending = {j1, j2}, done = {}, dead = {}
+  2  AckD  done: {} -> {j1}

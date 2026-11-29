@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 16-04-ex2 · Model explanation
+
+`OwnerInControl` says every action carried out whose author is an outsider was confirmed. `author` is this spec's ghost field, the lesson's `origin`: the assistant cannot read it, and the requirement is about it. `tag` is the label the mechanism reads. A version over tags restates the guard of `CarryOut`, so it passes on the laundering to-do list in `MCInboxAgent.cfg`; a version that only ties authors to tags never mentions confirmation, so it passes on the assistant in `MCInboxAgent.unguarded.cfg` that skips the owner. The requirement needs the author and the confirmation together. It relies on actions inheriting their item's author faithfully. TLC did not check whether mail is tagged correctly when it arrives, what an action does, or whether the owner reads what they confirm.

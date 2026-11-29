@@ -1,0 +1,12 @@
+10-fairness/specs/TaskBoard.wf.live  TaskBoard.wf.live.cfg  (W1=W1, W2=W2, NoOne=NoOne)
+parse ok
+model check: temporal property EventuallyClaimed violated; lasso of 6 states, looping back to state 3; 15 distinct states
+expected outcome met: property EventuallyClaimed
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     ask = (W1 :> "idle" @@ W2 :> "idle"), net = {}, owner = NoOne
+  2  Request  ask: (W1 :> "idle" @@ W2 :> "idle") -> (W1 :> "asking" @@ W2 :> "idle"), net: {} -> {W1}
+  3  Request  ask: (W1 :> "asking" @@ W2 :> "idle") -> (W1 :> "asking" @@ W2 :> "asking"), net: {W1} -> {W1, W2}
+  4  Lose     net: {W1, W2} -> {W1}
+  5  Lose     net: {W1} -> {}
+  6  Retry    net: {} -> {W1}
+     Retry(W2)  back to state 3

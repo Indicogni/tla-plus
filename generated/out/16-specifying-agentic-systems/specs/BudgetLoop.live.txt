@@ -1,0 +1,7 @@
+16-specifying-agentic-systems/specs/BudgetLoop.live  BudgetLoop.live.cfg  (Replies={"tool", "answer"}, Budget=3)
+parse ok
+model check: no violation found in 11 distinct states (15 generated, depth 8)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Answered reached (trace of 2 states)
+witness BudgetSpent reached (trace of 8 states)

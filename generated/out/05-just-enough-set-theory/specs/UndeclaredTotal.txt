@@ -1,0 +1,4 @@
+05-just-enough-set-theory/specs/UndeclaredTotal  UndeclaredTotal.cfg  (Bins={left, right}, Cap=2)
+parse error: Unknown operator: `Total'.
+  chapters/05-just-enough-set-theory/specs/UndeclaredTotal.tla:27:23: Unknown operator: `Total'.
+expected outcome met: parse-error Unknown operator

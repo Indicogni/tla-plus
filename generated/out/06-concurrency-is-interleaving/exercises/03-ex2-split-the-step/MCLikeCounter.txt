@@ -1,0 +1,7 @@
+06-03-ex2  MCLikeCounter.cfg  (Servers={s1, s2})
+parse ok
+model check: invariant CountMatchesDone violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation CountMatchesDone
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init            pc = (s1 :> "read" @@ s2 :> "read"), count = 0, seen = (s1 :> 0 @@ s2 :> 0)
+  2  OneAtATimeRead  pc: (s1 :> "read" @@ s2 :> "read") -> (s1 :> "write" @@ s2 :> "read"), count: 0 -> 1

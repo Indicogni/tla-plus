@@ -1,0 +1,7 @@
+16-specifying-agentic-systems/specs/ToolEffects.noretry  ToolEffects.noretry.cfg  (MaxAttempts=1, KeyStore="log", AgentCrashes=TRUE, ServiceDedupes=TRUE)
+parse ok
+model check: no violation found in 16 distinct states (35 generated, depth 5)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness ChargedAfterCrash reached (trace of 5 states)
+witness GaveUpButCharged reached (trace of 5 states)

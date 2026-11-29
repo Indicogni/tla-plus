@@ -1,0 +1,8 @@
+07-pluscal/specs/BoxOfficeCheckThenSell.twoseats  BoxOfficeCheckThenSell.twoseats.cfg  (Sellers={s1, s2}, Seats=2)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 9 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness SoldOut reached (trace of 5 states)
+witness AllDone reached (trace of 5 states)

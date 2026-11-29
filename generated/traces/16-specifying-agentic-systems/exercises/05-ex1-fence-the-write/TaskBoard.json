@@ -1,0 +1,387 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/exercises/05-ex1-fence-the-write/TaskBoard",
+  "id": "16-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "KeptIsLatest"},
+  "vars": ["status", "token", "lease", "output", "writes", "keptToken"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "open"
+            ],
+            [
+              {"mv": "t2"},
+              "open"
+            ]
+          ]
+        },
+        "token": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "lease": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "w2"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "output": {"set": []},
+        "writes": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "keptToken": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"open\" @@ t2 :> \"open\")", "token": "(t1 :> 0 @@ t2 :> 0)", "lease": "(w1 :> <<>> @@ w2 :> <<>>)", "output": "{}", "writes": "(t1 :> 0 @@ t2 :> 0)", "keptToken": "(t1 :> 0 @@ t2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Claim",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "leased"
+            ],
+            [
+              {"mv": "t2"},
+              "open"
+            ]
+          ]
+        },
+        "token": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              1
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "lease": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {
+                "seq": [
+                  {"mv": "t1"},
+                  1
+                ]
+              }
+            ],
+            [
+              {"mv": "w2"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "output": {"set": []},
+        "writes": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "keptToken": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"leased\" @@ t2 :> \"open\")", "token": "(t1 :> 1 @@ t2 :> 0)", "lease": "(w1 :> <<t1, 1>> @@ w2 :> <<>>)", "output": "{}", "writes": "(t1 :> 0 @@ t2 :> 0)", "keptToken": "(t1 :> 0 @@ t2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Expire",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "open"
+            ],
+            [
+              {"mv": "t2"},
+              "open"
+            ]
+          ]
+        },
+        "token": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              1
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "lease": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {
+                "seq": [
+                  {"mv": "t1"},
+                  1
+                ]
+              }
+            ],
+            [
+              {"mv": "w2"},
+              {"seq": []}
+            ]
+          ]
+        },
+        "output": {"set": []},
+        "writes": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "keptToken": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"open\" @@ t2 :> \"open\")", "token": "(t1 :> 1 @@ t2 :> 0)", "lease": "(w1 :> <<t1, 1>> @@ w2 :> <<>>)", "output": "{}", "writes": "(t1 :> 0 @@ t2 :> 0)", "keptToken": "(t1 :> 0 @@ t2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Claim",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "leased"
+            ],
+            [
+              {"mv": "t2"},
+              "open"
+            ]
+          ]
+        },
+        "token": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              2
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "lease": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {
+                "seq": [
+                  {"mv": "t1"},
+                  1
+                ]
+              }
+            ],
+            [
+              {"mv": "w2"},
+              {
+                "seq": [
+                  {"mv": "t1"},
+                  2
+                ]
+              }
+            ]
+          ]
+        },
+        "output": {"set": []},
+        "writes": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "keptToken": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"leased\" @@ t2 :> \"open\")", "token": "(t1 :> 2 @@ t2 :> 0)", "lease": "(w1 :> <<t1, 1>> @@ w2 :> <<t1, 2>>)", "output": "{}", "writes": "(t1 :> 0 @@ t2 :> 0)", "keptToken": "(t1 :> 0 @@ t2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "Complete",
+      "v": {
+        "status": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "done"
+            ],
+            [
+              {"mv": "t2"},
+              "open"
+            ]
+          ]
+        },
+        "token": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              2
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "lease": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"seq": []}
+            ],
+            [
+              {"mv": "w2"},
+              {
+                "seq": [
+                  {"mv": "t1"},
+                  2
+                ]
+              }
+            ]
+          ]
+        },
+        "output": {
+          "set": [
+            {
+              "seq": [
+                {"mv": "t1"},
+                {"mv": "w1"}
+              ]
+            }
+          ]
+        },
+        "writes": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              1
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        },
+        "keptToken": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              1
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"status": "(t1 :> \"done\" @@ t2 :> \"open\")", "token": "(t1 :> 2 @@ t2 :> 0)", "lease": "(w1 :> <<>> @@ w2 :> <<t1, 2>>)", "output": "{<<t1, w1>>}", "writes": "(t1 :> 1 @@ t2 :> 0)", "keptToken": "(t1 :> 1 @@ t2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

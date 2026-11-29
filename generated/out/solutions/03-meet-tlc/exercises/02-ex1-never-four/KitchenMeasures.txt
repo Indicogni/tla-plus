@@ -1,0 +1,8 @@
+solutions/03-meet-tlc/exercises/02-ex1-never-four/KitchenMeasures  KitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: invariant NeverFour violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: violation NeverFour
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init              small = 0, big = 0
+  2  FillBig           big: 0 -> 7
+  3  PourBigIntoSmall  small: 0 -> 3, big: 7 -> 4

@@ -1,0 +1,6 @@
+09-04-ex2  MCCourier.cfg  (Parcels={"p1", "p2"})
+parse ok
+model check: no violation found in 9 distinct states (14 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness OneDoneOneWaiting reached (trace of 3 states)

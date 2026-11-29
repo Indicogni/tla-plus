@@ -1,0 +1,301 @@
+{
+  "v": 1,
+  "key": "solutions/06-concurrency-is-interleaving/exercises/02-ex3-job-queue/MCJobQueueDrop",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoJobLost"},
+  "vars": ["queue", "job", "runs", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "queue": {
+          "seq": [1, 2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<1, 2, 3>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 0, 0>>", "pc": "(w1 :> \"take\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 2,
+      "action": "DropFirst",
+      "v": {
+        "queue": {
+          "seq": [2, 3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<2, 3>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 0, 0>>", "pc": "(w1 :> \"take\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 3,
+      "action": "Take",
+      "v": {
+        "queue": {
+          "seq": [3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              2
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 0, 0]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "run"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<3>>", "job": "(w1 :> 2 @@ w2 :> 0)", "runs": "<<0, 0, 0>>", "pc": "(w1 :> \"run\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 4,
+      "action": "Run",
+      "v": {
+        "queue": {
+          "seq": [3]
+        },
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 1, 0]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<3>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 1, 0>>", "pc": "(w1 :> \"take\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 5,
+      "action": "Take",
+      "v": {
+        "queue": {"seq": []},
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              3
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 1, 0]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "run"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<>>", "job": "(w1 :> 3 @@ w2 :> 0)", "runs": "<<0, 1, 0>>", "pc": "(w1 :> \"run\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 6,
+      "action": "Run",
+      "v": {
+        "queue": {"seq": []},
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 1, 1]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "take"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 1, 1>>", "pc": "(w1 :> \"take\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 7,
+      "action": "Quit",
+      "v": {
+        "queue": {"seq": []},
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 1, 1]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "done"
+            ],
+            [
+              {"mv": "w2"},
+              "take"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 1, 1>>", "pc": "(w1 :> \"done\" @@ w2 :> \"take\")"}
+    },
+    {
+      "n": 8,
+      "action": "Quit",
+      "v": {
+        "queue": {"seq": []},
+        "job": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        },
+        "runs": {
+          "seq": [0, 1, 1]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "done"
+            ],
+            [
+              {"mv": "w2"},
+              "done"
+            ]
+          ]
+        }
+      },
+      "text": {"queue": "<<>>", "job": "(w1 :> 0 @@ w2 :> 0)", "runs": "<<0, 1, 1>>", "pc": "(w1 :> \"done\" @@ w2 :> \"done\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

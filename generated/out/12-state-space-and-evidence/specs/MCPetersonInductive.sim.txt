@@ -1,0 +1,8 @@
+12-state-space-and-evidence/specs/MCPetersonInductive.sim  MCPetersonInductive.sim.cfg
+parse ok
+model check: invariant MutualExclusion violated; trace has 3 states (2 steps); 495 states generated
+expected outcome met: violation MutualExclusion
+trace (changed variables only; ./tla trace --full shows all):
+  1  SampledWeakInit  pc = [p1 |-> "waiting", p2 |-> "waiting"], flag = [p1 |-> FALSE, p2 |-> TRUE], turn = "p1"
+  2  Enter            pc: [p1 |-> "waiting", p2 |-> "waiting"] -> [p1 |-> "waiting", p2 |-> "critical"]
+  3  Enter            pc: [p1 |-> "waiting", p2 |-> "critical"] -> [p1 |-> "critical", p2 |-> "critical"]

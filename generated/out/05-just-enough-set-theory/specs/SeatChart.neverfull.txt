@@ -1,0 +1,9 @@
+05-just-enough-set-theory/specs/SeatChart.neverfull  SeatChart.neverfull.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free=Free)
+parse ok
+model check: invariant NeverFull violated; trace has 4 states (3 steps); 29 distinct states
+expected outcome met: violation NeverFull
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  seat = (aisle :> Free @@ middle :> Free @@ window :> Free)
+  2  Book  seat: (aisle :> Free @@ middle :> Free @@ window :> Free) -> (aisle :> g1 @@ middle :> Free @@ window :> Free)
+  3  Book  seat: (aisle :> g1 @@ middle :> Free @@ window :> Free) -> (aisle :> g1 @@ middle :> g2 @@ window :> Free)
+  4  Book  seat: (aisle :> g1 @@ middle :> g2 @@ window :> Free) -> (aisle :> g1 @@ middle :> g2 @@ window :> g3)

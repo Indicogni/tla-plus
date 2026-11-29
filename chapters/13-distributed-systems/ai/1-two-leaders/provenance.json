@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of an agent's pull request to illustrate missing-enabling-condition: a refactor described as behaviour-preserving drops the guard that stops a server voting twice in one term." }

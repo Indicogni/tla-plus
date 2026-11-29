@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/exercises/05-ex3-shared-budget/SharedBudget  SharedBudget.cfg  (Workers={w1, w2}, Budget=3)
+parse ok
+model check: no violation found in 25 distinct states (59 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness BudgetUsedUp reached (trace of 7 states)
+witness EachWorkerSpent reached (trace of 5 states)

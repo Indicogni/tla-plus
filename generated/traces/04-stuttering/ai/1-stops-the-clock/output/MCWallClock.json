@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "04-stuttering/ai/1-stops-the-clock/output/MCWallClock",
+  "id": "04-ai1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "HoursOnlyTick"},
+  "vars": ["hours", "minutes"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"hours": 0, "minutes": 0},
+      "text": {"hours": "0", "minutes": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MinuteTick",
+      "v": {"hours": 0, "minutes": 1},
+      "text": {"hours": "0", "minutes": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

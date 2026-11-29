@@ -1,0 +1,9 @@
+solutions/checkpoints/CP4-after-14/transfer/DepotHold  DepotHold.cfg  (Depots={north, south})
+parse ok
+model check: deadlock reached; trace has 4 states (3 steps); 26 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   depot = (north :> "asked" @@ south :> "asked"), service = "collecting"
+  2  Hold   depot: (north :> "asked" @@ south :> "asked") -> (north :> "holding" @@ south :> "asked")
+  3  Hold   depot: (north :> "holding" @@ south :> "asked") -> (north :> "holding" @@ south :> "holding")
+  4  Crash  service: "collecting" -> "crashed"

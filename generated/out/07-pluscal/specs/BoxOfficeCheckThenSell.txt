@@ -1,0 +1,11 @@
+07-pluscal/specs/BoxOfficeCheckThenSell  BoxOfficeCheckThenSell.cfg  (Sellers={s1, s2}, Seats=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant NoOversell violated; trace has 5 states (4 steps); 10 distinct states
+expected outcome met: violation NoOversell
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (s1 :> "Check" @@ s2 :> "Check"), sold = 0, printed = 0
+  2  Check  pc: (s1 :> "Check" @@ s2 :> "Check") -> (s1 :> "Sell" @@ s2 :> "Check")
+  3  Check  pc: (s1 :> "Sell" @@ s2 :> "Check") -> (s1 :> "Sell" @@ s2 :> "Sell")
+  4  Sell   pc: (s1 :> "Sell" @@ s2 :> "Sell") -> (s1 :> "Done" @@ s2 :> "Sell"), sold: 0 -> 1, printed: 0 -> 1
+  5  Sell   pc: (s1 :> "Done" @@ s2 :> "Sell") -> (s1 :> "Done" @@ s2 :> "Done"), sold: 1 -> 2, printed: 1 -> 2

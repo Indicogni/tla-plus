@@ -1,0 +1,9 @@
+solutions/15-distrust-fluent-specs/ai/5-seat-counter/output/SeatCounter  SeatCounter.cfg  (Seats=3, VipBlock=1)
+parse ok
+model check: invariant NoOverbooking violated; trace has 4 states (3 steps); 8 distinct states
+expected outcome met: violation NoOverbooking
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        sold = 0, vipHeld = 1
+  2  Sell        sold: 0 -> 1
+  3  Sell        sold: 1 -> 2
+  4  ConvertVip  sold: 2 -> 3

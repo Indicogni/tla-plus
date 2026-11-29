@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-11", "notes": "Hand-written in the style of model output to illustrate over-constrained-init: Init fixes the VIP block at zero, so the action that could overbook never fires." }

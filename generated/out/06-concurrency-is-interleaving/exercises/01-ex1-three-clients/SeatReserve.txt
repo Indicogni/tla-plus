@@ -1,0 +1,9 @@
+06-01-ex1  SeatReserve.cfg  (Clients={c1, c2, c3}, Seats=2)
+parse ok
+model check: deadlock reached; trace has 4 states (3 steps); 8 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   sold = 0, pc = (c1 :> "check" @@ c2 :> "check" @@ c3 :> "check")
+  2  Check  pc: (c1 :> "check" @@ c2 :> "check" @@ c3 :> "check") -> (c1 :> "book" @@ c2 :> "check" @@ c3 :> "check")
+  3  Check  pc: (c1 :> "book" @@ c2 :> "check" @@ c3 :> "check") -> (c1 :> "book" @@ c2 :> "book" @@ c3 :> "check")
+  4  Check  pc: (c1 :> "book" @@ c2 :> "book" @@ c3 :> "check") -> (c1 :> "book" @@ c2 :> "book" @@ c3 :> "book")

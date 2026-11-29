@@ -1,0 +1,8 @@
+solutions/05-just-enough-set-theory/exercises/04-ex2-any-delivery/InventoryLedger.carryback  InventoryLedger.carryback.cfg  (Bins={left, right}, Cap=3, MaxDelivery=2)
+parse ok
+model check: invariant NothingCarriedBack violated; trace has 3 states (2 steps); 12 distinct states
+expected outcome met: violation NothingCarriedBack
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     qty = (left :> 0 @@ right :> 0), ledger = 0, last = 0, back = 0
+  2  Deliver  qty: (left :> 0 @@ right :> 0) -> (left :> 2 @@ right :> 0), ledger: 0 -> 2, last: 0 -> 2
+  3  Deliver  qty: (left :> 2 @@ right :> 0) -> (left :> 3 @@ right :> 0), ledger: 2 -> 3, back: 0 -> 1

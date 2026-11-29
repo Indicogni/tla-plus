@@ -1,0 +1,118 @@
+{
+  "v": 1,
+  "key": "checkpoints/CP3-after-12/review/Gallery.fixed",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverOverFull"},
+  "vars": ["count", "inside", "gate", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "count": 0,
+        "inside": 0,
+        "gate": {
+          "rec": {"north": "idle", "south": "idle"}
+        },
+        "seen": {
+          "rec": {"north": 0, "south": 0}
+        }
+      },
+      "text": {"count": "0", "inside": "0", "gate": "[north |-> \"idle\", south |-> \"idle\"]", "seen": "[north |-> 0, south |-> 0]"}
+    },
+    {
+      "n": 2,
+      "action": "Arrive",
+      "v": {
+        "count": 0,
+        "inside": 0,
+        "gate": {
+          "rec": {"north": "checking", "south": "idle"}
+        },
+        "seen": {
+          "rec": {"north": 0, "south": 0}
+        }
+      },
+      "text": {"count": "0", "inside": "0", "gate": "[north |-> \"checking\", south |-> \"idle\"]", "seen": "[north |-> 0, south |-> 0]"}
+    },
+    {
+      "n": 3,
+      "action": "Admit",
+      "v": {
+        "count": 1,
+        "inside": 1,
+        "gate": {
+          "rec": {"north": "idle", "south": "idle"}
+        },
+        "seen": {
+          "rec": {"north": 0, "south": 0}
+        }
+      },
+      "text": {"count": "1", "inside": "1", "gate": "[north |-> \"idle\", south |-> \"idle\"]", "seen": "[north |-> 0, south |-> 0]"}
+    },
+    {
+      "n": 4,
+      "action": "Arrive",
+      "v": {
+        "count": 1,
+        "inside": 1,
+        "gate": {
+          "rec": {"north": "checking", "south": "idle"}
+        },
+        "seen": {
+          "rec": {"north": 1, "south": 0}
+        }
+      },
+      "text": {"count": "1", "inside": "1", "gate": "[north |-> \"checking\", south |-> \"idle\"]", "seen": "[north |-> 1, south |-> 0]"}
+    },
+    {
+      "n": 5,
+      "action": "Arrive",
+      "v": {
+        "count": 1,
+        "inside": 1,
+        "gate": {
+          "rec": {"north": "checking", "south": "checking"}
+        },
+        "seen": {
+          "rec": {"north": 1, "south": 1}
+        }
+      },
+      "text": {"count": "1", "inside": "1", "gate": "[north |-> \"checking\", south |-> \"checking\"]", "seen": "[north |-> 1, south |-> 1]"}
+    },
+    {
+      "n": 6,
+      "action": "Admit",
+      "v": {
+        "count": 2,
+        "inside": 2,
+        "gate": {
+          "rec": {"north": "idle", "south": "checking"}
+        },
+        "seen": {
+          "rec": {"north": 1, "south": 1}
+        }
+      },
+      "text": {"count": "2", "inside": "2", "gate": "[north |-> \"idle\", south |-> \"checking\"]", "seen": "[north |-> 1, south |-> 1]"}
+    },
+    {
+      "n": 7,
+      "action": "Admit",
+      "v": {
+        "count": 2,
+        "inside": 3,
+        "gate": {
+          "rec": {"north": "idle", "south": "idle"}
+        },
+        "seen": {
+          "rec": {"north": 1, "south": 1}
+        }
+      },
+      "text": {"count": "2", "inside": "3", "gate": "[north |-> \"idle\", south |-> \"idle\"]", "seen": "[north |-> 1, south |-> 1]"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

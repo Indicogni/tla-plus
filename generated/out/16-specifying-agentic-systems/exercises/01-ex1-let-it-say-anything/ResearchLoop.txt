@@ -1,0 +1,4 @@
+16-01-ex1  ResearchLoop.cfg  (Replies={"search", "answer"}, Budget=3)
+parse ok
+model check: no violation found in 2 distinct states (3 generated, depth 2)
+expected outcome met: coverage-gap RunSearch

@@ -1,0 +1,11 @@
+10-fairness/specs/FairLock.live  FairLock.live.cfg  (A=A, B=B)
+parse ok
+model check: temporal property NoStarvation violated; trace of 4 states, then stuttering forever; 8 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 55, col 1 to line 55, col 29 of module FairLock. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property NoStarvation
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (A :> "idle" @@ B :> "idle"), lock = FALSE
+  2  Request  pc: (A :> "idle" @@ B :> "idle") -> (A :> "waiting" @@ B :> "idle")
+  3  Request  pc: (A :> "waiting" @@ B :> "idle") -> (A :> "waiting" @@ B :> "waiting")
+  4  Acquire  pc: (A :> "waiting" @@ B :> "waiting") -> (A :> "waiting" @@ B :> "cs"), lock: FALSE -> TRUE
+     (stutter)  nothing changes from here on, forever

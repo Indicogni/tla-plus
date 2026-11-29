@@ -1,0 +1,7 @@
+solutions/11-refinement/exercises/03-ex3-board-as-queue/MCTaskBoard  MCTaskBoard.cfg  (Tasks={t1, t2, t3}, Workers={w1, w2}, None=None)
+parse ok
+model check: no violation found in 211 distinct states (424 generated, depth 10)
+TLC warning: The formula QInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula QInit holds in all states of every behavior, use INVARIANT QInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula QInit changes it into a temporal formula, asserting that QInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllDone reached (trace of 10 states)

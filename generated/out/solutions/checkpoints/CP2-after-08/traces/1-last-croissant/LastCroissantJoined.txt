@@ -1,0 +1,7 @@
+solutions/checkpoints/CP2-after-08/traces/1-last-croissant/LastCroissantJoined  LastCroissantJoined.cfg  (Baristas={b1, b2}, Stock=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 13 distinct states (15 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SoldOut reached (trace of 7 states)

@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/exercises/mx-key-cabinet/KeyCabinet.grader",
+  "id": "05-mx",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["holder"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "holder": {
+          "fn": [
+            [
+              {"mv": "van"},
+              {"mv": "Hook"}
+            ],
+            [
+              {"mv": "store"},
+              {"mv": "Hook"}
+            ]
+          ]
+        }
+      },
+      "text": {"holder": "(van :> Hook @@ store :> Hook)"}
+    },
+    {
+      "n": 2,
+      "action": "Take",
+      "v": {
+        "holder": {
+          "fn": [
+            [
+              {"mv": "van"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "store"},
+              {"mv": "Hook"}
+            ]
+          ]
+        }
+      },
+      "text": {"holder": "(van :> s1 @@ store :> Hook)"}
+    },
+    {
+      "n": 3,
+      "action": "Take",
+      "v": {
+        "holder": {
+          "fn": [
+            [
+              {"mv": "van"},
+              {"mv": "s1"}
+            ],
+            [
+              {"mv": "store"},
+              {"mv": "s2"}
+            ]
+          ]
+        }
+      },
+      "text": {"holder": "(van :> s1 @@ store :> s2)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

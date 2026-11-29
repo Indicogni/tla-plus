@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "04-stuttering/exercises/02-ex2-mute-the-radio/ClockRadio.mute",
+  "id": "04-02-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "MuteKeepsHour"},
+  "vars": ["hr", "volume"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"hr": 12, "volume": 1},
+      "text": {"hr": "12", "volume": "1"}
+    },
+    {
+      "n": 2,
+      "action": "Advance",
+      "v": {"hr": 1, "volume": 1},
+      "text": {"hr": "1", "volume": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Mute",
+      "v": {"hr": 12, "volume": 0},
+      "text": {"hr": "12", "volume": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

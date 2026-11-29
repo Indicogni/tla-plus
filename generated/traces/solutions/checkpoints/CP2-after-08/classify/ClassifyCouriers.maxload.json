@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP2-after-08/classify/ClassifyCouriers.maxload",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["done", "courier", "load"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "done": {"set": []},
+        "courier": {
+          "fn": [
+            [
+              {"mv": "q1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "q2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "load": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"done": "{}", "courier": "(q1 :> None @@ q2 :> None)", "load": "(c1 :> 0 @@ c2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,6 @@
+capstones/job-queue-with-leases/spec/MCJobQueueTrace.nackto  MCJobQueueTrace.nackto.cfg  (Jobs={"j1", "j2"}, Workers={"w1", "w2"}, Poison={"j2"}, MaxReceives=3)
+parse ok
+model check: no violation found in 0 distinct states (0 generated, depth 0)
+trace validation: no verdict: pass
+TLC warning: The invariant ContractSafety is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: pass

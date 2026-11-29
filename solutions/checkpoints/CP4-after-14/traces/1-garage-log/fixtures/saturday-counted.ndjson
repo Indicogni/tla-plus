@@ -1,0 +1,10 @@
+{"#":"Saturday's log as it would read if the controller logged its count on recovery. Course fixture, written by hand. SPDX-License-Identifier: MIT"}
+{"op":"enter","free":2}
+{"op":"enter","free":1}
+{"op":"leave","free":2}
+{"op":"enter","free":1}
+{"op":"crash"}
+{"op":"recover","free":2}
+{"op":"enter","free":1}
+{"op":"enter","free":0}
+{"op":"leave","free":1}

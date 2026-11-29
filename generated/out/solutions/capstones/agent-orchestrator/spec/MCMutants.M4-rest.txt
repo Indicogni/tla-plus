@@ -1,0 +1,7 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M4-rest  MCMutants.M4-rest.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Call<-CallM4)
+parse ok
+model check: no violation found in 3422 distinct states (12629 generated, depth 17)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness CancelledOutOfBudget reached (trace of 10 states)
+witness AllDoneAfterCrash reached (trace of 13 states)

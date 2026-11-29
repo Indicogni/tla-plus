@@ -1,0 +1,4 @@
+13-05-ex2  RaftLite.cfg
+parse ok
+model check: TLC error: The constant parameter MaxLog is not assigned a value by the configuration file.
+expected outcome met: error is not assigned a value

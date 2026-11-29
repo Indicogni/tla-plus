@@ -1,0 +1,11 @@
+capstones/essentials/example/MCAcceptStaleLinks  MCAcceptStaleLinks.cfg  (MaxLinks=2, Tabs={a, b})
+parse ok
+model check: action property OnlyLiveLinksWork violated; trace has 6 states (5 steps); 32 distinct states
+expected outcome met: property OnlyLiveLinksWork
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     issued = 0, link = <<"unissued", "unissued">>, inbox = {}, tab = (a :> "idle" @@ b :> "idle"), pick = (a :> 0 @@ b :> 0), changes = <<0, 0>>, raced = {}
+  2  Request  issued: 0 -> 1, link: <<"unissued", "unissued">> -> <<"live", "unissued">>
+  3  Request  issued: 1 -> 2, link: <<"live", "unissued">> -> <<"dead", "live">>
+  4  Deliver  inbox: {} -> {1}
+  5  Submit   tab: (a :> "idle" @@ b :> "idle") -> (a :> "waiting" @@ b :> "idle"), pick: (a :> 0 @@ b :> 0) -> (a :> 1 @@ b :> 0)
+  6  Accept   link: <<"dead", "live">> -> <<"used", "live">>, tab: (a :> "waiting" @@ b :> "idle") -> (a :> "changed" @@ b :> "idle"), changes: <<0, 0>> -> <<1, 0>>

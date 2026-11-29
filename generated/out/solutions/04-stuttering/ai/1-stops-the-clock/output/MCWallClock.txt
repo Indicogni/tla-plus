@@ -1,0 +1,7 @@
+solutions/04-stuttering/ai/1-stops-the-clock/output/MCWallClock  MCWallClock.cfg
+parse ok
+model check: action property HoursOnlyTick violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property HoursOnlyTick
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      hours = 0, minutes = 0
+  2  FallBack  hours: 0 -> 23

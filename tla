@@ -1,0 +1,3 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+d=$(cd "$(dirname "$0")" && pwd); j=${TLA_JAVA:-java}; c="$d/.tools/engine"; jc="$(dirname "$(command -v "$j" || echo "$j")")/javac"; if [ -x "$jc" ] && { [ ! -f "$c/Tla.class" ] || [ "$d/scripts/Tla.java" -nt "$c/Tla.class" ]; }; then rm -rf "$c"; { mkdir -p "$c" && "$jc" -nowarn -d "$c" "$d/scripts/Tla.java" >/dev/null 2>&1; } || rm -rf "$c"; fi; if [ -f "$c/Tla.class" ]; then exec "$j" -Dtla.root="$d" -cp "$c:${TLA_JAR:-$d/.tools/tla2tools.jar}" Tla "$@"; else exec "$j" -Dtla.root="$d" -cp "${TLA_JAR:-$d/.tools/tla2tools.jar}" "$d/scripts/Tla.java" "$@"; fi

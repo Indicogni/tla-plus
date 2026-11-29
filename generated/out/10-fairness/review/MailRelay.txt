@@ -1,0 +1,10 @@
+10-review  MailRelay.cfg  (EU=EU, US=US)
+parse ok
+model check: temporal property Delivered violated; lasso of 4 states, looping back to state 3; 4 distinct states
+expected outcome met: property Delivered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pending = (EU :> FALSE @@ US :> FALSE)
+  2  Enqueue  pending: (EU :> FALSE @@ US :> FALSE) -> (EU :> TRUE @@ US :> FALSE)
+  3  Enqueue  pending: (EU :> TRUE @@ US :> FALSE) -> (EU :> TRUE @@ US :> TRUE)
+  4  Forward  pending: (EU :> TRUE @@ US :> TRUE) -> (EU :> TRUE @@ US :> FALSE)
+     Enqueue(US)  back to state 3

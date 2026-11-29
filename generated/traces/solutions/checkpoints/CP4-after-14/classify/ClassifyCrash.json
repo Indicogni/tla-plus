@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/classify/ClassifyCrash",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["mem", "up", "disk"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"mem": false, "up": true, "disk": false},
+      "text": {"mem": "FALSE", "up": "TRUE", "disk": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Crash",
+      "v": {
+        "mem": false,
+        "up": false,
+        "disk": {"mv": "null"}
+      },
+      "text": {"mem": "FALSE", "up": "FALSE", "disk": "null"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

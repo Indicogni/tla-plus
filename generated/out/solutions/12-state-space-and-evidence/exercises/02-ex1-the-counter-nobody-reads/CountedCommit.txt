@@ -1,0 +1,7 @@
+solutions/12-state-space-and-evidence/exercises/02-ex1-the-counter-nobody-reads/CountedCommit  CountedCommit.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: no violation found in 99 distinct states (297 generated, depth 8)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllCommitted reached (trace of 8 states)
+witness VotedThenAborted reached (trace of 4 states)

@@ -1,0 +1,4 @@
+08-03-ex3  LossyFifo.cfg  (N=3, Cap=2, MaxDups=1)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

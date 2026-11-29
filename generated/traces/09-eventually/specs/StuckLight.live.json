@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "key": "09-eventually/specs/StuckLight.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EWKeepsGettingGreen"},
+  "vars": ["light", "turn"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "light": {
+          "rec": {"NS": "red", "EW": "red"}
+        },
+        "turn": "NS"
+      },
+      "text": {"light": "[NS |-> \"red\", EW |-> \"red\"]", "turn": "\"NS\""}
+    },
+    {
+      "n": 2,
+      "action": "Go",
+      "v": {
+        "light": {
+          "rec": {"NS": "green", "EW": "red"}
+        },
+        "turn": "NS"
+      },
+      "text": {"light": "[NS |-> \"green\", EW |-> \"red\"]", "turn": "\"NS\""}
+    },
+    {
+      "n": 3,
+      "action": "Slow",
+      "v": {
+        "light": {
+          "rec": {"NS": "yellow", "EW": "red"}
+        },
+        "turn": "NS"
+      },
+      "text": {"light": "[NS |-> \"yellow\", EW |-> \"red\"]", "turn": "\"NS\""}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "Stop(\"NS\")",
+  "stutter": false
+}

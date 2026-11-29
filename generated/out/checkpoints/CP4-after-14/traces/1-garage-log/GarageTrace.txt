@@ -1,0 +1,5 @@
+checkpoints/CP4-after-14/traces/1-garage-log/GarageTrace  GarageTrace.cfg  (Spaces=3)
+parse ok
+model check: no violation found in 7 distinct states (7 generated, depth 7)
+trace validation: the spec followed entries 1 to 6; entry 7 of 9 is the first it cannot match (trace-rejected at=7)
+expected outcome met: trace-rejected at=7

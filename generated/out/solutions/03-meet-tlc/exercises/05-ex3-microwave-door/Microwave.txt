@@ -1,0 +1,7 @@
+solutions/03-meet-tlc/exercises/05-ex3-microwave-door/Microwave  Microwave.cfg  (MaxTime=3)
+parse ok
+model check: no violation found in 11 distinct states (42 generated, depth 3)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Cooking reached (trace of 3 states)
+witness PausedWithTimeLeft reached (trace of 3 states)

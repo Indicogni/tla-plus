@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "09-eventually/exercises/02-ex1-north-again-and-again/Lighthouse.live",
+  "id": "09-02-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "SweepsNorth"},
+  "vars": ["lamp", "beam"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"lamp": "off", "beam": 1},
+      "text": {"lamp": "\"off\"", "beam": "1"}
+    },
+    {
+      "n": 2,
+      "action": "SwitchOn",
+      "v": {"lamp": "warming", "beam": 1},
+      "text": {"lamp": "\"warming\"", "beam": "1"}
+    },
+    {
+      "n": 3,
+      "action": "WarmUp",
+      "v": {"lamp": "on", "beam": 1},
+      "text": {"lamp": "\"on\"", "beam": "1"}
+    },
+    {
+      "n": 4,
+      "action": "Turn",
+      "v": {"lamp": "on", "beam": 2},
+      "text": {"lamp": "\"on\"", "beam": "2"}
+    },
+    {
+      "n": 5,
+      "action": "Turn",
+      "v": {"lamp": "on", "beam": 3},
+      "text": {"lamp": "\"on\"", "beam": "3"}
+    },
+    {
+      "n": 6,
+      "action": "Turn",
+      "v": {"lamp": "on", "beam": 4},
+      "text": {"lamp": "\"on\"", "beam": "4"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "Turn",
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+solutions/08-messages/exercises/01-ex2-ignore-stale-versions/ConfigPush  ConfigPush.cfg  (N=2)
+parse ok
+model check: no violation found in 7 distinct states (10 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness LatestApplied reached (trace of 4 states)
+witness AllDelivered reached (trace of 5 states)

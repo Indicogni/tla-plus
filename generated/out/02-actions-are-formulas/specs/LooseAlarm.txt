@@ -1,0 +1,7 @@
+02-actions-are-formulas/specs/LooseAlarm  LooseAlarm.cfg
+parse ok
+model check: invariant RingsAtSeven violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: violation RingsAtSeven
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  hour = 12, alarm = "off"
+  2  Tick  hour: 12 -> 1, alarm: "off" -> "ringing"

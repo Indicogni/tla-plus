@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/05-ex2-a-witness-no-constraint-can-fake/MCWallet",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoRealWork"},
+  "vars": ["attempts", "client", "reps", "reqs", "charges", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"attempts": 0, "client": "idle", "reps": 0, "reqs": 0, "charges": 0, "seen": false},
+      "text": {"attempts": "0", "client": "\"idle\"", "reps": "0", "reqs": "0", "charges": "0", "seen": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {"attempts": 1, "client": "waiting", "reps": 0, "reqs": 1, "charges": 0, "seen": false},
+      "text": {"attempts": "1", "client": "\"waiting\"", "reps": "0", "reqs": "1", "charges": "0", "seen": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Charge",
+      "v": {"attempts": 1, "client": "waiting", "reps": 1, "reqs": 0, "charges": 1, "seen": true},
+      "text": {"attempts": "1", "client": "\"waiting\"", "reps": "1", "reqs": "0", "charges": "1", "seen": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "Timeout",
+      "v": {"attempts": 1, "client": "timedout", "reps": 1, "reqs": 0, "charges": 1, "seen": true},
+      "text": {"attempts": "1", "client": "\"timedout\"", "reps": "1", "reqs": "0", "charges": "1", "seen": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Retry",
+      "v": {"attempts": 2, "client": "waiting", "reps": 1, "reqs": 1, "charges": 1, "seen": true},
+      "text": {"attempts": "2", "client": "\"waiting\"", "reps": "1", "reqs": "1", "charges": "1", "seen": "TRUE"}
+    },
+    {
+      "n": 6,
+      "action": "Receive",
+      "v": {"attempts": 2, "client": "done", "reps": 0, "reqs": 1, "charges": 1, "seen": true},
+      "text": {"attempts": "2", "client": "\"done\"", "reps": "0", "reqs": "1", "charges": "1", "seen": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

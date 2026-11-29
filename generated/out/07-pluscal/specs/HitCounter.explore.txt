@@ -1,0 +1,8 @@
+07-pluscal/specs/HitCounter.explore  HitCounter.explore.cfg  (Servers={s1, s2}, Requests=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 28 distinct states (42 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness EveryHitCounted reached (trace of 7 states)
+witness HitLost reached (trace of 7 states)

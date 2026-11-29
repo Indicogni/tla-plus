@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/ai/2-correct-thermostat/output/MCHeatPump.nocools",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["reading", "mode"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"reading": 19, "mode": "idle"},
+      "text": {"reading": "19", "mode": "\"idle\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

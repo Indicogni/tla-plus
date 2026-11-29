@@ -1,0 +1,6 @@
+01-states-steps-behaviors/specs/LooseTinyLock  LooseTinyLock.cfg
+parse ok
+model check: no violation found in 8 distinct states (22 generated, depth 5)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness OpenOffCode reached (trace of 4 states)

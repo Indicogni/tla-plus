@@ -1,0 +1,6 @@
+solutions/09-eventually/gate/twin/DeliCounterProps.live  DeliCounterProps.live.cfg  (Stations=3)
+parse ok
+model check: no violation found in 61 distinct states (125 generated, depth 12)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness ServedLastStation reached (trace of 5 states)

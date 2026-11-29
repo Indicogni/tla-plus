@@ -1,0 +1,28 @@
+{"#":"UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains."}
+{"#":"Produced by the course's impl/sim.py --impl lease_d --seed 59, presented as the assistant's run. SPDX-License-Identifier: MIT"}
+{"op":"tick","t":1}
+{"op":"tick","t":2}
+{"op":"acquire","c":"c2","t":2,"ok":true,"exp":5}
+{"op":"acquire","c":"c1","t":2,"ok":false}
+{"op":"write","c":"c2","t":2,"ok":true,"v":2}
+{"op":"tick","t":3}
+{"op":"acquire","c":"c1","t":3,"ok":false}
+{"op":"acquire","c":"c1","t":3,"ok":false}
+{"op":"write","c":"c2","t":3,"ok":true,"v":1}
+{"op":"tick","t":4}
+{"op":"tick","t":5}
+{"op":"write","c":"c2","t":5,"ok":false,"v":1}
+{"op":"acquire","c":"c1","t":5,"ok":true,"exp":8}
+{"op":"tick","t":6}
+{"op":"acquire","c":"c1","t":6,"ok":false}
+{"op":"release","c":"c1","t":6,"ok":true}
+{"op":"tick","t":7}
+{"op":"acquire","c":"c1","t":7,"ok":true,"exp":10}
+{"op":"tick","t":8}
+{"op":"acquire","c":"c2","t":8,"ok":false}
+{"op":"acquire","c":"c2","t":8,"ok":false}
+{"op":"acquire","c":"c2","t":8,"ok":false}
+{"op":"tick","t":9}
+{"op":"renew","c":"c1","t":9,"ok":true,"exp":12}
+{"op":"acquire","c":"c2","t":9,"ok":false}
+{"op":"tick","t":10}

@@ -1,0 +1,12 @@
+solutions/08-messages/exercises/03-ex3-lossy-fifo-channel/MCLossyFifoAnyOrder  MCLossyFifoAnyOrder.cfg  (N=3, Cap=2, MaxDups=1)
+parse ok
+model check: invariant OrderKept violated; trace has 7 states (6 steps); 50 distinct states
+expected outcome met: violation OrderKept
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        got = <<>>, chan = <<>>, sent = 0, dups = 0
+  2  Send        chan: <<>> -> <<1>>, sent: 0 -> 1
+  3  Send        chan: <<1>> -> <<1, 2>>, sent: 1 -> 2
+  4  Receive     got: <<>> -> <<1>>, chan: <<1, 2>> -> <<2>>
+  5  Send        chan: <<2>> -> <<2, 3>>, sent: 2 -> 3
+  6  ReceiveAny  got: <<1>> -> <<1, 3>>, chan: <<2, 3>> -> <<2>>
+  7  Receive     got: <<1, 3>> -> <<1, 3, 2>>, chan: <<2>> -> <<>>

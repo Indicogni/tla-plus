@@ -1,0 +1,10 @@
+solutions/15-distrust-fluent-specs/exercises/03-ex3-measure-the-warehouse/MCMutants.c  MCMutants.c.cfg  (Orders={o1, o2, o3}, Stock=2, NoOrder=NoOrder)
+parse ok
+model check: invariant Safety violated; trace has 5 states (4 steps); 45 distinct states
+expected outcome met: violation Safety
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        state = (o1 :> "open" @@ o2 :> "open" @@ o3 :> "open"), shelf = 2, bench = NoOrder
+  2  Reserve     state: (o1 :> "open" @@ o2 :> "open" @@ o3 :> "open") -> (o1 :> "held" @@ o2 :> "open" @@ o3 :> "open"), shelf: 2 -> 1
+  3  Reserve     state: (o1 :> "held" @@ o2 :> "open" @@ o3 :> "open") -> (o1 :> "held" @@ o2 :> "held" @@ o3 :> "open"), shelf: 1 -> 0
+  4  StartPackC  state: (o1 :> "held" @@ o2 :> "held" @@ o3 :> "open") -> (o1 :> "packing" @@ o2 :> "held" @@ o3 :> "open"), bench: NoOrder -> o1
+  5  StartPackC  state: (o1 :> "packing" @@ o2 :> "held" @@ o3 :> "open") -> (o1 :> "packing" @@ o2 :> "packing" @@ o3 :> "open"), bench: o1 -> o2

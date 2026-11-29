@@ -1,0 +1,4 @@
+solutions/checkpoints/CP1-after-04/classify/ClassifyNoSubscript  ClassifyNoSubscript.cfg
+parse error: [] followed by action not of form [A]_v.
+  solutions/checkpoints/CP1-after-04/classify/ClassifyNoSubscript.tla:14:17: [] followed by action not of form [A]_v.
+expected outcome met: parse-error

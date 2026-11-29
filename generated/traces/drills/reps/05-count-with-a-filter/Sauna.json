@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "key": "drills/reps/05-count-with-a-filter/Sauna",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NotOvercrowded"},
+  "vars": ["where"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "where": {
+          "fn": [
+            [
+              {"mv": "g1"},
+              "pool"
+            ],
+            [
+              {"mv": "g2"},
+              "pool"
+            ],
+            [
+              {"mv": "g3"},
+              "pool"
+            ]
+          ]
+        }
+      },
+      "text": {"where": "(g1 :> \"pool\" @@ g2 :> \"pool\" @@ g3 :> \"pool\")"}
+    },
+    {
+      "n": 2,
+      "action": "Enter",
+      "v": {
+        "where": {
+          "fn": [
+            [
+              {"mv": "g1"},
+              "sauna"
+            ],
+            [
+              {"mv": "g2"},
+              "pool"
+            ],
+            [
+              {"mv": "g3"},
+              "pool"
+            ]
+          ]
+        }
+      },
+      "text": {"where": "(g1 :> \"sauna\" @@ g2 :> \"pool\" @@ g3 :> \"pool\")"}
+    },
+    {
+      "n": 3,
+      "action": "Enter",
+      "v": {
+        "where": {
+          "fn": [
+            [
+              {"mv": "g1"},
+              "sauna"
+            ],
+            [
+              {"mv": "g2"},
+              "sauna"
+            ],
+            [
+              {"mv": "g3"},
+              "pool"
+            ]
+          ]
+        }
+      },
+      "text": {"where": "(g1 :> \"sauna\" @@ g2 :> \"sauna\" @@ g3 :> \"pool\")"}
+    },
+    {
+      "n": 4,
+      "action": "Enter",
+      "v": {
+        "where": {
+          "fn": [
+            [
+              {"mv": "g1"},
+              "sauna"
+            ],
+            [
+              {"mv": "g2"},
+              "sauna"
+            ],
+            [
+              {"mv": "g3"},
+              "sauna"
+            ]
+          ]
+        }
+      },
+      "text": {"where": "(g1 :> \"sauna\" @@ g2 :> \"sauna\" @@ g3 :> \"sauna\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

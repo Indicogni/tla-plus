@@ -1,0 +1,1 @@
+{"key":"01-states-steps-behaviors/specs/PrintJob","vars":["status"],"init":[1],"states":[{"id":1,"v":{"status":"queued"}},{"id":2,"v":{"status":"printing"}},{"id":3,"v":{"status":"done"}},{"id":4,"v":{"status":"jammed"}}],"edges":[{"from":1,"to":2,"action":"Start"},{"from":2,"to":3,"action":"Finish"},{"from":2,"to":4,"action":"Jam"},{"from":4,"to":1,"action":"Clear"}]}

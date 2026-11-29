@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "key": "solutions/05-just-enough-set-theory/exercises/04-ex2-any-delivery/InventoryLedger.carryback",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NothingCarriedBack"},
+  "vars": ["qty", "ledger", "last", "back"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              0
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        },
+        "ledger": 0,
+        "last": 0,
+        "back": 0
+      },
+      "text": {"qty": "(left :> 0 @@ right :> 0)", "ledger": "0", "last": "0", "back": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Deliver",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              2
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        },
+        "ledger": 2,
+        "last": 2,
+        "back": 0
+      },
+      "text": {"qty": "(left :> 2 @@ right :> 0)", "ledger": "2", "last": "2", "back": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Deliver",
+      "v": {
+        "qty": {
+          "fn": [
+            [
+              {"mv": "left"},
+              3
+            ],
+            [
+              {"mv": "right"},
+              0
+            ]
+          ]
+        },
+        "ledger": 3,
+        "last": 2,
+        "back": 1
+      },
+      "text": {"qty": "(left :> 3 @@ right :> 0)", "ledger": "3", "last": "2", "back": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

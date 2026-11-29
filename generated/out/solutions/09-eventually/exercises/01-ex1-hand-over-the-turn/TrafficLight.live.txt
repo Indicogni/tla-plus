@@ -1,0 +1,7 @@
+solutions/09-eventually/exercises/01-ex1-hand-over-the-turn/TrafficLight.live  TrafficLight.live.cfg
+parse ok
+model check: no violation found in 6 distinct states (7 generated, depth 6)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness NSGreen reached (trace of 2 states)
+witness EWGreen reached (trace of 5 states)

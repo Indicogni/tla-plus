@@ -1,0 +1,8 @@
+06-concurrency-is-interleaving/specs/LockedTransfer  LockedTransfer.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: deadlock reached; trace has 3 states (2 steps); 7 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       acct = [a |-> 10, b |-> 10], lock = [a |-> 0, b |-> 0], pc = <<"lock1", "lock1">>
+  2  LockFirst  lock: [a |-> 0, b |-> 0] -> [a |-> 1, b |-> 0], pc: <<"lock1", "lock1">> -> <<"lock2", "lock1">>
+  3  LockFirst  lock: [a |-> 1, b |-> 0] -> [a |-> 1, b |-> 2], pc: <<"lock2", "lock1">> -> <<"lock2", "lock2">>

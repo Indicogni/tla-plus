@@ -1,0 +1,6 @@
+solutions/10-fairness/ai/1-wf-not-sf/output/SingleTrack  SingleTrack.cfg  (East=East, West=West)
+parse ok
+model check: no violation found in 8 distinct states (15 generated, depth 4)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness OneWaits reached (trace of 4 states)

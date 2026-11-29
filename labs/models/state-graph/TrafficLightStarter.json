@@ -1,0 +1,52 @@
+{
+  "_comment": "Tier B model for the state-graph builder (AUTHORING 7.11). Its reachable set must equal TLC's for the twin named below. Schema: DECISIONS.md, chapter 01 builder.",
+  "schema": "state-graph-model/1",
+  "id": "TrafficLightStarter",
+  "title": "Traffic light (half built)",
+  "description": "The traffic light of lesson 01-04 with only Go and Slow. Add the missing actions from the lesson's table.",
+  "twin": "01-states-steps-behaviors/specs/TrafficLightStarter",
+  "vars": [
+    {
+      "name": "light",
+      "domain": {
+        "values": [
+          "red",
+          "green",
+          "yellow"
+        ]
+      },
+      "init": "red",
+      "note": "the car light"
+    },
+    {
+      "name": "walk",
+      "domain": {
+        "bool": true
+      },
+      "init": false,
+      "note": "TRUE while the pedestrian signal says walk"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Go",
+      "guard": "light = \"red\" /\\ walk = FALSE",
+      "updates": {
+        "light": {
+          "eq": "\"green\""
+        },
+        "walk": "unchanged"
+      }
+    },
+    {
+      "name": "Slow",
+      "guard": "light = \"green\"",
+      "updates": {
+        "light": {
+          "eq": "\"yellow\""
+        },
+        "walk": "unchanged"
+      }
+    }
+  ]
+}

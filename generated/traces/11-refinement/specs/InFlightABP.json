@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "key": "11-refinement/specs/InFlightABP",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "ChanStep"},
+  "vars": ["dataCh", "sent", "busy", "sbit", "rbit", "out", "ackCh"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "dataCh": {"seq": []},
+        "sent": 0,
+        "busy": false,
+        "sbit": 0,
+        "rbit": 0,
+        "out": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"dataCh": "<<>>", "sent": "0", "busy": "FALSE", "sbit": "0", "rbit": "0", "out": "<<>>", "ackCh": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Accept",
+      "v": {
+        "dataCh": {"seq": []},
+        "sent": 1,
+        "busy": true,
+        "sbit": 0,
+        "rbit": 0,
+        "out": {"seq": []},
+        "ackCh": {"seq": []}
+      },
+      "text": {"dataCh": "<<>>", "sent": "1", "busy": "TRUE", "sbit": "0", "rbit": "0", "out": "<<>>", "ackCh": "<<>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

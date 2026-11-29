@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/exercises/03-ex2-split-the-step/MCLikeCounter",
+  "id": "06-03-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CountMatchesDone"},
+  "vars": ["pc", "count", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "read"
+            ],
+            [
+              {"mv": "s2"},
+              "read"
+            ]
+          ]
+        },
+        "count": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"read\" @@ s2 :> \"read\")", "count": "0", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "OneAtATimeRead",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              "write"
+            ],
+            [
+              {"mv": "s2"},
+              "read"
+            ]
+          ]
+        },
+        "count": 1,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "s1"},
+              0
+            ],
+            [
+              {"mv": "s2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(s1 :> \"write\" @@ s2 :> \"read\")", "count": "1", "seen": "(s1 :> 0 @@ s2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

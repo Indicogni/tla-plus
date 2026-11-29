@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Required by AUTHORING.md §6
+states/
+*.st
+*_TTrace_*.tla
+*_TTrace_*.bin
+*.old
+.tla-out/
+.tools/
+my-system/
+.env*
+.dev.vars
+.wrangler/
+dist/
+node_modules/
+__pycache__/
+NOTES.md.bak*

@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/exercises/04-ex2-spill-a-cup/KitchenMeasures.typeok  KitchenMeasures.typeok.cfg  (Small=3, Big=7)
+parse ok
+model check: no violation found in 32 distinct states (175 generated, depth 12)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness FiveCups reached (trace of 4 states)

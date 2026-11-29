@@ -1,0 +1,160 @@
+{
+ "note": "Written by site/test-fixtures/regen-lasso.mjs from TLC runs on the pinned jar. Do not edit by hand.",
+ "jar": "fdffef24",
+ "formulas": {
+  "now": "P",
+  "always": "[]P",
+  "eventually": "<>P",
+  "inf": "[]<>P",
+  "stable": "<>[]P",
+  "leads": "P ~> Q"
+ },
+ "fixtures": [
+  {
+   "id": "settles",
+   "p": [false, false, true, true, true],
+   "q": [false, true, false, false, false],
+   "loop": 2,
+   "tlc": {
+    "now": false,
+    "always": false,
+    "eventually": true,
+    "inf": true,
+    "stable": true,
+    "leads": false
+   }
+  },
+  {
+   "id": "flicker",
+   "p": [false, true, false, true, false],
+   "q": [false, false, false, false, true],
+   "loop": 1,
+   "tlc": {
+    "now": false,
+    "always": false,
+    "eventually": true,
+    "inf": true,
+    "stable": false,
+    "leads": true
+   }
+  },
+  {
+   "id": "once",
+   "p": [false, true, false, false],
+   "q": [false, false, false, false],
+   "loop": 2,
+   "tlc": {
+    "now": false,
+    "always": false,
+    "eventually": true,
+    "inf": false,
+    "stable": false,
+    "leads": false
+   }
+  },
+  {
+   "id": "loop-unanswered",
+   "p": [true, false, false, true, false],
+   "q": [false, true, false, false, false],
+   "loop": 3,
+   "tlc": {
+    "now": true,
+    "always": false,
+    "eventually": true,
+    "inf": true,
+    "stable": false,
+    "leads": false
+   }
+  },
+  {
+   "id": "loop-answered",
+   "p": [false, false, true, false, false, false],
+   "q": [false, false, false, false, true, false],
+   "loop": 2,
+   "tlc": {
+    "now": false,
+    "always": false,
+    "eventually": true,
+    "inf": true,
+    "stable": false,
+    "leads": true
+   }
+  },
+  {
+   "id": "stutter",
+   "p": [true, true, false],
+   "q": [false, true, false],
+   "loop": 2,
+   "tlc": {
+    "now": true,
+    "always": false,
+    "eventually": true,
+    "inf": false,
+    "stable": false,
+    "leads": true
+   }
+  },
+  {
+   "id": "single",
+   "p": [true],
+   "q": [false],
+   "loop": 0,
+   "tlc": {
+    "now": true,
+    "always": true,
+    "eventually": true,
+    "inf": true,
+    "stable": true,
+    "leads": false
+   }
+  },
+  {
+   "id": "dies",
+   "p": [false, true, false, true, false, false],
+   "q": [false, false, true, false, false, false],
+   "loop": 5,
+   "tlc": {
+    "now": false,
+    "always": false,
+    "eventually": true,
+    "inf": false,
+    "stable": false,
+    "leads": false
+   }
+  },
+  {
+   "id": "never",
+   "p": [false, false, false],
+   "q": [false, true, false],
+   "loop": 1,
+   "tlc": {
+    "now": false,
+    "always": false,
+    "eventually": false,
+    "inf": false,
+    "stable": false,
+    "leads": true
+   }
+  }
+ ],
+ "sweep": {
+  "maxStates": 4,
+  "lassos": 1252,
+  "rows": {
+   "now": "pass",
+   "always": "pass",
+   "eventually": "pass",
+   "inf": "pass",
+   "stable": "pass",
+   "leads": "pass"
+  },
+  "flippedAnswer": {
+   "now": "caught",
+   "always": "caught",
+   "eventually": "caught",
+   "inf": "caught",
+   "stable": "caught",
+   "leads": "caught"
+  }
+ }
+}

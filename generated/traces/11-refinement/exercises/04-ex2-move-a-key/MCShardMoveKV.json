@@ -1,0 +1,99 @@
+{
+  "v": 1,
+  "key": "11-refinement/exercises/04-ex2-move-a-key/MCShardMoveKV",
+  "id": "11-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "WriteVisible"},
+  "vars": ["owner", "b", "a"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              "A"
+            ],
+            [
+              {"mv": "k2"},
+              "A"
+            ]
+          ]
+        },
+        "b": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "a": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(k1 :> \"A\" @@ k2 :> \"A\")", "b": "(k1 :> NoVal @@ k2 :> NoVal)", "a": "(k1 :> NoVal @@ k2 :> NoVal)"}
+    },
+    {
+      "n": 2,
+      "action": "WriteOnA",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              "A"
+            ],
+            [
+              {"mv": "k2"},
+              "A"
+            ]
+          ]
+        },
+        "b": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "NoVal"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        },
+        "a": {
+          "fn": [
+            [
+              {"mv": "k1"},
+              {"mv": "v1"}
+            ],
+            [
+              {"mv": "k2"},
+              {"mv": "NoVal"}
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(k1 :> \"A\" @@ k2 :> \"A\")", "b": "(k1 :> NoVal @@ k2 :> NoVal)", "a": "(k1 :> v1 @@ k2 :> NoVal)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

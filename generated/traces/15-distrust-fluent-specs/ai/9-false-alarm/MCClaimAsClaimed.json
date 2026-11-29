@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "key": "15-distrust-fluent-specs/ai/9-false-alarm/MCClaimAsClaimed",
+  "id": "15-ai9",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["step", "count", "pc", "lock", "tmp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "count": 0,
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": {"mv": "NoOne"},
+        "tmp": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"step": "1", "count": "0", "pc": "(w1 :> \"idle\" @@ w2 :> \"idle\")", "lock": "NoOne", "tmp": "(w1 :> 0 @@ w2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

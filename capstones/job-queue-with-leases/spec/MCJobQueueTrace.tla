@@ -1,0 +1,94 @@
+\* SPDX-License-Identifier: MIT
+\* Copyright (c) 2026 Indicogni LLC
+-------------------------- MODULE MCJobQueueTrace --------------------------
+(* The TraceSpec for the queue implementations in ../impl/: the behaviors of
+   your JobQueue pinned to one log. It is part of your contract: you write
+   it, an implementer never does.
+
+   Each log record is one step of JobQueue. A matcher uses your spec's own
+   action for that step and adds only what the record pins down: who, which
+   job, which delivery, and where the job went. It never restates a guard,
+   so a guard you got wrong in JobQueue.tla shows up here too.
+
+   The log format is in BRIEF.md under "The log". *)
+EXTENDS Naturals, Sequences, TraceLog
+
+CONSTANTS Jobs, Workers, Poison, MaxReceives    \* as in JobQueue
+
+VARIABLES status, receives, runs, doing, ticket, l
+
+vars == << status, receives, runs, doing, ticket, l >>
+
+\* JobQueueProps EXTENDS JobQueue, so this one instance holds your actions
+\* and your properties.
+JQ == INSTANCE JobQueueProps
+
+\* The next record. A matcher reads it only after Is has checked l < Len(Trace).
+Entry == Trace[l + 1]
+
+Is(op) ==
+    /\ l < Len(Trace)
+    /\ Entry.op = op
+
+\* A record about worker Entry.w working on job Entry.job, delivery Entry.n:
+\* the spec agrees that this worker holds exactly that delivery.
+Holds ==
+    /\ Entry.w \in Workers
+    /\ doing[Entry.w] = Entry.job
+    /\ ticket[Entry.w] = Entry.n
+
+Step == l' = l + 1
+
+TypeOK ==
+    /\ JQ!TypeOK
+    /\ l \in 0..Len(Trace)
+
+Init ==
+    /\ JQ!Init
+    /\ l = 0
+
+\* >>> GAP g1 (capstone): {"op":"receive","w":"w1","job":"j1","n":1}
+MatchReceive == FALSE                        \* GAP
+\* <<< GAP g1
+
+\* >>> GAP g2 (capstone): {"op":"ack","w":"w1","job":"j1","n":1,"ok":true}
+MatchAck == FALSE                            \* GAP
+\* <<< GAP g2
+
+\* >>> GAP g3 (capstone): {"op":"ack","w":"w1","job":"j1","n":1,"ok":false}
+MatchLateAck == FALSE                        \* GAP
+\* <<< GAP g3
+
+\* >>> GAP g4 (capstone): {"op":"nack","w":"w1","job":"j1","n":1,"ok":true,"to":"queued"}
+MatchNack == FALSE                           \* GAP
+\* <<< GAP g4
+
+\* >>> GAP g5 (capstone): {"op":"nack","w":"w1","job":"j1","n":1,"ok":false}
+MatchLateNack == FALSE                       \* GAP
+\* <<< GAP g5
+
+\* >>> GAP g6 (capstone): {"op":"crash","w":"w1"}, written by the harness, not the queue
+MatchCrash == FALSE                          \* GAP
+\* <<< GAP g6
+
+\* >>> GAP g7 (capstone): {"op":"expire","job":"j1","to":"queued"}
+MatchExpire == FALSE                         \* GAP
+\* <<< GAP g7
+
+Next ==
+    \/ MatchReceive
+    \/ MatchAck
+    \/ MatchLateAck
+    \/ MatchNack
+    \/ MatchLateNack
+    \/ MatchCrash
+    \/ MatchExpire
+
+Spec == Init /\ [][Next]_vars
+
+\* Your Safety, checked in every state of the replay.
+ContractSafety == JQ!Safety
+
+\* Acceptance: fails exactly when every record has been matched.
+TraceUnfinished == l < Len(Trace)
+=============================================================================

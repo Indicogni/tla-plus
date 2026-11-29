@@ -1,0 +1,20 @@
+{
+  "98-fixture-every-directive/specs/TeaTimer": {
+    "verdict": "violation",
+    "violated": "NeverRunsLong",
+    "distinct": 8,
+    "generated": 8,
+    "depth": 5,
+    "trace_states": 5,
+    "trace_steps": 4
+  },
+  "98-fixture-every-directive/specs/TeaTimer.ok": {
+    "verdict": "pass",
+    "violated": null,
+    "distinct": 8,
+    "generated": 11,
+    "depth": 5,
+    "trace_states": null,
+    "trace_steps": null
+  }
+}

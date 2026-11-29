@@ -1,0 +1,8 @@
+15-mx  Retransmit.live.cfg
+parse ok
+model check: temporal property EventuallyDelivered violated; lasso of 2 states, looping back to state 1; 3 distinct states
+expected outcome met: property EventuallyDelivered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  inFlight = FALSE, delivered = FALSE
+  2  Send  inFlight: FALSE -> TRUE
+     Lose  back to state 1

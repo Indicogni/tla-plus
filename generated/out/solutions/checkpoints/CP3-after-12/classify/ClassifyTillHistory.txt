@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyTillHistory  ClassifyTillHistory.cfg
+parse ok
+model check: no violation found in 5 distinct states (11 generated, depth 3)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness BothSold reached (trace of 3 states)

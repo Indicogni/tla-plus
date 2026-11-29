@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/04-ex2-origins-not-labels/MCInboxAgent.unguarded",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OwnerInControl"},
+  "vars": ["inbox", "planned", "carriedOut"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "inbox": {
+          "set": [
+            {
+              "rec": {"kind": "mail", "author": "owner", "tag": "clean"}
+            }
+          ]
+        },
+        "planned": {"set": []},
+        "carriedOut": {"set": []}
+      },
+      "text": {"inbox": "{[kind |-> \"mail\", author |-> \"owner\", tag |-> \"clean\"]}", "planned": "{}", "carriedOut": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Arrive",
+      "v": {
+        "inbox": {
+          "set": [
+            {
+              "rec": {"kind": "mail", "author": "owner", "tag": "clean"}
+            },
+            {
+              "rec": {"kind": "mail", "author": "outsider", "tag": "tainted"}
+            }
+          ]
+        },
+        "planned": {"set": []},
+        "carriedOut": {"set": []}
+      },
+      "text": {"inbox": "{ [kind |-> \"mail\", author |-> \"owner\", tag |-> \"clean\"], [kind |-> \"mail\", author |-> \"outsider\", tag |-> \"tainted\"] }", "planned": "{}", "carriedOut": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Plan",
+      "v": {
+        "inbox": {
+          "set": [
+            {
+              "rec": {"kind": "mail", "author": "owner", "tag": "clean"}
+            },
+            {
+              "rec": {"kind": "mail", "author": "outsider", "tag": "tainted"}
+            }
+          ]
+        },
+        "planned": {
+          "set": [
+            {
+              "rec": {"author": "outsider", "tag": "tainted", "confirmed": false}
+            }
+          ]
+        },
+        "carriedOut": {"set": []}
+      },
+      "text": {"inbox": "{ [kind |-> \"mail\", author |-> \"owner\", tag |-> \"clean\"], [kind |-> \"mail\", author |-> \"outsider\", tag |-> \"tainted\"] }", "planned": "{[author |-> \"outsider\", tag |-> \"tainted\", confirmed |-> FALSE]}", "carriedOut": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "UnguardedCarryOut",
+      "v": {
+        "inbox": {
+          "set": [
+            {
+              "rec": {"kind": "mail", "author": "owner", "tag": "clean"}
+            },
+            {
+              "rec": {"kind": "mail", "author": "outsider", "tag": "tainted"}
+            }
+          ]
+        },
+        "planned": {"set": []},
+        "carriedOut": {
+          "set": [
+            {
+              "rec": {"author": "outsider", "tag": "tainted", "confirmed": false}
+            }
+          ]
+        }
+      },
+      "text": {"inbox": "{ [kind |-> \"mail\", author |-> \"owner\", tag |-> \"clean\"], [kind |-> \"mail\", author |-> \"outsider\", tag |-> \"tainted\"] }", "planned": "{}", "carriedOut": "{[author |-> \"outsider\", tag |-> \"tainted\", confirmed |-> FALSE]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

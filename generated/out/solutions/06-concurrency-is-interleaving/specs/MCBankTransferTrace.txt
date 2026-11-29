@@ -1,0 +1,6 @@
+solutions/06-concurrency-is-interleaving/specs/MCBankTransferTrace  MCBankTransferTrace.cfg  (Start=10, Amt1=3, Amt2=4)
+parse ok
+model check: no violation found in 51 distinct states (72 generated, depth 9)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness ShortestBreak reached (trace of 7 states)

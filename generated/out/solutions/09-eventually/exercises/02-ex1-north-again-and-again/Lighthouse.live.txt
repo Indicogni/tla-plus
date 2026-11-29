@@ -1,0 +1,6 @@
+solutions/09-eventually/exercises/02-ex1-north-again-and-again/Lighthouse.live  Lighthouse.live.cfg
+parse ok
+model check: no violation found in 6 distinct states (7 generated, depth 6)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness FacingWest reached (trace of 6 states)

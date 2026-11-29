@@ -1,0 +1,4 @@
+03-04-ex2  KitchenMeasures.cfg  (Small=3, Big=7)
+parse ok
+model check: no violation found in 20 distinct states (75 generated, depth 10)
+expected outcome met: coverage-gap SpillOne

@@ -1,0 +1,11 @@
+solutions/07-pluscal/ai/1-coarse-labels/output/PrinterLock  PrinterLock.cfg  (Workers={w1, w2})
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant MutualExclusion violated; trace has 5 states (4 steps); 12 distinct states
+expected outcome met: violation MutualExclusion
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (w1 :> "Check" @@ w2 :> "Check"), busy = FALSE
+  2  Check  pc: (w1 :> "Check" @@ w2 :> "Check") -> (w1 :> "Take" @@ w2 :> "Check")
+  3  Check  pc: (w1 :> "Take" @@ w2 :> "Check") -> (w1 :> "Take" @@ w2 :> "Take")
+  4  Take   pc: (w1 :> "Take" @@ w2 :> "Take") -> (w1 :> "Print" @@ w2 :> "Take"), busy: FALSE -> TRUE
+  5  Take   pc: (w1 :> "Print" @@ w2 :> "Take") -> (w1 :> "Print" @@ w2 :> "Print")

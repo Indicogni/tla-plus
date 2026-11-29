@@ -1,0 +1,8 @@
+05-just-enough-set-theory/specs/SentinelChart  SentinelChart.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free=Free)
+parse ok
+model check: invariant TypeOK violated; trace has 3 states (2 steps); 15 distinct states
+expected outcome met: violation TypeOK
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    seat = (aisle :> Free @@ middle :> Free @@ window :> Free)
+  2  Book    seat: (aisle :> Free @@ middle :> Free @@ window :> Free) -> (aisle :> g1 @@ middle :> Free @@ window :> Free)
+  3  Cancel  seat: (aisle :> g1 @@ middle :> Free @@ window :> Free) -> (aisle :> 0 @@ middle :> Free @@ window :> Free)

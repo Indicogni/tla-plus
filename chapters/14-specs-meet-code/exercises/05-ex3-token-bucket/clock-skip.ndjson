@@ -1,0 +1,3 @@
+{"#":"Hand-written for exercise 14-05-ex3: the limiter clock skips a tick. SPDX-License-Identifier: MIT"}
+{"op":"tick","t":1}
+{"op":"tick","t":3}

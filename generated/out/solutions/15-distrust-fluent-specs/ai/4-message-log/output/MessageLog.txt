@@ -1,0 +1,8 @@
+solutions/15-distrust-fluent-specs/ai/4-message-log/output/MessageLog  MessageLog.cfg  (Msgs={m1, m2})
+parse ok
+model check: invariant NoLostMessage violated; trace has 3 states (2 steps); 6 distinct states
+expected outcome met: violation NoLostMessage
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     appended = {}, log = {}, consumed = {}, delivered = {}
+  2  Append   appended: {} -> {m1}, log: {} -> {m1}
+  3  Compact  log: {m1} -> {}

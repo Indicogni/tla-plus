@@ -1,0 +1,7 @@
+09-eventually/specs/BoundedBuffer.live  BoundedBuffer.live.cfg  (Items=3, Cap=2)
+parse ok
+model check: no violation found in 9 distinct states (12 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness BufferFull reached (trace of 3 states)
+witness Done reached (trace of 7 states)

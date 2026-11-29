@@ -1,0 +1,12 @@
+09-eventually/specs/Lighthouse.settles-on-north  Lighthouse.settles-on-north.cfg
+parse ok
+model check: temporal property SettlesOnNorth violated; lasso of 6 states, looping back to state 3; 6 distinct states
+expected outcome met: property SettlesOnNorth
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      lamp = "off", beam = 1
+  2  SwitchOn  lamp: "off" -> "warming"
+  3  WarmUp    lamp: "warming" -> "on"
+  4  Turn      beam: 1 -> 2
+  5  Turn      beam: 2 -> 3
+  6  Turn      beam: 3 -> 4
+     Turn      back to state 3

@@ -1,0 +1,7 @@
+07-04-ex2  WalletTopUp.twosteps.cfg  (TopUps={u1, u2}, Start=20, Amount=5)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant TwoSteps violated; an initial state violates it
+expected outcome met: violation TwoSteps
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  pc = (u1 :> "Read" @@ u2 :> "Read"), card = 20, wallet = 0, seen = (u1 :> 0 @@ u2 :> 0)

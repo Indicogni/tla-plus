@@ -1,0 +1,8 @@
+solutions/05-just-enough-set-theory/ai/1-in-vs-subseteq/output/FeatureFlags  FeatureFlags.cfg  (Flags={darkMode, legacyTheme, betaSearch}, Conflicting={darkMode, legacyTheme})
+parse ok
+model check: invariant NoConflict violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation NoConflict
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    enabled = {}
+  2  TurnOn  enabled: {} -> {darkMode}
+  3  TurnOn  enabled: {darkMode} -> {darkMode, legacyTheme}

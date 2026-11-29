@@ -1,0 +1,244 @@
+{
+  "v": 1,
+  "key": "07-pluscal/exercises/04-ex2-two-calls-no-race/WalletTopUp",
+  "id": "07-04-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "MoneyConserved"},
+  "vars": ["pc", "card", "wallet", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Read"
+            ],
+            [
+              {"mv": "u2"},
+              "Read"
+            ]
+          ]
+        },
+        "card": 20,
+        "wallet": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              0
+            ],
+            [
+              {"mv": "u2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Read\" @@ u2 :> \"Read\")", "card": "20", "wallet": "0", "seen": "(u1 :> 0 @@ u2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Debit"
+            ],
+            [
+              {"mv": "u2"},
+              "Read"
+            ]
+          ]
+        },
+        "card": 20,
+        "wallet": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              20
+            ],
+            [
+              {"mv": "u2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Debit\" @@ u2 :> \"Read\")", "card": "20", "wallet": "0", "seen": "(u1 :> 20 @@ u2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Read",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Debit"
+            ],
+            [
+              {"mv": "u2"},
+              "Debit"
+            ]
+          ]
+        },
+        "card": 20,
+        "wallet": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              20
+            ],
+            [
+              {"mv": "u2"},
+              20
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Debit\" @@ u2 :> \"Debit\")", "card": "20", "wallet": "0", "seen": "(u1 :> 20 @@ u2 :> 20)"}
+    },
+    {
+      "n": 4,
+      "action": "Debit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Credit"
+            ],
+            [
+              {"mv": "u2"},
+              "Debit"
+            ]
+          ]
+        },
+        "card": 15,
+        "wallet": 0,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              20
+            ],
+            [
+              {"mv": "u2"},
+              20
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Credit\" @@ u2 :> \"Debit\")", "card": "15", "wallet": "0", "seen": "(u1 :> 20 @@ u2 :> 20)"}
+    },
+    {
+      "n": 5,
+      "action": "Credit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Done"
+            ],
+            [
+              {"mv": "u2"},
+              "Debit"
+            ]
+          ]
+        },
+        "card": 15,
+        "wallet": 5,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              20
+            ],
+            [
+              {"mv": "u2"},
+              20
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Done\" @@ u2 :> \"Debit\")", "card": "15", "wallet": "5", "seen": "(u1 :> 20 @@ u2 :> 20)"}
+    },
+    {
+      "n": 6,
+      "action": "Debit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Done"
+            ],
+            [
+              {"mv": "u2"},
+              "Credit"
+            ]
+          ]
+        },
+        "card": 15,
+        "wallet": 5,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              20
+            ],
+            [
+              {"mv": "u2"},
+              20
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Done\" @@ u2 :> \"Credit\")", "card": "15", "wallet": "5", "seen": "(u1 :> 20 @@ u2 :> 20)"}
+    },
+    {
+      "n": 7,
+      "action": "Credit",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              "Done"
+            ],
+            [
+              {"mv": "u2"},
+              "Done"
+            ]
+          ]
+        },
+        "card": 15,
+        "wallet": 10,
+        "seen": {
+          "fn": [
+            [
+              {"mv": "u1"},
+              20
+            ],
+            [
+              {"mv": "u2"},
+              20
+            ]
+          ]
+        }
+      },
+      "text": {"pc": "(u1 :> \"Done\" @@ u2 :> \"Done\")", "card": "15", "wallet": "10", "seen": "(u1 :> 20 @@ u2 :> 20)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

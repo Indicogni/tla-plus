@@ -1,0 +1,8 @@
+solutions/14-specs-meet-code/exercises/05-ex1-never-too-long/MCLeaseKVPlusOne  MCLeaseKVPlusOne.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=5, Vals={1, 2})
+parse ok
+model check: invariant PlusOneCheck violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation PlusOneCheck
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     now = 0, holder = "nobody", expires = 0, granted = 0, val = 0
+  2  Acquire  holder: "nobody" -> "c1", expires: 0 -> 3
+  3  Renew    expires: 3 -> 4

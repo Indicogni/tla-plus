@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/review/PriceCache.exhaustive  PriceCache.exhaustive.cfg  (Readers={r1}, Prices={1, 2})
+parse ok
+model check: no violation found in 28 distinct states (51 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness NewPriceCached reached (trace of 5 states)

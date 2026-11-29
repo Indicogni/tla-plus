@@ -1,0 +1,798 @@
+{
+  "v": 1,
+  "key": "capstones/your-system/example/RelayWeakFair",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryEventConfirmed"},
+  "vars": ["booked", "confirmed", "seen", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              0
+            ]
+          ]
+        },
+        "confirmed": {"set": []},
+        "seen": {"set": []},
+        "net": {"set": []}
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 0)", "confirmed": "{}", "seen": "{}", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              0
+            ]
+          ]
+        },
+        "confirmed": {"set": []},
+        "seen": {"set": []},
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 0)", "confirmed": "{}", "seen": "{}", "net": "{[type |-> \"event\", id |-> e3]}"}
+    },
+    {
+      "n": 3,
+      "action": "Apply",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {"set": []},
+        "seen": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{}", "seen": "{e3}", "net": "{[type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e3]}"}
+    },
+    {
+      "n": 4,
+      "action": "Send",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {"set": []},
+        "seen": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{}", "seen": "{e3}", "net": "{ [type |-> \"event\", id |-> e2], [type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e3] }"}
+    },
+    {
+      "n": 5,
+      "action": "Confirm",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e3}", "net": "{ [type |-> \"event\", id |-> e2], [type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e3] }"}
+    },
+    {
+      "n": 6,
+      "action": "Send",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              0
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e1"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 0 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e3}", "net": "{ [type |-> \"event\", id |-> e1], [type |-> \"event\", id |-> e2], [type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e3] }"}
+    },
+    {
+      "n": 7,
+      "action": "Apply",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e1"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e1"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e3"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e1, e3}", "net": "{ [type |-> \"event\", id |-> e1], [type |-> \"event\", id |-> e2], [type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e1], [type |-> \"ack\", id |-> e3] }"}
+    },
+    {
+      "n": 8,
+      "action": "Lose",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e1"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e1, e3}", "net": "{ [type |-> \"event\", id |-> e1], [type |-> \"event\", id |-> e2], [type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e1] }"}
+    },
+    {
+      "n": 9,
+      "action": "Lose",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e3"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e1, e3}", "net": "{ [type |-> \"event\", id |-> e2], [type |-> \"event\", id |-> e3], [type |-> \"ack\", id |-> e1] }"}
+    },
+    {
+      "n": 10,
+      "action": "Lose",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e1, e3}", "net": "{[type |-> \"event\", id |-> e2], [type |-> \"ack\", id |-> e1]}"}
+    },
+    {
+      "n": 11,
+      "action": "Lose",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              0
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 0 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e1, e3}", "net": "{[type |-> \"event\", id |-> e2]}"}
+    },
+    {
+      "n": 12,
+      "action": "Apply",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              1
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 1 @@ e3 :> 1)", "confirmed": "{e3}", "seen": "{e1, e2, e3}", "net": "{[type |-> \"event\", id |-> e2], [type |-> \"ack\", id |-> e2]}"}
+    },
+    {
+      "n": 13,
+      "action": "Confirm",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              1
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            },
+            {
+              "rec": {
+                "type": "ack",
+                "id": {"mv": "e2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 1 @@ e3 :> 1)", "confirmed": "{e2, e3}", "seen": "{e1, e2, e3}", "net": "{[type |-> \"event\", id |-> e2], [type |-> \"ack\", id |-> e2]}"}
+    },
+    {
+      "n": 14,
+      "action": "Lose",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              1
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e2"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 1 @@ e3 :> 1)", "confirmed": "{e2, e3}", "seen": "{e1, e2, e3}", "net": "{[type |-> \"event\", id |-> e2]}"}
+    },
+    {
+      "n": 15,
+      "action": "Lose",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              1
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {"set": []}
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 1 @@ e3 :> 1)", "confirmed": "{e2, e3}", "seen": "{e1, e2, e3}", "net": "{}"}
+    },
+    {
+      "n": 16,
+      "action": "Send",
+      "v": {
+        "booked": {
+          "fn": [
+            [
+              {"mv": "e1"},
+              1
+            ],
+            [
+              {"mv": "e2"},
+              1
+            ],
+            [
+              {"mv": "e3"},
+              1
+            ]
+          ]
+        },
+        "confirmed": {
+          "set": [
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "seen": {
+          "set": [
+            {"mv": "e1"},
+            {"mv": "e2"},
+            {"mv": "e3"}
+          ]
+        },
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "type": "event",
+                "id": {"mv": "e1"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"booked": "(e1 :> 1 @@ e2 :> 1 @@ e3 :> 1)", "confirmed": "{e2, e3}", "seen": "{e1, e2, e3}", "net": "{[type |-> \"event\", id |-> e1]}"}
+    }
+  ],
+  "loopTo": 15,
+  "loopAction": "Lose([type",
+  "stutter": false
+}

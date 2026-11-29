@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/review/RetryingAgent  RetryingAgent.cfg  (Replies={"tool", "answer", "malformed"}, Budget=2)
+parse ok
+model check: no violation found in 18 distinct states (25 generated, depth 6)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness AnsweredAfterRepair reached (trace of 4 states)
+witness BudgetSpent reached (trace of 6 states)

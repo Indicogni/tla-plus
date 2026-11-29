@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/exercises/03-ex1-write-the-key-down-first/RefundAgent.grader  RefundAgent.grader.cfg  (MaxAttempts=2, KeyBase=2)
+parse ok
+model check: no violation found in 44 distinct states (101 generated, depth 7)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness RefundedAfterRetry reached (trace of 6 states)
+witness RefundedAfterCrash reached (trace of 5 states)

@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/review/MCRetryingAgent.fixed",
+  "id": "16-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyDone"},
+  "vars": ["phase", "reply", "calls", "repaired"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"phase": "model", "reply": "none", "calls": 0, "repaired": false},
+      "text": {"phase": "\"model\"", "reply": "\"none\"", "calls": "0", "repaired": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "CallModel",
+      "v": {"phase": "tool", "reply": "tool", "calls": 1, "repaired": false},
+      "text": {"phase": "\"tool\"", "reply": "\"tool\"", "calls": "1", "repaired": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "RunTool",
+      "v": {"phase": "model", "reply": "tool", "calls": 1, "repaired": false},
+      "text": {"phase": "\"model\"", "reply": "\"tool\"", "calls": "1", "repaired": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "CallModel",
+      "v": {"phase": "repair", "reply": "malformed", "calls": 1, "repaired": false},
+      "text": {"phase": "\"repair\"", "reply": "\"malformed\"", "calls": "1", "repaired": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "Repair",
+      "v": {"phase": "model", "reply": "malformed", "calls": 1, "repaired": true},
+      "text": {"phase": "\"model\"", "reply": "\"malformed\"", "calls": "1", "repaired": "TRUE"}
+    },
+    {
+      "n": 6,
+      "action": "CallModel",
+      "v": {"phase": "repair", "reply": "malformed", "calls": 1, "repaired": true},
+      "text": {"phase": "\"repair\"", "reply": "\"malformed\"", "calls": "1", "repaired": "TRUE"}
+    }
+  ],
+  "loopTo": 5,
+  "loopAction": "Repair",
+  "stutter": false
+}

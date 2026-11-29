@@ -1,0 +1,4 @@
+09-05-ex3  Launch.live.cfg  (Start=3, MaxHolds=2)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/review/MCQuorumCommit",
+  "id": "05-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "DurableRef"},
+  "vars": ["committed", "acked"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "committed": false,
+        "acked": {"set": []}
+      },
+      "text": {"committed": "FALSE", "acked": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Ack",
+      "v": {
+        "committed": false,
+        "acked": {
+          "set": [
+            {"mv": "r1"}
+          ]
+        }
+      },
+      "text": {"committed": "FALSE", "acked": "{r1}"}
+    },
+    {
+      "n": 3,
+      "action": "Commit",
+      "v": {
+        "committed": true,
+        "acked": {
+          "set": [
+            {"mv": "r1"}
+          ]
+        }
+      },
+      "text": {"committed": "TRUE", "acked": "{r1}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

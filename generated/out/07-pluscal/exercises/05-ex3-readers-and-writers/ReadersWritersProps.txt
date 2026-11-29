@@ -1,0 +1,4 @@
+07-05-ex3  ReadersWritersProps.cfg  (Readers={r1, r2}, Writers={w1, w2})
+parse ok
+model check: TLC error: The invariant of ExclusiveJudgesSamples is equal to FALSE
+expected outcome met: error ExclusiveJudgesSamples is equal to FALSE

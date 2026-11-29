@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/04-ex3-car-park/CarParkStuckSign",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "FreeMeansRoom"},
+  "vars": ["cars", "barrier", "sign"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "barrier": "down", "sign": "free"},
+      "text": {"cars": "0", "barrier": "\"down\"", "sign": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "Arrive",
+      "v": {"cars": 0, "barrier": "up", "sign": "free"},
+      "text": {"cars": "0", "barrier": "\"up\"", "sign": "\"free\""}
+    },
+    {
+      "n": 3,
+      "action": "Enter",
+      "v": {"cars": 1, "barrier": "down", "sign": "free"},
+      "text": {"cars": "1", "barrier": "\"down\"", "sign": "\"free\""}
+    },
+    {
+      "n": 4,
+      "action": "Arrive",
+      "v": {"cars": 1, "barrier": "up", "sign": "free"},
+      "text": {"cars": "1", "barrier": "\"up\"", "sign": "\"free\""}
+    },
+    {
+      "n": 5,
+      "action": "Enter",
+      "v": {"cars": 2, "barrier": "down", "sign": "free"},
+      "text": {"cars": "2", "barrier": "\"down\"", "sign": "\"free\""}
+    },
+    {
+      "n": 6,
+      "action": "Arrive",
+      "v": {"cars": 2, "barrier": "up", "sign": "free"},
+      "text": {"cars": "2", "barrier": "\"up\"", "sign": "\"free\""}
+    },
+    {
+      "n": 7,
+      "action": "Enter",
+      "v": {"cars": 3, "barrier": "down", "sign": "free"},
+      "text": {"cars": "3", "barrier": "\"down\"", "sign": "\"free\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

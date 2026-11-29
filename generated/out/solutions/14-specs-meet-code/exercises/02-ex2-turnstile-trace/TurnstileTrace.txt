@@ -1,0 +1,16 @@
+solutions/14-specs-meet-code/exercises/02-ex2-turnstile-trace/TurnstileTrace  TurnstileTrace.cfg
+parse ok
+model check: invariant TraceUnfinished violated; trace has 10 states (9 steps); 10 distinct states
+trace validation: the spec matched all 9 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init          locked = TRUE, passed = 0, l = 0
+   2  MatchCoin     locked: TRUE -> FALSE, l: 0 -> 1
+   3  MatchThrough  locked: FALSE -> TRUE, passed: 0 -> 1, l: 1 -> 2
+   4  MatchBlocked  l: 2 -> 3
+   5  MatchCoin     locked: TRUE -> FALSE, l: 3 -> 4
+   6  MatchCoin     l: 4 -> 5
+   7  MatchThrough  locked: FALSE -> TRUE, passed: 1 -> 2, l: 5 -> 6
+   8  MatchBlocked  l: 6 -> 7
+   9  MatchCoin     locked: TRUE -> FALSE, l: 7 -> 8
+  10  MatchThrough  locked: FALSE -> TRUE, passed: 2 -> 3, l: 8 -> 9

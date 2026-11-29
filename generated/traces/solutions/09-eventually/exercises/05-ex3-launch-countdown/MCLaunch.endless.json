@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/05-ex3-launch-countdown/MCLaunch.endless",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyLaunched"},
+  "vars": ["holding", "count", "holds", "launched"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"holding": false, "count": 3, "holds": 0, "launched": false},
+      "text": {"holding": "FALSE", "count": "3", "holds": "0", "launched": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Tick",
+      "v": {"holding": false, "count": 2, "holds": 0, "launched": false},
+      "text": {"holding": "FALSE", "count": "2", "holds": "0", "launched": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {"holding": false, "count": 1, "holds": 0, "launched": false},
+      "text": {"holding": "FALSE", "count": "1", "holds": "0", "launched": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "EndlessHold",
+      "v": {"holding": true, "count": 1, "holds": 0, "launched": false},
+      "text": {"holding": "TRUE", "count": "1", "holds": "0", "launched": "FALSE"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "Resume",
+  "stutter": false
+}

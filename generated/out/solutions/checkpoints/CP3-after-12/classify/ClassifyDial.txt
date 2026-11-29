@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/classify/ClassifyDial  ClassifyDial.cfg
+parse ok
+model check: no violation found in 2 distinct states (3 generated, depth 2)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness AtTwo reached (trace of 2 states)

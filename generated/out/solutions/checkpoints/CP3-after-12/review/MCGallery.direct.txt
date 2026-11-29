@@ -1,0 +1,7 @@
+solutions/checkpoints/CP3-after-12/review/MCGallery.direct  MCGallery.direct.cfg  (Max=2)
+parse ok
+model check: no violation found in 101 distinct states (268 generated, depth 11)
+expected outcome met: pass
+coverage: Arrive, DirectAdmit, DirectTurnAway, Leave fired
+witness Full reached (trace of 5 states)
+witness BothChecking reached (trace of 3 states)

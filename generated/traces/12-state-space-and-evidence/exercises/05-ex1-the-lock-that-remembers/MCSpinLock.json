@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "key": "12-state-space-and-evidence/exercises/05-ex1-the-lock-that-remembers/MCSpinLock",
+  "id": "12-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Inv"},
+  "vars": ["pc", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "rec": {"a": "idle", "b": "inside"}
+        },
+        "lock": "free"
+      },
+      "text": {"pc": "[a |-> \"idle\", b |-> \"inside\"]", "lock": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {
+        "pc": {
+          "rec": {"a": "inside", "b": "inside"}
+        },
+        "lock": "a"
+      },
+      "text": {"pc": "[a |-> \"inside\", b |-> \"inside\"]", "lock": "\"a\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

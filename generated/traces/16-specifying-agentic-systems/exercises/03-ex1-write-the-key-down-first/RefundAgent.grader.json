@@ -1,0 +1,133 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/exercises/03-ex1-write-the-key-down-first/RefundAgent.grader",
+  "id": "16-03-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "AtMostOnce"},
+  "vars": ["agent", "memKey", "logKey", "attempts", "requests", "replies", "seen", "refunds", "crashed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "agent": "ready",
+        "memKey": 0,
+        "logKey": 0,
+        "attempts": 0,
+        "requests": {"set": []},
+        "replies": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "refunds": 0,
+        "crashed": false
+      },
+      "text": {"agent": "\"ready\"", "memKey": "0", "logKey": "0", "attempts": "0", "requests": "{}", "replies": "{}", "seen": "1..2", "refunds": "0", "crashed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {
+        "agent": "waiting",
+        "memKey": 3,
+        "logKey": 3,
+        "attempts": 1,
+        "requests": {
+          "set": [3]
+        },
+        "replies": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "refunds": 0,
+        "crashed": false
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "3", "logKey": "3", "attempts": "1", "requests": "{3}", "replies": "{}", "seen": "1..2", "refunds": "0", "crashed": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Timeout",
+      "v": {
+        "agent": "ready",
+        "memKey": 3,
+        "logKey": 3,
+        "attempts": 1,
+        "requests": {
+          "set": [3]
+        },
+        "replies": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "refunds": 0,
+        "crashed": false
+      },
+      "text": {"agent": "\"ready\"", "memKey": "3", "logKey": "3", "attempts": "1", "requests": "{3}", "replies": "{}", "seen": "1..2", "refunds": "0", "crashed": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Send",
+      "v": {
+        "agent": "waiting",
+        "memKey": 4,
+        "logKey": 4,
+        "attempts": 2,
+        "requests": {
+          "set": [3, 4]
+        },
+        "replies": {"set": []},
+        "seen": {
+          "set": [1, 2]
+        },
+        "refunds": 0,
+        "crashed": false
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "4", "logKey": "4", "attempts": "2", "requests": "{3, 4}", "replies": "{}", "seen": "1..2", "refunds": "0", "crashed": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "Serve",
+      "v": {
+        "agent": "waiting",
+        "memKey": 4,
+        "logKey": 4,
+        "attempts": 2,
+        "requests": {
+          "set": [4]
+        },
+        "replies": {
+          "set": [3]
+        },
+        "seen": {
+          "set": [1, 2, 3]
+        },
+        "refunds": 1,
+        "crashed": false
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "4", "logKey": "4", "attempts": "2", "requests": "{4}", "replies": "{3}", "seen": "{1, 2, 3}", "refunds": "1", "crashed": "FALSE"}
+    },
+    {
+      "n": 6,
+      "action": "Serve",
+      "v": {
+        "agent": "waiting",
+        "memKey": 4,
+        "logKey": 4,
+        "attempts": 2,
+        "requests": {"set": []},
+        "replies": {
+          "set": [3, 4]
+        },
+        "seen": {
+          "set": [1, 2, 3, 4]
+        },
+        "refunds": 2,
+        "crashed": false
+      },
+      "text": {"agent": "\"waiting\"", "memKey": "4", "logKey": "4", "attempts": "2", "requests": "{}", "replies": "{3, 4}", "seen": "{1, 2, 3, 4}", "refunds": "2", "crashed": "FALSE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

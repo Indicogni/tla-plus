@@ -1,0 +1,47 @@
+strict digraph DiskGraph {
+node [shape=box,style=rounded]
+nodesep=0.35;
+subgraph cluster_graph {
+color="white";
+6608437540590667218 [label="/\\ fuel = 1\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"none\", seen |-> {}]\n/\\ lab_bad_BurningDry = FALSE",style = filled]
+6608437540590667218 -> -7281186995240957677 [label="Light(k1)",color="black",fontcolor="black"];
+-7281186995240957677 [label="/\\ fuel = 1\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"lit\", seen |-> {k1}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k1}]\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ fuel = 1"];
+6608437540590667218 -> -7341701919686151631 [label="Light(k2)",color="black",fontcolor="black"];
+-7341701919686151631 [label="/\\ fuel = 1\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ notes = [last |-> \"lit\", seen |-> {k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ fuel = 1"];
+-7281186995240957677 -> -3095814525873564301 [label="Douse(k1)",color="black",fontcolor="black"];
+-3095814525873564301 [label="/\\ fuel = 1\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"out\", seen |-> {k1}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = FALSE\n/\\ notes = [last |-> \"out\", seen |-> {k1}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ fuel = 1"];
+-7281186995240957677 -> 8912378623976186621 [label="Burn",color="black",fontcolor="black"];
+8912378623976186621 [label="/\\ fuel = 0\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"lit\", seen |-> {k1}]\n/\\ lab_bad_BurningDry = TRUE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k1}]\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ fuel = 0"];
+-7341701919686151631 -> -8883617961501409056 [label="Douse(k2)",color="black",fontcolor="black"];
+-8883617961501409056 [label="/\\ fuel = 1\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"out\", seen |-> {k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = FALSE\n/\\ notes = [last |-> \"out\", seen |-> {k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ fuel = 1"];
+-7341701919686151631 -> 8882839139500104159 [label="Burn",color="black",fontcolor="black"];
+8882839139500104159 [label="/\\ fuel = 0\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ notes = [last |-> \"lit\", seen |-> {k2}]\n/\\ lab_bad_BurningDry = TRUE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ fuel = 0"];
+-3095814525873564301 -> -7281186995240957677 [label="Light(k1)",color="black",fontcolor="black"];
+-3095814525873564301 -> -3702593636699682414 [label="Light(k2)",color="black",fontcolor="black"];
+-3702593636699682414 [label="/\\ fuel = 1\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ fuel = 1"];
+8912378623976186621 -> 3770167327750192797 [label="Douse(k1)",color="black",fontcolor="black"];
+3770167327750192797 [label="/\\ fuel = 0\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"out\", seen |-> {k1}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = FALSE\n/\\ notes = [last |-> \"out\", seen |-> {k1}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ fuel = 0"];
+-8883617961501409056 -> 4639277542515044053 [label="Light(k1)",color="black",fontcolor="black"];
+4639277542515044053 [label="/\\ fuel = 1\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ fuel = 1"];
+-8883617961501409056 -> -7341701919686151631 [label="Light(k2)",color="black",fontcolor="black"];
+8882839139500104159 -> 7344292005607336718 [label="Douse(k2)",color="black",fontcolor="black"];
+7344292005607336718 [label="/\\ fuel = 0\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"out\", seen |-> {k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = FALSE\n/\\ notes = [last |-> \"out\", seen |-> {k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ fuel = 0"];
+-3702593636699682414 -> -8297422173642028763 [label="Douse(k2)",color="black",fontcolor="black"];
+-8297422173642028763 [label="/\\ fuel = 1\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"out\", seen |-> {k1, k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = FALSE\n/\\ notes = [last |-> \"out\", seen |-> {k1, k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ fuel = 1"];
+-3702593636699682414 -> 3298491550136164988 [label="Burn",color="black",fontcolor="black"];
+3298491550136164988 [label="/\\ fuel = 0\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ lab_bad_BurningDry = TRUE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"tending\")\n/\\ fuel = 0"];
+4639277542515044053 -> -8297422173642028763 [label="Douse(k1)",color="black",fontcolor="black"];
+4639277542515044053 -> -6829391649348205253 [label="Burn",color="black",fontcolor="black"];
+-6829391649348205253 [label="/\\ fuel = 0\n/\\ lit = TRUE\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ lab_bad_BurningDry = TRUE",tooltip="/\\ lit = TRUE\n/\\ notes = [last |-> \"lit\", seen |-> {k1, k2}]\n/\\ duty = (k1 :> \"tending\" @@ k2 :> \"idle\")\n/\\ fuel = 0"];
+-8297422173642028763 -> 4639277542515044053 [label="Light(k1)",color="black",fontcolor="black"];
+-8297422173642028763 -> -3702593636699682414 [label="Light(k2)",color="black",fontcolor="black"];
+3298491550136164988 -> 7891015029657739979 [label="Douse(k2)",color="black",fontcolor="black"];
+7891015029657739979 [label="/\\ fuel = 0\n/\\ lit = FALSE\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ notes = [last |-> \"out\", seen |-> {k1, k2}]\n/\\ lab_bad_BurningDry = FALSE",tooltip="/\\ lit = FALSE\n/\\ notes = [last |-> \"out\", seen |-> {k1, k2}]\n/\\ duty = (k1 :> \"idle\" @@ k2 :> \"idle\")\n/\\ fuel = 0"];
+-6829391649348205253 -> 7891015029657739979 [label="Douse(k1)",color="black",fontcolor="black"];
+{rank = same; 6608437540590667218;}
+{rank = same; -7341701919686151631;-7281186995240957677;}
+{rank = same; -3095814525873564301;-8883617961501409056;8912378623976186621;8882839139500104159;}
+{rank = same; 4639277542515044053;-3702593636699682414;}
+{rank = same; 3298491550136164988;-8297422173642028763;-6829391649348205253;}
+}
+}

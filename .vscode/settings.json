@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: MIT
+// Setting names confirmed against the vscode-tlaplus extension's package.json (v1.7.0).
+// The extension bundles its own tla2tools.jar and has no setting for another jar, so it is used
+// for editing and syntax only; verdicts come from ./tla, which runs the jar pinned in tools.lock.
+{
+  // The course needs no local MCP server; -1 disables it.
+  "tlaplus.mcp.port": -1,
+  "files.exclude": {
+    "**/.tla-out": true,
+    "**/states": true,
+    "**/*_TTrace_*": true
+  },
+  "search.exclude": {
+    "**/.tools": true,
+    "**/.tla-out": true,
+    "generated/**": true
+  },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true
+}

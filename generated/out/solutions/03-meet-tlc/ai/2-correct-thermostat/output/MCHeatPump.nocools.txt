@@ -1,0 +1,6 @@
+solutions/03-meet-tlc/ai/2-correct-thermostat/output/MCHeatPump.nocools  MCHeatPump.nocools.cfg  (Low=18, High=21)
+parse ok
+model check: deadlock reached; an initial state violates it; 5 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  reading = 19, mode = "idle"

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+The glued store is `[k \in Keys |-> IF k \in KeysA THEN a[k] ELSE b[k]]`: one total map over all keys, each entry read from its owner. The starter mapping `store <- a` failed before any step, because `a` is a function over `KeysA` only and `AtomicKV`'s `Init` wants a function over all of `Keys`. Each shard's write changes exactly one key of the glued map, so every step is an `AtomicKV` write. The mapping relies on the shards owning disjoint keys, which `ShardedKV` states as an `ASSUME`.

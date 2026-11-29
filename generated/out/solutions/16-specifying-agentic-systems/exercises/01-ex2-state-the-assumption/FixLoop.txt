@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/exercises/01-ex2-state-the-assumption/FixLoop  FixLoop.cfg  (Patches={"passing", "failing"})
+parse ok
+model check: no violation found in 5 distinct states (8 generated, depth 3)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Merged reached (trace of 3 states)
+witness RetriedAfterFailure reached (trace of 3 states)

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "02-actions-are-formulas/exercises/04-ex1-filter-second/Scoreboard",
+  "id": "02-04-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "error", "name": null},
+  "vars": ["score"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"score": 0},
+      "text": {"score": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

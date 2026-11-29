@@ -1,0 +1,6 @@
+05-just-enough-set-theory/specs/SeatChart  SeatChart.cfg  (Seats={aisle, middle, window}, Guests={g1, g2, g3}, Free=Free)
+parse ok
+model check: no violation found in 34 distinct states (127 generated, depth 4)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness HouseFull reached (trace of 4 states)

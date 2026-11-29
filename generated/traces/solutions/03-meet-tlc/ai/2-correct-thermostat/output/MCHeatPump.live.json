@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "solutions/03-meet-tlc/ai/2-correct-thermostat/output/MCHeatPump.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyHeats"},
+  "vars": ["reading", "mode"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"reading": 18, "mode": "idle"},
+      "text": {"reading": "18", "mode": "\"idle\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

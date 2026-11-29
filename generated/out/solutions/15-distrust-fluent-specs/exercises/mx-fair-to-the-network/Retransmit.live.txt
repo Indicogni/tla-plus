@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/mx-fair-to-the-network/Retransmit.live  Retransmit.live.cfg
+parse ok
+model check: no violation found in 3 distinct states (5 generated, depth 3)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Arrived reached (trace of 3 states)

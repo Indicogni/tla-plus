@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "key": "14-specs-meet-code/exercises/02-ex2-turnstile-trace/TurnstileTrace",
+  "id": "14-02-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["locked", "passed", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"locked": true, "passed": 0, "l": 0},
+      "text": {"locked": "TRUE", "passed": "0", "l": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

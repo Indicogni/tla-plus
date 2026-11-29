@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/specs/TwoPhaseCommit.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryoneDecides"},
+  "vars": ["part", "coord", "yes", "up", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": true,
+        "net": {"set": []}
+      },
+      "text": {"part": "(flight :> \"working\" @@ hotel :> \"working\")", "coord": "\"collecting\"", "yes": "{}", "up": "TRUE", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Refuse",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": true,
+        "net": {"set": []}
+      },
+      "text": {"part": "(flight :> \"working\" @@ hotel :> \"aborted\")", "coord": "\"collecting\"", "yes": "{}", "up": "TRUE", "net": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Crash",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": false,
+        "net": {"set": []}
+      },
+      "text": {"part": "(flight :> \"working\" @@ hotel :> \"aborted\")", "coord": "\"collecting\"", "yes": "{}", "up": "FALSE", "net": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "VoteYes",
+      "v": {
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "coord": "collecting",
+        "yes": {"set": []},
+        "up": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"part": "(flight :> \"prepared\" @@ hotel :> \"aborted\")", "coord": "\"collecting\"", "yes": "{}", "up": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

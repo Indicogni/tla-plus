@@ -1,0 +1,7 @@
+04-stuttering/specs/TravelClock  TravelClock.cfg
+parse ok
+model check: action property HourSteps violated; trace has 2 states (1 steps); 4 distinct states
+expected outcome met: property HourSteps
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      hr = 12, min = 0
+  2  ZoneBack  hr: 12 -> 11

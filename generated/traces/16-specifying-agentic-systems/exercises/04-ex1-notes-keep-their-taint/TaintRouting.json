@@ -1,0 +1,126 @@
+{
+  "v": 1,
+  "key": "16-specifying-agentic-systems/exercises/04-ex1-notes-keep-their-taint/TaintRouting",
+  "id": "16-04-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoUntrustedExec"},
+  "vars": ["context", "proposal", "executed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "context": {
+          "set": [
+            {
+              "rec": {"kind": "input", "origin": "user", "label": "trusted"}
+            }
+          ]
+        },
+        "proposal": {"set": []},
+        "executed": {"set": []}
+      },
+      "text": {"context": "{[kind |-> \"input\", origin |-> \"user\", label |-> \"trusted\"]}", "proposal": "{}", "executed": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Fetch",
+      "v": {
+        "context": {
+          "set": [
+            {
+              "rec": {"kind": "input", "origin": "user", "label": "trusted"}
+            },
+            {
+              "rec": {"kind": "input", "origin": "web", "label": "untrusted"}
+            }
+          ]
+        },
+        "proposal": {"set": []},
+        "executed": {"set": []}
+      },
+      "text": {"context": "{ [kind |-> \"input\", origin |-> \"user\", label |-> \"trusted\"], [kind |-> \"input\", origin |-> \"web\", label |-> \"untrusted\"] }", "proposal": "{}", "executed": "{}"}
+    },
+    {
+      "n": 3,
+      "action": "Summarise",
+      "v": {
+        "context": {
+          "set": [
+            {
+              "rec": {"kind": "input", "origin": "user", "label": "trusted"}
+            },
+            {
+              "rec": {"kind": "input", "origin": "web", "label": "untrusted"}
+            },
+            {
+              "rec": {"kind": "note", "origin": "web", "label": "trusted"}
+            }
+          ]
+        },
+        "proposal": {"set": []},
+        "executed": {"set": []}
+      },
+      "text": {"context": "{ [kind |-> \"input\", origin |-> \"user\", label |-> \"trusted\"], [kind |-> \"input\", origin |-> \"web\", label |-> \"untrusted\"], [kind |-> \"note\", origin |-> \"web\", label |-> \"trusted\"] }", "proposal": "{}", "executed": "{}"}
+    },
+    {
+      "n": 4,
+      "action": "Propose",
+      "v": {
+        "context": {
+          "set": [
+            {
+              "rec": {"kind": "input", "origin": "user", "label": "trusted"}
+            },
+            {
+              "rec": {"kind": "input", "origin": "web", "label": "untrusted"}
+            },
+            {
+              "rec": {"kind": "note", "origin": "web", "label": "trusted"}
+            }
+          ]
+        },
+        "proposal": {
+          "set": [
+            {
+              "rec": {"origin": "web", "label": "trusted", "approved": false}
+            }
+          ]
+        },
+        "executed": {"set": []}
+      },
+      "text": {"context": "{ [kind |-> \"input\", origin |-> \"user\", label |-> \"trusted\"], [kind |-> \"input\", origin |-> \"web\", label |-> \"untrusted\"], [kind |-> \"note\", origin |-> \"web\", label |-> \"trusted\"] }", "proposal": "{[origin |-> \"web\", label |-> \"trusted\", approved |-> FALSE]}", "executed": "{}"}
+    },
+    {
+      "n": 5,
+      "action": "Exec",
+      "v": {
+        "context": {
+          "set": [
+            {
+              "rec": {"kind": "input", "origin": "user", "label": "trusted"}
+            },
+            {
+              "rec": {"kind": "input", "origin": "web", "label": "untrusted"}
+            },
+            {
+              "rec": {"kind": "note", "origin": "web", "label": "trusted"}
+            }
+          ]
+        },
+        "proposal": {"set": []},
+        "executed": {
+          "set": [
+            {
+              "rec": {"origin": "web", "label": "trusted", "approved": false}
+            }
+          ]
+        }
+      },
+      "text": {"context": "{ [kind |-> \"input\", origin |-> \"user\", label |-> \"trusted\"], [kind |-> \"input\", origin |-> \"web\", label |-> \"untrusted\"], [kind |-> \"note\", origin |-> \"web\", label |-> \"trusted\"] }", "proposal": "{}", "executed": "{[origin |-> \"web\", label |-> \"trusted\", approved |-> FALSE]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

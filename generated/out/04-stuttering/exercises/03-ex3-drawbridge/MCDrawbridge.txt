@@ -1,0 +1,4 @@
+04-03-ex3  MCDrawbridge.cfg  (MaxBoats=2)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error trivially false because Init is false

@@ -1,0 +1,7 @@
+solutions/06-concurrency-is-interleaving/exercises/02-ex2-claim-if-free/TaskBoard  TaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, None=None)
+parse ok
+model check: no violation found in 107 distinct states (193 generated, depth 9)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness BoardCleared reached (trace of 5 states)
+witness Bumped reached (trace of 4 states)

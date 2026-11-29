@@ -1,0 +1,4 @@
+12-05-ex3  MCTwoPhaseCommit.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: TLC error: The configuration file did not specify the initial state predicate.
+expected outcome met: error did not specify the initial state predicate

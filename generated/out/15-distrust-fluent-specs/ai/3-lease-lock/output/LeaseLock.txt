@@ -1,0 +1,8 @@
+15-ai3  LeaseLock.cfg  (Clients={c1, c2}, LeaseTime=2, MaxClock=3)
+parse ok
+model check: invariant MutualExclusion violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation MutualExclusion
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     clock = 0, lease = (c1 :> 0 @@ c2 :> 0)
+  2  Acquire  lease: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0)
+  3  Acquire  lease: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 2)

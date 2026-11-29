@@ -1,0 +1,7 @@
+solutions/07-pluscal/exercises/03-ex2-any-free-table/HostStand  HostStand.cfg  (Hosts={h1, h2}, Tables={t1, t2}, Nobody=Nobody)
+PlusCal translated (translation up to date)
+parse ok
+model check: no violation found in 7 distinct states (11 generated, depth 3)
+expected outcome met: pass
+coverage: all 2 actions fired
+witness AllTablesTaken reached (trace of 3 states)

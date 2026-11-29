@@ -1,0 +1,193 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/05-ex3-shared-budget/CheckThenSpend",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverOverspent"},
+  "vars": ["spent", "phase"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "spent": 0,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "0", "phase": "(w1 :> \"idle\" @@ w2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Check",
+      "v": {
+        "spent": 0,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "checked"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "0", "phase": "(w1 :> \"checked\" @@ w2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Check",
+      "v": {
+        "spent": 0,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "checked"
+            ],
+            [
+              {"mv": "w2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "0", "phase": "(w1 :> \"checked\" @@ w2 :> \"checked\")"}
+    },
+    {
+      "n": 4,
+      "action": "Spend",
+      "v": {
+        "spent": 1,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "1", "phase": "(w1 :> \"idle\" @@ w2 :> \"checked\")"}
+    },
+    {
+      "n": 5,
+      "action": "Check",
+      "v": {
+        "spent": 1,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "checked"
+            ],
+            [
+              {"mv": "w2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "1", "phase": "(w1 :> \"checked\" @@ w2 :> \"checked\")"}
+    },
+    {
+      "n": 6,
+      "action": "Spend",
+      "v": {
+        "spent": 2,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "2", "phase": "(w1 :> \"idle\" @@ w2 :> \"checked\")"}
+    },
+    {
+      "n": 7,
+      "action": "Check",
+      "v": {
+        "spent": 2,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "checked"
+            ],
+            [
+              {"mv": "w2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "2", "phase": "(w1 :> \"checked\" @@ w2 :> \"checked\")"}
+    },
+    {
+      "n": 8,
+      "action": "Spend",
+      "v": {
+        "spent": 3,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "checked"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "3", "phase": "(w1 :> \"idle\" @@ w2 :> \"checked\")"}
+    },
+    {
+      "n": 9,
+      "action": "Spend",
+      "v": {
+        "spent": 4,
+        "phase": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "idle"
+            ],
+            [
+              {"mv": "w2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "4", "phase": "(w1 :> \"idle\" @@ w2 :> \"idle\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

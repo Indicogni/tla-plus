@@ -1,0 +1,4 @@
+{"#":"Hand-written for exercise 14-04-ex1: two reads of one key that disagree. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"a"}
+{"op":"get","k":"a","v":1}
+{"op":"get","k":"a","v":2}

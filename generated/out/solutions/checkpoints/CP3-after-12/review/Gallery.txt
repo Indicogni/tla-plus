@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/review/Gallery  Gallery.cfg  (Max=2)
+parse ok
+model check: no violation found in 98 distinct states (283 generated, depth 11)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness Full reached (trace of 5 states)

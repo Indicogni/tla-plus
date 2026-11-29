@@ -1,0 +1,12 @@
+solutions/15-distrust-fluent-specs/ai/7-drawbridge/output/MCDrawbridge.live  MCDrawbridge.live.cfg  (MaxCars=2)
+parse ok
+model check: temporal property BridgeClears violated; trace of 5 states, then stuttering forever; 8 distinct states
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 66, col 1 to line 66, col 29 of module Drawbridge. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+expected outcome met: property BridgeClears
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        cars = 0, bridge = "down", boatPassed = FALSE
+  2  Raise       bridge: "down" -> "up"
+  3  BoatPasses  boatPassed: FALSE -> TRUE
+  4  Lower       bridge: "up" -> "down"
+  5  CarOn       cars: 0 -> 1
+     (stutter)   nothing changes from here on, forever

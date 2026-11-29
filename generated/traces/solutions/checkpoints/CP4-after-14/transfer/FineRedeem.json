@@ -1,0 +1,173 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/transfer/FineRedeem",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "PointsAddUp"},
+  "vars": ["points", "till", "seen"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "points": 5,
+        "till": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "ready"
+            ],
+            [
+              {"mv": "t2"},
+              "ready"
+            ]
+          ]
+        },
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              0
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"points": "5", "till": "(t1 :> \"ready\" @@ t2 :> \"ready\")", "seen": "(t1 :> 0 @@ t2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Read",
+      "v": {
+        "points": 5,
+        "till": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "read"
+            ],
+            [
+              {"mv": "t2"},
+              "ready"
+            ]
+          ]
+        },
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              5
+            ],
+            [
+              {"mv": "t2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"points": "5", "till": "(t1 :> \"read\" @@ t2 :> \"ready\")", "seen": "(t1 :> 5 @@ t2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Read",
+      "v": {
+        "points": 5,
+        "till": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "read"
+            ],
+            [
+              {"mv": "t2"},
+              "read"
+            ]
+          ]
+        },
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              5
+            ],
+            [
+              {"mv": "t2"},
+              5
+            ]
+          ]
+        }
+      },
+      "text": {"points": "5", "till": "(t1 :> \"read\" @@ t2 :> \"read\")", "seen": "(t1 :> 5 @@ t2 :> 5)"}
+    },
+    {
+      "n": 4,
+      "action": "Deduct",
+      "v": {
+        "points": 2,
+        "till": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "redeemed"
+            ],
+            [
+              {"mv": "t2"},
+              "read"
+            ]
+          ]
+        },
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              5
+            ],
+            [
+              {"mv": "t2"},
+              5
+            ]
+          ]
+        }
+      },
+      "text": {"points": "2", "till": "(t1 :> \"redeemed\" @@ t2 :> \"read\")", "seen": "(t1 :> 5 @@ t2 :> 5)"}
+    },
+    {
+      "n": 5,
+      "action": "Deduct",
+      "v": {
+        "points": 2,
+        "till": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "redeemed"
+            ],
+            [
+              {"mv": "t2"},
+              "redeemed"
+            ]
+          ]
+        },
+        "seen": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              5
+            ],
+            [
+              {"mv": "t2"},
+              5
+            ]
+          ]
+        }
+      },
+      "text": {"points": "2", "till": "(t1 :> \"redeemed\" @@ t2 :> \"redeemed\")", "seen": "(t1 :> 5 @@ t2 :> 5)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

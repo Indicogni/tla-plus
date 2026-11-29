@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/review/MCRideDispatch  MCRideDispatch.cfg  (Drivers={d1, d2}, Riders={r1, r2}, NoDriver=NoDriver, NoRider=NoRider)
+parse ok
+model check: no violation found in 43 distinct states (97 generated, depth 8)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness Broken reached (trace of 5 states)

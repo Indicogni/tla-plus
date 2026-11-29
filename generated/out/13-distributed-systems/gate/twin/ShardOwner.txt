@@ -1,0 +1,4 @@
+13-gate-twin  ShardOwner.cfg  (Servers={srv1, srv2}, Span=2, MaxFailures=1)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

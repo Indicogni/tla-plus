@@ -1,0 +1,9 @@
+11-refinement/specs/MCTwoCopyIntent  MCTwoCopyIntent.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: action property TCStep violated; trace has 3 states (2 steps); 6 distinct states
+TLC warning: The formula TCInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula TCInit holds in all states of every behavior, use INVARIANT TCInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula TCInit changes it into a temporal formula, asserting that TCInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: property TCStep
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          primary = (k1 :> NoVal @@ k2 :> NoVal), backup = (k1 :> NoVal @@ k2 :> NoVal), net = {}, busy = FALSE
+  2  ClientPut     net: {} -> {[type |-> "put", key |-> k1, val |-> v1]}, busy: FALSE -> TRUE
+  3  PrimaryApply  primary: (k1 :> NoVal @@ k2 :> NoVal) -> (k1 :> v1 @@ k2 :> NoVal), net: {[type |-> "put", key |-> k1, val |-> v1]} -> {[type |-> "sync", map |-> (k1 :> v1 @@ k2 :> NoVal)]}

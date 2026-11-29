@@ -1,0 +1,4 @@
+15-03-ex3  WarehouseProps.cfg
+parse ok
+model check: TLC error: The constant parameter NoOrder is not assigned a value by the configuration file.
+expected outcome met: error not assigned

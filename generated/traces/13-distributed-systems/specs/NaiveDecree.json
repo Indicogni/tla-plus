@@ -1,0 +1,406 @@
+{
+  "v": 1,
+  "key": "13-distributed-systems/specs/NaiveDecree",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Agreement"},
+  "vars": ["promised", "votes", "proposal"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              0
+            ],
+            [
+              {"mv": "a2"},
+              0
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {"set": []},
+        "proposal": {
+          "seq": ["none", "none"]
+        }
+      },
+      "text": {"promised": "(a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)", "votes": "{}", "proposal": "<<\"none\", \"none\">>"}
+    },
+    {
+      "n": 2,
+      "action": "Promise",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              1
+            ],
+            [
+              {"mv": "a2"},
+              0
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {"set": []},
+        "proposal": {
+          "seq": ["none", "none"]
+        }
+      },
+      "text": {"promised": "(a1 :> 1 @@ a2 :> 0 @@ a3 :> 0)", "votes": "{}", "proposal": "<<\"none\", \"none\">>"}
+    },
+    {
+      "n": 3,
+      "action": "Promise",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              1
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {"set": []},
+        "proposal": {
+          "seq": ["none", "none"]
+        }
+      },
+      "text": {"promised": "(a1 :> 1 @@ a2 :> 2 @@ a3 :> 0)", "votes": "{}", "proposal": "<<\"none\", \"none\">>"}
+    },
+    {
+      "n": 4,
+      "action": "Propose",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              1
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {"set": []},
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            "none"
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 1 @@ a2 :> 2 @@ a3 :> 0)", "votes": "{}", "proposal": "<<v1, \"none\">>"}
+    },
+    {
+      "n": 5,
+      "action": "Accept",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              1
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            "none"
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 1 @@ a2 :> 2 @@ a3 :> 0)", "votes": "{[acc |-> a1, bal |-> 1, val |-> v1]}", "proposal": "<<v1, \"none\">>"}
+    },
+    {
+      "n": 6,
+      "action": "Promise",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            "none"
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)", "votes": "{[acc |-> a1, bal |-> 1, val |-> v1]}", "proposal": "<<v1, \"none\">>"}
+    },
+    {
+      "n": 7,
+      "action": "Propose",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)", "votes": "{[acc |-> a1, bal |-> 1, val |-> v1]}", "proposal": "<<v1, v2>>"}
+    },
+    {
+      "n": 8,
+      "action": "Accept",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              1
+            ]
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a3"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 1)", "votes": "{[acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a3, bal |-> 1, val |-> v1]}", "proposal": "<<v1, v2>>"}
+    },
+    {
+      "n": 9,
+      "action": "Accept",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              1
+            ]
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 2,
+                "val": {"mv": "v2"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a3"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 1)", "votes": "{ [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1] }", "proposal": "<<v1, v2>>"}
+    },
+    {
+      "n": 10,
+      "action": "Accept",
+      "v": {
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              1
+            ]
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 2,
+                "val": {"mv": "v2"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a2"},
+                "bal": 2,
+                "val": {"mv": "v2"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a3"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        }
+      },
+      "text": {"promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 1)", "votes": "{ [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 2, val |-> v2], [acc |-> a3, bal |-> 1, val |-> v1] }", "proposal": "<<v1, v2>>"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,10 @@
+solutions/15-distrust-fluent-specs/exercises/05-ex1-restore-the-property/GiftCardProps  GiftCardProps.cfg  (Tills={t1, t2}, Balance=1)
+parse ok
+model check: invariant NoOverdraft violated; trace has 5 states (4 steps); 10 distinct states
+expected outcome met: violation NoOverdraft
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   balance = 1, pc = (t1 :> "idle" @@ t2 :> "idle")
+  2  Check  pc: (t1 :> "idle" @@ t2 :> "idle") -> (t1 :> "checked" @@ t2 :> "idle")
+  3  Check  pc: (t1 :> "checked" @@ t2 :> "idle") -> (t1 :> "checked" @@ t2 :> "checked")
+  4  Debit  balance: 1 -> 0, pc: (t1 :> "checked" @@ t2 :> "checked") -> (t1 :> "done" @@ t2 :> "checked")
+  5  Debit  balance: 0 -> -1, pc: (t1 :> "done" @@ t2 :> "checked") -> (t1 :> "done" @@ t2 :> "done")

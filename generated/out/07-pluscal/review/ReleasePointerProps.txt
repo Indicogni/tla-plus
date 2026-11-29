@@ -1,0 +1,8 @@
+07-review  ReleasePointerProps.cfg
+parse ok
+model check: no violation found in 14 distinct states (20 generated, depth 5)
+expected outcome met: pass
+coverage: Point, Upload, Resolve, Fetch fired
+witness GotOld reached (trace of 3 states)
+witness GotNew reached (trace of 5 states)
+witness HalfPublished reached (trace of 2 states)

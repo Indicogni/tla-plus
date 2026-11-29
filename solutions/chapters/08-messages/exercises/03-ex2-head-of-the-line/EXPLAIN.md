@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`Apply(i)` now requires `i = 1` and a non-empty `chan`, so the replica takes only the version at the front. The teammate's sequence let `i` be any position, which reorders as freely as a set; a sequence is a queue only if it is read from the front. With that change `FinalIsLatest` holds without touching the replica, and both witnesses are reached. The pass depends on an assumption about the real network, that it keeps order, and TLC cannot check that assumption: it only checks its consequences.

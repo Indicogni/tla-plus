@@ -1,0 +1,6 @@
+11-ai2  MCReplicatedKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 137 distinct states (265 generated, depth 11)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness BackupFull reached (trace of 8 states)

@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "key": "03-meet-tlc/specs/DriftingThermostat.comfort",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Comfortable"},
+  "vars": ["temp", "heater"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"temp": 20, "heater": "off"},
+      "text": {"temp": "20", "heater": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "Cool",
+      "v": {"temp": 19, "heater": "off"},
+      "text": {"temp": "19", "heater": "\"off\""}
+    },
+    {
+      "n": 3,
+      "action": "Cool",
+      "v": {"temp": 18, "heater": "off"},
+      "text": {"temp": "18", "heater": "\"off\""}
+    },
+    {
+      "n": 4,
+      "action": "SwitchOn",
+      "v": {"temp": 18, "heater": "on"},
+      "text": {"temp": "18", "heater": "\"on\""}
+    },
+    {
+      "n": 5,
+      "action": "Warm",
+      "v": {"temp": 19, "heater": "on"},
+      "text": {"temp": "19", "heater": "\"on\""}
+    },
+    {
+      "n": 6,
+      "action": "Warm",
+      "v": {"temp": 20, "heater": "on"},
+      "text": {"temp": "20", "heater": "\"on\""}
+    },
+    {
+      "n": 7,
+      "action": "Warm",
+      "v": {"temp": 21, "heater": "on"},
+      "text": {"temp": "21", "heater": "\"on\""}
+    },
+    {
+      "n": 8,
+      "action": "Warm",
+      "v": {"temp": 22, "heater": "on"},
+      "text": {"temp": "22", "heater": "\"on\""}
+    },
+    {
+      "n": 9,
+      "action": "Warm",
+      "v": {"temp": 23, "heater": "on"},
+      "text": {"temp": "23", "heater": "\"on\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

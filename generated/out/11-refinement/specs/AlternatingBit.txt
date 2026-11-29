@@ -1,0 +1,6 @@
+11-refinement/specs/AlternatingBit  AlternatingBit.cfg  (Input<-ThreeMessages, Cap=2)
+parse ok
+model check: no violation found in 107 distinct states (365 generated, depth 19)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness AllDelivered reached (trace of 12 states)

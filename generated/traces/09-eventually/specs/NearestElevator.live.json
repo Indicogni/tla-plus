@@ -1,0 +1,88 @@
+{
+  "v": 1,
+  "key": "09-eventually/specs/NearestElevator.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryCallAnswered"},
+  "vars": ["floor", "queue"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "floor": 1,
+        "queue": {"seq": []}
+      },
+      "text": {"floor": "1", "queue": "<<>>"}
+    },
+    {
+      "n": 2,
+      "action": "Call",
+      "v": {
+        "floor": 1,
+        "queue": {
+          "seq": [3]
+        }
+      },
+      "text": {"floor": "1", "queue": "<<3>>"}
+    },
+    {
+      "n": 3,
+      "action": "Call",
+      "v": {
+        "floor": 1,
+        "queue": {
+          "seq": [3, 2]
+        }
+      },
+      "text": {"floor": "1", "queue": "<<3, 2>>"}
+    },
+    {
+      "n": 4,
+      "action": "Move",
+      "v": {
+        "floor": 2,
+        "queue": {
+          "seq": [3, 2]
+        }
+      },
+      "text": {"floor": "2", "queue": "<<3, 2>>"}
+    },
+    {
+      "n": 5,
+      "action": "Arrive",
+      "v": {
+        "floor": 2,
+        "queue": {
+          "seq": [3]
+        }
+      },
+      "text": {"floor": "2", "queue": "<<3>>"}
+    },
+    {
+      "n": 6,
+      "action": "Call",
+      "v": {
+        "floor": 2,
+        "queue": {
+          "seq": [3, 1]
+        }
+      },
+      "text": {"floor": "2", "queue": "<<3, 1>>"}
+    },
+    {
+      "n": 7,
+      "action": "Move",
+      "v": {
+        "floor": 1,
+        "queue": {
+          "seq": [3, 1]
+        }
+      },
+      "text": {"floor": "1", "queue": "<<3, 1>>"}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "Arrive",
+  "stutter": false
+}

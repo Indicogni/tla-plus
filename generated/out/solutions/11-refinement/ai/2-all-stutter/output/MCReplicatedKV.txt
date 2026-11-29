@@ -1,0 +1,8 @@
+solutions/11-refinement/ai/2-all-stutter/output/MCReplicatedKV  MCReplicatedKV.cfg  (Keys={k1, k2}, Vals={v1, v2}, NoVal=NoVal)
+parse ok
+model check: no violation found in 137 distinct states (265 generated, depth 11)
+TLC warning: The formula KVInit is a state-level formula, but it was used as a PROPERTY (or PROPERTIES), where a temporal formula is typically expected. State-level formulas used as PROPERTY or PROPERTIES are only checked in the initial state. To verify that the formula KVInit holds in all states of every behavior, use INVARIANT KVInit instead. Alternatively, applying the "always" temporal operator ([]) to the state-level formula KVInit changes it into a temporal formula, asserting that KVInit holds in all states of every behavior. See https://explain.tlapl.us/invariants-and-properties for additional details.
+expected outcome met: pass
+coverage: all 5 actions fired
+witness BackupFull reached (trace of 8 states)
+witness ShadowFull reached (trace of 7 states)

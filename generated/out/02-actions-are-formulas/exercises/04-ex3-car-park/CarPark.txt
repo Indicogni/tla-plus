@@ -1,0 +1,6 @@
+02-04-ex3  CarPark.cfg
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  cars = 0, barrier = "down", sign = "free"

@@ -1,0 +1,7 @@
+02-actions-are-formulas/specs/ForgetfulAlarm  ForgetfulAlarm.cfg
+parse ok
+model check: TLC error: Successor state is not completely specified by action Tick of the next-state relation. The following variable is not defined: alarm.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  hour = 12, alarm = "off"
+  2  Tick  hour: 12 -> 1, alarm: "off" -> null

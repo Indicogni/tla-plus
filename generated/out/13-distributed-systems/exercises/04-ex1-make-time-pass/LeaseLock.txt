@@ -1,0 +1,4 @@
+13-04-ex1  LeaseLock.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=1)
+parse ok
+model check: no violation found in 6 distinct states (11 generated, depth 4)
+expected outcome met: coverage-gap Tick

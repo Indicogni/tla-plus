@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "key": "10-fairness/specs/FairLock.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoStarvation"},
+  "vars": ["pc", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "lock": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "waiting"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"waiting\" @@ B :> \"idle\")", "lock": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "waiting"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"waiting\" @@ B :> \"waiting\")", "lock": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Acquire",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "waiting"
+            ],
+            [
+              {"mv": "B"},
+              "cs"
+            ]
+          ]
+        },
+        "lock": true
+      },
+      "text": {"pc": "(A :> \"waiting\" @@ B :> \"cs\")", "lock": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

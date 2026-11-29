@@ -1,0 +1,13 @@
+solutions/09-eventually/exercises/02-ex2-dishwasher-program/MCRinseDishwasher  MCRinseDishwasher.cfg
+parse ok
+model check: temporal property WashLeadsToDry violated; trace of 7 states, then stuttering forever; 7 distinct states
+expected outcome met: property WashLeadsToDry
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init        rinsed = FALSE, stage = "fill"
+  2  RinseFill   stage: "fill" -> "wash"
+  3  RinseWash   stage: "wash" -> "drain"
+  4  FirstDrain  stage: "drain" -> "dry"
+  5  SecondWash  rinsed: FALSE -> TRUE, stage: "dry" -> "wash"
+  6  RinseWash   stage: "wash" -> "drain"
+  7  LastDrain   stage: "drain" -> "done"
+     (stutter)   nothing changes from here on, forever

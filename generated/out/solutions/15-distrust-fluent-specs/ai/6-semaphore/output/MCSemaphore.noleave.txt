@@ -1,0 +1,11 @@
+solutions/15-distrust-fluent-specs/ai/6-semaphore/output/MCSemaphore.noleave  MCSemaphore.noleave.cfg  (Procs={p1, p2, p3}, Permits=2)
+parse ok
+model check: deadlock reached; trace has 6 states (5 steps); 26 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     pc = (p1 :> "idle" @@ p2 :> "idle" @@ p3 :> "idle"), free = 2
+  2  Request  pc: (p1 :> "idle" @@ p2 :> "idle" @@ p3 :> "idle") -> (p1 :> "waiting" @@ p2 :> "idle" @@ p3 :> "idle")
+  3  Request  pc: (p1 :> "waiting" @@ p2 :> "idle" @@ p3 :> "idle") -> (p1 :> "waiting" @@ p2 :> "waiting" @@ p3 :> "idle")
+  4  Request  pc: (p1 :> "waiting" @@ p2 :> "waiting" @@ p3 :> "idle") -> (p1 :> "waiting" @@ p2 :> "waiting" @@ p3 :> "waiting")
+  5  Enter    pc: (p1 :> "waiting" @@ p2 :> "waiting" @@ p3 :> "waiting") -> (p1 :> "inside" @@ p2 :> "waiting" @@ p3 :> "waiting"), free: 2 -> 1
+  6  Enter    pc: (p1 :> "inside" @@ p2 :> "waiting" @@ p3 :> "waiting") -> (p1 :> "inside" @@ p2 :> "inside" @@ p3 :> "waiting"), free: 1 -> 0

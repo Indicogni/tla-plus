@@ -1,0 +1,7 @@
+08-ai2  EventFeed.cfg  (N=3, Cap=2, MaxReplays=1)
+parse ok
+model check: no violation found in 30 distinct states (49 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllApplied reached (trace of 7 states)
+witness ReplayDropped reached (trace of 5 states)

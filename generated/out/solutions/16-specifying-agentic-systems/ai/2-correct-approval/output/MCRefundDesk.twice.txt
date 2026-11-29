@@ -1,0 +1,9 @@
+solutions/16-specifying-agentic-systems/ai/2-correct-approval/output/MCRefundDesk.twice  MCRefundDesk.twice.cfg  (Requests={r1, r2})
+parse ok
+model check: invariant PaidOnce violated; trace has 4 states (3 steps); 21 distinct states
+expected outcome met: violation PaidOnce
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       stage = (r1 :> "new" @@ r2 :> "new"), size = (r1 :> "unset" @@ r2 :> "unset"), approver = (r1 :> "none" @@ r2 :> "none"), payouts = (r1 :> 0 @@ r2 :> 0)
+  2  Propose    stage: (r1 :> "new" @@ r2 :> "new") -> (r1 :> "approved" @@ r2 :> "new"), size: (r1 :> "unset" @@ r2 :> "unset") -> (r1 :> "small" @@ r2 :> "unset"), approver: (r1 :> "none" @@ r2 :> "none") -> (r1 :> "auto" @@ r2 :> "none")
+  3  RepeatPay  payouts: (r1 :> 0 @@ r2 :> 0) -> (r1 :> 1 @@ r2 :> 0)
+  4  RepeatPay  payouts: (r1 :> 1 @@ r2 :> 0) -> (r1 :> 2 @@ r2 :> 0)

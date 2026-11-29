@@ -1,0 +1,11 @@
+solutions/13-distributed-systems/ai/2-correct-lease/output/MCRenewableLease.noguard  MCRenewableLease.noguard.cfg  (Clients={c1, c2}, Term=3, MaxLag=1, Guard=0)
+parse ok
+model check: invariant Exclusive violated; trace has 6 states (5 steps); 17 distinct states
+expected outcome met: violation Exclusive
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     localTicks = (c1 :> 0 @@ c2 :> 0), owner = "noone", srvTicks = 0, lag = 0
+  2  Grant    localTicks: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 3 @@ c2 :> 0), owner: "noone" -> c1, srvTicks: 0 -> 3
+  3  Tick     localTicks: (c1 :> 3 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0), srvTicks: 3 -> 2
+  4  Tick     localTicks: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 0), srvTicks: 2 -> 1
+  5  LagTick  srvTicks: 1 -> 0, lag: 0 -> 1
+  6  Grant    localTicks: (c1 :> 1 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 3), owner: c1 -> c2, srvTicks: 0 -> 3, lag: 1 -> 0

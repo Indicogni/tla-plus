@@ -1,0 +1,14 @@
+03-review  IceMaker.fixed.cfg  (BinSize=2)
+parse ok
+model check: deadlock reached; trace has 9 states (8 steps); 9 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     tray = "empty", bin = 0
+   2  Fill     tray: "empty" -> "water"
+   3  Freeze   tray: "water" -> "ice"
+   4  Harvest  tray: "ice" -> "empty", bin: 0 -> 1
+   5  Fill     tray: "empty" -> "water"
+   6  Freeze   tray: "water" -> "ice"
+   7  Harvest  tray: "ice" -> "empty", bin: 1 -> 2
+   8  Fill     tray: "empty" -> "water"
+   9  Freeze   tray: "water" -> "ice"

@@ -1,0 +1,357 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/exercises/05-ex1-a-proper-end/MCTaskBoard",
+  "id": "06-05-ex1",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["owner", "mine", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "pick"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> None @@ t2 :> None)", "mine": "(w1 :> None @@ w2 :> None)", "pc": "(w1 :> \"pick\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 2,
+      "action": "Pick",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "t1"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "claim"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> None @@ t2 :> None)", "mine": "(w1 :> t1 @@ w2 :> None)", "pc": "(w1 :> \"claim\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 3,
+      "action": "Claim",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "t1"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "work"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> w1 @@ t2 :> None)", "mine": "(w1 :> t1 @@ w2 :> None)", "pc": "(w1 :> \"work\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 4,
+      "action": "Finish",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "pick"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> w1 @@ t2 :> None)", "mine": "(w1 :> None @@ w2 :> None)", "pc": "(w1 :> \"pick\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 5,
+      "action": "Pick",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "t2"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "claim"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> w1 @@ t2 :> None)", "mine": "(w1 :> t2 @@ w2 :> None)", "pc": "(w1 :> \"claim\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 6,
+      "action": "Claim",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "w1"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "t2"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "work"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> w1 @@ t2 :> w1)", "mine": "(w1 :> t2 @@ w2 :> None)", "pc": "(w1 :> \"work\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 7,
+      "action": "Finish",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "w1"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "pick"
+            ],
+            [
+              {"mv": "w2"},
+              "pick"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> w1 @@ t2 :> w1)", "mine": "(w1 :> None @@ w2 :> None)", "pc": "(w1 :> \"pick\" @@ w2 :> \"pick\")"}
+    },
+    {
+      "n": 8,
+      "action": "PoliteGiveUp",
+      "v": {
+        "owner": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              {"mv": "w1"}
+            ],
+            [
+              {"mv": "t2"},
+              {"mv": "w1"}
+            ]
+          ]
+        },
+        "mine": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              {"mv": "None"}
+            ],
+            [
+              {"mv": "w2"},
+              {"mv": "None"}
+            ]
+          ]
+        },
+        "pc": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              "pick"
+            ],
+            [
+              {"mv": "w2"},
+              "done"
+            ]
+          ]
+        }
+      },
+      "text": {"owner": "(t1 :> w1 @@ t2 :> w1)", "mine": "(w1 :> None @@ w2 :> None)", "pc": "(w1 :> \"pick\" @@ w2 :> \"done\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

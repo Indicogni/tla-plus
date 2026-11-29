@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/02-ex2-evidence-of-none/MCVault",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Safe"},
+  "vars": ["door", "turned"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "door": "closed",
+        "turned": {"set": []}
+      },
+      "text": {"door": "\"closed\"", "turned": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "TurnKey",
+      "v": {
+        "door": "closed",
+        "turned": {
+          "set": [
+            {"mv": "k1"}
+          ]
+        }
+      },
+      "text": {"door": "\"closed\"", "turned": "{k1}"}
+    },
+    {
+      "n": 3,
+      "action": "TurnKey",
+      "v": {
+        "door": "closed",
+        "turned": {
+          "set": [
+            {"mv": "k1"},
+            {"mv": "k2"}
+          ]
+        }
+      },
+      "text": {"door": "\"closed\"", "turned": "{k1, k2}"}
+    },
+    {
+      "n": 4,
+      "action": "OpenEarly",
+      "v": {
+        "door": "open",
+        "turned": {
+          "set": [
+            {"mv": "k1"},
+            {"mv": "k2"}
+          ]
+        }
+      },
+      "text": {"door": "\"open\"", "turned": "{k1, k2}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

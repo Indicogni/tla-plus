@@ -1,0 +1,4 @@
+drills/mastery/D2/MCHosepipe  MCHosepipe.cfg  (N=3)
+parse ok
+model check: TLC error: The spec is trivially false because Init is false.
+expected outcome met: error Init is false

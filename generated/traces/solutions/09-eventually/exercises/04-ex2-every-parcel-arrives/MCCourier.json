@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/04-ex2-every-parcel-arrives/MCCourier",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryParcelDelivered"},
+  "vars": ["at"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "at": {
+          "rec": {"p1": "depot", "p2": "depot"}
+        }
+      },
+      "text": {"at": "[p1 |-> \"depot\", p2 |-> \"depot\"]"}
+    },
+    {
+      "n": 2,
+      "action": "Load",
+      "v": {
+        "at": {
+          "rec": {"p1": "depot", "p2": "van"}
+        }
+      },
+      "text": {"at": "[p1 |-> \"depot\", p2 |-> \"van\"]"}
+    },
+    {
+      "n": 3,
+      "action": "Load",
+      "v": {
+        "at": {
+          "rec": {"p1": "van", "p2": "van"}
+        }
+      },
+      "text": {"at": "[p1 |-> \"van\", p2 |-> \"van\"]"}
+    },
+    {
+      "n": 4,
+      "action": "Deliver",
+      "v": {
+        "at": {
+          "rec": {"p1": "van", "p2": "delivered"}
+        }
+      },
+      "text": {"at": "[p1 |-> \"van\", p2 |-> \"delivered\"]"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

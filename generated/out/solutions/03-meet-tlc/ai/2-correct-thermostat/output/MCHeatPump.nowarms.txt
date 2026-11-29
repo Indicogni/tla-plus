@@ -1,0 +1,7 @@
+solutions/03-meet-tlc/ai/2-correct-thermostat/output/MCHeatPump.nowarms  MCHeatPump.nowarms.cfg  (Low=18, High=21)
+parse ok
+model check: deadlock reached; trace has 2 states (1 steps); 5 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          reading = 18, mode = "idle"
+  2  StartHeating  mode: "idle" -> "heat"

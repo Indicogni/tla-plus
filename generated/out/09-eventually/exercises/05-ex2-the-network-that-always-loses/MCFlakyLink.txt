@@ -1,0 +1,6 @@
+09-05-ex2  MCFlakyLink.cfg  (MaxLosses=2)
+parse ok
+model check: no violation found in 9 distinct states (13 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness InFlight reached (trace of 2 states)

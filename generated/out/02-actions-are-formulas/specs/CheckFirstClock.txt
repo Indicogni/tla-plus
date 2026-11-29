@@ -1,0 +1,8 @@
+02-actions-are-formulas/specs/CheckFirstClock  CheckFirstClock.cfg
+parse ok
+model check: TLC error: TLC threw an unexpected exception.
+  chapters/02-actions-are-formulas/specs/CheckFirstClock.tla:22:8: TLC threw an unexpected exception.
+  chapters/02-actions-are-formulas/specs/CheckFirstClock.tla:22:5: TLC threw an unexpected exception.
+expected outcome met: error either undefined or not an operator
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  hour = 12

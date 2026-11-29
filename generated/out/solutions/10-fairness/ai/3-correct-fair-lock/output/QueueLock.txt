@@ -1,0 +1,6 @@
+solutions/10-fairness/ai/3-correct-fair-lock/output/QueueLock  QueueLock.cfg  (P1=P1, P2=P2, P3=P3)
+parse ok
+model check: no violation found in 31 distinct states (58 generated, depth 5)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness TwoQueued reached (trace of 5 states)

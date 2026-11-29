@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "key": "06-concurrency-is-interleaving/review/DeploySlot.fixed",
+  "id": "06-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["locked", "last", "pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "locked": false,
+        "last": "none",
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"locked": "FALSE", "last": "\"none\"", "pc": "(p1 :> \"idle\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {
+        "locked": true,
+        "last": "none",
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "deploy"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"locked": "TRUE", "last": "\"none\"", "pc": "(p1 :> \"deploy\" @@ p2 :> \"idle\")"}
+    },
+    {
+      "n": 3,
+      "action": "Fail",
+      "v": {
+        "locked": true,
+        "last": "failed",
+        "pc": {
+          "fn": [
+            [
+              {"mv": "p1"},
+              "idle"
+            ],
+            [
+              {"mv": "p2"},
+              "idle"
+            ]
+          ]
+        }
+      },
+      "text": {"locked": "TRUE", "last": "\"failed\"", "pc": "(p1 :> \"idle\" @@ p2 :> \"idle\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

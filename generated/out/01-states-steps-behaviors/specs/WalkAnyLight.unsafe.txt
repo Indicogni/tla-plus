@@ -1,0 +1,8 @@
+01-states-steps-behaviors/specs/WalkAnyLight.unsafe  WalkAnyLight.unsafe.cfg
+parse ok
+model check: invariant NoWalkOnGreen violated; trace has 3 states (2 steps); 5 distinct states
+expected outcome met: violation NoWalkOnGreen
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  light = "red", walk = FALSE
+  2  Go    light: "red" -> "green"
+  3  Walk  walk: FALSE -> TRUE

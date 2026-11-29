@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/ai/2-correct-lease/output/MCRenewableLease.nogrant",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["localTicks", "owner", "srvTicks", "lag"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "localTicks": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "owner": "noone",
+        "srvTicks": 0,
+        "lag": 0
+      },
+      "text": {"localTicks": "(c1 :> 0 @@ c2 :> 0)", "owner": "\"noone\"", "srvTicks": "0", "lag": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

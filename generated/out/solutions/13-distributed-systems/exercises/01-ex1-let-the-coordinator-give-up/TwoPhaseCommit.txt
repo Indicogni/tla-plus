@@ -1,0 +1,7 @@
+solutions/13-distributed-systems/exercises/01-ex1-let-the-coordinator-give-up/TwoPhaseCommit  TwoPhaseCommit.cfg  (Participants={flight, hotel})
+parse ok
+model check: no violation found in 56 distinct states (117 generated, depth 8)
+expected outcome met: pass
+coverage: all 8 actions fired
+witness AllCommitted reached (trace of 8 states)
+witness AbortAfterYes reached (trace of 4 states)

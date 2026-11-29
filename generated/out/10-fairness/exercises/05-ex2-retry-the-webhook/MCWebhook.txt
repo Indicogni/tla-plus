@@ -1,0 +1,4 @@
+10-05-ex2  MCWebhook.cfg
+parse ok
+model check: no violation found in 3 distinct states (3 generated, depth 3)
+expected outcome met: coverage-gap Lose

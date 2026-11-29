@@ -1,0 +1,5 @@
+solutions/capstones/sharded-kv/spec/MCShardedKVTrace.agent3  MCShardedKVTrace.agent3.cfg  (Keys={"k1", "k2"}, Nodes={"n1", "n2"}, Vals={1, 2}, Clients={"c1"}, MaxMoves=4, None=None)
+parse ok
+model check: no violation found in 22 distinct states (22 generated, depth 17)
+trace validation: the spec followed entries 1 to 16; entry 17 of 35 is the first it cannot match (trace-rejected at=17)
+expected outcome met: trace-rejected at=17

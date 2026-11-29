@@ -1,0 +1,6 @@
+solutions/checkpoints/CP1-after-04/spec/BikeDockProps  BikeDockProps.cfg  (Slots=3, Fleet=4)
+parse ok
+model check: no violation found in 14 distinct states (38 generated, depth 7)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness SpareInUse reached (trace of 3 states)

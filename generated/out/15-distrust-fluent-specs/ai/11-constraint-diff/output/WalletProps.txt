@@ -1,0 +1,4 @@
+15-ai11  WalletProps.cfg  (MaxAttempts=2)
+parse ok
+model check: no violation found in 6 distinct states (11 generated, depth 4)
+expected outcome met: coverage-gap Retry

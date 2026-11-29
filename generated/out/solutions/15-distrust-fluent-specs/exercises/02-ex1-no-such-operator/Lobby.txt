@@ -1,0 +1,6 @@
+solutions/15-distrust-fluent-specs/exercises/02-ex1-no-such-operator/Lobby  Lobby.cfg  (Patients={p1, p2, p3}, Capacity=2)
+parse ok
+model check: no violation found in 26 distinct states (50 generated, depth 7)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness FullWithQueue reached (trace of 3 states)

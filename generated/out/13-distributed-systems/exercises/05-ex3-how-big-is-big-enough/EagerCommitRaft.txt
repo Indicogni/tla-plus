@@ -1,0 +1,6 @@
+13-05-ex3  EagerCommitRaft.cfg  (Servers={s1, s2, s3}, MaxTerm=2, MaxLog=2)
+parse ok
+model check: no violation found in 1222 distinct states (4852 generated, depth 10)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness CommittedAcrossTerms reached (trace of 8 states)

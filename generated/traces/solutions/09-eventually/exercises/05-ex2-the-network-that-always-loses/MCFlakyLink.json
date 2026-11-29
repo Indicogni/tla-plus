@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/05-ex2-the-network-that-always-loses/MCFlakyLink",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EventuallyDelivered"},
+  "vars": ["inflight", "losses", "delivered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"inflight": false, "losses": 0, "delivered": false},
+      "text": {"inflight": "FALSE", "losses": "0", "delivered": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {"inflight": true, "losses": 0, "delivered": false},
+      "text": {"inflight": "TRUE", "losses": "0", "delivered": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "EndlessLose",
+      "v": {"inflight": false, "losses": 1, "delivered": false},
+      "text": {"inflight": "FALSE", "losses": "1", "delivered": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Send",
+      "v": {"inflight": true, "losses": 1, "delivered": false},
+      "text": {"inflight": "TRUE", "losses": "1", "delivered": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "EndlessLose",
+      "v": {"inflight": false, "losses": 2, "delivered": false},
+      "text": {"inflight": "FALSE", "losses": "2", "delivered": "FALSE"}
+    },
+    {
+      "n": 6,
+      "action": "Send",
+      "v": {"inflight": true, "losses": 2, "delivered": false},
+      "text": {"inflight": "TRUE", "losses": "2", "delivered": "FALSE"}
+    }
+  ],
+  "loopTo": 5,
+  "loopAction": "EndlessLose",
+  "stutter": false
+}

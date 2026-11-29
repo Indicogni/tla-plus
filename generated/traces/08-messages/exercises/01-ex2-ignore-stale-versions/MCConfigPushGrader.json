@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "key": "08-messages/exercises/01-ex2-ignore-stale-versions/MCConfigPushGrader",
+  "id": "08-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NeverBackwards"},
+  "vars": ["current", "sent", "msgs"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "current": 0,
+        "sent": 0,
+        "msgs": {"set": []}
+      },
+      "text": {"current": "0", "sent": "0", "msgs": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Push",
+      "v": {
+        "current": 0,
+        "sent": 1,
+        "msgs": {
+          "set": [1]
+        }
+      },
+      "text": {"current": "0", "sent": "1", "msgs": "{1}"}
+    },
+    {
+      "n": 3,
+      "action": "Push",
+      "v": {
+        "current": 0,
+        "sent": 2,
+        "msgs": {
+          "set": [1, 2]
+        }
+      },
+      "text": {"current": "0", "sent": "2", "msgs": "{1, 2}"}
+    },
+    {
+      "n": 4,
+      "action": "Apply",
+      "v": {
+        "current": 2,
+        "sent": 2,
+        "msgs": {
+          "set": [1]
+        }
+      },
+      "text": {"current": "2", "sent": "2", "msgs": "{1}"}
+    },
+    {
+      "n": 5,
+      "action": "Apply",
+      "v": {
+        "current": 1,
+        "sent": 2,
+        "msgs": {"set": []}
+      },
+      "text": {"current": "1", "sent": "2", "msgs": "{}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

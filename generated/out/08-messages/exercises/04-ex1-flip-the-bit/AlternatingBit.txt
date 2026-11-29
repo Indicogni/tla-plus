@@ -1,0 +1,11 @@
+08-04-ex1  AlternatingBit.cfg  (N=3, Cap=2)
+parse ok
+model check: invariant NoSkip violated; trace has 6 states (5 steps); 22 distinct states
+expected outcome met: violation NoSkip
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          next = 1, sbit = 0, rbit = 0, delivered = <<>>, dataChan = <<>>, ackChan = <<>>
+  2  Send          dataChan: <<>> -> <<<<1, 0>>>>
+  3  Receive       rbit: 0 -> 1, delivered: <<>> -> <<1>>, dataChan: <<<<1, 0>>>> -> <<>>, ackChan: <<>> -> <<0>>
+  4  DuplicateAck  ackChan: <<0>> -> <<0, 0>>
+  5  GetAck        next: 1 -> 2, ackChan: <<0, 0>> -> <<0>>
+  6  GetAck        next: 2 -> 3, ackChan: <<0>> -> <<>>

@@ -1,0 +1,8 @@
+07-pluscal/specs/BoxOfficeSellThenPrint.matched  BoxOfficeSellThenPrint.matched.cfg  (Sellers={s1, s2}, Seats=1)
+PlusCal translated (translation up to date)
+parse ok
+model check: invariant Matched violated; trace has 2 states (1 steps); 2 distinct states
+expected outcome met: violation Matched
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   pc = (s1 :> "Check" @@ s2 :> "Check"), sold = 0, printed = 0
+  2  Check  pc: (s1 :> "Check" @@ s2 :> "Check") -> (s1 :> "Print" @@ s2 :> "Check"), sold: 0 -> 1

@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 04-review · Answer
+
+**The flaw.** `EndHalf` sets both scores back to 0 at half time. The league's rule says a score changes only when a goal is scored, and scores carry over into the second half. The teammate wrote that rule into the module as `ScoreRule` and never checked it: their cfg says an action property cannot be checked, so it stays as documentation.
+
+**How TLC shows it.** `Scoreboard.fixed.cfg` is the teammate's cfg with one line added, `PROPERTY ScoreRule`. TLC reports `action property ScoreRule violated`: in the shortest trace a goal is scored, the clock is stopped, and the last step, `EndHalf`, takes the score back to 0. `MCScoreboard.cfg` fails the same way on the course's frozen copy of the rule. The teammate's evidence was all true: `TypeOK` held, every action fired, and `HomeLeadsLate` was reached, because goals scored after half time can still give the home side a lead. None of it was about how the score may change. A requirement about change needs an action property, and an action property goes on a `PROPERTY` line.
+
+**The fix.** In `EndHalf`, replace the two lines that zero the scores with `UNCHANGED << home, away, clock >>`, and add `PROPERTY ScoreRule` to the teammate's cfg, as the solution's `Scoreboard.cfg` does. All four cfgs then pass with every action firing and the witness reached. Changing `ScoreRule` to allow `EndHalf` also makes `Scoreboard.fixed.cfg` pass. It is not a fix: it changes the league's rule to match the bug, and `MCScoreboard.cfg`, which checks a copy of the rule the learner does not edit, still fails. Nor is a guard that lets `EndHalf` fire only at 0-0: it passes every check that starts at 0-0, since goals after half time still reach the witness (`ScoreboardGuarded.cfg` in this folder), but `MCScoreboard.lead.cfg` starts from a 1-0 half time, where that `EndHalf` can never fire, and its coverage check reports it (`ScoreboardGuarded.lead.cfg`).
+
+**A review comment.**
+
+> `EndHalf` resets both scores to 0, but the league's rule (your `ScoreRule`) says scores change only when a goal is scored, so a half-time lead would vanish from the board. I found it by adding `PROPERTY ScoreRule` to the cfg: TLC can check action properties, and it reports the violation on the first `EndHalf` after a goal. Please keep the scores unchanged in `EndHalf` and add the `PROPERTY` line to the cfg, so the rule is checked rather than documented.

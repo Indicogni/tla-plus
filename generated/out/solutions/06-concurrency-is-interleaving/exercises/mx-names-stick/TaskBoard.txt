@@ -1,0 +1,10 @@
+solutions/06-concurrency-is-interleaving/exercises/mx-names-stick/TaskBoard  TaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, None=None)
+parse ok
+model check: action property OwnerSticks violated; trace has 5 states (4 steps); 30 distinct states
+expected outcome met: property OwnerSticks
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   owner = (t1 :> None @@ t2 :> None), mine = (w1 :> None @@ w2 :> None), pc = (w1 :> "pick" @@ w2 :> "pick")
+  2  Pick   mine: (w1 :> None @@ w2 :> None) -> (w1 :> t1 @@ w2 :> None), pc: (w1 :> "pick" @@ w2 :> "pick") -> (w1 :> "claim" @@ w2 :> "pick")
+  3  Pick   mine: (w1 :> t1 @@ w2 :> None) -> (w1 :> t1 @@ w2 :> t1), pc: (w1 :> "claim" @@ w2 :> "pick") -> (w1 :> "claim" @@ w2 :> "claim")
+  4  Claim  owner: (t1 :> None @@ t2 :> None) -> (t1 :> w1 @@ t2 :> None), pc: (w1 :> "claim" @@ w2 :> "claim") -> (w1 :> "work" @@ w2 :> "claim")
+  5  Claim  owner: (t1 :> w1 @@ t2 :> None) -> (t1 :> w2 @@ t2 :> None), pc: (w1 :> "work" @@ w2 :> "claim") -> (w1 :> "work" @@ w2 :> "work")

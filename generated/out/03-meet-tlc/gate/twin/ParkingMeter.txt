@@ -1,0 +1,6 @@
+03-gate-twin  ParkingMeter.cfg  (Fee=2, Paper=2)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  paid = 0, cashbox = 0, tickets = 0, paper = 2

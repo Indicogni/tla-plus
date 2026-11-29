@@ -1,0 +1,23 @@
+solutions/capstones/job-queue-with-leases/spec/MCJobQueueTrace.a33  MCJobQueueTrace.a33.cfg  (Jobs={"j1", "j2"}, Workers={"w1", "w2"}, Poison={"j2"}, MaxReceives=3)
+parse ok
+model check: invariant TraceUnfinished violated; trace has 17 states (16 steps); 17 distinct states
+trace validation: the spec matched all 16 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init           status = [j1 |-> "queued", j2 |-> "queued"], receives = [j1 |-> 0, j2 |-> 0], runs = [j1 |-> 0, j2 |-> 0], doing = [w1 |-> "idle", w2 |-> "idle"], ticket = [w1 |-> 0, w2 |-> 0], l = 0
+   2  MatchReceive   status: [j1 |-> "queued", j2 |-> "queued"] -> [j1 |-> "leased", j2 |-> "queued"], receives: [j1 |-> 0, j2 |-> 0] -> [j1 |-> 1, j2 |-> 0], doing: [w1 |-> "idle", w2 |-> "idle"] -> [w1 |-> "j1", w2 |-> "idle"], ticket: [w1 |-> 0, w2 |-> 0] -> [w1 |-> 1, w2 |-> 0], l: 0 -> 1
+   3  MatchReceive   status: [j1 |-> "leased", j2 |-> "queued"] -> [j1 |-> "leased", j2 |-> "leased"], receives: [j1 |-> 1, j2 |-> 0] -> [j1 |-> 1, j2 |-> 1], doing: [w1 |-> "j1", w2 |-> "idle"] -> [w1 |-> "j1", w2 |-> "j2"], ticket: [w1 |-> 1, w2 |-> 0] -> [w1 |-> 1, w2 |-> 1], l: 1 -> 2
+   4  MatchNack      status: [j1 |-> "leased", j2 |-> "leased"] -> [j1 |-> "leased", j2 |-> "queued"], doing: [w1 |-> "j1", w2 |-> "j2"] -> [w1 |-> "j1", w2 |-> "idle"], ticket: [w1 |-> 1, w2 |-> 1] -> [w1 |-> 1, w2 |-> 0], l: 2 -> 3
+   5  MatchExpire    status: [j1 |-> "leased", j2 |-> "queued"] -> [j1 |-> "queued", j2 |-> "queued"], l: 3 -> 4
+   6  MatchLateNack  doing: [w1 |-> "j1", w2 |-> "idle"] -> [w1 |-> "idle", w2 |-> "idle"], ticket: [w1 |-> 1, w2 |-> 0] -> [w1 |-> 0, w2 |-> 0], l: 4 -> 5
+   7  MatchReceive   status: [j1 |-> "queued", j2 |-> "queued"] -> [j1 |-> "leased", j2 |-> "queued"], receives: [j1 |-> 1, j2 |-> 1] -> [j1 |-> 2, j2 |-> 1], doing: [w1 |-> "idle", w2 |-> "idle"] -> [w1 |-> "idle", w2 |-> "j1"], ticket: [w1 |-> 0, w2 |-> 0] -> [w1 |-> 0, w2 |-> 2], l: 5 -> 6
+   8  MatchReceive   status: [j1 |-> "leased", j2 |-> "queued"] -> [j1 |-> "leased", j2 |-> "leased"], receives: [j1 |-> 2, j2 |-> 1] -> [j1 |-> 2, j2 |-> 2], doing: [w1 |-> "idle", w2 |-> "j1"] -> [w1 |-> "j2", w2 |-> "j1"], ticket: [w1 |-> 0, w2 |-> 2] -> [w1 |-> 2, w2 |-> 2], l: 6 -> 7
+   9  MatchExpire    status: [j1 |-> "leased", j2 |-> "leased"] -> [j1 |-> "queued", j2 |-> "leased"], l: 7 -> 8
+  10  MatchLateAck   runs: [j1 |-> 0, j2 |-> 0] -> [j1 |-> 1, j2 |-> 0], doing: [w1 |-> "j2", w2 |-> "j1"] -> [w1 |-> "j2", w2 |-> "idle"], ticket: [w1 |-> 2, w2 |-> 2] -> [w1 |-> 2, w2 |-> 0], l: 8 -> 9
+  11  MatchExpire    status: [j1 |-> "queued", j2 |-> "leased"] -> [j1 |-> "queued", j2 |-> "queued"], l: 9 -> 10
+  12  MatchReceive   status: [j1 |-> "queued", j2 |-> "queued"] -> [j1 |-> "leased", j2 |-> "queued"], receives: [j1 |-> 2, j2 |-> 2] -> [j1 |-> 3, j2 |-> 2], doing: [w1 |-> "j2", w2 |-> "idle"] -> [w1 |-> "j2", w2 |-> "j1"], ticket: [w1 |-> 2, w2 |-> 0] -> [w1 |-> 2, w2 |-> 3], l: 10 -> 11
+  13  MatchCrash     doing: [w1 |-> "j2", w2 |-> "j1"] -> [w1 |-> "idle", w2 |-> "j1"], ticket: [w1 |-> 2, w2 |-> 3] -> [w1 |-> 0, w2 |-> 3], l: 11 -> 12
+  14  MatchAck       status: [j1 |-> "leased", j2 |-> "queued"] -> [j1 |-> "done", j2 |-> "queued"], runs: [j1 |-> 1, j2 |-> 0] -> [j1 |-> 2, j2 |-> 0], doing: [w1 |-> "idle", w2 |-> "j1"] -> [w1 |-> "idle", w2 |-> "idle"], ticket: [w1 |-> 0, w2 |-> 3] -> [w1 |-> 0, w2 |-> 0], l: 12 -> 13
+  15  MatchReceive   status: [j1 |-> "done", j2 |-> "queued"] -> [j1 |-> "done", j2 |-> "leased"], receives: [j1 |-> 3, j2 |-> 2] -> [j1 |-> 3, j2 |-> 3], doing: [w1 |-> "idle", w2 |-> "idle"] -> [w1 |-> "j2", w2 |-> "idle"], ticket: [w1 |-> 0, w2 |-> 0] -> [w1 |-> 3, w2 |-> 0], l: 13 -> 14
+  16  MatchExpire    status: [j1 |-> "done", j2 |-> "leased"] -> [j1 |-> "done", j2 |-> "dead"], l: 14 -> 15
+  17  MatchCrash     doing: [w1 |-> "j2", w2 |-> "idle"] -> [w1 |-> "idle", w2 |-> "idle"], ticket: [w1 |-> 3, w2 |-> 0] -> [w1 |-> 0, w2 |-> 0], l: 15 -> 16

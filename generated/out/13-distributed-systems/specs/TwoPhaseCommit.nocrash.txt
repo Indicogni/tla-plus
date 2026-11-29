@@ -1,0 +1,6 @@
+13-distributed-systems/specs/TwoPhaseCommit.nocrash  TwoPhaseCommit.nocrash.cfg  (Participants={flight, hotel})
+parse ok
+model check: no violation found in 56 distinct states (117 generated, depth 8)
+expected outcome met: pass
+coverage: VoteYes, Refuse, Tally, Commit, Abort, LearnCommit, LearnAbort, Finished fired
+witness AllCommitted reached (trace of 8 states)

@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "09-eventually/specs/HaltingBuffer",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["buf", "made", "taken"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"buf": 0, "made": 0, "taken": 0},
+      "text": {"buf": "0", "made": "0", "taken": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Put",
+      "v": {"buf": 1, "made": 1, "taken": 0},
+      "text": {"buf": "1", "made": "1", "taken": "0"}
+    },
+    {
+      "n": 3,
+      "action": "Put",
+      "v": {"buf": 2, "made": 2, "taken": 0},
+      "text": {"buf": "2", "made": "2", "taken": "0"}
+    },
+    {
+      "n": 4,
+      "action": "Take",
+      "v": {"buf": 1, "made": 2, "taken": 1},
+      "text": {"buf": "1", "made": "2", "taken": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Put",
+      "v": {"buf": 2, "made": 3, "taken": 1},
+      "text": {"buf": "2", "made": "3", "taken": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Take",
+      "v": {"buf": 1, "made": 3, "taken": 2},
+      "text": {"buf": "1", "made": "3", "taken": "2"}
+    },
+    {
+      "n": 7,
+      "action": "Take",
+      "v": {"buf": 0, "made": 3, "taken": 3},
+      "text": {"buf": "0", "made": "3", "taken": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -1,0 +1,7 @@
+drills/reps/01-frame-the-step/Sprinkler  Sprinkler.cfg  (Zones=3)
+parse ok
+model check: TLC error: Successor state is not completely specified by action MoveOn of the next-state relation. The following variables are not defined: valve, watered.
+expected outcome met: error not completely specified
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    zone = 1, valve = "closed", watered = {}
+  2  MoveOn  zone: 1 -> 2, valve: "closed" -> null, watered: {} -> null

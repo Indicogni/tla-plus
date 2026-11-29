@@ -1,0 +1,6 @@
+solutions/checkpoints/CP2-after-08/review/RideDispatch  RideDispatch.cfg  (Drivers={d1}, Riders={r1, r2}, NoDriver=NoDriver, NoRider=NoRider)
+parse ok
+model check: no violation found in 5 distinct states (7 generated, depth 3)
+expected outcome met: pass
+coverage: See, Accept, DropOff fired
+witness OnTheWay reached (trace of 3 states)

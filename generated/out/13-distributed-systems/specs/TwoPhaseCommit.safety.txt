@@ -1,0 +1,7 @@
+13-distributed-systems/specs/TwoPhaseCommit.safety  TwoPhaseCommit.safety.cfg  (Participants={flight, hotel})
+parse ok
+model check: no violation found in 85 distinct states (227 generated, depth 9)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness AllCommitted reached (trace of 8 states)
+witness StuckPrepared reached (trace of 3 states)

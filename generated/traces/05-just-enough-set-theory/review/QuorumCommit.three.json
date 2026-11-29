@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "key": "05-just-enough-set-theory/review/QuorumCommit.three",
+  "id": "05-review",
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Durable"},
+  "vars": ["acked", "committed"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "acked": {"set": []},
+        "committed": false
+      },
+      "text": {"acked": "{}", "committed": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Ack",
+      "v": {
+        "acked": {
+          "set": [
+            {"mv": "r1"}
+          ]
+        },
+        "committed": false
+      },
+      "text": {"acked": "{r1}", "committed": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Commit",
+      "v": {
+        "acked": {
+          "set": [
+            {"mv": "r1"}
+          ]
+        },
+        "committed": true
+      },
+      "text": {"acked": "{r1}", "committed": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

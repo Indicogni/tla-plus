@@ -1,0 +1,8 @@
+08-messages/specs/FairLink.unfair.live  FairLink.unfair.live.cfg
+parse ok
+model check: temporal property Arrives violated; trace of 2 states, then stuttering forever; 3 distinct states
+expected outcome met: property Arrives
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  sent = FALSE, msgs = {}, got = FALSE
+  2  Send  sent: FALSE -> TRUE, msgs: {} -> {"hello"}
+     (stutter)  nothing changes from here on, forever

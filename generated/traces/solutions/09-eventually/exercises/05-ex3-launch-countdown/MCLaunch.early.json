@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/05-ex3-launch-countdown/MCLaunch.early",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoEarlyLaunch"},
+  "vars": ["holding", "count", "holds", "launched"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"holding": false, "count": 3, "holds": 0, "launched": false},
+      "text": {"holding": "FALSE", "count": "3", "holds": "0", "launched": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "EarlyIgnite",
+      "v": {"holding": false, "count": 3, "holds": 0, "launched": true},
+      "text": {"holding": "FALSE", "count": "3", "holds": "0", "launched": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}
