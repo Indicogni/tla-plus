@@ -85,7 +85,7 @@ A deadlock, after a trace of {{fact 07-pluscal/specs/BankTransferCapped trace_st
 :::
 
 :::reveal b
-The same number: {{fact 07-pluscal/specs/BankTransferByHand.ends distinct}} distinct states by hand with deadlock checking off, {{fact 07-pluscal/specs/BankTransferPlusCal distinct}} in PlusCal. The generated counts differ ({{fact 07-pluscal/specs/BankTransferByHand.ends generated}} and {{fact 07-pluscal/specs/BankTransferPlusCal generated}}), because TLC also computes `Terminating`'s step out of the final state, and that step lands where it started.
+The same number: {{fact 07-pluscal/specs/BankTransferByHand.ends distinct}} distinct states by hand with deadlock checking off, {{fact 07-pluscal/specs/BankTransferPlusCal distinct}} in PlusCal. The generated counts differ ({{fact 07-pluscal/specs/BankTransferByHand.ends generated}} and {{fact 07-pluscal/specs/BankTransferPlusCal generated}}), because TLC also computes `Terminating`'s step out of each of the three final states (they differ in what each transfer read), and each such step lands where it started.
 :::
 
 ## REASON
@@ -124,7 +124,7 @@ Init == (* Global variables *)
         /\ pc = [self \in ProcSet |-> "Read"]
 ```
 
-`ProcSet` is the set of every process name; here it is `Transfers` alone. Every process starts at its first label, and every process-local variable starts with one entry per process. Think of the translator as a clerk with no opinions. It writes down, in TLA+, exactly the steps your labels mark, and it adds two things of its own: the label `"Done"` and the disjunct below. Everything else in the block you could have written yourself, and in chapter 06 you did.
+`ProcSet` is the set of every process name; here it is `Transfers` alone. Every process starts at its first label, and `seen` starts with one entry per transfer. The translator writes one action per label, and adds two things to the model that no label asked for: the label `"Done"` and the disjunct below. Everything else in the block you could have written yourself, and in chapter 06 you did.
 
 Then the one line you did not write:
 
@@ -155,12 +155,10 @@ The two specs allow exactly the same behaviors. `Spec == Init /\ [][Next]_vars` 
 TLC checks for deadlock unless the cfg says `CHECK_DEADLOCK FALSE`. A hand-written pc spec whose processes all finish therefore deadlocks at the end, and the honest fixes are a `Finished` disjunct or the switch with a reason. The PlusCal translator adds the disjunct for you, guarded so that it fires only when every process is done.
 :::
 
-That guard is what keeps the report useful. A transfer stuck halfway, waiting for something that never happens, is not `"Done"`, so `Terminating` is not enabled there and TLC still reports the deadlock. The capped transfer is exactly that case. `CHECK_DEADLOCK FALSE` would have hidden it, together with the normal end.
-
-You can see why the guard matters by imagining it gone. Suppose the translator added a do-nothing step to every state, unguarded. No state would ever lack a successor, and TLC's deadlock check would never fire again, for any PlusCal model you ever wrote. It would be `CHECK_DEADLOCK FALSE` in disguise. The guard limits the exemption to exactly the state you meant: everybody finished.
+You can see why the guard matters by imagining it gone. Suppose the translator added a do-nothing step to every state, unguarded. No state would ever lack a successor, and TLC's deadlock check would never fire again, for any PlusCal model you ever wrote: it would be `CHECK_DEADLOCK FALSE` in disguise. With the guard, a transfer stuck halfway, like the capped one, is not `"Done"`, so `Terminating` is not enabled there and TLC still reports the deadlock. The guard limits the exemption to exactly the state you meant: everybody finished.
 
 :::fold Write something before opening: below `Spec`, the translator also wrote a definition called `Termination`. Your cfg does not mention it. Did TLC check it?
-No. TLC checks what the cfg names: here `INVARIANT TypeOK`, plus deadlock. `Termination` starts with `<>`, read "eventually": it says every run eventually reaches a state where every process is done. That is a claim about whole behaviors, not about one state at a time, and checking it needs a `PROPERTY` line and, as chapters 09 and 10 show, fairness. A definition in a module is a sentence nobody has asked TLC to test yet.
+No. TLC checks what the cfg names: here `INVARIANT TypeOK`, plus deadlock. `Termination` starts with `<>`, read "eventually": it says every run eventually reaches a state where every process is done. That is a claim about whole behaviors, not about one state at a time, and checking it needs a `PROPERTY` line. For it to hold, the spec also needs fairness, as chapters 09 and 10 show. A definition in a module is a sentence nobody has asked TLC to test yet.
 :::
 
 :::fold Write something before opening: if the two specs are the same, why does the course make you read the translation at all?
@@ -176,7 +174,7 @@ Now check something that matters. `BankTransferPlusCal.money.cfg` adds `MoneyCon
 TLC finds the lost update from chapter 06, with a trace of {{fact 07-pluscal/specs/BankTransferPlusCal.money trace_states}} states. Read it: both transfers read Alice's balance before either writes it back, so one debit vanishes while Bob is still credited twice. Same bug, less typing.
 
 :::did-not-show
-TLC checked one model: two transfers, `Start = 10`, `Amount = 3`, and `Cap = 5` in the capped version. It compared two specs by their counts and verdicts, which is evidence that they match, not a check that every step matches; the Warm-up does that check with an action property. Nothing here models a database, a lock, or a transfer that fails halfway.
+TLC checked one model: two transfers, `Start = 10`, `Amount = 3`, and `Cap = 5` in the capped version. It compared two specs by their counts and verdicts, which is evidence that they match, not a check that every step matches. The Warm-up checks one direction of that, on its own pair of specs, with an action property: every PlusCal step is a step the hand-written spec allows. Nothing here models a database, a lock, or a transfer that fails halfway.
 :::
 
 ## IN YOUR EDITOR

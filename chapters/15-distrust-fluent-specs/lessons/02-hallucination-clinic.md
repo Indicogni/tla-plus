@@ -33,10 +33,10 @@ id: a
 kind: choice
 prompt: The lease lock's cfg has two clients and checks MutualExclusion: at most one client holds a live lease. What does TLC report?
 choice: x | No violation: a client can only acquire when its lease has run out. | misc=lease-is-exclusive
-choice: y | A violation, with a short trace. | correct
-choice: z | An error: Live(c) is undefined in the initial state. | misc=confuses-error-violation
+choice: y | An error: Live(c) is undefined in the initial state. | misc=confuses-error-violation
+choice: z | A violation, with a short trace. | correct
 feedback: x | Read the guard again: whose lease does it look at? "My lease has run out" and "nobody holds a live lease" are different conditions, and the message slid from one to the other.
-feedback: z | Every lease starts at 0 and the clock at 0, so Live(c) is FALSE for every client in the initial state: well defined, and the reason both clients may acquire.
+feedback: y | Every lease starts at 0 and the clock at 0, so Live(c) is FALSE for every client in the initial state: well defined, and the reason both clients may acquire.
 ```
 
 The rate limiter's message says the model "should come back clean". Its `Refill` saturates the bucket with `Min(tokens + 1, Capacity)`, and the module says `EXTENDS Naturals`.
@@ -45,11 +45,11 @@ The rate limiter's message says the model "should come back clean". Its `Refill`
 id: b
 kind: choice
 prompt: You run ./tla check 15-ai2 on the rate limiter. What stops it first?
-choice: x | TLC, with a violation of RateRespected. | misc=undefined-name-at-runtime
-choice: y | SANY, on an unknown operator, before TLC starts. | correct
+choice: x | SANY, on an unknown operator, before TLC starts. | correct
+choice: y | TLC, with a violation of RateRespected. | misc=undefined-name-at-runtime
 choice: z | TLC, with an error when it first evaluates Refill. | misc=undefined-name-at-runtime
-feedback: x | TLC never gets that far. Before any state is computed, SANY resolves every name in the module against its definitions and the modules it extends.
-feedback: z | That is how a value of the wrong kind fails, as in the Warm-up exercise. A name that is defined nowhere is caught earlier, by SANY, whether or not the action would ever be taken.
+feedback: y | TLC never gets that far. Before any state is computed, SANY resolves every name in the module against its definitions and the modules it extends.
+feedback: z | That is how a name that exists fails on the wrong kind of value, such as Len applied to a set; you meet it in the Warm-up. A name that is defined nowhere is caught earlier, by SANY, whether or not the action would ever be taken.
 ```
 
 ## LAB
@@ -65,7 +65,7 @@ Run the whole clinic. Each command checks one item with its author's cfg; 15-ai4
 ./tla check 15-ai7
 ```
 
-The LAB is these six runs and one line for each, written before you open the spec: "flawed, because the output says …" or "no flaw found yet". That fits in the lesson's time. Each item's `README.md` then takes the item further, with a fix or the evidence for a correct one; those are AI items, off the core clock, and you can do them over several sittings.
+The output says which items the course built as flawed. The LAB is these six runs and one line for each, written before you open the spec: the line of output that tells you where to look ("SANY stops on …", "coverage gap on …", "a pass: run `ai-check` next"). That fits in the lesson's time. Each item's `README.md` then takes the item further, with a fix or the evidence for a correct one; those are AI items, off the core clock, and you can do them over several sittings.
 
 The first two, as you will see them:
 
@@ -88,7 +88,7 @@ SANY, with "Unknown operator: `Min'." and the line and column. The standard modu
 
 If you trusted the lease lock's argument, notice how it was built: a true sentence about the guard, then a conclusion that needs a different guard. That is what a plausible lie looks like in a spec. No single sentence is false. The step between two of them is.
 
-If you expected TLC to fail when it first evaluated `Min`, you were thinking of the Warm-up's mistake: a name that exists, applied to the wrong kind of value, which only TLC can see. A name that exists nowhere is SANY's to catch, before any state is computed and whether or not the action would ever run.
+If you expected TLC to fail when it first evaluated `Min`, you were thinking of a different mistake: a name that exists, applied to the wrong kind of value, which only TLC can see. The Warm-up has one. A name that exists nowhere is SANY's to catch, before any state is computed and whether or not the action would ever run.
 
 You will not catch that by reading faster. You catch it by changing the order you do things in. Reading first means you check the spec against the author's story, and the story is the part written to convince you. Running first means the story has to agree with the output.
 
@@ -98,7 +98,7 @@ Because once you have read the story, you see the spec through it. A tool has no
 
 Here is the order the clinic uses. Each step is cheap, and each catches failures the previous one cannot.
 
-1. **SANY.** Does it parse, and is every name defined? That catches `hallucinated-operator` and a misspelt name in one second.
+1. **SANY.** Does it parse, and is every name defined? That catches `hallucinated-operator` and a misspelt name before any state is computed.
 2. **The author's cfg.** What does TLC say? An error or a violation ends the question of whether there is a flaw.
 3. **Coverage and witnesses.** Did every action fire, and is every witness reached? A pass with a gap here says the model never went where the claim is about: an `over-constrained-init`, a `CONSTRAINT`, a model too small.
 4. **Mutation.** Do the properties notice when the spec is broken on purpose? A property that kills nothing is about nothing (`vacuous-property`), or about types only.
@@ -106,10 +106,10 @@ Here is the order the clinic uses. Each step is cheap, and each catches failures
 
 `./tla ai-check <file.tla>` runs the first four steps in one go on anything an assistant hands you. It makes no network calls. Name a cfg with `--cfg` when the module has several.
 
-The order also tells you when to stop. If SANY fails, there is nothing to measure yet: fix the name and run again. If the author's cfg reports a violation, you have your flaw, and the trace tells you where to read. Only a pass sends you further down the list, and a pass is where most plausible specs live. That is the uncomfortable part of the clinic: the specs that need the most care are the ones whose first run is green.
+The order also tells you when to stop. If SANY fails, there is nothing to measure yet: fix the name and run again. If the author's cfg reports a violation, you have your flaw, and the trace tells you where to read. Only a pass sends you further down the list, and every plausible spec's first run is a pass, by definition. That is the uncomfortable part of the clinic: the specs that need the most care are the ones whose first run is green.
 
 :::tlc src=chapters/15-distrust-fluent-specs/ai/6-semaphore/output/Semaphore.cfg
-`./tla ai-check` runs SANY, then TLC with the cfg next to the module, then coverage and every `@witness` in the cfg header, then the systematic mutants of `./tla mutate`, judged by the cfg's invariants. Each mutant is either killed (some property fails on it), survives, or is discarded because it does not parse or TLC reports an error. Mutants run with deadlock checking off, so a dropped action shows up as a survivor, never as a deadlock; check it separately, with coverage, a witness or a deadlock run.
+`./tla ai-check` runs SANY, then TLC with the cfg next to the module, then coverage and every `@witness` in the cfg header, then the systematic mutants of `./tla mutate`, judged by the cfg's invariants and properties. It runs at most twelve mutants, so the report is a sample of the list. Each mutant is either killed (some property fails on it), survives, or is discarded because it does not parse, TLC reports an error, or it runs too long. Mutants run with deadlock checking off, so a dropped action shows up as a survivor, never as a deadlock; check it separately, with coverage, a witness or a deadlock run.
 :::
 
 Two of the six are correct, and that matters as much as the four that are not. If every AI item were wrong, you would learn to reject AI output on sight, which is as uncalibrated as accepting it. For a correct item, "I found nothing" is not the answer. The answer is evidence a sceptic would accept:
@@ -134,7 +134,7 @@ The clinic finds flaws the tools can see. A spec can parse, pass, reach every wi
 
 ## IN YOUR EDITOR
 
-Two items of the safe-AI checklist from 00-04 matter most in this chapter. Read every spec, cfg and diff an assistant hands you before you run it, and run it inside the dev container. And keep proprietary specs, customer data and credentials out of third-party AI tools unless your organisation has approved it; strip identifiers before you paste a spec anywhere.
+Two items of the safe-AI checklist from 00-04 matter most in this chapter. Skim every spec, cfg and diff an assistant hands you for unsafe content (network calls, shell commands, edits to protected files) before you run it, and run it inside the dev container; the close review for correctness still comes after the tools. And keep proprietary specs, customer data and credentials out of third-party AI tools unless your organisation has approved it; strip identifiers before you paste a spec anywhere.
 
 The six items are `chapters/15-distrust-fluent-specs/ai/2-rate-limiter/` to `ai/7-drawbridge/`. Run the full report on any one of them, for example:
 

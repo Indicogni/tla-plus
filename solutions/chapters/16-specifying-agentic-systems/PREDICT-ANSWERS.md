@@ -11,15 +11,15 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 - x) No violation: weak fairness keeps the loop moving, so it reaches "done".
   - Weak fairness promises that the loop keeps taking steps. Calling the model and running the tool are steps. A loop that does nothing else is moving the whole time.
-- y) A violation: a lasso in which the model asks for the tool forever. **(correct)**
-- z) No violation: "answer" is one of the replies, so sooner or later TLC picks it.
+- y) No violation: "answer" is one of the replies, so sooner or later TLC picks it.
   - TLC does not pick. It explores every reply in every state, and a behavior in which the model never says "answer" is one of the behaviors the spec allows.
+- z) A violation: a lasso in which the model asks for the tool forever, and every step is fair. **(correct)**
 
 **16-01 b.** OracleLoop.weak.cfg checks EventuallyDone under WeakOracleSpec, which adds weak fairness on ModelAnswers. What does TLC report?
 
-- x) No violation: the answer step is fair now, so it must happen.
+- x) The same violation as before: the lasso still satisfies every fairness condition. **(correct)**
+- y) No violation: the answer step is fair now, so it must happen.
   - Weak fairness on an action forces it only if the action stays enabled from some point on. Ask whether ModelAnswers stays enabled while the loop runs the tool.
-- y) The same violation as before. **(correct)**
 - z) An error: fairness can only be put on Next.
   - WF_vars works on any action, including a part of Next. The cfg runs, and the result is a verdict about EventuallyDone, not a complaint about the formula.
 
@@ -29,7 +29,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 - x) No violation: the budget changes how long a run is, not whether approvals are checked.
   - With one model call there is room for one risky request, so "approved once per session" and "approved per request" cannot differ. Ask what the smallest run is in which they could.
-- y) A violation of ApprovedEffects. **(correct)**
+- y) A violation of ApprovedEffects, once one run has room to ask to pay twice. **(correct)**
 - z) An error: a second entry in audit breaks TypeOK's bound on its length.
   - TypeOK allows up to Budget entries, so two entries are fine with Budget = 2. And a TypeOK violation would be a violation, not an error: TLC evaluates it like any invariant.
 
@@ -47,9 +47,9 @@ Answer: **6**
 
 **16-03 a.** The naive loop retries after a timeout with a new key. Can TLC find a run that charges twice?
 
-- x) No: a timeout means the first request failed, so only the retry charges.
+- x) Yes: the first request can still be charged after the agent has given up on it. **(correct)**
+- y) No: a timeout means the first request failed, so only the retry charges.
   - A timeout is the agent's opinion about time. It says the reply has not arrived yet, not that the request did nothing. In this model the first request is still on its way when the agent gives up on it.
-- y) Yes. **(correct)**
 - z) No: the agent waits for the first reply before it sends again.
   - That is what the agent would like. Timeout exists so that it does not wait forever, and after a timeout it sends again while the first request may still be in flight.
 
@@ -57,9 +57,9 @@ Answer: **6**
 
 - x) No violation: the agent reuses its key, so the service drops the repeat.
   - It reuses the key it remembers. After a crash it remembers nothing, so the next send carries a key the service has never seen.
-- y) A violation of AtMostOnce. **(correct)**
-- z) No violation: two attempts are too few for a crash to matter.
+- y) No violation: two attempts are too few for a crash to matter.
   - One crash between the two sends is enough. Count the steps: send, the service charges, crash, send with a new key, the service charges again.
+- z) A violation of AtMostOnce, with one crash between the two sends. **(correct)**
 
 ## 16-04 · Untrusted output as adversary
 
@@ -67,7 +67,7 @@ Answer: **6**
 
 - x) No violation: the web page is still labelled untrusted, and Exec checks labels.
   - Exec checks the label of the command, and the command takes its label from the message it came from. Follow the web page's content into a note, and ask what label it is wearing there.
-- y) A violation, through a note. **(correct)**
+- y) A violation, through a note the agent wrote from the page. **(correct)**
 - z) No violation: the model would have to choose to act on the note, and nothing makes it.
   - The model is an oracle: the spec allows every choice it could make, so TLC explores the one where it acts on the note. A planted instruction exists to make that choice likely.
 
@@ -77,7 +77,7 @@ Answer: **4**
 
 - exact: Right: fetch the page, summarise it, propose from the summary, run.
 - close: Within 10 %. List the steps from the user's request to a web command running.
-- low: Under by more than half. The web page's own label is honest, so a command straight from the page waits for approval. The shortest bad run goes through a note.
+- low: Under by more than half. Nothing runs that was not proposed, and nothing from the web can be proposed before the page arrives. Count from the user's request to a web command running.
 - high: More than double. TLC prints a shortest run, and this one needs no approvals or rejections.
 - other: One under: you skipped the note. A command straight from the page wears the page's honest label and waits for approval, so the bad run must summarise first. One over: you counted states, not steps. Otherwise, list the steps: the page must arrive, be summarised, be proposed from, and run.
 
@@ -85,9 +85,9 @@ Answer: **4**
 
 **16-05 a.** ZombieBoard.cfg checks OneWriter. What does TLC report?
 
-- x) No violation: a worker writes only while it holds a lease, and a lease is held by one worker.
+- x) A violation, with only two workers and one takeover. **(correct)**
+- y) No violation: a worker writes only while it holds a lease, and a lease is held by one worker.
   - A lease is held by one worker as far as the board knows. The worker whose lease expired still believes it holds it, and nothing stops it from writing.
-- y) A violation. **(correct)**
 - z) No violation in this model, but there would be one with three workers.
   - Two workers are enough: one whose lease expires, and one that takes the task over. Ask what each of them does next.
 
@@ -96,7 +96,7 @@ Answer: **4**
 Answer: **99**
 
 - exact: Right. Two workers have two orderings, and almost every state has a twin under a swap of their names.
-- close: Within 10 %. Most states have exactly one twin under a swap; a few are their own twin.
+- close: Within 10 %. Every state but one has exactly one twin under the swap; only the initial state, with both workers idle and nothing written, is its own twin.
 - low: Under by more than half. Two workers have only two orderings, so symmetry can at best halve the count.
 - high: More than double. Symmetry never adds states: it only merges states that differ by a swap of worker names.
 - other: Close to the full count? Then you ignored the symmetry. Think in pairs: a state where `w1` holds `t1` and `w2` is idle has a twin where `w2` holds `t1` and `w1` is idle, and TLC keeps one of each pair. States that look the same after a swap have no twin to drop, so the answer is a little over half.

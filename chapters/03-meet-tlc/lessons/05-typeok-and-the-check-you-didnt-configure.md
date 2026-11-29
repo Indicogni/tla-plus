@@ -16,7 +16,7 @@ One card on generated versus distinct states, one on why an invariant's trace st
 
 ## COMMIT
 
-A new spec: `specs/Thermostat.tla`. A room, a heater, and a controller that keeps the room within `Band = 2` degrees of `Target = 20`. The room warms one degree per step while the heater is on and cools one degree while it is off; the controller switches the heater at the edges of the band. The requirement is `Comfortable`: the temperature stays inside the band.
+Back to `specs/Thermostat.tla`, which you counted in 03-04. A room, a heater, and a controller that keeps the room within `Band = 2` degrees of `Target = 20`. The room warms one degree per step while the heater is on and cools one degree while it is off; the controller switches the heater at the edges of the band. The requirement is `Comfortable`: the temperature stays inside the band.
 
 A teammate's copy, `specs/DriftingThermostat.tla`, has an off-by-one: the room can warm one degree past the top of the band. Its cfg lists a single invariant:
 
@@ -29,12 +29,12 @@ id: a
 kind: choice
 prompt: DriftingThermostat.cfg names only INVARIANT TypeOK. The spec defines Comfortable, which is false once the room drifts. What does TLC report?
 choice: x | A violation of Comfortable. | misc=property-not-configured
-choice: y | No violation. | correct
+choice: y | No violation, so TLC has shown that this thermostat keeps the room comfortable. | misc=tlc-proved-it
 choice: z | A violation of TypeOK, since the room is too warm. | misc=type-only-invariant
-choice: w | No violation, so TLC has shown that this thermostat keeps the room comfortable. | misc=tlc-proved-it
+choice: w | No violation. | correct
 feedback: x | TLC checks the invariants the cfg names, and only those. Comfortable is defined in the module, but defining a formula does not ask TLC to check it.
+feedback: y | The verdict is right and the conclusion is not. TLC never looked at Comfortable here.
 feedback: z | TypeOK here says only that temp is a natural number and heater is "on" or "off". A room one degree too warm is still a natural number. TypeOK describes the kind of value, not the requirement.
-feedback: w | The verdict is right and the conclusion is not. TLC never looked at Comfortable here. Even a cfg that names it would give you "no violation found in this model", which is a fact about one finite model, not a statement about every thermostat.
 ```
 
 A second teammate's copy, `specs/StuckThermostat.tla`, makes TLC report a *deadlock*: a reachable state in which no `Next` step is possible, so only stuttering steps, which change nothing, remain. The teammate's fix was to add one line to the cfg:
@@ -79,7 +79,7 @@ The stuck thermostat, before and after the teammate's fix:
 :::expected 03-meet-tlc/specs/StuckThermostat
 
 :::reveal b
-Before the fix, TLC reports a deadlock after a trace of {{fact 03-meet-tlc/specs/StuckThermostat trace_states}} states: the room cools to the bottom of the band, and nothing can happen next. After it, no violation, in {{fact 03-meet-tlc/specs/StuckThermostat.masked distinct}} distinct states. The working thermostat has {{fact 03-meet-tlc/specs/Thermostat distinct}}. The line `expected outcome met: coverage-gap SwitchOn` says the cfg's author expected `SwitchOn` never to fire, and it did not. `Warm` and `SwitchOff` never fire either: both need the heater on.
+Before the fix, TLC reports a deadlock after a trace of {{fact 03-meet-tlc/specs/StuckThermostat trace_states}} states: the room cools to the bottom of the band, and nothing can happen next. After it, no violation, in {{fact 03-meet-tlc/specs/StuckThermostat.masked distinct}} distinct states. The working thermostat has {{fact 03-meet-tlc/specs/Thermostat distinct}}. The line `expected outcome met: coverage-gap SwitchOn` says the cfg's author expected `SwitchOn` never to fire, and it did not. Read the spec and you can see that `Warm` and `SwitchOff` cannot fire either: both need the heater on.
 :::
 
 ## REASON
@@ -92,7 +92,7 @@ If you expected a `Comfortable` violation, you assumed TLC checks what the spec 
 | Only if the cfg names it | each `INVARIANT` and each `PROPERTY` |
 | Never | everything else the module defines, however important its name sounds |
 
-The gap between the second row and the third has a name in this course: the check you didn't configure. It is the most common way a real model passes when it should not.
+The gap between the second row and the third has a name in this course: the check you didn't configure. The requirement exists in the module, and nobody asked TLC to check it.
 
 Start with `TypeOK`:
 
@@ -102,7 +102,7 @@ TypeOK ==
     /\ heater \in {"on", "off"}
 ```
 
-TLA+ has no types. `TypeOK` is an ordinary invariant that says what kind of value each variable holds, and the course always lists it first. It earns its place by catching a whole family of slips early: a misspelt string, a counter that goes negative, a variable set to the wrong kind of thing. TLC reports the violation in the state where the bad value first appears, not later, where it finally breaks something. In the Warm-up exercise, a teammate's thermostat deadlocks after a trace of {{fact 03-meet-tlc/exercises/05-ex1-type-the-thermostat/Thermostat trace_states}} states. With `TypeOK` written, TLC stops after {{fact solutions/03-meet-tlc/exercises/05-ex1-type-the-thermostat/Thermostat trace_states}}, on the step that wrote the bad value, and the steps in between are the bug travelling.
+TLA+ has no types (lesson 05-05 comes back to what that means). `TypeOK` is an ordinary invariant that says what kind of value each variable holds, and the course always lists it first. It earns its place by catching a whole family of slips early: a misspelt string, a counter that goes negative, a variable set to the wrong kind of thing. TLC reports the violation in the state where the bad value first appears, not later, where it finally breaks something. In the Warm-up exercise, a teammate's thermostat deadlocks after a trace of {{fact 03-meet-tlc/exercises/05-ex1-type-the-thermostat/Thermostat trace_states}} states. With `TypeOK` written, TLC stops after {{fact solutions/03-meet-tlc/exercises/05-ex1-type-the-thermostat/Thermostat trace_states}}, on the step that wrote the bad value, and the steps in between are the bug travelling.
 
 What `TypeOK` does not do is state the requirement. "The room stays comfortable" needs its own invariant, and that invariant needs its own `INVARIANT` line.
 
@@ -114,7 +114,7 @@ They were never reached. The room cools to the bottom of the band and stops, bec
 By default TLC reports a deadlock when it reaches a state with no `Next` successor: only stuttering is left. `CHECK_DEADLOCK FALSE` in the cfg turns that check off. The course never passes the command-line switch for the same purpose: when deadlock checking is off, the cfg says so, with a comment explaining why stopping is intended.
 :::
 
-Stopping can be intended. A batch job that has processed its last item has nothing left to do, and a spec of it should say so. Then turning the check off is honest, and the comment says why. The teammate's comment would have to say "TLC kept complaining", which is not a reason.
+Stopping can be intended. A batch job that has processed its last item has nothing left to do, and a spec of it should say so. Then turning the check off is honest, and the comment says why. It is also blunt: the flag silences every dead end, not only the intended one, so a batch job that also stalls halfway would pass. A sharper fix keeps the check on and adds a disjunct to `Next` that lets the finished state stutter, such as `Done == finished /\ UNCHANGED vars`. The teammate's comment would have to say "TLC kept complaining", which is not a reason.
 
 When a run surprises you, the standard module `TLC` has debugging aids. The course keeps them in a wrapper, `specs/MCThermostat.tla`, so the model itself stays clean:
 
@@ -122,7 +122,7 @@ When a run surprises you, the standard module `TLC` has debugging aids. The cour
 Shallow == TLCGet("level") < 4
 ```
 
-`TLCGet("level")` is the number of states on the path from an initial state to the current one, counting both ends, so an initial state is at level 1. `specs/MCThermostat.cfg` checks `Shallow` as an invariant.
+Evaluated in an invariant, `TLCGet("level")` is the number of states on the path from an initial state to the current one, counting both ends, so an initial state is at level 1. (While TLC evaluates `Init` itself, it is zero.) `specs/MCThermostat.cfg` checks `Shallow` as an invariant.
 
 :::fold Write something before opening: where does Shallow stop TLC, and what will the trace show?
 At the first state four levels deep, which is three steps from the start. Like any violated invariant, it comes with the path to that state, so you see what the system does in its first few steps without reading the raw log:
@@ -130,7 +130,7 @@ At the first state four levels deep, which is three steps from the start. Like a
 {{output 03-meet-tlc/specs/MCThermostat}}
 :::
 
-Two more aids sit in the same wrapper. `ShowState`, built on `PrintT`, prints each distinct state once, when TLC first checks it, and never fails (`MCThermostat.print.cfg`). `AlarmBelowTarget`, built on `Assert`, stops TLC with an *error* quoting its message when its condition is false (`MCThermostat.assert.cfg`). `CONCEPTS.md` sums up all three.
+Two more aids sit in the same wrapper. `ShowState`, built on `PrintT`, prints each distinct state once, when TLC first checks it, and never fails (`MCThermostat.print.cfg`). `AlarmBelowTarget`, built on `Assert`, stops TLC with an *error* quoting its message when its condition is false (`MCThermostat.assert.cfg`). `./tla`'s summary does not show either: the printed states and the quoted message are in the raw log whose path it prints. `CONCEPTS.md` sums up all three.
 
 :::fold Write something before opening: the working Thermostat passes with Comfortable named. Can you now say the thermostat is correct?
 No. You can say: TLC found no violation of `TypeOK` or `Comfortable` in the model with `Target = 20` and `Band = 2`, in which every action fired and both witnesses were reached. That sentence is longer, and every word of it is true.
@@ -141,7 +141,7 @@ TLC does not establish that a spec is correct. A model check is an exhaustive se
 :::
 
 :::did-not-show
-TLC checked the invariants each cfg names, in one model per cfg, with `Target = 20` and `Band = 2`. It did not check properties the module defines but the cfg omits, or deadlock where a cfg turns that off. It did not model time, heat flow, sensor noise, or a relay that sticks. Every result here is "no violation found in this model", never "correct".
+TLC checked the invariants each cfg names, in one model per cfg, with `Target = 20` and `Band = 2`. It did not check properties the module defines but the cfg omits, or deadlock where a cfg turns that off. It did not model time, heat flow, sensor noise, or a relay that sticks.
 :::
 
 ## IN YOUR EDITOR

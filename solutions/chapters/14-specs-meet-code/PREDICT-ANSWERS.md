@@ -48,10 +48,10 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 Answer: **6**
 
 - exact: Right. The loss happened earlier; this is the first record that shows it.
-- close: For an answer this small, within 10 % is the answer itself. If you were off by one, count again from the top: the replay numbers records from 1, skipping the comment line.
+- close: For an answer this small, within 10 % is the answer itself.
 - low: Under by more than half. The first records are ordinary puts and reads that KVStore allows; nothing had gone wrong yet.
 - high: More than double. Something visible goes wrong much earlier than that. Look for the first record whose content contradicts what the spec would hold.
-- other: If you said 4 or 5, you pointed at the crash or the recovery, where the value was lost. KVStore allows a crash and a recovery at that point, so both records match. The replay can only diverge at a record that says something the spec cannot.
+- other: If you said 4 or 5, you pointed at the crash or the recovery, where the value was lost. KVStore allows a crash and a recovery at that point, so both records match. The replay can only diverge at a record that says something the spec cannot. If you said 7, count again from the top: the replay numbers records from 1, skipping the comment line.
 
 **14-03 b.** The replay diverges. What does the divergence establish by itself?
 
@@ -108,13 +108,11 @@ Answer: **6**
   - C's change matters only for a write after the lease ran out, and seed 8 has none. A log can only show a bug that the run actually hit.
 - v) A and B.
   - B's late renewal makes the right change to expires; what is wrong is that it was allowed at all. The owner's MatchRenew is LeaseKV's Renew, guard included, so no step matches it.
-- w) None: three versions in forty seconds cannot all be right.
-  - The speed of writing says nothing either way. A follows the formulas, and the run never asks C the question it gets wrong.
 
 **14-06 b.** The agent's own TraceSpec replays B's seed 8 log. What does it report?
 
 - x) Rejected at the same record as the owner's TraceSpec: a log is a log.
   - The verdict depends on the log and on the matchers that read it. The agent's renew matcher encodes the agent's reading of "renew", and B was written from the same reading.
 - y) Trace accepted. **(correct)**
-- z) An error: it was written for a different contract.
-  - It uses the same variables, the same log format and the same constants. It parses and runs. It disagrees with the owner about what a renewal needs, quietly.
+- z) Rejected at the late renewal: the agent's matchers check the record's tick against the spec's clock.
+  - They do, and the ticks agree: the record says 4 and the spec's clock is at 4. Matching the clock says when the request came, not whether the lease was still valid then, and the agent's MatchRenew never asks the second question.

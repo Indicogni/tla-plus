@@ -4,26 +4,18 @@
 (* A key-value store split across nodes, one shard per key, with resharding:
    a controller moves a key from node to node while clients read and write.
    It abstracts away replication inside a shard, crashes, client routing and
-   retries (a refused request is a stutter), and the controller's own fault
+   retries (a refused request changes nothing, so no action takes it), and the controller's own fault
    tolerance: the shard map is one variable. *)
 EXTENDS Naturals
 
 CONSTANTS
-    Keys,       \* the keys, one shard each; the grader uses {k1, k2}: two keys,
-                \* so a move of one key can interleave with traffic on the other
-    Nodes,      \* the nodes; the grader uses {n1, n2}: a move needs two, and a
-                \* key can leave a node and come back to it
-    Vals,       \* the values a client may write; the grader uses {1, 2}, so a
-                \* newer write can differ from an older one. Every key starts at 0
-    Clients,    \* the clients; the grader uses {c1}: one client already races
-                \* every move. A second multiplies the states and finds no new
-                \* safety bug; it would tell per-client fairness from one joint
-                \* condition, which with one client is the same formula
-    MaxMoves,   \* how many moves the controller may start in one run; the grader
-                \* uses 3. Two moves let an old copy reach a node that has given
-                \* the key away. The third lets the oldest copy reach the key's
-                \* owner while a newer copy is still on its way there, and only
-                \* the version tells those two copies apart
+    Keys,       \* the keys, one shard each; the grader uses {k1, k2}
+    Nodes,      \* the nodes; the grader uses {n1, n2}
+    Vals,       \* the values a client may write; the grader uses {1, 2}.
+                \* Every key starts at 0
+    Clients,    \* the clients; the grader uses {c1}
+    MaxMoves,   \* how many moves the controller may start in one run; the
+                \* grader uses 3
     None        \* a model value: "no request" and "no answer yet"
 
 \* What a client may ask. A get carries val 0 until a node fills in the answer.
@@ -79,7 +71,7 @@ Ask(c, r) ==
     /\ UNCHANGED << owner, version, data, serving, installed, net, reply >>
 \* <<< GAP g3
 
-\* >>> GAP g4 (capstone): node n carries out c's put, if n serves the key. A node that does not serve it refuses, and a refusal changes nothing.
+\* >>> GAP g4 (capstone): node n carries out c's put, if n serves the key. Otherwise Put(c, n) is disabled: a refusal is not a step, and the replay checks ENABLED.
 Put(c, n) ==
     /\ pending[c] # None
     /\ pending[c].op = "put"
@@ -90,7 +82,7 @@ Put(c, n) ==
     /\ UNCHANGED << owner, version, serving, installed, net >>
 \* <<< GAP g4
 
-\* >>> GAP g5 (capstone): node n answers c's get with its own copy, if n serves the key.
+\* >>> GAP g5 (capstone): node n answers c's get with its own copy, if n serves the key; otherwise Get(c, n) is disabled, as Put is.
 Get(c, n) ==
     /\ pending[c] # None
     /\ pending[c].op = "get"
@@ -116,9 +108,9 @@ BeginMove(k, dst) ==
     /\ UNCHANGED << data, installed, pending, reply >>
 \* <<< GAP g6
 
-\* >>> GAP g7 (capstone): copy m, if it is in net, arrives; its destination installs it and starts serving, unless the copy is no newer than the last one it installed.
-\* A duplicate, or a copy from a move that has since been overtaken, is
-\* ignored, and ignoring changes nothing: it is a stutter, not an action.
+\* >>> GAP g7 (capstone): copy m, if it is in net, arrives; its destination installs it and starts serving, unless the copy is no newer than the last one it installed. Then Install(m) is disabled: ignoring a copy is not a step.
+\* A duplicate, or a copy from a move that has since been overtaken, fails
+\* the version check.
 Install(m) ==
     /\ m \in net
     /\ m.key \notin serving[m.to]
@@ -138,16 +130,12 @@ Next ==
 \* >>> GAP g8 (capstone): the behavior spec, with the fairness your Liveness needs and the real mechanism behind each part.
 \* A copy in flight lands: the sender resends until the destination
 \* acknowledges, and a network that loses every resend is not one we run on.
-\* Once some copy can land, it stays able to land until it does, so weak
-\* fairness is enough.
-\* A waiting client is answered if some node serves its key again and again:
-\* the client library keeps retrying, and a retry that comes while a node
-\* serves the key succeeds. That is strong fairness. Weak fairness asks for
-\* the step only if it stays enabled without a break, and every move breaks
-\* it: a controller that moves the key again each time it lands would starve
-\* a weakly fair client. In these cfgs weak fairness passes too, but only
-\* because MaxMoves stops the moves. One condition per client, so that a
-\* busy client cannot starve a quiet one.
+\* Once some copy can land, it stays able to land until it does: weak.
+\* A waiting client is answered: the client library keeps retrying, and a
+\* retry that comes while some node serves the key succeeds. Every move
+\* closes the key for a while, so the step is enabled again and again but
+\* not without a break: strong (templates/DECISIONS.md, "Fairness"). One
+\* condition per client, so that a busy client cannot starve a quiet one.
 \* Nothing forces a client to ask or the controller to move, so neither is
 \* fair.
 Spec ==
@@ -156,8 +144,7 @@ Spec ==
     /\ \A c \in Clients : SF_vars(\E n \in Nodes : Put(c, n) \/ Get(c, n))
     /\ WF_vars(\E m \in net : Install(m))
 
-\* The same spec with weakly fair clients, for ShardedKVProps.wf.cfg: in this
-\* model it passes Liveness as well, which is why the comment above matters.
+\* The same spec with weakly fair clients, for ShardedKVProps.wf.cfg.
 WeaklyFairSpec ==
     /\ Init
     /\ [][Next]_vars

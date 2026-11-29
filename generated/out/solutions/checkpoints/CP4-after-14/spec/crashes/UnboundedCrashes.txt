@@ -1,0 +1,14 @@
+solutions/checkpoints/CP4-after-14/spec/crashes/UnboundedCrashes  UnboundedCrashes.cfg  (Clients={c1, c2})
+parse ok
+model check: temporal property Liveness violated; lasso of 8 states, looping back to state 3; 521 distinct states
+expected outcome met: property Liveness
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     client = (c1 :> "editing" @@ c2 :> "editing"), mem = {}, disk = {}, net = {}, up = TRUE
+  2  Save     client: (c1 :> "editing" @@ c2 :> "editing") -> (c1 :> "saving" @@ c2 :> "editing"), net: {} -> {<<"save", c1>>}
+  3  Crash    up: TRUE -> FALSE
+  4  Lose     net: {<<"save", c1>>} -> {}
+  5  Resend   net: {} -> {<<"save", c1>>}
+  6  Lose     net: {<<"save", c1>>} -> {}
+  7  Restart  up: FALSE -> TRUE
+  8  Crash    up: TRUE -> FALSE
+     Resend(c1)  back to state 3

@@ -110,8 +110,9 @@ Spec ==
     \* charger's "power restored" signal and plugs in on that signal rather
     \* than checking at random moments. Broken by power that drops again
     \* faster than the controller can react, every time.
-    \* Weak: only the controller's own step moves the turn on, and a car that
-    \* asks hands the turn to Plug. Kept by the controller's process being
+    \* Weak: while the charger is free and no car asks at the turn's bay,
+    \* Pass stays enabled until it happens, unless a car there asks and
+    \* hands the turn to Plug. Kept by the controller's process being
     \* scheduled; broken if the controller crashes.
     /\ WF_vars(Pass)
     \* Weak: nothing but Unplug frees a busy charger. Kept by the charger

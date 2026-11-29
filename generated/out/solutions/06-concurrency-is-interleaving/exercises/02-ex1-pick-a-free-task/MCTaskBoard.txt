@@ -1,6 +1,8 @@
-solutions/06-concurrency-is-interleaving/exercises/02-ex1-pick-a-free-task/MCTaskBoard  MCTaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, None=None)
+solutions/06-concurrency-is-interleaving/exercises/02-ex1-pick-a-free-task/MCTaskBoard  MCTaskBoard.cfg  (Workers={w1, w2}, Tasks={t1, t2}, None=None, T1=t1, T2=t2)
 parse ok
 model check: no violation found in 59 distinct states (89 generated, depth 9)
 expected outcome met: pass
 coverage: all 5 actions fired
 witness BoardCleared reached (trace of 5 states)
+witness FirstPickT1 reached (trace of 2 states)
+witness FirstPickT2 reached (trace of 2 states)

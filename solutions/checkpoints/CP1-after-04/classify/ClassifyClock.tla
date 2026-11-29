@@ -1,7 +1,7 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
 ----------------------------- MODULE ClassifyClock -----------------------------
-(* Evidence for classify items 5 and 8 of CP1: an hour-and-minute clock, and
+(* Evidence for classify item 5 of CP1: an hour-and-minute clock, and
    two action properties about its hour hand that differ only in their
    subscript. Abstracted away: seconds, and real hours of 60 minutes. *)
 EXTENDS Naturals

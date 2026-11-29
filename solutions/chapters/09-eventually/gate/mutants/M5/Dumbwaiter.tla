@@ -99,7 +99,9 @@ Next ==
     \/ Turn
 
 \* >>> GAP g9 (gate): the behaviors, plus the assumption your Liveness needs. Say in a comment what it assumes.
-\* The assumption: the dumbwaiter does not stop while it can still take a step.
+\* The assumption: the dumbwaiter does not stop while a real step is possible.
+\* Call is in Next, so it also says that, when no floor is waiting, someone
+\* presses a button: the house keeps sending trays.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 \* <<< GAP g9
 

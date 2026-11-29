@@ -1,9 +1,10 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
 ---------------------------- MODULE AgentLeaseTrace ----------------------------
-(* A TraceSpec for the lease service's logs, written by the same coding
-   agent that wrote implementation B, in the same session, from the same
-   reading of the contract. Provenance: curated, for exercise 14-06-ex2.
+(* A TraceSpec for the lease service's logs, in the style of one written
+   by the coding agent of lesson 14-06's scenario, from the same reading of
+   the contract as implementation B. Provenance: curated, for exercise
+   14-06-ex2.
 
    Each matcher restates the rule it checks. A refused request changes
    nothing, so the refusal matchers only check that nothing changed. *)

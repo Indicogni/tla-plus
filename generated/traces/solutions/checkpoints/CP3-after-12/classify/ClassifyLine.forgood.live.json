@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/classify/ClassifyLine.forgood.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "FreeForGood"},
+  "vars": ["line", "caller"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"line": "free", "caller": "redialling"},
+      "text": {"line": "\"free\"", "caller": "\"redialling\""}
+    },
+    {
+      "n": 2,
+      "action": "Flip",
+      "v": {"line": "busy", "caller": "redialling"},
+      "text": {"line": "\"busy\"", "caller": "\"redialling\""}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "Flip",
+  "stutter": false
+}

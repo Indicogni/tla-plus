@@ -3,8 +3,9 @@
 // Copyright (c) 2026 Indicogni LLC
 //
 // Name-denylist scan (AUTHORING §12.4). The list never lives in the repository, in any form.
-// In CI, weekly.yml passes it from a repository secret through the NAME_DENYLIST environment
-// variable (one name per line), on main and on schedule only. Locally, point --file at an
+// In CI, weekly.yml passes it from the secret NAME_DENYLIST of the environment "name-denylist"
+// (deployment branches: main only; never a repository secret) through the NAME_DENYLIST
+// environment variable (one name per line), on main and on schedule only. Locally, point --file at an
 // untracked list (the pre-commit hook uses .git/info/name-denylist).
 //
 //   NAME_DENYLIST="$(cat list)" node scripts/ci/name-denylist-scan.mjs [--history]

@@ -7,7 +7,7 @@ revisit: 05-03
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # rep-06 · First come, first served
 
-**Tier:** idiom rep. **Time:** about 10 minutes. AI is allowed for reps, as for Warm-up and Core practice; it will not make you faster at the thing a rep trains, and a rep it makes green by editing a cfg is not done.
+**Tier:** idiom rep. **Time:** about 10 minutes.
 
 Callers wait on hold in a sequence, oldest first. Write the step where the agent answers.
 

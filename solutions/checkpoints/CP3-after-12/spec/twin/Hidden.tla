@@ -68,10 +68,10 @@ ReplyLostSeen == station = "sending" /\ craft = "done" /\ link = {}
 \* @lesson 08-03
 StrayCmdAfterConfirm == station = "confirmed" /\ "cmd" \in link
 
-\* A stray command packet reached the craft after confirmation, and the
-\* craft replied to it: the craft cannot see the station.
+\* The command is confirmed, and the craft can still act on a stray command
+\* packet: the craft cannot see the station.
 \* @lesson 08-05
-StrayReplyAfterConfirm == station = "confirmed" /\ "reply" \in link
+StrayCmdExecutable == station = "confirmed" /\ ENABLED Execute
 
 \* @lesson 10-05
 BothInFlight == "cmd" \in link /\ "reply" \in link

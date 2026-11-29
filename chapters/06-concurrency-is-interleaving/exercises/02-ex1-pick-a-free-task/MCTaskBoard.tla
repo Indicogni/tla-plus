@@ -5,8 +5,19 @@
    other worker stands between its pick and its claim, so nobody can claim a
    task behind another worker's back. With that rule, a Pick that chooses
    only tasks nobody owns never breaks ClaimsHold, and the board is cleared.
-   Leave this file as it is. *)
+   The two FirstPick witnesses check that the first pick can be either task:
+   a Pick that follows a fixed rule, such as CHOOSE, reaches only one of
+   them. Leave this file as it is. *)
 EXTENDS TaskBoard
+
+CONSTANTS T1, T2  \* the cfg names the two tasks again, to state the witnesses
+
+\* Witnesses: with the board still empty, a worker has picked T1; and, in
+\* another run, T2.
+FirstPickT1 ==
+    \E w \in Workers : pc[w] = "claim" /\ mine[w] = T1 /\ \A t \in Tasks : owner[t] = None
+FirstPickT2 ==
+    \E w \in Workers : pc[w] = "claim" /\ mine[w] = T2 /\ \A t \in Tasks : owner[t] = None
 
 OnePick(w) ==
     /\ \A q \in Workers : pc[q] # "claim"

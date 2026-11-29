@@ -3,13 +3,15 @@
 ---------------------------- MODULE RecantingCommit----------------------------
 (* TwoPhaseCommit with one change, marked below: a participant may give up
    after it has voted yes. The bug needs every participant to vote yes
-   first, which makes it rare in random runs and easy for breadth-first
-   search. It abstracts away what TwoPhaseCommit abstracts away. *)
+   before any participant gives up without voting and before the
+   coordinator aborts, which makes it rare in random runs and easy for
+   breadth-first search. It abstracts away what TwoPhaseCommit abstracts away. *)
 EXTENDS FiniteSets
 
 CONSTANTS
     Participants    \* a set of model values; the cfgs use 3 (breadth-first)
-                    \* and 10 (simulation, far too many for breadth-first)
+                    \* and 10 (simulation, where the model's size barely
+                    \* matters)
 
 VARIABLES
     part,   \* part[p]: "working", "ready", "committed" or "aborted"

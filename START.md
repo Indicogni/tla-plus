@@ -15,7 +15,7 @@ Codespaces usage counts against your GitHub account's quota.
 
 ## Option 2: the dev container on your machine
 
-With Docker and VS Code (Dev Containers extension) installed, open the folder and choose **Reopen in Container**. The container is the same as in Codespaces. It forwards no ports and adds no privileges. This is also the place to run code that an AI assistant or a teammate wrote for you.
+With Docker and VS Code (Dev Containers extension) installed, open the folder and choose **Reopen in Container**. The container is the same as in Codespaces. It forwards no ports and adds no privileges. This is also the place to run code that an AI assistant or a teammate wrote for you, after reading it. It is not a sandbox: lesson 00-04 says what it does not isolate.
 
 ## Option 3: manual install
 

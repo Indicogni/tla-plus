@@ -32,13 +32,15 @@ The skeleton's first run stops with a TLC error. So did the bike dock's in CP1, 
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `PickPack.cfg` passes, with every action firing and `ShippedWhileBusy` reached.
-3. Hidden checks hold on your spec: about the shelf, the pickers' hands, what the shop may believe, how the warehouse's record and the shop's view of an order may change from one state to the next, and that the system stops only when every order has shipped.
+2. The supplied `PickPack.cfg` passes on your spec, with every action firing and `ShippedWhileBusy` reached.
+3. Hidden checks hold on your spec: about the shelf, the pickers' hands, what the shop may believe, how the network, the warehouse's record and the shop's view of an order may change from one state to the next, and that the system stops only when every order has shipped.
 4. Every action fires under the hidden checks.
-5. Hidden witnesses are reached: every order shipped; both pickers busy at once; one picker who has picked both orders, one after the other; and an order that has shipped while its pick request is still in the network (on this network that is every shipped order, since nothing is ever removed), at a moment when some picker's hands are empty and the other order has been requested but not yet picked.
+5. Hidden witnesses are reached: every order shipped; both pickers busy at once; one picker who has picked both orders, one after the other; and a shipped order whose pick request could still be received again, at a moment when some picker's hands are empty and the other order has been requested but not yet picked.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
 
-A pass means TLC found no violation in these models, with two orders and two pickers. It says nothing about larger sizes. One sentence of the requirement is yours alone to check: the shop knows only what reaches it. A `Ship` that reads the warehouse's variables instead of a message can reach exactly the same states, so no check on states can tell the difference. Read your `Ship` once more with that in mind.
+The grader does not run `PickPackProps.cfg`. It checks your `Safety` on your own spec with three orders, and `./tla check checkpoints/CP2-after-08/spec` runs it alongside `PickPack.cfg`.
+
+A pass means TLC found no violation in these models, with two orders and two pickers. It says nothing about larger sizes. One sentence of the requirement is yours alone to check: the shop knows only what reaches it. A `Ship` that reads the warehouse's variables to learn what the packed message says, that the order was picked and is no longer in anyone's hands, can reach exactly the same states, so no check on states can tell the difference. Read your `Ship` once more with that in mind.
 
 Run it from the repository root:
 

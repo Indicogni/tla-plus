@@ -319,7 +319,7 @@ function explorer(fig, api, { builder }) {
       const a = pos.get(s.id);
       const bad = marksOf(s.id).length > 0;
       const txt = labelMode === 'values' ? nodeLabel(s) : `s${s.id}`;
-      const g = svg('g', { class: 'sg-n', tabindex: '-1', role: 'button', 'data-id': s.id, 'aria-label': ariaOf(s.id) },
+      const g = svg('g', { class: 'sg-n', tabindex: '-1', role: 'button', 'data-id': s.id, 'aria-label': `${txt}. ${ariaOf(s.id)}` },
         svg('rect', { x: a.x, y: a.y, width: w, height: H, rx: bad ? 1 : 7 }),
         svg('text', { x: a.x + w / 2, y: a.y + H / 2 + 4 }, (bad ? '✗ ' : '') + txt));
       if (D.init.includes(s.id)) g.classList.add('init');

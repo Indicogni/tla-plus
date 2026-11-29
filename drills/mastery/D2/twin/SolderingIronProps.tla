@@ -19,7 +19,8 @@ Liveness == TRUE                             \* GAP
 Ref == INSTANCE GateRef WITH asking <- {}, lent <- {} \* GAP
 \* <<< GAP g3
 
-\* For your own runs of SolderingIronProps.live.cfg: the cfg names these two.
+\* For your own runs of SolderingIronProps.live.cfg: the cfg names these three.
 FollowsClipboard == Ref!Spec
 ClipboardLiveness == Ref!Liveness
+ClipboardIronLent == Ref!IronLent
 =============================================================================

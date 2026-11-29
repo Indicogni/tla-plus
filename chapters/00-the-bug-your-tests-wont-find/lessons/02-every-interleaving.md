@@ -12,7 +12,7 @@ skills: [counterexamples, evidence]
 
 ## RECALL
 
-Two cards from the last lesson: what has to happen for the balance to come out wrong, and why sequential tests never see it. Answer each one in your head before you reveal it. (From the next lesson on there are three. This early in the course, only two earlier cards exist.)
+Two cards from the last lesson: what has to happen for the balance to come out wrong, and why sequential tests never see it. Answer each one in your head before you reveal it.
 
 ## COMMIT
 
@@ -28,8 +28,8 @@ choice: y | More than half, but not all. | correct
 choice: z | All of them: whenever the two transfers' steps mix, the balance goes wrong. | misc=assumes-impossible
 feedback: w | The bad pattern is not one exact order. It is a condition, "both reads come before either debit", and a lot of orders meet it. Count them in the lab.
 feedback: x | Did you count only the orders where the first transfer reads first? The reads can come in either order, and both are bad. Count the other half too.
-feedback: y | Right, and that surprises most people. Hold on to the surprise: the reason a bug that lives in most orders still slips past is the point of this lesson.
-feedback: z | Mixing is not enough. If one transfer debits before the other reads, the second reader sees the new balance and the sum comes out right, even when the remaining steps are mixed. Warm-up order 1 below is one of those.
+feedback: y | Right. Hold on to that: why a bug that lives in most orders still slips past the tests is the point of this lesson.
+feedback: z | Mixing is not enough. If one transfer debits before the other reads, the second reader sees the new balance and the sum comes out right, even when the remaining steps are mixed. Warm-up order 1 in lesson 00-02 is one of those.
 ```
 
 ```commit
@@ -54,12 +54,13 @@ More than half the leaves are bad, but not all. The interleavings where one tran
 :::
 
 :::reveal b
-Same state. The lab tree has a leaf for every interleaving, but TLC itself stored {{fact 00-the-bug-your-tests-wont-find/specs/Transfer.explore distinct}} distinct states in all, because many paths meet at the same snapshot. The tree is the unfolded view, for people. TLC keeps each distinct state once.
+<!-- lint-allow: number reason=derived from the model: the good leaves differ only in which transfer read 100 (2 states), the bad ones only in balance 70 or 50 (2 states) -->
+Same state. The tree draws a state again every time another path reaches it: its leaves, one per interleaving, end in only 4 distinct states. TLC stores each state once, {{fact 00-the-bug-your-tests-wont-find/specs/Transfer.explore distinct}} for the whole model.
 :::
 
 ## REASON
 
-If you picked "fewer than a quarter", you are in good company. Most engineers picture a race as a needle in a haystack: one unlucky order out of millions. This race is not like that. Let's count, and be sure of the count by deriving it, not by trusting the picture.
+If you picked "fewer than a quarter", you pictured a race as a needle in a haystack: one unlucky order out of millions. This race is not like that. Let's count, and be sure of the count by deriving it, not by trusting the picture.
 
 **How many interleavings are there?** A run is six slots in a row. Three of the slots belong to `T1` and three to `T2`, and within each transfer the order is fixed: Read, then Debit, then Credit. So a run is fixed the moment you pick which three of the six slots are `T1`'s.
 
@@ -77,11 +78,11 @@ The two reads. A debit cannot come first, because each transfer's debit needs it
 <!-- lint-allow: number reason=combinatorial derivation from the code's structure; the lab's TLC-generated tree shows the same leaf count -->
 Now finish the count. The two reads can be in either order: 2 ways. The remaining four slots hold `T1`'s debit and credit and `T2`'s debit and credit, each pair in its fixed order: choosing which two of the four slots are `T1`'s gives 4 × 3 ÷ 2 = 6 ways. That is 2 × 6 = 12 bad interleavings out of 20. Did you count 12 in the lab? If not, find the leaves you missed.
 
-**Then why does nobody see it?** Here is the subtle part, and the honest part. Counting interleavings is not the same as measuring how often each one happens. A real machine does not pick an interleaving at random. The scheduler lets a thread run for a while, often long enough to finish a whole short function, before it switches. The gap between a transfer's Read and its Debit is a few lines of Python. For the bug to show, the other thread has to start its Read inside that gap. In terms of orders, the bad ones are common. In terms of time, the window is tiny.
+**Then why does nobody see it?** Counting interleavings is not the same as measuring how often each one happens. A real machine does not pick an interleaving at random. Between a transfer's Read and its Debit there is only the funds check, and for the bug to show, the other request has to start its Read inside that gap. That holds whether the threads take turns on one core or run side by side on two. In terms of orders, the bad ones are common. In terms of time, the window is tiny.
 
-So you get a bug that is in most of the interleavings and almost none of the test runs. That is exactly the kind of bug a model checker is for. TLC does not wait for the scheduler to be unlucky. It treats every interleaving as possible, because in principle every one is.
+So you get a bug that is in most of the interleavings and almost none of the test runs. TLC does not wait for the timing to be unlucky. It treats every interleaving as possible, because in principle every one is.
 
-**The three-step window.** Look at what the bad runs have in common. One transfer reads, then the other transfer reads, and only then does either one debit. Which debit comes first does not matter. Once both reads are in before any debit, the outcome is fixed: whichever debit lands second erases the first. Everything after that, the second debit and the two credits, only carries out the damage. When you look at the trace TLC prints in lesson 00-03, look for two Reads followed by a Debit.
+**The three-step window.** One transfer reads, the other reads, then either debits. Once both reads are in before any debit, the outcome is fixed, whichever debit comes first: the one that lands second erases the other. Everything after that, the second debit and the two credits, only carries out the damage. When you look at the trace TLC prints in lesson 00-03, look for two Reads followed by a Debit.
 
 **Interleavings, states and steps.** Three words have come up, and they mean different things.
 
@@ -89,7 +90,7 @@ So you get a bug that is in most of the interleavings and almost none of the tes
 - A *step* is a move from one state to the next. Every step here is one transfer doing one of its three things.
 - An *interleaving* is one order of all six steps. Running it from the start passes through a sequence of states, one more than the number of steps. Chapter 01 calls a run's sequence of states a *behavior*, and explains why it never really ends.
 
-Different interleavings can pass through the same state. That is what commit b was about. If `T1` and `T2` have both finished their debits, the order of the two credits does not change where you end up. TLC stores each distinct state once. The tree in the lab is TLC's state graph unfolded, so a state reached by two paths appears twice in the tree.
+Different interleavings can pass through the same state. That is what commit b was about. If `T1` and `T2` have both finished their debits, the order of the two credits does not change where you end up. The tree in the lab is TLC's state graph unfolded, so a state reached by two paths appears twice in the tree.
 
 :::tlc src=chapters/00-the-bug-your-tests-wont-find/specs/Transfer.tla
 TLC explores states, not paths. When it reaches a state it has already seen, it does not explore it again. That is why its state counts stay small while the number of paths can grow very fast. The interleavings lab rebuilds the paths from TLC's graph so that you can count them.
@@ -141,7 +142,7 @@ Order 2 is bad: both reads came first, and `T1` debits last, so the balance ends
 
 :::fold Write something before opening: the count and the rule.
 <!-- lint-allow: number reason=combinatorial derivation from the code's structure, the same method as the two-transfer count, which the lab's TLC-generated tree confirms -->
-Nine slots, three per transfer: choose `T1`'s three slots, then `T2`'s three from the six left, and `T3` takes the rest. That is 84 × 20 = 1,680 interleavings. A transfer's debit is lost when another transfer read before that debit was written and wrote after it. In other words, a debit survives only if every transfer that writes later read after it.
+Nine slots, three per transfer: choose `T1`'s three slots, then `T2`'s three from the six left, and `T3` takes the rest. That is 84 × 20 = 1,680 interleavings. For the rule, start from the end. The final balance is the last write: its transfer's copy minus its own amount. That copy is what the latest write before its read left, or 100 if nothing had been written yet, and so on back. A debit survives exactly when it is on that chain. Being written over is not enough to lose it: if a third transfer read after the debit and writes later, it carries the debit forward.
 :::
 
 ## EXPLAIN IT
@@ -165,5 +166,5 @@ a: A state is a snapshot of every variable's value. An interleaving is one order
 ```card
 id: 00-02-b
 q: Most interleavings of the two transfers are bad. Why is the bug still rare in real runs?
-a: A real scheduler does not pick interleavings at random. The bad ones need the other thread to read inside a tiny window between this thread's Read and Debit, so they are common in the count and rare in time.
+a: Interleavings do not happen equally often. The bad ones need the other thread to reach its Read inside the short gap between this thread's Read and Debit, on one core or several, so they are common in the count and rare in time.
 ```

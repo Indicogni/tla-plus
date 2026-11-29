@@ -40,7 +40,7 @@
     { "id": "CP3", "dir": "CP3-after-12", "after": "12" },
     { "id": "CP4", "dir": "CP4-after-14", "after": "14" }
   ],
-  "capstones": ["job-queue-with-leases", "sharded-kv", "your-system", "essentials"],
+  "capstones": ["job-queue-with-leases", "sharded-kv", "agent-orchestrator", "your-system", "essentials"],
   "essentials": {
     "chapters": ["00", "01", "02", "03", "06", "09", "10"],
     "lessons": ["04-01", "04-02", "08-01", "08-02", "08-05", "14-05", "14-06", "15-01", "15-02", "15-05"]

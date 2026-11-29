@@ -19,6 +19,8 @@ lesson: 13-02
 
 Then delete the guard that compares `promised[a]` with `b`, and run again. Read the trace and find the acceptor that broke its promise.
 
+The lesson's `specs/SingleDecree.tla` has an `Accept` of its own; write yours before you open it.
+
 Hints: `HINTS.md`, under "13-02-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/13-distributed-systems/exercises/02-ex1-cast-a-vote/`; open it after you have a passing answer of your own.
 
 Both cfgs must meet their goal, "goal met: pass". If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.

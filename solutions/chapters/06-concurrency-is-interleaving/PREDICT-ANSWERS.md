@@ -33,7 +33,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
   - A loop body is not one step. Threads are switched between instructions, not between iterations, and nothing in this code asks for more.
 - y) Between any two of w1's steps, including between w1's pick and w1's claim. **(correct)**
 - z) Only while w1 is blocked on something slow, such as the work itself.
-  - Some schedulers mostly switch at blocking calls, which is why this bug can hide for months. None promises to switch only there. A model that waits for convenient moments tests a kinder scheduler than the one you run on.
+  - An operating-system scheduler may preempt w1 between any two instructions; nothing waits for a blocking call. Cooperative runtimes such as Python's asyncio do switch only at `await` points, and a model of one would cut its steps there. These workers are threads, so a model that waits for convenient moments tests a kinder scheduler than the one they run on.
 
 **06-02 b.** A teammate says only owner is real state; mine and pc are bookkeeping and could be deleted. What could the spec then no longer express?
 
@@ -48,10 +48,10 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 **06-03 a.** TLC checks Conserved on BankTransfer, with both transfers running at once. What does it report?
 
 - x) No violation: each transfer is correct on its own, and the money only moves.
-  - Each transfer is correct when it runs alone, which is what your unit tests check. Together, a read in one transfer and a write in the other can land between another transfer's read and write.
+  - Each transfer is correct when it runs alone, which is what your unit tests check. Together, the other transfer's write can land between one transfer's read and its write, and the late write erases it.
 - y) A violation: one transfer writes back a stale copy of a balance and erases the other's change. **(correct)**
-- z) No violation: the transfers go in opposite directions, so their effects cancel.
-  - The amounts differ, so nothing cancels exactly; and even if they matched, the problem is not arithmetic. A write made from an old copy throws away whatever happened since the copy was taken.
+- z) A violation, but only if both transfers touch the same account at the same instant.
+  - Every step is one transfer's step; nothing happens at the same instant. What matters is what lands between a read and the write that uses it, however far apart they are.
 
 **06-03 b.** CoarseBankTransfer passes. The bank's real code is the two-call debit above. What does the coarse pass tell you about that code?
 
@@ -59,7 +59,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
   - Every interleaving of the coarse steps, yes. Not every interleaving of the code's calls: the coarse model never lets anything happen between a read and its write, and the code does.
 - y) Nothing: it checked a different program, one whose balance updates are indivisible. **(correct)**
 - z) That it is correct as long as transfers are rare enough not to overlap.
-  - The coarse model includes overlapping transfers; its witness shows both in flight at once. What it leaves out is overlap inside one balance update, and real code gets that whenever the scheduler switches between two calls.
+  - The coarse model includes overlapping transfers; its witness shows both in flight at once. What it leaves out is overlap inside one balance update, and real code gets that whenever another transfer's call lands between a `get` and its `put`, which a network round trip leaves time for.
 
 ## 06-04 · Mutual exclusion
 
@@ -74,10 +74,10 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 **06-04 b.** TLC checks attempt 2, with deadlock checking on. What does it report?
 
 - x) No violation and no deadlock: raising first closes the window.
-  - It does close the window: MutualExclusion holds. But a mutex that keeps people out by never letting anyone in is not finished. Ask what each process can do once both flags are up.
+  - It does close the window: MutualExclusion holds. But a mutex that can jam with nobody inside is not finished. Ask what each process can do once both flags are up.
 - y) A deadlock: both raise their flags, then each waits for the other's to drop. **(correct)**
-- z) A deadlock, but only in the state where both processes have left for good.
-  - Ask whether that state has a step in this model. Then ask what each process can do once both flags are up.
+- z) A violation, as in attempt 1: both can look before either goes in.
+  - Here the raise comes before the look. Once one flag is up, every later look by the other process sees it. Ask what each process can do once both flags are up.
 
 ## 06-05 · Deadlock as TLC reports it
 

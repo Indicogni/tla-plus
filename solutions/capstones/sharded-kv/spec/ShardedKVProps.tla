@@ -6,7 +6,7 @@
    you argue for. The planned grader (BRIEF.md) will check Safety and
    Liveness on your spec, on the reference spec and on every mutant, and
    Ref!Spec and Ref!Liveness on your spec. Today the cfgs next to this file
-   check them on your spec and on two proposals. *)
+   check them on your spec and on three proposals. *)
 EXTENDS ShardedKV, TLC
 
 \* >>> GAP g1 (capstone): the owner's safety requirement, as one state predicate over the variables.

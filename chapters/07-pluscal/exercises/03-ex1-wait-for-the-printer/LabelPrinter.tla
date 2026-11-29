@@ -72,6 +72,11 @@ TypeOK ==
 OnePrinting ==
     \A p, q \in Packers : (p # q) => ~(pc[p] = "Print" /\ pc[q] = "Print")
 
+\* The lock tells the truth: from its claim to its release, a packer is the
+\* holder.
+HolderIsPrinter ==
+    \A p \in Packers : pc[p] \in {"Print", "Release"} => holder = p
+
 \* A witness: both packers printed and finished.
 BothFinished == \A p \in Packers : pc[p] = "Done"
 =============================================================================

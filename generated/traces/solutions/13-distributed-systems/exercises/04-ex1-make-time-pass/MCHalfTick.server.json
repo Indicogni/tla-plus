@@ -1,0 +1,145 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/04-ex1-make-time-pass/MCHalfTick.server",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverlap"},
+  "vars": ["serverLeft", "holder", "clientLeft", "drift"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "serverLeft": 0,
+        "holder": "none",
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"serverLeft": "0", "holder": "\"none\"", "clientLeft": "(c1 :> 0 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 2,
+      "action": "NextWith",
+      "v": {
+        "serverLeft": 3,
+        "holder": {"mv": "c1"},
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"serverLeft": "3", "holder": "c1", "clientLeft": "(c1 :> 2 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 3,
+      "action": "NextWith",
+      "v": {
+        "serverLeft": 2,
+        "holder": {"mv": "c1"},
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"serverLeft": "2", "holder": "c1", "clientLeft": "(c1 :> 2 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 4,
+      "action": "NextWith",
+      "v": {
+        "serverLeft": 1,
+        "holder": {"mv": "c1"},
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"serverLeft": "1", "holder": "c1", "clientLeft": "(c1 :> 2 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 5,
+      "action": "NextWith",
+      "v": {
+        "serverLeft": 0,
+        "holder": {"mv": "c1"},
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"serverLeft": "0", "holder": "c1", "clientLeft": "(c1 :> 2 @@ c2 :> 0)", "drift": "0"}
+    },
+    {
+      "n": 6,
+      "action": "NextWith",
+      "v": {
+        "serverLeft": 3,
+        "holder": {"mv": "c2"},
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              2
+            ]
+          ]
+        },
+        "drift": 0
+      },
+      "text": {"serverLeft": "3", "holder": "c2", "clientLeft": "(c1 :> 2 @@ c2 :> 2)", "drift": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

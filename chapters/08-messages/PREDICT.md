@@ -11,8 +11,8 @@ Answers: `solutions/chapters/08-messages/PREDICT-ANSWERS.md`.
 
 **08-01 a.** TLC checks FinalIsLatest on ConfigPush with N = 2. What will it report?
 
-- x) No violation: the versions go out in order, and nothing in the spec reorders them.
-- y) A violation: the replica ends up holding version 1.
+- x) A violation: the replica ends up holding version 1.
+- y) No violation: the versions go out in order, and nothing in the spec reorders them.
 - z) An error: Apply could take either message, and TLC needs to know which one comes next.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -28,8 +28,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **08-02 a.** TLC checks NoDoubleCredit on DepositLink with one top-up (N = 1). What will it report?
 
 - x) No violation: nothing in the spec duplicates a message.
-- y) A violation: the same top-up is credited twice.
-- z) Nothing: credits can grow forever, so TLC never finishes.
+- y) Nothing: credits can grow forever, so TLC never finishes.
+- z) A violation: the same top-up is credited twice.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -45,8 +45,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **08-03 a.** TLC checks NoVanishing on specs/PingSet.tla. What will it report?
 
-- x) No violation: each ping is either in flight or counted.
-- y) A violation, right after the second send.
+- x) A violation, right after the second send.
+- y) No violation: each ping is either in flight or counted.
 - z) A violation, but only after the server has counted a ping.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -62,8 +62,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **08-04 a.** TLC checks InOrder on AlternatingBitOverSet with N = 2: same sender, same receiver, set networks. What will it report?
 
 - x) No violation: the bit already handles lost and duplicated messages.
-- y) A violation: the receiver delivers an old message a second time.
-- z) No violation, because N = 2 is too small for the bit to come back to 0.
+- y) No violation, because N = 2 is too small for the bit to come back to 0.
+- z) A violation: the receiver delivers an old message a second time.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -77,16 +77,16 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **08-05 a.** TLC checks NoDoubleCharge on NaiveRetry. What will it report?
 
-- x) No violation: the server never charges the same key twice.
-- y) A violation: one order, two tries, two keys, two charges.
-- z) A violation, but only when the network duplicates a request.
+- x) A violation: one order, two tries, two keys, two charges.
+- y) A violation, but only when the network duplicates a request.
+- z) No violation: the server never charges the same key twice.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **08-05 b.** In PaymentRetry, the client retries order o1. Its new request record is exactly the old one. What does the retry step change?
 
 - x) requests now holds two copies of the record.
-- y) Only tries: the record is already in requests.
-- z) Nothing at all, so TLC treats the retry as a stuttering step.
+- y) Nothing at all, so TLC treats the retry as a stuttering step.
+- z) Only tries: the record is already in requests.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %

@@ -19,6 +19,4 @@ The lift from chapter 09, written in this chapter's style. `LiveSpec` has no fai
 
 Hints: `HINTS.md`, under "10-02-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/10-fairness/exercises/02-ex1-wake-the-elevator/`; open it after you have a passing answer of your own.
 
-Both cfgs must print "goal met: pass".
-
-Done when: `./tla check 10-02-ex1` prints "goal met: pass".
+Done when: `./tla check 10-02-ex1` prints "2 of 2 checks met their expected outcome".

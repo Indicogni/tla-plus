@@ -3,4 +3,4 @@ parse ok
 model check: no violation found in 50 distinct states (61 generated, depth 19)
 expected outcome met: pass
 coverage: all 9 actions fired
-witness AllOutside reached (trace of 17 states)
+witness ShiftDone reached (trace of 17 states)

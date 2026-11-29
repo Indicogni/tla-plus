@@ -22,6 +22,8 @@ Then:
 1. Fill gap g1: `SpillOne` needs water in the big jug, takes one cup out of it, and leaves the small jug alone.
 2. Run `./tla check 03-04-ex2`. Compare the trace and the counts with your predictions.
 
+The goal is met by any spill that breaks `EmptyOrFull`, including one from the wrong jug or one of two cups. Read the `SpillOne` steps in your trace to confirm each takes one cup from the big jug.
+
 If your prediction of the trace was too short, find the state you expected to break the invariant and check `EmptyOrFull` in it by hand.
 
 Hints: `HINTS.md`, under "03-04-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/03-meet-tlc/exercises/04-ex2-spill-a-cup/`; open it after you have a passing answer of your own.

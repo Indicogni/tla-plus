@@ -18,7 +18,7 @@ Spec ==
 NightlyDeploys == (pc["nightly"] = "queued") ~> (pc["nightly"] = "deploying")
 ```
 
-and TLC reports it violated, with this trace. The action names are left out on purpose. After state 6, the next step leads back to state 4, and the behavior goes round that loop for ever.
+and TLC reports it violated, with this trace. The action names are left out on purpose. After state 6, the next step leads back to state 4, and the behavior goes round that loop for ever. <!-- lint-allow: number reason=state numbers of the trace below, which matches generated/out for DeploySlot.live -->
 
 | State | `pc["nightly"]` | `pc["hotfix"]` | `slot` |
 |---|---|---|---|

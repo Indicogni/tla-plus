@@ -1,0 +1,128 @@
+{
+  "v": 1,
+  "key": "solutions/drills/reps/04-at-most-one/SingleTrack.three",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "OneOnTrack"},
+  "vars": ["pos"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "waiting"
+            ],
+            [
+              {"mv": "t2"},
+              "waiting"
+            ],
+            [
+              {"mv": "t3"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"waiting\" @@ t2 :> \"waiting\" @@ t3 :> \"waiting\")"}
+    },
+    {
+      "n": 2,
+      "action": "Look",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "clear"
+            ],
+            [
+              {"mv": "t2"},
+              "waiting"
+            ],
+            [
+              {"mv": "t3"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"clear\" @@ t2 :> \"waiting\" @@ t3 :> \"waiting\")"}
+    },
+    {
+      "n": 3,
+      "action": "Look",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "clear"
+            ],
+            [
+              {"mv": "t2"},
+              "clear"
+            ],
+            [
+              {"mv": "t3"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"clear\" @@ t2 :> \"clear\" @@ t3 :> \"waiting\")"}
+    },
+    {
+      "n": 4,
+      "action": "GoUnlessTwo",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "track"
+            ],
+            [
+              {"mv": "t2"},
+              "clear"
+            ],
+            [
+              {"mv": "t3"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"track\" @@ t2 :> \"clear\" @@ t3 :> \"waiting\")"}
+    },
+    {
+      "n": 5,
+      "action": "GoUnlessTwo",
+      "v": {
+        "pos": {
+          "fn": [
+            [
+              {"mv": "t1"},
+              "track"
+            ],
+            [
+              {"mv": "t2"},
+              "track"
+            ],
+            [
+              {"mv": "t3"},
+              "waiting"
+            ]
+          ]
+        }
+      },
+      "text": {"pos": "(t1 :> \"track\" @@ t2 :> \"track\" @@ t3 :> \"waiting\")"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

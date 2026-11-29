@@ -6,12 +6,12 @@
    approved the task. Deploys go through a tool service that runs each
    idempotency key at most once. Calls cost budget, requests can be lost,
    workers can crash, and the planner can cancel a task that has not
-   deployed and has no deploy pending. It abstracts away what the agents write, how long anything takes,
-   and the content of each deploy. *)
+   deployed and has no deploy pending. The spec abstracts away what the
+   agents write, how long anything takes, and the content of each deploy. *)
 EXTENDS Naturals
 
 CONSTANTS
-    Tasks,      \* the tasks; the grader uses {t1, t2}: two tasks can race for workers and budget
+    Tasks,      \* the tasks; the grader uses {t1, t2}: two tasks compete for the budget
     Workers,    \* the worker agents; the grader uses {w1, w2}: enough to run both tasks at once
     Budget,     \* tool calls the whole run may make; the grader uses 3: one retry beyond one call per task
     MaxCrashes  \* worker crashes allowed; the grader uses 1: one crash already loses a worker's memory
@@ -155,16 +155,16 @@ Next ==
     \/ Halt
 
 \* >>> GAP g12 (capstone): the behavior spec, with the fairness your Liveness needs and why each part is fair.
-\* Every fairness condition is a mechanism the team runs. No move of the
-\* world is fair: not Lose or Crash, and not Approve, since a human may never
-\* answer. Halt needs none.
+\* Every fairness condition but Execute's is a mechanism the team runs. No
+\* move of the world is fair: not Lose or Crash, and not Approve, since a
+\* human may never answer. Halt needs none.
 \* Dispatch: the planner's scheduling loop hands a queued task to a free worker.
 \* Call: the worker's own loop. While its task is approved, the budget lasts
 \* and nothing for it is in flight, it calls again. It says nothing about
 \* timing: whether a retry goes out before or after the first request ran is
 \* still the world's choice.
-\* Execute: the tool handles a request it holds, unless the network loses it
-\* first.
+\* Execute: an assumption about the tool, which the team does not run: it
+\* handles a request it holds, unless the network loses it first.
 \* Confirm: a worker whose deploy ran keeps asking until it hears so.
 \* Cancel: the planner's timer. A task still unapproved when it fires, or
 \* stranded by a spent budget, is cancelled once nothing for it is in flight.
@@ -181,9 +181,11 @@ Spec == Init /\ [][Next]_vars /\ Fairness
 
 \* >>> GAP g13 (capstone): the witnesses your cfg names: states the pipeline reaches only by doing its job.
 \* A task is done while a retry under its key, which already ran, is still
-\* on its way: when it lands, the tool must recognise a repeat.
+\* on its way: when it lands, the tool must recognise a repeat. Execute takes
+\* a request off the wire, so a request still on it under a key that ran was
+\* sent after the run: a retry.
 RetryInFlightAfterRun ==
-    \E t \in Tasks : status[t] = "done" /\ << t, key[t] >> \in wire
+    \E t \in Tasks : status[t] = "done" /\ key[t] \in seen /\ << t, key[t] >> \in wire
 
 \* Every task is done, and a worker crashed at some point in the run.
 AllDoneAfterCrash ==

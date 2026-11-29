@@ -7,7 +7,7 @@
 
 `PrimaryHandoff.tla` is complete: three database replicas, exactly one of which starts as the primary. A backup may put itself forward as a candidate, and may withdraw. The primary hands its role to a candidate by stepping down, pointing the directory at the candidate, and sending it a handoff message; the candidate becomes primary when the message arrives. A counter, `changes`, records every step for the operations dashboard. The operator's requirement is `OnePrimary`: **at most one replica is primary.**
 
-The spec is too slow to check: the counter never repeats, so TLC never finishes. A teammate made the check finish with `CONSTRAINT QuickCap`, which stops after one change. `./tla` reports a coverage gap.
+TLC cannot finish: the counter never repeats, so the state space is infinite. A teammate made the check finish with `CONSTRAINT QuickCap`, which stops after one change. `./tla` reports a coverage gap.
 
 Your three jobs:
 
@@ -31,13 +31,13 @@ Do not change the actions, `OnePrimary`, the witnesses, `WithinBudget`, the cfg 
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `PrimaryHandoff.cfg` passes, with every action firing, both witnesses reached and `WithinBudget` holding. This is where job 1 is graded. If it fails here, revisit 12-02 (constraints and views) and 12-03 (symmetry); `./tla` prints a lesson to revisit only for steps 3 to 6.
+2. Your own `PrimaryHandoff.cfg` passes, with every action firing, both witnesses reached and `WithinBudget` holding. This is where job 1 is graded. If it fails here, revisit 12-02 (constraints and views) and 12-03 (symmetry); `./tla` prints a lesson to revisit only for steps 3 to 6. <!-- lint-allow: number reason=grader step numbers (AUTHORING 7.8), not counts -->
 3. Hidden checks hold on your spec, starting from every typed state where your `Safety` holds and taking a step or two: `Safety` still holds, and `OnePrimary` holds. The grader uses its own copies of `GradeInit`, `GradeSpec` and `GradeBound` here, and fails if yours no longer say the same thing.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: your `Safety` allows every initial state, a handoff on its way while another replica is a candidate, and a primary surrounded by candidates.
 6. Your `Safety`, checked the same way, holds on the reference spec and is violated by every hand mutant and every systematic mutant that the reference invariant catches. A hand mutant that survives is named, with the lesson to revisit.
 
-The grader cannot prove your reductions sound. It checks what cutting or unsound reductions usually break. `WithinBudget` is exactly the number of distinct states the protocol has once the counter and the replica names stop mattering, so a cap, which keeps the counter, or a check without a symmetry set does not fit in it. A constraint that cuts the search misses `HandoffToWithdrawn`. A cap set beyond the deepest state cuts nothing and passes; leave it out anyway, because your claim would have to name it. The argument that your reductions are sound goes in `CLAIM.md`.
+The grader cannot prove your reductions sound. It checks what cutting or unsound reductions usually break. `WithinBudget` is exactly the number of distinct states the protocol has once the counter and the replica names stop mattering, so a check without a symmetry set, which keeps the names, does not fit in it. A cap keeps the counter, so one protocol state can count more than once; the teammate's cap fits only because it stops before any handoff arrives. A constraint that cuts the search misses `HandoffToWithdrawn` or leaves an action unfired. A cap set beyond the deepest state cuts nothing and passes; leave it out anyway, because your claim would have to name it. The argument that your reductions are sound goes in `CLAIM.md`.
 
 Run it from the repository root:
 

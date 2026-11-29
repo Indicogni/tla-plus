@@ -6,8 +6,9 @@
 EXTENDS Naturals
 
 CONSTANTS
-    Items,  \* items in the batch; the cfg uses 3, one more than Cap, so the
-            \* producer must wait for the consumer at least once
+    Items,  \* items in the batch; the cfg uses 3, one more than Cap. In
+            \* BoundedBuffer that makes the producer wait for the consumer;
+            \* here the off-by-one stops it at Cap items, so it never has to
     Cap     \* places in the buffer; the cfg uses 2
 
 VARIABLES
@@ -67,6 +68,6 @@ Conservation == made = taken + buf
 \* Liveness: the batch gets through.
 EventuallyDone == <>Done
 
-\* Witness: the buffer is full, so the producer has had to wait.
+\* Witness: the buffer is full.
 BufferFull == buf = Cap
 =============================================================================

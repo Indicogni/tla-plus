@@ -1,0 +1,10 @@
+solutions/13-distributed-systems/exercises/04-ex1-make-time-pass/MCHalfTick.client  MCHalfTick.client.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=1)
+parse ok
+model check: deadlock reached; trace has 5 states (4 steps); 14 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      serverLeft = 0, holder = "none", clientLeft = (c1 :> 0 @@ c2 :> 0), drift = 0
+  2  NextWith  serverLeft: 0 -> 3, holder: "none" -> c1, clientLeft: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0)
+  3  NextWith  clientLeft: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 0)
+  4  NextWith  clientLeft: (c1 :> 1 @@ c2 :> 0) -> (c1 :> 0 @@ c2 :> 0)
+  5  NextWith  serverLeft: 3 -> 2, drift: 0 -> 1

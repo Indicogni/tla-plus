@@ -1,0 +1,199 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/01-ex2-bring-the-coordinator-back/MCRecoverVariants.nofairness",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryoneDecides"},
+  "vars": ["up", "coord", "part", "yes", "crashed", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": false,
+        "net": {"set": []}
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"working\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "FALSE", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "Abort",
+      "v": {
+        "up": true,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"aborted\"", "part": "(flight :> \"working\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "FALSE", "net": "{[kind |-> \"abort\"]}"}
+    },
+    {
+      "n": 3,
+      "action": "Crash",
+      "v": {
+        "up": false,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            }
+          ]
+        }
+      },
+      "text": {"up": "FALSE", "coord": "\"aborted\"", "part": "(flight :> \"working\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "TRUE", "net": "{[kind |-> \"abort\"]}"}
+    },
+    {
+      "n": 4,
+      "action": "Recover",
+      "v": {
+        "up": true,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"aborted\"", "part": "(flight :> \"working\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "TRUE", "net": "{[kind |-> \"abort\"]}"}
+    },
+    {
+      "n": 5,
+      "action": "VoteYes",
+      "v": {
+        "up": true,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"aborted\"", "part": "(flight :> \"prepared\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "TRUE", "net": "{[kind |-> \"abort\"], [kind |-> \"yes\", from |-> flight]}"}
+    },
+    {
+      "n": 6,
+      "action": "Refuse",
+      "v": {
+        "up": true,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "abort"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"aborted\"", "part": "(flight :> \"prepared\" @@ hotel :> \"aborted\")", "yes": "{}", "crashed": "TRUE", "net": "{[kind |-> \"abort\"], [kind |-> \"yes\", from |-> flight]}"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

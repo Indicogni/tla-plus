@@ -79,8 +79,10 @@ Next ==
 
 \* >>> GAP g8 (checkpoint): the behavior spec, with a minimal fairness that gets every alert acknowledged: no condition you cannot attribute to a real mechanism. Put no fairness on losing.
 \* Each fairness condition, and the mechanism it stands for:
-\* - Resend, weak: while the alert is open, Resend stays enabled until it
-\*   fires. That is the service's retry timer.
+\* - Resend, weak: while the alert is open and no page is in flight, a
+\*   Resend step stays possible until one happens or an ack closes the
+\*   alert. That is the service's retry timer. With a page in flight,
+\*   Resend changes nothing, so weak fairness does not ask for it.
 \* - Answer and Hear, strong: Lose can take the message away again and
 \*   again, so each is enabled only now and then, and weak fairness would
 \*   let the network win every race. Strong fairness on a receive is the

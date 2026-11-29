@@ -65,7 +65,7 @@ NoJobLost == TRUE                            \* GAP
 \* real work: every pop and every run.
 AllRun == \A j \in 1..NumJobs : runs[j] = 1
 
-\* Witness, supplied: both workers hold a job at the same moment, so the two
-\* really run side by side and not one after the other.
-BothBusy == \A w \in Workers : job[w] # 0
+\* Witness, supplied: both workers are at "run" at the same moment, so the
+\* two really run side by side and not one after the other.
+BothBusy == \A w \in Workers : pc[w] = "run"
 =============================================================================

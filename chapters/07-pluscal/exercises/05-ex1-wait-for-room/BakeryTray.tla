@@ -11,7 +11,7 @@ CONSTANTS
     Slots,   \* places on the tray; the cfg uses 2, so the tray can be full,
              \* empty, or neither
     Loaves   \* loaves in today's batch; the cfg uses 3, one more than
-             \* Slots, so the oven has to wait for room at least once
+             \* Slots, so some runs fill the tray with a loaf still to bake
 
 (* --algorithm BakeryTray
 variables tray = <<>>, sold = <<>>;

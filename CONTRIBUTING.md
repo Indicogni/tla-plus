@@ -12,7 +12,7 @@ Thank you for helping. Corrections to prose, specs and the engine are welcome as
 - **Original writing only.** Never paste someone else's text or examples into an AI tool and ask for a rewrite.
 - **No personal data.** No personal names, handles, home paths or personal emails anywhere, including commit messages. The author is Indicogni LLC; the contact is feedback@indicogni.com.
 - **Licences by path** are in [NOTICE.md](NOTICE.md). Every new source file starts with its SPDX header.
-- **Protected paths.** Changes to `**/*Props.tla`, `**/*.cfg`, `**/MC*.tla`, `solutions/**`, `scripts/**` and `.github/**` need a maintainer's review (CODEOWNERS). CI re-runs witnesses and coverage on them.
+- **Protected paths.** Changes to `**/*Props.tla`, `**/*.cfg`, `**/MC*.tla`, `solutions/**`, `scripts/**`, `.github/**`, the root shims (`tla`, `tla.cmd`, `tla.ps1`), `AGENTS.md`, `site/**`, `labs/**`, `generated/tlc-codes.json`, `tools.lock` and `.devcontainer/**` need a maintainer's review (CODEOWNERS). CI re-runs witnesses and coverage on them.
 
 ## The engine, for builders
 
@@ -52,8 +52,9 @@ A pass outcome needs `@witness` (or `@witness: none reason=...`) and `@coverage`
 - [ ] Private vulnerability reporting on.
 - [ ] Secret scanning with push protection on.
 - [ ] Branch protection on `main`, requiring the `integrity`, `specs`, `labs` and `site` checks.
+- [ ] Branch protection on `main`: "Require review from Code Owners" on. Without it, `.github/CODEOWNERS` does not bind.
 - [ ] Dependabot version updates for GitHub Actions.
 - [ ] The `@Indicogni/maintainers` team exists and owns the protected paths in `.github/CODEOWNERS`.
 - [ ] Tag protection and immutable releases on.
 - [ ] Release `tools-2026.11.19` published with `tla2tools.jar` (SHA-256 in `tools.lock`) and the licence and notice files extracted from it (see TOOLS-PROVENANCE.md).
-- [ ] Repository secret for the weekly name-denylist scan created (the list is never committed).
+- [ ] Environment `name-denylist` created, with deployment branches limited to `main`, holding the secret `NAME_DENYLIST` for the weekly scan. No repository secret of that name (any branch could read it). The list is never committed.

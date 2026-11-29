@@ -36,11 +36,11 @@ prompt: In the state with the cars on red and the walk signal off, both Go and W
 choice: x | TLC picks one of the two at random, so each run explores one of them. | misc=or-picks-one
 choice: y | Go, because it comes first in Next, as in an if/else-if chain. | misc=or-picks-one
 choice: z | Either one. Both are allowed steps, and TLC explores both next states. | correct
-feedback: x | A random pick would make TLC a tester, sampling one future per run. TLC is not one. It computes every next state the formula allows, so one run covers both.
+feedback: x | A random pick would make TLC a tester, sampling one future per run. In its default mode, the one this course uses until chapter 12, TLC is not one. It computes every next state the formula allows, so one run covers both.
 feedback: y | That is how an if/else-if chain reads, and it is a different program. A disjunction has no order: a step is allowed when any disjunct is true of it.
 ```
 
-`specs/DialLock.tla` is chapter 01's dial lock with two changes that make it more like a real one: three wheels, each showing 0, 1 or 2, a code of 2-0-1, and a shackle that opens only at the code. A wheel now turns one click up or down, not only forward, and the wheels are jammed while the shackle is open: you may turn them only while the lock is shut, and once it is open you may shut it again.
+`specs/DialLock.tla` is chapter 01's dial lock (three wheels showing 0, 1 or 2, code 2-0-1) with two changes: a wheel turns one click up or down, not only forward, and the wheels are jammed while the shackle is open. You may turn them only while the lock is shut, and once it is open you may shut it again.
 
 ```commit
 id: b
@@ -112,7 +112,7 @@ No. Randomness comes with odds: a fair coin lands heads about half the time. Non
 :::
 
 :::fold Write something before opening: in the lab, how many arrows leave the state "green, walk off"? And the state "red, walk on"? Why fewer than from the start?
-One each. From "green, walk off" only `Slow` can take a step; from "red, walk on" only `EndWalk` can, because `Go` needs the walk signal off and `Walk` needs it off too. The guards are what cut the choices down. Nondeterminism lives exactly where more than one guard is true at once.
+One each. From "green, walk off" only `Slow` can take a step; from "red, walk on" only `EndWalk` can, because `Go` needs the walk signal off and `Walk` needs it off too. The guards are what cut the choices down. In this crossing, nondeterminism lives exactly where more than one guard is true at once; a disjunction inside one action, next, is another source.
 :::
 
 A disjunction can also sit inside one action. `DialLock` turns a wheel one click either way:
@@ -138,7 +138,7 @@ Init == \/ /\ light = "red"    /\ walk = FALSE
         \/ /\ light = "yellow" /\ walk = FALSE
 ```
 
-Then there are two initial states, and every claim must hold in the behaviors that start from either. Same rule: "or" means "may". If you only ever test the crossing from a cold start on red, the second kind of start is exactly the one your tests never see.
+Then there are two initial states, and every claim must hold in the behaviors that start from either. Same rule: "or" means "may", and one TLC run checks the claims from both starts.
 
 :::did-not-show
 TLC checked two small models: a crossing with three colours and two signals, and a lock with three wheels of three digits. It says nothing about how long a light stays green, whether pedestrians ever get to cross (that needs fairness, chapter 10), or a real lock with ten digits per wheel. Choices the spec leaves open are explored; choices it leaves out, such as a broken bulb, are not, and nothing here checks the controller code that would implement these actions.
@@ -176,7 +176,7 @@ Which assumption, if false, breaks it:
 What TLC did not check here:
 ```
 
-If you want the optional fourth prompt in `NOTES.md`: where in your own system does the outside world make a choice your code cannot, such as a lost message or a retry, and does anything you have written down list both outcomes?
+If you answer the optional fourth prompt in `NOTES.md`, try this question: where in your own system does the outside world make a choice your code cannot, such as a lost message or a retry, and does anything you have written down list both outcomes?
 
 Compare your answers with "02-03 check your explanation" in `HINTS.md`.
 

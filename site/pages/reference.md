@@ -14,7 +14,7 @@ Every line quoted here was printed by the pinned TLC jar. Letters such as N stan
 | `State 1: <Initial predicate>` | The first state of a trace. TLC numbers states from 1. <!-- lint-allow: number reason=TLC numbering convention, not a model result --> |
 | `Back to state 2: <Wrap ...>` | The end of a lasso: the action named here leads back to an earlier state, and the behavior loops from there forever. |
 | `State 6: Stuttering` | The end of a lasso in which the behavior stops changing and repeats its last state forever. |
-| `Error: Deadlock reached.` | A reachable state has no successor at all. Deadlock is a report TLC makes, not part of the logic. |
+| `Error: Deadlock reached.` | A reachable state in which no `Next` step is possible. Deadlock is a report TLC makes, not part of the logic: a stuttering step is always allowed. |
 | `Error: Successor state is not completely specified by action Bad of the next-state relation. The following variable is not defined: y.` | An action did not say what the named variable becomes. In the math it could become anything; TLC refuses to guess. |
 | `Error: The constant parameter Big is not assigned a value by the configuration file.` | The module declares a constant that the `.cfg` never sets. |
 | `[] followed by action not of form [A]_v.` | SANY rejects a box applied to an action without a subscript. |

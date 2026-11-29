@@ -1,5 +1,6 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
+\* Hand mutant M6: the comments are the reference's, so some no longer fit; WHAT.md says what changed.
 -------------------------------- MODULE Scanner --------------------------------
 (* Handheld scanners at a loading dock each report one received pallet to
    the inventory server over a radio link that loses packets and delivers

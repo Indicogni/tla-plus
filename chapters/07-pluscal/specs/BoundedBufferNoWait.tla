@@ -9,7 +9,7 @@ CONSTANTS
     Capacity,  \* slots in the buffer; the cfg uses 2, so the buffer can be
                \* full, empty, or neither
     Items      \* items the producer makes; the cfg uses 3, one more than
-               \* Capacity, so the producer must wait for room at least once
+               \* Capacity, so some runs fill it with an item still to come
 
 (* --algorithm BoundedBufferNoWait
 variables buf = <<>>, out = <<>>;
@@ -92,7 +92,7 @@ TypeOK ==
 \* The buffer never holds more than Capacity items.
 Bounded == Len(buf) <= Capacity
 
-\* The consumer took items 1, 2, 3, ... in order: none lost, none twice.
+\* The consumer took items 1, 2, 3, ... in order: none skipped, none twice.
 InOrder == \A i \in 1..Len(out) : out[i] = i
 
 \* Witnesses: the buffer was full once, and every item arrived.

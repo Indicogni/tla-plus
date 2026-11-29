@@ -31,10 +31,10 @@ The claim `NoVanishing` says that every ping sent is either counted or still in 
 id: a
 kind: choice
 prompt: TLC checks NoVanishing on specs/PingSet.tla. What will it report?
-choice: x | No violation: each ping is either in flight or counted. | misc=set-holds-copies
-choice: y | A violation, right after the second send. | correct
+choice: x | A violation, right after the second send. | correct
+choice: y | No violation: each ping is either in flight or counted. | misc=set-holds-copies
 choice: z | A violation, but only after the server has counted a ping. | misc=invariant-timing
-feedback: x | Count the elements of msgs after two sends. The second send adds "ping" to a set that already holds "ping", and a set cannot hold it twice.
+feedback: y | Count the elements of msgs after two sends. The second send adds "ping" to a set that already holds "ping", and a set cannot hold it twice.
 feedback: z | The claim breaks before the server does anything. Look at what the second send does to msgs, and compare sent with Cardinality(msgs).
 ```
 
@@ -75,18 +75,18 @@ TLC finds {{fact 08-messages/specs/PingBag distinct}} distinct states. With no p
 
 If you picked "no violation", you trusted the word "send". In your head, sending twice makes two messages. In the spec, sending is `msgs \cup {"ping"}`, and a set either contains `"ping"` or it does not. The second send changed nothing about the network. A message vanished, and no action for loss was involved. This is the set's blind spot: it cannot tell one copy from two.
 
-Usually that blind spot is harmless, because real messages carry something unique: a version, a sequence number, an ID. `{1, 2}` holds two messages because they differ. The set only bites when two messages that should count separately are equal as values. Then you have three choices: make them differ (add an ID), count copies (a bag), or keep an order (a sequence).
+The blind spot is harmless when messages carry something unique: a version, a sequence number, an ID. `{1, 2}` holds two messages because they differ. The set only bites when two messages that should count separately are equal as values. Then you have three choices: make them differ (add an ID), count copies (a bag), or keep an order (a sequence).
 
 :::fold Write something before opening: give each ping a number, so the monitor sends ping 1 and ping 2. Which container does the spec need now?
-A set is enough again. `{1, 2}` has two elements, so the second send adds one, and `NoVanishing` holds with `Cardinality`. The problem was never the set; it was two messages that were equal as values but meant to count twice. Most real messages carry an ID for exactly this reason, and when you model them, keep the ID even if your spec never reads it. It is what keeps the set from merging them.
+A set is enough again. `{1, 2}` has two elements, so the second send adds one, and `NoVanishing` holds with `Cardinality`. The problem was never the set; it was two messages that were equal as values but meant to count twice. When you model messages that carry an ID, keep the ID even if your spec never reads it. It is what keeps the set from merging them.
 :::
 
 Each container makes some things expressible and others impossible:
 
 | Network as | Reorders | Keeps copies apart | Keeps order | Duplicates |
 |---|---|---|---|---|
-| set | yes, always | no | no | if receive leaves the message |
-| bag | yes, always | yes | no | if receive leaves the copy |
+| set | any order | no | no | if receive leaves the message |
+| bag | any order | yes | no | if receive leaves the copy |
 | sequence, read from the front | no | yes | yes | only with an explicit action |
 | sequence, read anywhere | yes | yes | no | only with an explicit action |
 

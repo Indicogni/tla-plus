@@ -6,3 +6,4 @@ expected outcome met: pass
 coverage: all 3 actions fired
 witness PassFull reached (trace of 3 states)
 witness AllServed reached (trace of 7 states)
+witness RushOver reached (trace of 9 states)

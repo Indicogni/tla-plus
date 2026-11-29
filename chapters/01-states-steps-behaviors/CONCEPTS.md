@@ -14,11 +14,11 @@ Programs hide one variable that is easy to forget: the *program counter*, where 
 
 A condition such as "the lock is open" is not a state. It is true of many states: every one with the shackle up, whatever the wheels show. The event of opening is not a state either. It is a change between two states, which 01-02 calls a step.
 
-**A worked example (not from the lessons).** A desk lamp has a switch (on or off) and a dimmer with three settings. A state needs both values, so there are three dimmer settings for each switch position: six states. "The lamp is lit" is a condition, true of the three states with the switch on. If the dimmer cannot turn while the lamp is off, and the switch turns off only at the lowest setting, then "off at medium" and "off at high" can never happen, which is the next lesson's subject.
+**A worked example (not from the lessons).** A desk lamp has a switch (on or off) and a dimmer with three settings. A state needs both values, so there are three dimmer settings for each switch position: six states. "The lamp is lit" is a condition, true of the three states with the switch on. If the lamp starts off at the lowest setting, the dimmer cannot turn while the lamp is off, and the switch turns off only at the lowest setting, then "off at medium" and "off at high" can never happen, which is the next lesson's subject.
 
 **Real mistakes.**
 
-- *Counting the interesting variables only.* The dial lock has twice as many states as wheel settings, because the shackle doubles them. `./tla check 01-01` agrees for the ten-digit lock: `model check: no violation found in 2000 distinct states (7002 generated, depth 32)`. The same mistake on a lock with a code button leaves out the code, which becomes a variable the moment it can change.
+- *Counting the interesting variables only.* The dial lock has twice as many states as wheel settings, because the shackle doubles them; `./tla check 01-01` prints the ten-digit lock's count. The same mistake on a lock with a code button leaves out the code, which becomes a variable the moment it can change.
 - *Calling a condition a state.* "Open", "busy" and "logged in" are usually true of many states.
 - *Forgetting the program counter.* Two moments with the same data but different next moves are different states.
 
@@ -34,15 +34,15 @@ You build the graph by *breadth-first search*: start with the initial states, tr
 
 A state with several arrows out is a place where the system does not decide what happens next. That is *nondeterminism*, and chapter 02 shows how a spec says "either of these may happen".
 
-**A worked example.** A door has a latch (open or shut) and a bolt (in or out). The bolt can go out only while the door is shut, and the door can open only while the bolt is in. Of the four combinations, "open with the bolt out" is unreachable from "shut, bolt in": opening needs the bolt in, and the bolt cannot move while the door is open.
+**A worked example.** A door is open or shut, and its bolt is in or out. The bolt can go out only while the door is shut, and the door can open only while the bolt is in. Of the four combinations, "open with the bolt out" is unreachable from "shut, bolt in": opening needs the bolt in, and the bolt cannot go out while the door is open.
 
 **Real mistakes.**
 
-- *Multiplying the domains.* For the tiny lock, two times two times two is the number of snapshots, not the number of reachable states. `./tla check 01-02` reports `model check: no violation found in 5 distinct states (11 generated, depth 3)`: fewer, because the open snapshots away from the code cannot happen.
+- *Multiplying the domains.* For the tiny lock, two times two times two is the number of snapshots, not the number of reachable states. `./tla check 01-02` reports fewer distinct states, because the open snapshots away from the code cannot happen.
 - *Treating an action as one arrow.* An action is a rule; it appears as an arrow out of every state where its condition holds.
 - *Counting arrows or routes as states.* A state reached by two routes is still one state.
 
-**Read more.** How TLC computes the reachable states, one level at a time, is described in [*Specifying Systems*, chapter 14, "The TLC Model Checker"](https://lamport.azurewebsites.net/tla/book.html).
+**Read more.** How TLC computes the reachable states is described in [*Specifying Systems*, chapter 14, "The TLC Model Checker"](https://lamport.azurewebsites.net/tla/book.html).
 
 ## 01-03 · Behaviors are infinite
 
@@ -52,35 +52,35 @@ Stuttering steps are allowed anywhere, not only at the end, so a behavior may al
 
 The state graph is not the set of behaviors. A graph with a handful of states has infinitely many behaviors: stuttering alone gives that, and the print job's jam loop adds histories that never finish, since the job can jam any number of times before it finishes, or jam forever. A behavior is an endless walk across the graph, following an arrow or staying put at each step. A *lasso* writes such a walk down in finite space: a finite stem, then a finite loop repeated forever (an eventually periodic behavior). Not every behavior is a lasso, because a walk can vary forever without repeating a pattern, but lassos are the shape TLC uses when it shows you an infinite behavior.
 
-TLC reports a reachable state where no action is allowed, so that only stuttering steps remain, as a *deadlock*. For the print job, that state is done, and the report is TLC's warning, not a statement about the logic: in the logic, the behavior stutters at done forever.
+TLC reports a reachable state where no action is allowed, so that only stuttering steps remain, as a *deadlock*. For the print job, that state is done, and the report comes from a check of TLC's own, which it treats as an error by default, not from the logic: in the logic, the behavior stutters at done forever.
 
-**A worked example.** A kitchen timer counts down three, two, one, zero, and then rings. Its behavior that takes a step whenever it can is three, two, one, zero, zero, zero, and zero forever: a lasso whose stem counts down and whose loop is zero stuttering in place.
+**A worked example.** A kitchen timer counts down three, two, one, zero. Its behavior that takes a step whenever it can is three, two, one, zero, zero, zero, and zero forever: a lasso whose stem counts down and whose loop is zero stuttering in place.
 
 **Real mistakes.**
 
 - *Ending a behavior at the last state.* A behavior always has a next state; for a finished system it is the same state.
 - *Counting behaviors from the graph.* The print job's graph has one state per status and infinitely many behaviors.
-- *Reading a deadlock report as a contradiction.* For the print job, TLC's raw log says `Deadlock reached.` and `./tla` sums it up as `model check: deadlock reached; trace has 3 states (2 steps); 4 distinct states`, with a trace that ends at done. The job was meant to stop there.
+- *Reading a deadlock report as a contradiction.* For the print job, TLC's raw log says `Deadlock reached.`, and `./tla` prints a trace that ends at done. The job was meant to stop there.
 
 **Read more.** Behaviors, stuttering steps, and why a clock's spec allows them are in [*Specifying Systems*, chapter 2, "Specifying a Simple Clock"](https://lamport.azurewebsites.net/tla/book.html).
 
 ## 01-04 · A spec is a filter
 
-**The idea.** Picture every infinite sequence of states you could write down for a system, sensible or absurd. A *spec* is a filter on all of them: it allows some behaviors and rules out the rest. For the specs in this course the filter has two meshes. The first state must be one of the initial states, and every step must be allowed by one of the actions or change nothing. A behavior that passes both is a behavior of the system.
+**The idea.** Picture every infinite sequence of states you could write down for a system, sensible or absurd. A *spec* is a filter on all of them: it allows some behaviors and rules out the rest. For a spec made only of an initial condition and actions, like every spec in this chapter, the filter has two meshes. The first state must be one of the initial states, and every step must be allowed by one of the actions or change nothing. A behavior that passes both is a behavior of the system.
 
 A spec allows only the steps its actions describe. It does not need to forbid anything else. A step that makes the right change at the wrong moment (Go while the walk signal is on) fails the second mesh just as surely as a change no action describes (yellow straight to green).
 
-Properties you never wrote down can follow from the conditions you did write. The traffic light never shows green while walk is on, because Walk happens only on red and Go only once walk is off. Both conditions are needed: delete either one and the filter lets the dangerous behaviors through, which is what many spec bugs look like: a hole in the filter, not a wrong action.
+Properties you never wrote down can follow from the conditions you did write. The traffic light never shows green while walk is on, because Walk happens only on red and Go only once walk is off. Both conditions are needed: delete either one and the filter lets the dangerous behaviors through: a hole in the filter, not a wrong action.
 
 An action allows a step; it never requires one. Because steps that change nothing are always allowed, a filter on steps also allows a system that stops doing anything at all. Saying that something must eventually happen needs more than a list of allowed steps, which is the subject of chapters 09 and 10.
 
-**A worked example.** An elevator door's table says "Open is allowed when the car is stopped". The behavior "stopped and shut, stopped and open, moving and open" breaks the second mesh at its last step if no action lets the car move while the door is open, whether or not anyone wrote "never move with the door open".
+**A worked example.** An elevator's table says "Move is allowed when the door is shut" and "Open is allowed when the car is stopped". The behavior "stopped and shut, stopped and open, moving and open" breaks the second mesh at its last step: only Move sets the car moving, and Move needs the door shut. Nobody wrote "never move with the door open"; it follows from Move's condition.
 
 **Real mistakes.**
 
 - *Checking what an action changes but not when it may fire.* That is the condition, and it is half of every action.
 - *Forgetting the first state.* A behavior with perfect steps from the wrong start is not allowed.
-- *Building only half an action.* Leave out Stop and the half-built light freezes on yellow; `./tla` reports `model check: deadlock reached; trace has 3 states (2 steps); 3 distinct states`, ending at yellow.
+- *Building only part of the table.* Leave out Stop and the half-built light freezes on yellow; `./tla` reports a deadlock, with a trace ending at yellow.
 - *Reading "allowed" as "required".* The traffic light allows behaviors in which nobody ever crosses.
 - *Reading a pass as safety.* The careless light, which lets cars go while walk is on, passes `./tla check 01-04` with `no violation found`, because the run checks only `TypeOK`. A pass answers the question you asked, and nobody asked about crossings.
 

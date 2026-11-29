@@ -106,14 +106,14 @@ TLC checks a refinement as a `PROPERTY`, never as an `INVARIANT`: `[][KV!Next]_K
 
 Notice what the passing check does not say. It does not say that a client reading the store sees the latest value: `AtomicKV` has no reads. It does not say the backup is useful: the intent never mentions it. A refinement is exactly as strong as the intent, and the intent is exactly as strong as the sentence you wrote. That is why writing the one line is the hard part.
 
-An intent can also be too strong. Suppose a teammate adds a second rule to `AtomicKV`: "a key, once written, is never written again". It sounds like extra safety. Under that intent `ReplicatedKV` cannot pass: the first time a client overwrites a key with a different value, the shadow takes a step the intent forbids. Neither could any other store, because the rule is not about how a store works; it forbids a store. A too-strong intent fails good designs. A too-weak one passes bad ones. Both look fine on the page.
+An intent can also be too strong. Suppose a teammate adds a second rule to `AtomicKV`: "a key, once written, is never written again". It sounds like extra safety. Under that intent `ReplicatedKV` fails: nothing stops a client from putting `v2` to a key that holds `v1`, and when the primary applies it, the shadow takes a step the intent forbids. So would any design of this product, because the rule forbids the overwrite the store exists to do. A too-strong intent fails good designs. A too-weak one passes bad ones. Both look fine on the page.
 
 :::fold Write something before opening: how would you tell, before writing any design, whether an intent is too weak or too strong?
 Write down two behaviors you know are wrong, such as a write that changes two keys, and two you know are right, such as overwriting a value. Check that the intent rules out the first pair and allows the second. In this course that test is a grader cfg or a mutant; on a whiteboard it is a list. The Core exercise below does exactly this for a lock, with one check from each side.
 :::
 
 :::did-not-show
-The check covered two keys and two values, one client, a primary that never fails, and a network that never loses a message. It showed that the primary's map changes one key at a time and never forgets. It said nothing about reads, about the backup being up to date, or about the client's ack, because `AtomicKV` mentions none of them.
+The check covered two keys and two values, one client, a primary that never fails, and a network that never loses a message. It showed that the primary's map changes one key at a time and never takes a written key back to `NoVal`. A key going back to an older value is not ruled out: under this intent it looks like a new write. It said nothing about reads, about the backup being up to date, or about the client's ack, because `AtomicKV` mentions none of them.
 :::
 
 ## IN YOUR EDITOR
@@ -126,7 +126,7 @@ The intent is `chapters/11-refinement/specs/AtomicKV.tla` and the check is `MCRe
 
 When you write an intent spec for your own system, write the sentence first: "a write replaces one key's value, all at once". Then give the spec only the variables that sentence mentions. If you find yourself adding a variable because the design has it, stop and ask whether a different correct design would need it too. If not, it belongs in the design.
 
-Then run the refinement check early, before the design is finished. A failing refinement on a half-built design is cheap to read: few actions, short traces. The same failure found after the design has grown five more messages is the same bug with a longer trace.
+Then run the refinement check early, before the design is finished. A failing refinement on a half-built design is cheap to read: few actions, short traces.
 
 ## PRACTICE
 

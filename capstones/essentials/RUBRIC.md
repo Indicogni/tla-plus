@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Rubric: six skills, scored by you
 
-This rubric scores the essentials capstone against the six durable skills the course trains. They are the parts of the work that stay useful when the tool changes: a reviewer who has them reads any spec, from any author, better.
+This rubric scores the essentials capstone against the six durable skills the course trains.
 
 Nobody checks your scores. That is why the rubric asks for evidence rather than feelings.
 
@@ -10,7 +10,7 @@ Nobody checks your scores. That is why the rubric asks for evidence rather than 
 1. Open your files. Score one skill at a time.
 2. For each score, write a **pointer** in `SCORECARD.md`: a file and the operator or heading that shows it (names survive edits; line numbers do not), or a command and the line of its output. A score without a pointer is 0. "I know it works" is not a pointer.
 3. Read the **caps** under each skill. If one applies, your score for that skill cannot exceed it, whatever else is true.
-4. Wait a day and score again, cold. Where the two scores differ, the lower one is usually right.
+4. Wait a day and score again, cold. Where the two scores differ, keep the lower one unless you can point to the evidence for the higher.
 5. If your organisation allows it, swap scorecards with a colleague who has done the course and score each other. A second reader is the only check here that is not you.
 
 **Done** means 2 or more on every skill, with no cap applied. **Strong** means done, with 3 on at least three skills. A 3 does not mean "more": six properties are not better than three if three cover every bug you can think of.
@@ -35,7 +35,7 @@ Can you say what the system must do, as formulas a machine can check, in words i
 | 0 | no requirement beyond `TypeOK`, or "properties" that restate the actions (`Accept(t) => link'[pick[t]] = "used"`) |
 | 1 | requirements in English and as formulas, but at least one has never been seen to fail |
 | 2 | each property is an owner's sentence, stated over the variables rather than over how the actions are written; each is killed by a hand mutant; one liveness property |
-| 3 | all of level 2, and the set is shown to be a team: for at least one property, a committed cfg in which a mutant passes every *other* property. At least one requirement is one an invariant could not state (an action property, or a `~>`) |
+| 3 | all of level 2, and the set is shown to be a team: for at least one property, a committed cfg in which a mutant passes every *other* property |
 
 Caps: safety that is `TypeOK` alone scores 0. A property that no mutant kills caps intent at 1. A property whose English and formula say different things caps intent at 1.
 
@@ -86,7 +86,7 @@ Can you say exactly what a passing check tells you, and what it does not?
 | 3 | all of level 2, and the memo states its result as the long, true sentence (the model, its constants, every action fired, every witness reached, "no violation found"), and the not-verified list names a bug that could still ship |
 
 <!-- lint-allow: proves reason=the cap lists the banned claim words so that learners can search their memo for them (capstone essentials, AUDIT-LOG) -->
-Caps: `CHECK_DEADLOCK FALSE` without a reason about the system caps evidence at 1. A `CONSTRAINT` without the witnesses rerun under it caps it at 1. "Proves", "guarantees", "verified correct", "exactly-once" or "bug-free" in the memo caps it at 1.
+Caps: `CHECK_DEADLOCK FALSE` without a reason about the system caps evidence at 1. A `CONSTRAINT` caps it at 1 unless the witnesses are rerun under it and none can be met in a state the constraint excludes: TLC still checks such a state, and only stops exploring there. "Proves", "guarantees", "verified correct", "exactly-once" or "bug-free" in the memo caps it at 1.
 
 Where to look: 03-03 to 03-05 (breaking it on purpose, the numbers, the check you did not configure), 09-05 (deadlock, termination, liveness), 15-05 (checks that pass while looking at less).
 

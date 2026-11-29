@@ -7,7 +7,7 @@
 
 **The fix.** Add `locked' = FALSE` to `Fail` (and drop its `UNCHANGED locked`), and delete `CHECK_DEADLOCK FALSE` and its comment from the teammate's cfg, as the solution's `DeploySlot.cfg` does. Both cfgs then pass with all three actions firing and both witnesses reached. A fix that removes `Fail` from `Next` also ends the deadlock, and does not pass: the fixed cfg's `@coverage` line names `Fail`, and `./tla` reports that it is not an action of `Next`.
 
-A "janitor" also passes both cfgs: a new action that frees the slot whenever both pipelines are idle, with `Fail` left as it is. It is the wrong fix. It adds a mechanism the real platform does not have, and after every failure the slot sits taken by nobody, with both pipelines idle, until the janitor's step happens to run. A reviewer should ask for the one-line release in `Fail`, the same release `Succeed` already does. The graders cannot tell these two fixes apart; the review comment can.
+A "janitor" also passes both cfgs: a new action that frees the slot whenever both pipelines are idle, with `Fail` left as it is. It is the wrong fix. It adds a mechanism the real platform does not have, and after every failure the slot sits taken by nobody, with both pipelines idle, until the janitor's step happens to run. A second wrong fix also passes both: `Fail` keeps the slot and leaves the pipeline at `"deploy"`, so it retries while holding the slot, and `AfterFailure` is reached by the retry itself. That is not the system the PR describes, whose `Fail` goes "back to waiting for the next build". A reviewer should ask for the one-line release in `Fail`, the same release `Succeed` already does. The graders cannot tell these fixes apart; the review comment can.
 
 **A review comment.**
 

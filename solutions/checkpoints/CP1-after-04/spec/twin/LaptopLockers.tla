@@ -9,10 +9,10 @@
 EXTENDS Naturals
 
 CONSTANTS
-    Lockers,  \* lockers in the bank; the grader uses 3, so the bank can be
-              \* full while a student waits to give a laptop back
+    Lockers,  \* lockers in the bank; the grader uses 3
     Laptops   \* laptops the library owns; the grader uses 4, one more than
-              \* the lockers, so a spare starts at the IT desk
+              \* the lockers, so a spare starts at the IT desk and a student
+              \* can have one out while the bank is full
 
 ASSUME Lockers > 0 /\ Laptops >= Lockers
 

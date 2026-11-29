@@ -11,21 +11,21 @@ Two claims hide inside "2PC works". `Consistent`, no participant commits while a
 
 Fairness cannot unblock a participant on its own. Weak fairness forces an action only if it stays enabled; in the blocked state, nothing that would help is enabled.
 
-**A worked example (not from the exercises).** A payment and a shipment are committed together. The payment service votes yes, the coordinator writes "commit" and crashes before sending anything. The payment service must hold the funds until the coordinator returns. Releasing them on a timer would be the review's bug: the shipment may already have gone out.
+**A worked example (not from the exercises).** A payment and a shipment are committed together. Both vote yes, and the coordinator writes "commit" and crashes. The payment service cannot tell whether the commit reached the shipment service, which may already have shipped. It must hold the funds until the coordinator returns; releasing them on a timer could leave an order shipped and unpaid.
 
 **Real mistakes.**
 
 - *Reading a deadlock as an inconsistency.* `TwoPhaseCommit.cfg` reports `deadlock reached`, not a violated invariant. Nobody disagrees; somebody waits.
 - *Turning deadlock checking off and calling it done.* The safety cfg passes, and the liveness cfg still reports `temporal property EveryoneDecides violated` with a trace that ends `then stuttering forever`.
-- *Letting a yes voter give up.* The review's `GiveUp` does exactly that, and with two warehouses TLC reports `invariant Consistent violated`.
+- *Letting a yes voter give up on a timer.* It breaks the promise its vote made, and `Consistent` with it.
 
-**Read more.** Jim Gray's [*Notes on Data Base Operating Systems*](https://doi.org/10.1007/3-540-08755-9_9) (1978) introduced two-phase commit. The definitions of weak and strong fairness used here are in [*Specifying Systems*](https://lamport.azurewebsites.net/tla/book.html), chapter 8, "Liveness and Fairness".
+**Read more.** Jim Gray's [*Notes on Data Base Operating Systems*](https://doi.org/10.1007/3-540-08755-9_9) (1978) is a classic early description of two-phase commit. The definitions of weak and strong fairness used here are in [*Specifying Systems*](https://lamport.azurewebsites.net/tla/book.html), chapter 8, "Liveness and Fairness".
 
 ## 13-02 · Agree on one value
 
 **The idea.** Single-decree agreement: several acceptors must choose at most one value, even when some stop responding. Work happens in numbered ballots. A value is chosen once a quorum, any majority, votes for it in one ballot. Two majorities of the same set always share a member. That overlap is necessary and not enough: in `NaiveDecree` the shared acceptor votes for one value in one ballot and for another value in the next, and TLC reports `invariant Agreement violated`.
 
-What makes overlap work is two rules. The *promise*: an acceptor that joins ballot b never votes in an older ballot again. The *report*: before proposing, the new ballot's leader learns its quorum's older votes and must propose the value of the newest one. Then a chosen value is carried from each ballot to the next. Crash-stop needs no action of its own: every prefix in which an acceptor stops taking steps is a behavior of the spec, so its states are among those TLC checks.
+What makes overlap work is two rules. The *promise*: an acceptor that joins ballot b never votes in an older ballot again. The *report*: before proposing, the new ballot's leader learns its quorum's older votes and must propose the value of the newest one. Then a chosen value is carried from each ballot to the next. Crash-stop needs no action of its own: the spec has no fairness, so a behavior in which an acceptor never takes another step satisfies it, and the states reachable with a crashed acceptor are among those TLC checks.
 
 Safety does not depend on timing, but it is not unconditional either. It holds under these assumptions: crash-stop acceptors, or acceptors that keep their promises and votes on disk across a restart, and no malicious nodes. This model checks only crash-stop; an acceptor that keeps its promise in memory and forgets it on reboot can break agreement, and 13-03-ex2 meets the same issue in elections. Liveness does not hold either: two leaders that keep starting newer ballots can block each other for ever. Fischer, Lynch and Paterson showed that no deterministic protocol can ensure agreement terminates in a fully asynchronous system with even one crash.
 
@@ -45,12 +45,12 @@ Safety does not depend on timing, but it is not unconditional either. It holds u
 
 Systems with two leaders at once stay correct by making the old one harmless: everything is stamped with its term, and a server that has seen a newer term refuses anything older. What a server keeps on disk matters. A server that forgets whom it voted for can vote twice in one term after a restart.
 
-**A worked example.** A scheduler cluster has three nodes. Node A leads term 3, then is cut off by a partition. B and C time out, and B wins term 4. A still believes it leads and tries to assign a job. C has seen term 4, so it rejects A's term-3 request. A cannot get a majority for anything, so its belief costs nothing.
+**A worked example.** A scheduler cluster has three nodes. Node A leads term 3, then is cut off by a partition. B times out first, starts term 4, and wins it with C's vote. A still believes it leads and tries to assign a job. C has seen term 4, so it rejects A's term-3 request. A cannot get a majority for anything, so its belief costs nothing as long as everything it does, reads included, needs a majority; Raft's paper (section 8) has a leader confirm it still leads before it answers a read.
 
 **Real mistakes.**
 
-- *Stating the property everyone says.* Without a bound on delay or clock drift, `AtMostOneLeader` fails in every protocol; rewrite the sentence, not the protocol. TLC reports `invariant AtMostOneLeader violated`. Leases (13-04) buy it back only by assuming such a bound.
-- *Merging the two vote conditions.* The agent in 13-ai1 drops the same-term `votedFor` check, and TLC reports `invariant AtMostOneLeaderPerTerm violated`.
+- *Stating the property everyone says.* Without a bound on delay or clock drift, `AtMostOneLeader` fails in any protocol that can replace a leader it cannot reach; rewrite the sentence, not the protocol. TLC reports `invariant AtMostOneLeader violated`. Leases (13-04) buy it back only by assuming such a bound.
+- *Merging the two vote conditions into one comparison of terms.* The same-term case then forgets to ask whether the voter has already voted.
 - *Keeping the vote in memory only.* A restart that forgets `votedFor` lets one server back two candidates in one term.
 
 **Read more.** Diego Ongaro and John Ousterhout, [*In Search of an Understandable Consensus Algorithm*](https://raft.github.io/raft.pdf) (2014), section 5.2, on leader election.
@@ -73,7 +73,7 @@ TLA+ has no clock. Time is variables you choose. A `now` that grows for ever mak
 
 ## 13-05 · Raft-lite log replication
 
-**The idea.** A replicated log agrees on a sequence of commands. A leader appends entries stamped with its term, followers copy the leader's log, and an entry of the leader's own term is committed once a majority holds it, together with every entry before it. `LogMatching` says logs that share an entry agree on everything before it. `StateMachineSafety` says no two different entries are ever committed at the same index. Two rules keep commits safe, and Raft's proof needs both, together with quorum overlap. The election rule is the up-to-date check: a voter backs a candidate only if the candidate's last entry is at least as new as its own. The commit rule is that a leader commits only entries of its own term. Comparing last entries is not enough on its own: a candidate with a newer last term can lack older entries. It is enough for entries committed under the commit rule, by an induction over terms. Without the up-to-date check, a leader that lacks a committed entry can win and overwrite it, and the logs still match each other. Only the history variable `committed` remembers the promise.
+**The idea.** A replicated log agrees on a sequence of commands. A leader appends entries stamped with its term, followers copy the leader's log, and an entry of the leader's own term is committed once a majority holds it, together with every entry before it. `LogMatching` says logs that share an entry agree on everything before it. `StateMachineSafety` says no two different entries are ever committed at the same index. Two rules keep commits safe, and Raft's proof needs both, together with quorum overlap. The election rule is the up-to-date check: a voter backs a candidate only if the candidate's log is at least as up to date as its own, meaning a newer last term, or the same last term and at least as long. The commit rule is that a leader commits only entries of its own term. Comparing last entries is not enough on its own: a candidate with a newer last term can lack older entries. It is enough for entries committed under the commit rule, by an induction over terms. Without the up-to-date check, a leader that lacks a committed entry can win and overwrite it, and the logs still match each other. Only the history variable `committed` remembers the promise.
 
 Small bounds limit what a pass can show. Dropping the own-term condition from `Commit` changes nothing with two terms: the reachable states are the same set as RaftLite's. The bug it prevents needs more terms.
 
@@ -83,7 +83,6 @@ Small bounds limit what a pass can show. Dropping the own-term condition from `C
 
 - *Relying on overlap without the up-to-date check.* `StaleVoteRaft.cfg` reports `invariant StateMachineSafety violated`.
 - *Checking only `LogMatching`.* `StaleVoteRaft.matching.cfg` passes on that broken cluster, and reaches the clash.
-- *Reading a small pass as general.* `EagerCommitRaft.cfg` passes with `MaxTerm = 2`, with full coverage and the witness reached.
-- *A pass that says nothing about bugs needing more terms.* The bug the commit rule prevents needs one leader to create an entry, a second to create a rival at the same index, the first to return and commit its old entry by counting copies, and the rival's owner to win again. That is four terms. In the 13-05-ex3 solution, with `MaxTerm = 4` and `MaxLog = 1`, TLC reports `invariant StateMachineSafety violated`. Before trusting a pass, count the leaders the smallest bad behavior needs.
+- *Reading a small pass as general.* `EagerCommitRaft.cfg` passes with `MaxTerm = 2`, with full coverage and the witness reached; the bug the commit rule prevents needs more terms (13-05-ex3). Before trusting a pass, count the leaders the smallest bad behavior needs.
 
-**Read more.** Ongaro and Ousterhout, [*In Search of an Understandable Consensus Algorithm*](https://raft.github.io/raft.pdf), sections 5.3 and 5.4, and Ongaro's [TLA+ spec of Raft](https://github.com/ongardie/raft.tla).
+**Read more.** Ongaro and Ousterhout's paper, linked under 13-03, sections 5.3 and 5.4, and Ongaro's [TLA+ spec of Raft](https://github.com/ongardie/raft.tla).

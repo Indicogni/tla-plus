@@ -1,6 +1,0 @@
-solutions/15-distrust-fluent-specs/ai/10-relax-nodoublespend/output/WalletProps.noretry  WalletProps.noretry.cfg  (MaxAttempts=1)
-parse ok
-model check: no violation found in 14 distinct states (23 generated, depth 6)
-expected outcome met: pass
-coverage: Send, Charge, Receive, LoseRequest, LoseReply, Timeout, GiveUp, Finished fired
-witness RetryServed reached (trace of 4 states)

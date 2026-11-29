@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "key": "14-specs-meet-code/exercises/01-ex2-internal-events/KVTrace.grader",
+  "id": "14-01-ex2",
+  "jar": "fdffef24",
+  "verdict": {"kind": "deadlock", "name": null},
+  "vars": ["store", "up", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "store": {
+          "rec": {"a": 0, "b": 0}
+        },
+        "up": true,
+        "l": 0
+      },
+      "text": {"store": "[a |-> 0, b |-> 0]", "up": "TRUE", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 1, "b": 0}
+        },
+        "up": true,
+        "l": 1
+      },
+      "text": {"store": "[a |-> 1, b |-> 0]", "up": "TRUE", "l": "1"}
+    },
+    {
+      "n": 3,
+      "action": "MatchPut",
+      "v": {
+        "store": {
+          "rec": {"a": 2, "b": 0}
+        },
+        "up": true,
+        "l": 2
+      },
+      "text": {"store": "[a |-> 2, b |-> 0]", "up": "TRUE", "l": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

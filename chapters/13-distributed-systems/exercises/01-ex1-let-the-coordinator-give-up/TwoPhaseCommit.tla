@@ -104,4 +104,10 @@ AllCommitted == \A p \in Participants : part[p] = "committed"
 AbortAfterYes ==
     /\ coord = "aborted"
     /\ \E p \in Participants : part[p] = "aborted" /\ [kind |-> "yes", from |-> p] \in net
+
+\* Witness: the coordinator gave up while no participant had refused, as a
+\* timeout does. It can act only on what reached it, and nothing has.
+GaveUpUnprompted ==
+    /\ coord = "aborted"
+    /\ \A p \in Participants : part[p] # "aborted"
 =============================================================================

@@ -57,6 +57,11 @@ Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 \* Safety: at most one direction shows anything but red.
 OneWayAtATime == \A d \in Dirs : light[d] # "red" => light[Other(d)] = "red"
 
+\* Safety, about steps: a light goes green only from an all-red crossing.
+GreenOnlyFromAllRed ==
+    [][\A d \in Dirs : (light'[d] = "green" /\ light[d] # "green")
+                       => \A e \in Dirs : light[e] = "red"]_vars
+
 \* Liveness: each direction gets a green light again and again.
 NSKeepsGettingGreen == []<>(light["NS"] = "green")
 EWKeepsGettingGreen == []<>(light["EW"] = "green")

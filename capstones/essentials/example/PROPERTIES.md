@@ -4,7 +4,7 @@
 ## The owner's sentences
 
 1. A reset link changes the password at most once.
-2. Asking for a new link kills the old one.
+2. At most one link works at any moment.
 3. Only a working link changes the password: an expired or replaced one never does.
 4. No link works forever.
 
@@ -27,9 +27,11 @@ Notes on the last column, because it is easy to get wrong:
 
 Why `OnlyLiveLinksWork` is an action property: "a step that changes the password uses a live link" talks about the state before the step and the change it makes. No invariant over these variables can say "at the moment it was used, it was live", because by the next state the link is `used`. You would need a history variable that records it, which changes the spec.
 
-## `LinksDie` is close to its own assumption
+Why sentence 2 is not "asking for a new link kills the old one": `OneLiveLink` cannot tell killing from refusing. Add `/\ \A n \in Links : link[n] # "live"` to `Request`, so that the server refuses a new link while one is live, and `ResetLinksProps.cfg` and `.live.cfg` still pass, with full coverage and every witness reached. The mutant only removes steps, so every state it reaches, this spec reaches too, and no invariant can object (`BRIEF.md`, "Break it on purpose"). The owner's requirement is one working link at a time, and sentence 2 says that. Killing rather than refusing is the design in `CONTRACT.md`, and no check here enforces it.
 
-Look at `Expire(n)`: it is enabled exactly when `link[n] = "live"`, and a live link stops being live only by `Accept` or `Expire`. So `WF_vars(Expire(n))` already says that a link which stays live must expire, and `LinksDie` says little more. The passing `ResetLinksProps.live.cfg` is close to checking a definition. Do not copy the pattern "put weak fairness on the action that reaches the goal, then check the goal" and count the pass as evidence.
+## `LinksDie` follows from its own assumption
+
+Look at `Expire(n)`: it is enabled exactly when `link[n] = "live"`. A link that stayed live forever would keep `Expire(n)` enabled forever, and `WF_vars(Expire(n))` would force it to fire. Every step that ends a link's life leaves it used or dead. So `LiveSpec` implies `LinksDie`, and the passing `ResetLinksProps.live.cfg` checks a consequence of the assumption. Do not copy the pattern "put weak fairness on the action that reaches the goal, then check the goal" and count the pass as evidence.
 
 The property earns its place through two other runs:
 
@@ -50,7 +52,7 @@ Why a history variable. A state cannot remember its past, and the race leaves no
 - "One tab changed, the other refused, same link" can happen one tab after the other: tab `a` submits and is accepted, then tab `b` submits the used link and is refused. Without `raced`, a model with no race in it would reach the witness.
 - "Both tabs waiting on the same link" names the race itself, but it is not enough either. TLC checks invariants, and so witnesses, even in a state that breaks a `CONSTRAINT`; it only stops exploring from there. A model constrained to one tab in flight would still "reach" it. (`solutions/capstones/essentials/impl/agent-handoff/MCResetLinks.frontier.cfg` shows this; open it after the AI step.)
 
-`RaceHandled` needs steps after the race began, and `raced` remembers that it began. No action reads `raced`, so it changes nothing else in any behavior. You need a variable like this only when the state you want a witness for is about the past.
+`RaceHandled` needs steps after the race began, and `raced` remembers that it began. No guard reads `raced` and no other variable depends on it, so it changes nothing else in any behavior. You need a variable like this only when the state you want a witness for is about the past.
 
 ## The set as a team
 
@@ -72,9 +74,9 @@ The mutator judges each mutant by the cfg's invariants and properties only, not 
 
 | Survivor, as `./tla mutate` describes it | Verdict and reason |
 |---|---|
-| a disjunct of `Next` dropped (`Request`, `Deliver` or `Expire`) | removes behaviors: that action never fires. Every state the mutant reaches, the spec reached too, so no safety property can object. Coverage does. |
+| a disjunct of `Next` dropped (`Request`, `Deliver` or `Expire`) | removes behaviors: that action never fires, so no safety property can object (`BRIEF.md`, "Break it on purpose"). Coverage does. |
 | `Request`, "frame: … left out of UNCHANGED, `issued' = issued` added" | removes behaviors: `issued' = issued` contradicts `issued' = issued + 1`, so `Request` can never fire. Coverage objects. |
 | `Init`, literal `0 -> 1` on the `issued` line | matters. The model starts as if link 1 had been taken but never created: `Request` creates only link 2, nothing is ever replaced, and `OneLiveLink` and the "replaced" half of `OnlyLiveLinksWork` are tested on nothing. With `NewestLinkWorks` written as `changes[MaxLinks] = 1` alone, this mutant passed every check in this folder. That is why the witness also asks for `link[1] = "dead"`: in this mutant link 1 stays `"unissued"`, so the witness cannot be reached. `./tla mutate` still lists it as a survivor, because it does not run witnesses. |
 | `Init`, literal `0 -> 1` on the `pick` line | does not matter: `pick[t]` is read only while tab `t` waits, and `Submit` sets it first. |
-| `Deliver`, guard 1 replaced by `TRUE` | does not matter: an email for a link that was never created can arrive and be submitted, but that link is not live, so `Refuse` answers. |
+| `Deliver`, guard 1 replaced by `TRUE` | does not matter to these properties: an email for a link not yet created can arrive and be submitted. The handler refuses it, or accepts it once the link exists and is live, and every property allows both. |
 | `Deliver`, guard 2 replaced by `TRUE` | does not matter: a second delivery of the same email adds nothing to a set, so the step changes nothing. |

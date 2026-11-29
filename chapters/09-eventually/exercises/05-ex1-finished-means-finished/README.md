@@ -13,7 +13,7 @@ A printer works through one job, page by page. When the job is out, nothing else
 
 1. Run `./tla check 09-05-ex1`. Four cfgs run. Read where the `PrintJob.cfg` trace stops. Is the job done there?
 2. Fill gap g1: a `Finished` step that changes nothing and is allowed only once the whole job is out.
-3. Run the check. `PrintJob.cfg` and `PrintJob.live.cfg` must pass. `MCPrintJob.cfg` and `MCPrintJob.idle.cfg` run two printers that jam in the middle of the job, one with the head printing and one with the head idle, each with your `Finished` in its `Next`; TLC must still report both deadlocks.
+3. Run the check. `PrintJob.cfg` and `PrintJob.live.cfg` must pass. `MCPrintJob.cfg` and `MCPrintJob.idle.cfg` run two printers that jam before the job is out, one with the head printing on the second page and one with the head idle and only the last page owed, each with your `Finished` in its `Next`; TLC must still report both deadlocks.
 
 If either `MCPrintJob` cfg passes, your `Finished` lets a jammed printer rest, and it would hide real deadlocks in this spec as well. Lesson 09-05 calls that `CHECK_DEADLOCK FALSE` written inside the spec.
 

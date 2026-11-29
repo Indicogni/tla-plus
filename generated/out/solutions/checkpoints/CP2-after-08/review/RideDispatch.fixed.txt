@@ -2,6 +2,6 @@ solutions/checkpoints/CP2-after-08/review/RideDispatch.fixed  RideDispatch.fixed
 parse ok
 model check: no violation found in 23 distinct states (53 generated, depth 5)
 expected outcome met: pass
-coverage: See, Accept, DropOff fired
+coverage: all 4 actions fired
 witness OnTheWay reached (trace of 3 states)
 witness AllOnTheWay reached (trace of 5 states)

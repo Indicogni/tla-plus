@@ -72,8 +72,8 @@ Next == FALSE                                \* GAP
 Spec == Init                                 \* GAP
 \* <<< GAP g6
 
-\* The witness your cfg must reach: one sample is reported while a
-\* technician still has the other on the bench.
+\* The witness your cfg must reach: a sample is reported while a
+\* technician still has a sample on the bench.
 ReportedWhileBusy ==
     /\ \E s \in Samples : chart[s] = "reported"
     /\ \E t \in Techs : bench[t] # Nobody

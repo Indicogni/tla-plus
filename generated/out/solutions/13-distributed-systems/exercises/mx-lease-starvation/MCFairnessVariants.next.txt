@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/mx-lease-starvation/MCFairnessVariants.next  MCFairnessVariants.next.cfg  (Clients={c1, c2}, Duration=2, Releasers={})
+parse ok
+model check: no violation found in 7 distinct states (11 generated, depth 4)
+expected outcome met: pass
+coverage: Acquire, Tick fired
+witness AboutToExpire reached (trace of 3 states)

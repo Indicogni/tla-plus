@@ -12,8 +12,8 @@ CONSTANT
     N           \* benches round the hall, numbered 0 to N - 1. Your cfg uses 3:
                 \* the iron can pass a bench that does not need it on its way
                 \* to a waiting one and still have a bench behind it to come
-                \* back round to. The grader uses 4, so that the wrap is not
-                \* a special case.
+                \* back round to. The grader uses 4, so that a wrap written
+                \* for three benches fails.
 
 VARIABLES
     fixer,      \* fixer[b]: "tinkering", "waiting" or "soldering"
@@ -106,8 +106,8 @@ Next ==
 \* Nobody owes the café a broken joint or a change of plan, so Need and
 \* Manage get no fairness. The rest is routine: a volunteer with nothing to
 \* solder passes the iron on, the next one takes it off the stand, a waiting
-\* volunteer with the iron solders, and a joint gets finished (the café's
-\* ten-minute rule). WF_vars(Next) would not do: a volunteer far from the
+\* volunteer with the iron solders, and every joint gets finished.
+\* WF_vars(Next) would not do: a volunteer far from the
 \* iron can need it and manage without it for ever, and those steps alone
 \* keep Next busy while the iron sits still.
 Spec ==

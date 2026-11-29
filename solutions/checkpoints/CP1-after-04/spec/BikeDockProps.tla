@@ -15,8 +15,10 @@ Safety ==
 
 \* >>> GAP g2 (checkpoint): bikes move one at a time. This one is a rule about steps, not states.
 \* No count goes up or down by more than one in a step. Together with the
-\* first line of Safety, which keeps the total at Fleet, that leaves one bike
-\* moving from one place to another, or none.
+\* first line of Safety, which keeps the total at Fleet, the counts then
+\* change as if one bike moved from one place to another, or none. The model
+\* keeps only counts, so it cannot tell such a step from two moves with the
+\* same net effect, such as a rent and a repair in one step.
 OneAtATime ==
     [][ /\ docked' <= docked + 1 /\ docked <= docked' + 1
         /\ riding' <= riding + 1 /\ riding <= riding' + 1

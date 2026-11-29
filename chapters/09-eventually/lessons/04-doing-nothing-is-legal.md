@@ -26,7 +26,7 @@ In every state where the batch is not done, some step is possible: if the buffer
 ```commit
 id: a
 kind: choice
-prompt: BoundedBuffer.nofair.cfg checks EventuallyDone == <>Done against this Spec. What does TLC report?
+prompt: BoundedBuffer.nofair.cfg checks EventuallyDone == <>Done against Spec == Init /\ [][Next]_vars, with no other conjunct. What does TLC report?
 choice: x | No violation: until Done, some step is always possible, so the batch gets through. | misc=may-is-must
 choice: y | A violation: a trace that gets partway, then stutters for ever. | correct
 choice: z | A deadlock: the buffer gets stuck before Done. | misc=deadlock-is-logic
@@ -44,7 +44,7 @@ FairSpec == Spec /\ WF_vars(Next)
 id: b
 kind: choice
 prompt: BoundedBuffer.live.cfg checks the same EventuallyDone against FairSpec. What does TLC report?
-choice: x | No violation: the extra conjunct rules out stopping while a step is possible. | correct
+choice: x | No violation: the extra conjunct rules out stopping while a real step, one that changes something, is possible. | correct
 choice: y | The same violation: fairness is about sharing time between processes, and here there is nothing to share. | misc=fairness-defs-vague
 choice: z | A new failure: once Done, the buffer cannot take a step, and the conjunct demands steps. | misc=fairness-defs-vague
 feedback: y | Fairness constrains which infinite behaviors count, for any spec, with one process or many. This conjunct says: do not stop while a real step remains possible.
@@ -80,7 +80,7 @@ If you said the batch must get through because a step is always possible, you re
 The initial state, then the initial state again, and again, for ever. Every step leaves `vars` unchanged, so every step is allowed by `[][Next]_vars`. It is a perfectly legal behavior of `Spec`: nothing wrong ever happens, because nothing ever happens.
 :::
 
-That is the whole lesson in one behavior: **doing nothing is legal.** A spec of the form `Init /\ [][Next]_vars` allows every behavior to stop, at any point, for ever. It satisfies a liveness property only if every behavior that stops for good satisfies it, including the one that never leaves its initial state. `<>Done` fails because the behavior may stop before `Done`; any `~>` fails because it may stop between the P and the Q.
+That is the whole lesson in one behavior: **doing nothing is legal.** A spec of the form `Init /\ [][Next]_vars` allows every behavior to stop, at any point, for ever. It satisfies a liveness property only if every behavior that stops for good satisfies it, including the one that never leaves its initial state. `<>Done` fails because the behavior may stop before `Done`; a `P ~> Q` fails whenever a behavior can stop after a P with no Q yet.
 
 TLC found exactly such a behavior. It did not find a bug in the buffer. It found a gap in what you told it about the world.
 
@@ -98,7 +98,7 @@ It depends on what is underneath. If the consumer is a thread that the operating
 In TLC's own output a stuttering counterexample ends with `State n: Stuttering`; `./tla` prints it as `(stutter)  nothing changes from here on, forever`. On some runs TLC adds a warning that the counterexample "may be caused by the absence of a fairness constraint". The Warm-up's run has that warning; this run does not. Do not wait for it.
 :::
 
-There is a pattern here that will save you hours. When a liveness check fails, look at the end of the trace first. A loop means the system keeps busy and still never gets there: a real design bug, like the nearest-first lift. A stutter means the system was allowed to stop: either an assumption is missing, or a real deadlock. Lesson 09-05 tells those last two apart.
+When a liveness check fails, look at the end of the trace first. A loop means the system keeps busy and still never gets there: a design bug, like the nearest-first lift, or an environment the requirement has to assume away, like lesson 09-05's network. A stutter means the behavior was allowed to stop. If a real step is possible in the last state, as here, an assumption is missing. If none is, the system stopped for good, stuck or at an end the spec allows, and lesson 09-05 tells those apart.
 
 :::fold Write something before opening: FairSpec passes. Does that mean the producer and the consumer each get their turn?
 No. `WF_vars(Next)` is about `Next` as a whole: while some real step is possible, some real step happens. It says nothing about which one. In this buffer that is enough, because every `Put` adds to `made` and every `Take` adds to `taken`, both are bounded by `Items`, and so only finitely many real steps can happen before `Done`, whoever takes them. When the buffer is full only the consumer can move, and when it is empty only the producer can. Now imagine a producer that could keep working for ever on its own. Fairness on the whole of `Next` would be satisfied by the producer alone, and the consumer could starve. Fairness on `Next` is a promise about the system as a whole, never about each of its parts. Chapter 10 opens with exactly that scheduler.
@@ -160,6 +160,6 @@ a: [][Next]_vars allows stuttering steps, so every behavior may stop at any poin
 
 ```card
 id: 09-04-b
-q: A liveness check's summary line ends "then stuttering forever". What are the two possible causes?
-a: The spec is missing an assumption, such as WF_vars(Next), so it is allowed to stop while a step is possible; or no real step is possible there, which is a deadlock.
+q: A liveness check's summary line ends "then stuttering forever". What do you look at first, and what can it mean?
+a: Whether a real step is possible in the last state. If one is, the spec is missing an assumption, such as WF_vars(Next). If none is, the system stopped for good: stuck in a deadlock, or at an end the spec allows before the property was met.
 ```

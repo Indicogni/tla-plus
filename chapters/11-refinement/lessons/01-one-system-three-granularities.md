@@ -30,7 +30,7 @@ kind: number
 prompt: With Keys = {k1, k2} and Vals = {v1, v2}, how many distinct states does TLC report for AtomicKV?
 answer: {{fact 11-refinement/specs/AtomicKV distinct}}
 band: exact | Right. Each key holds one of three things, NoVal, v1 or v2, and the two keys choose independently.
-band: close | For an answer this small, within 10 % is the exact count, so this band only repeats the reveal: three choices per key, multiplied.
+band: close | Right. Each key holds one of three things, NoVal, v1 or v2, and the two keys choose independently.
 band: low | Under by more than half. You probably counted only the values a write can store and forgot the value each key starts with, NoVal. | misc=omits-initial-value
 band: high | More than double. You may have counted orders of writes, or behaviors. TLC counts each assignment of values to the variables once, however many paths reach it. | misc=counts-orderings
 band: other | If you said six, you added the two keys' choices instead of multiplying them: each choice for k1 can sit next to each choice for k2. Otherwise, write every state out; there are few enough. | misc=adds-independent-choices
@@ -41,7 +41,7 @@ Three models of the same store sit side by side in this chapter. `AtomicKV`: one
 ```commit
 id: b
 kind: choice
-prompt: Question - can the client be told "done" while the backup holds nothing? Which of the three models can even state that question?
+prompt: Can the client be told "done" while the backup is behind the primary? Which of the three models can even state that question?
 choice: x | All three: they model the same store. | misc=coarse-model-sees-everything
 choice: y | TwoCopyKV and ReplicatedKV: both have a backup. | misc=coarse-model-sees-everything
 choice: z | Only ReplicatedKV. | correct
@@ -65,7 +65,7 @@ TLC reports {{fact 11-refinement/specs/AtomicKV distinct}} distinct states for `
 :::
 
 :::reveal b
-Only `ReplicatedKV` has a client that is told anything. Its ack message is the "done". `TwoCopyKV` has a backup but no ack, and `AtomicKV` has neither. In the Warm-up you ask `ReplicatedKV` this exact question, and it answers.
+Only `ReplicatedKV` has a client that is told anything. Its ack message is the "done". `TwoCopyKV` has a backup but no ack, and `AtomicKV` has neither. In the Warm-up you ask `ReplicatedKV` this question as an invariant, and it answers.
 :::
 
 ## REASON
@@ -78,13 +78,13 @@ Think of three maps of one city. A subway map shows which stations connect and n
 "Does the store ever change two keys in one step?" In `AtomicKV` the answer is visible in the one action: never. In `ReplicatedKV` you have to look at every action and every message, because the store there is spread over a primary, a backup and the network. The coarse model answers its questions more cheaply, and its answers are easier to trust.
 :::
 
-The cost is states. TLC stores every reachable state once, so the distinct count is a fair proxy for the work; "states generated" counts the successors TLC actually computed, duplicates included. Going from `AtomicKV` to `TwoCopyKV` adds a second map; going to `ReplicatedKV` adds a network and a client. The counts in the lab grow by a large factor at each level, because a variable that takes values independently of the others multiplies the count. A variable tied to the others multiplies it by less, and the card further down shows a new action that adds no state at all. Chapter 12 measures that growth. Today, notice what the extra states buy: a question you could not ask before.
+The cost is states. TLC stores every reachable state once, so the distinct count measures what it must keep; "states generated", which counts every successor TLC computed, duplicates included, is closer to the time it spends. Going from `AtomicKV` to `TwoCopyKV` adds a second map; going to `ReplicatedKV` adds a network and a client. Each level multiplies the count, because a variable that takes values independently of the others multiplies it. A variable tied to the others multiplies it by less, and the card further down shows a new action that adds no state at all. Chapter 12 measures that growth. Today, notice what the extra states buy: a question you could not ask before.
 
 :::math src=chapters/11-refinement/specs/MCReplicatedKV.tla
 One write in `AtomicKV` is one step. The same write in `ReplicatedKV` is a stretch of steps: a put is sent, the primary applies it, a sync is sent and installed, an ack comes back. Read only the primary's map in that stretch and you see exactly one change, a change to one key. That reading is the mapping `store <- primary`, and it is how this chapter says "the same thing".
 :::
 
-Which one would you write first? Usually the coarsest one that can state your question, and for a design review, usually the intent: it is short, everyone in the room can read it, and an argument about it is an argument about what the system is for. The fine model comes second, when someone asks "but what happens if the backup crashes between the sync and the ack?" That question names a backup, a sync and an ack, so only a model with all three can answer it. You will meet the opposite habit often: a first model that copies every class in the code. It answers every question slowly and none of them clearly.
+Which one would you write first? Usually the coarsest one that can state your question, and for a design review, usually the intent: it is short, everyone in the room can read it, and an argument about it is an argument about what the system is for. The fine model comes second, when someone asks "but what happens if the backup crashes between the sync and the ack?" That question names a backup, a sync and an ack, so only a model with all three can answer it. The opposite habit is a first model that copies every class in the code. It answers every question slowly and none of them clearly.
 
 So the models are not rivals. The coarse one states the intent: what the store does, with every mechanism left out. The fine one states the design: how it does it. The chapter's question is whether the design keeps the intent. Lesson 11-02 turns that into a check TLC can run.
 

@@ -28,7 +28,7 @@ def worker(me):
         work(t)                                         # work, then come back
 ```
 
-Two workers run it at once, on a board with two tasks.
+Two workers run it at once, on two operating-system threads, on a board with two tasks.
 
 ```commit
 id: a
@@ -38,7 +38,7 @@ choice: x | Only between iterations of w1's loop, when w1 is back at the top. | 
 choice: y | Between any two of w1's steps, including between w1's pick and w1's claim. | correct
 choice: z | Only while w1 is blocked on something slow, such as the work itself. | misc=scheduler-is-polite
 feedback: x | A loop body is not one step. Threads are switched between instructions, not between iterations, and nothing in this code asks for more.
-feedback: z | Some schedulers mostly switch at blocking calls, which is why this bug can hide for months. None promises to switch only there. A model that waits for convenient moments tests a kinder scheduler than the one you run on.
+feedback: z | An operating-system scheduler may preempt w1 between any two instructions; nothing waits for a blocking call. Cooperative runtimes such as Python's asyncio do switch only at `await` points, and a model of one would cut its steps there. These workers are threads, so a model that waits for convenient moments tests a kinder scheduler than the one they run on.
 ```
 
 `specs/TaskBoard.tla` models the loop with three variables: `owner`, the board; `mine`, the task each worker picked; and `pc`, each worker's next line. The cfg checks `ClaimsHold`: a worker busy with a task is the one whose name is on it.
@@ -84,7 +84,7 @@ Here is the trace again:
 
 The board changes only at the claims. Everything before them happens in `mine` and `pc`, the variables the teammate wanted to delete. That is where concurrency bugs live: in what a process remembers between two of its steps.
 
-Follow one worker's column down the trace and its story is sensible: it looked, saw a free task, wrote its name, started work. Follow the other worker's column and its story is just as sensible. Neither worker did anything wrong by its own lights. The bug exists only in the merge of the two stories, which is why no amount of reading one function finds it.
+Follow one worker's column down the trace and its story is sensible: it looked, saw a free task, wrote its name, started work. Follow the other worker's column and its story is just as sensible. Neither worker did anything wrong by its own lights. The bug exists only in the merge of the two stories, which is why reading one function at a time, as code review usually does, misses it.
 
 Turning code into a spec like this is a recipe, and you can follow it by hand.
 
@@ -125,7 +125,7 @@ Because they are two different steps from the same place in the code. Both start
 It is a choice, and it is generous to the code. A real scan reads one task at a time, so another worker could write between two reads. Treating the scan as one step allows fewer interleavings than the code has. Here the coarse model still finds the bug, and that is good news: if fewer interleavings already break the claim, more will too. A pass on a coarse model would say much less. Lesson 06-03 is about exactly this.
 :::
 
-The recipe is mechanical, and that is its value. When you translate code, the bugs are rarely in the steps you write; they are in the cuts you forget to make. A local variable that crosses a cut is a stale copy waiting to happen, so every one of them is worth a second look.
+The recipe is mechanical, and that is its value. A local variable that crosses a cut is a stale copy waiting to happen, so every one of them is worth a second look.
 
 :::did-not-show
 This model has two workers and two tasks. It treats the board scan and each claim as indivisible, and it says nothing about how long work takes, failures, or tasks added later. It shows one bad interleaving exists, not how often the scheduler picks it.

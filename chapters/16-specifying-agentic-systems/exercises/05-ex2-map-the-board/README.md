@@ -15,7 +15,7 @@ One step past the lesson. The fenced board in `TaskBoard.tla` has one new action
 2. Before you write anything, try the lesson's mapping in your head: the queue's tasks to do are the tasks whose status is not `"done"`. Which board step would that mapping turn into a step `WorkQueue` cannot take?
 3. Fill gap g1 in `TaskBoard.tla`: `QTodo`, `QFinished` and `QWithdrawn`, each in terms of the board's variables.
 4. Fill gap g1 in `TaskBoard.cfg`: the spec, `Workers = {w1, w2}` and `Tasks = {t1, t2}` as model values, `MaxLeases = 2`, `TypeOK`, `OneWriter`, and the refinement.
-5. The check also runs `TaskBoard.grader.cfg`, the course's check of your mapping, whose witness needs the mapped queue to settle with one task withdrawn and one finished. Leave that file as it is.
+5. The check also runs `TaskBoard.grader.cfg`, the course's check of your mapping. It checks `OneWriter` and the refinement whatever your cfg says, and its witness needs the mapped queue to settle with one task withdrawn and one finished. Leave that file as it is.
 
 A refinement violation prints `property ?` instead of `property Refines`: TLC names the place in `WorkQueue.tla` that failed, not the operator. Read the trace; it is the same check.
 

@@ -16,7 +16,7 @@ One card from 09-01 (safety and liveness, precisely), one from chapter 01 (why a
 
 ## COMMIT
 
-A new spec: `specs/Lighthouse.tla`. The lamp is switched on, warms up, and then the beam turns round the compass for ever: north, east, south, west, north again. Nothing else ever happens, and the `WF_vars(Next)` conjunct of its `Spec` forbids stopping while a step is possible, so, apart from stuttering steps, the spec has exactly one behavior. `On` says the lamp is on; `North` says the beam points north.
+A new spec: `specs/Lighthouse.tla`. The lamp is switched on, warms up, and then the beam turns round the compass for ever: north, east, south, west, north again. Nothing else ever happens, and its `Spec` carries the same `WF_vars(Next)` assumption as the traffic light, so, apart from stuttering steps, the spec has exactly one behavior. `On` says the lamp is on; `North` says the beam points north.
 
 Two operators to read before you predict. `[]P` is read "always P": P holds in every state of the behavior. `<>P` is read "eventually P": P holds in some state of it.
 
@@ -65,12 +65,12 @@ A violation, shown as a lasso of {{fact 09-eventually/specs/Lighthouse.settles-o
 :::
 
 :::reveal b
-A violation in the first state: `./tla` reports a trace of {{fact 09-eventually/specs/Lighthouse.always-on trace_states}} state. Notice the wording: TLC reports `invariant On violated`. It turned your `PROPERTY []On` into the invariant `On`, which is exactly what `[]P` means for a state predicate `P`, and checked it the way it checks every invariant, state by state.
+A violation in the first state: `./tla` reports a trace of {{fact 09-eventually/specs/Lighthouse.always-on trace_states}} state. Notice the wording: TLC's own line is `Invariant On is violated by the initial state`, and `./tla` reports `invariant On violated`. TLC turned your `PROPERTY []On` into the invariant `On`, which is exactly what `[]P` means for a state predicate `P`, and checked it the way it checks every invariant, state by state.
 :::
 
 ## REASON
 
-If you said `<>[]` holds because north keeps coming back, you swapped two words, and the swap is the most common mistake with these operators. The cure is a picture.
+If you said `<>[]` holds because north keeps coming back, you swapped two words, an easy swap to make. The cure is a picture.
 
 Every liveness counterexample TLC prints is a **lasso**: a stem of states, then a loop of states that repeats for ever. A stutter is a loop of one unchanged state. The lighthouse's one behavior is a lasso too. Here it is, as TLC printed it for `SettlesOnNorth`:
 
@@ -129,7 +129,7 @@ TLC checks a liveness property by searching the reachable state graph for a cycl
 :::
 
 :::did-not-show
-These verdicts are about one behavior of one lighthouse, which keeps moving because its `Spec` assumes it never stops while it can (`WF_vars(Next)`). Real lamps fail, and real beams take time to turn; the model has no time, so "eventually" means at some later step, however late. A property that holds here says nothing about a lighthouse with a second, faulty lamp.
+These verdicts are about one behavior of one lighthouse, under the `WF_vars(Next)` assumption in its `Spec`. Real lamps fail, and real beams take time to turn; the model has no time, so "eventually" means at some later step, however late. A property that holds here says nothing about a lighthouse with a second, faulty lamp.
 :::
 
 ## IN YOUR EDITOR

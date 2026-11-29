@@ -37,9 +37,11 @@ Next == Flip \/ Dial
 
 Spec == Init /\ [][Next]_vars
 
-\* Item 4: weak fairness on Dial, then strong fairness on Dial.
+\* Item 4, word for word: weak fairness on both actions, and the two
+\* formulas the item asks about.
 WFSpec == Spec /\ WF_vars(Flip) /\ WF_vars(Dial)
-SFSpec == Spec /\ WF_vars(Flip) /\ SF_vars(Dial)
+OftenFree == []<>(line = "free")
+FreeForGood == <>[](line = "free")
 
 \* Item 6, word for word: a temporal formula, a liveness property.
 GetsThrough == (caller = "redialling") ~> (caller = "connected")

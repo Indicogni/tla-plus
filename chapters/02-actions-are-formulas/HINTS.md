@@ -11,7 +11,7 @@ The module parsed: SANY said "parse ok". So the trouble is in how TLC computes t
 
 ### 02-01-ex1 hint 2
 
-TLC gives a primed variable its value only from a conjunct with the primed variable alone on the left of `=`. Anything else that mentions `left'` is treated as a test of a value that must already exist.
+TLC gives a primed variable its value only from `left' = e` with `left'` alone on the left, from `left' \in S`, or from `UNCHANGED left`. Anything else that reads `left'` is treated as a test of a value that must already exist.
 
 ### 02-01-ex1 hint 3
 
@@ -111,7 +111,7 @@ Do one action at a time and run the check after each. For each action, list the 
 
 ### 02-04-ex3 hint 3
 
-In `Enter`, the sign's new value depends on whether the old count plus one equals three: an `IF ... THEN "full" ELSE "free"` built from `cars + 1`. `Leave` needs the guard that there is a car to leave, and sets the sign to "free".
+In `Enter`, the sign's new value depends on whether the old count plus one equals three; the README names two ways to write that. `Leave` needs the guard that there is a car to leave, and sets the sign to "free".
 
 ### 02-review hint 1
 
@@ -131,7 +131,7 @@ Sort the eight snippets by who would object: SANY catches text that is not TLA+ 
 
 ### 02-ai1 hint 2
 
-The standard modules include Naturals, Integers, Sequences, FiniteSets, TLC and Bags. Naturals has no `Min` or `Max`. TLA+ writes "not equal" as `#` and has no assignment operator. TLC can try only the elements of a finite set.
+The standard modules include Naturals, Integers, Sequences, FiniteSets, TLC and Bags. Naturals has no `Min` or `Max`. TLA+ writes "not equal" as `#` (or `/=`), never `!=`, and has no assignment operator. TLC can try only the elements of a finite set.
 
 ### 02-ai1 hint 3
 
@@ -139,7 +139,7 @@ The six flaws are a misspelt module name, an undefined operator, an assignment s
 
 ### 02-01 check your explanation
 
-**Good answer.** "My `Swap` gives each cup's new value from the other cup's old value, and nothing on a right-hand side is primed. It is correct because an action is one claim about a pair of states, so both lines read the same old state; TLC finds no violation of `NoneLost` or of the course's step check `SwapsOrMoves`, both actions fire, and `AllLeft` is reached, which needs at least one swap. It breaks if a line reads a primed variable, as the starter's second line did. TLC checked one tray with three lumps starting at one and two; it did not check other totals or other starting splits."
+**Good answer.** "My `Swap` gives each cup's new value from the other cup's old value, and nothing on a right-hand side is primed. It is correct because an action is one claim about a pair of states, so both lines read the same old state; TLC finds no violation of `NoneLost` or of the course's step check `SwapsOrMoves`, both actions fire, and `AllLeft` is reached, which needs at least one swap. It breaks if the second line copies `left'` instead of `left`, as the starter's did: both cups then hold the right cup's old count. TLC checked one tray with three lumps starting at one and two; it did not check other totals or other starting splits."
 
 **Weak answer.** "I fixed the swap and TLC passed."
 
@@ -147,7 +147,7 @@ The six flaws are a misspelt module name, an undefined operator, an assignment s
 
 ### 02-02 check your explanation
 
-**Good answer.** "`Pour` needs the kettle off and at least one cup in it, takes a cup out, and leaves `power` and `temp` unchanged. Each variable gets exactly one line fixing its new value, so TLC can compute every next state; TLC finds no violation of `TypeOK`, `NeverDry` or the course's step check `PourOneCup`, every action fires, and `PouredItAll` is reached. If the guard on `power` were missing, you could pour the last cup from a heating kettle and `NeverDry` would fail. TLC checked a two-cup kettle with two temperatures; it did not model spills or boiling dry for any other reason."
+**Good answer.** "`Pour` needs the kettle off and at least one cup in it, takes a cup out, and leaves `power` and `temp` unchanged. Each variable gets exactly one line fixing its new value, so TLC can compute every next state; TLC finds no violation of `TypeOK`, `NeverDry` or the course's step check `PourOneCup`, every action fires, and `PouredItAll` is reached. If the guard on `power` were missing, you could pour the last cup from a heating kettle and `NeverDry` would fail. TLC checked a two-cup kettle with two temperatures; it did not model spills, temperatures in between, or the mains."
 
 **Weak answer.** "I added `UNCHANGED` so TLC would stop complaining."
 

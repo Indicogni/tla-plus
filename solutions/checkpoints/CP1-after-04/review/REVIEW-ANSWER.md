@@ -7,9 +7,9 @@
 
 **The fix.** Add `/\ door = "open"` to `Take`, and add `PROPERTY ThroughTheDoor` to the teammate's cfg, as the solution's `ParcelLocker.tla` and `ParcelLocker.cfg` do. The cfg then passes with all five actions firing and `Collected` reached. Resetting `opener` to "nobody" in `Shut` also passes, and is a fair alternative: it says the keypad session ends when the door shuts. Fixes that do not count:
 
-- Replacing `Take`'s `opener = "customer"` with `door = "open"`. `ThroughTheDoor` then holds, but the courier can take the parcel back out, and `OnlyCustomerTakes` catches it.
+- Replacing `Take`'s `opener = "customer"` with `door = "open"`. The courier can then take the parcel back out, and `OnlyCustomerTakes` catches it.
 - Removing `Take` from `Next`. `Collected` is no longer reached, and the cfg's `@coverage` line names `Take`.
-- Forbidding `Shut` while a customer's parcel is inside. TLC finds no violation, but the model now says a customer cannot close a door without taking the parcel. A real customer can walk away from an open door, and a model that rules that out is checking a different locker.
+- Forbidding `Shut` while a customer's parcel is inside. TLC finds no violation, but the model now says a customer cannot shut the door without taking the parcel. A real customer can open the locker, change their mind and shut it with the parcel still inside (`WalkedAway` in `MCParcelLocker.tla`), and a model that rules that out is checking a different locker.
 - Editing `ThroughTheDoor` or `OnlyCustomerTakes` until they hold.
 
 `MCParcelLocker` in this folder runs the accepted alternative and the first three of these, one cfg each, so every claim in this list comes from a TLC run.

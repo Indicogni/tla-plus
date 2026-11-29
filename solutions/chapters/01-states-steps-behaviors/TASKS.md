@@ -6,7 +6,7 @@ Reference answers for the builder tasks in chapter 01's lessons. Each lesson als
 
 Every finished model here has a TLA+ copy in `chapters/01-states-steps-behaviors/specs/`, and TLC's count for it is in that lesson. `./tla check 01-0N` runs them. The builder does not cross-check models you type yourself, so compare your count with TLC's.
 
-Notation: a condition or an update is written the way the builder takes it. "unchanged" means the variable keeps its value. Every variable not listed for an action is unchanged.
+Notation: a condition or an update is written the way the builder takes it. "unchanged" means the variable keeps its value. To save space, a row may leave out variables the action keeps unchanged; in the builder, set each of them to "unchanged", because a variable an action does not mention can take any value.
 
 ## 01-01 Core: a dial lock with a code button
 
@@ -25,7 +25,7 @@ Add three variables and one action to the shipped `DialLock` model, and change O
 | Close | as shipped | as shipped, and `ka`, `kb`, `kc` unchanged |
 | SetCode | `shackle = "open"` | `ka' = a`, `kb' = b`, `kc' = c`, wheels and `shackle` unchanged |
 
-TLA+ copy: `specs/RecodableDialLock.tla` checked with `specs/RecodableDialLock.cfg`. Every combination of wheels, code and shackle is reachable. Its witness `NewCodeLocked` (closed again with a code other than `2-0-1`) needs an Open, a turn while open, a SetCode and a Close.
+TLA+ copy: `specs/RecodableDialLock.tla` checked with `specs/RecodableDialLock.cfg`. Every combination of wheels, code and shackle is reachable. A SetCode allowed while closed, or an Open still comparing with `2-0-1`, reaches every combination too, so the count cannot catch those; the lesson's fold says which steps to check. Its witness `NewCodeLocked` (closed again with a code other than `2-0-1`) needs an Open, a turn while open, a SetCode and a Close.
 
 ## 01-02 Core: unjam the tiny lock
 
@@ -56,7 +56,7 @@ The finished graph's arrows, one per step out of each state:
 | done | none |
 | cancelled | none |
 
-TLA+ copy: `specs/CancellablePrintJob.tla`; its "generated" count is the start plus one per arrow. A Cancel that leaves only from queued, or also from printing, reaches the same states with a different number of arrows. Done and cancelled have no arrow out. A job can still jam forever: Cancel is allowed, never required.
+TLA+ copy: `specs/CancellablePrintJob.tla`; its "generated" count is the start plus one per arrow. A Cancel that leaves only from queued, or also from printing, reaches the same states with a different number of arrows; one that leaves from queued and printing instead has the same number, so compare the table above row by row. Done and cancelled have no arrow out. A job can still jam forever: Cancel is allowed, never required.
 
 ## 01-04 Lab: finish the traffic light
 

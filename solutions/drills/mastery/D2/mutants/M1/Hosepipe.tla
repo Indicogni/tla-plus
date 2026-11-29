@@ -12,7 +12,7 @@ CONSTANT
     N           \* plots round the path, numbered 0 to N - 1. Your cfg uses 3:
                 \* the hose can pass an idle plot on its way to a waiting one
                 \* and still have a plot behind it to come back round to. The
-                \* grader uses 4, so that the wrap is not a special case.
+                \* grader uses 4, so that a wrap written for three plots fails.
 
 VARIABLES
     gardener,   \* gardener[p]: "idle", "waiting" or "watering"
@@ -105,7 +105,7 @@ Next ==
 \* Nobody owes the allotment a wish to water or a change of plan, so Want
 \* and GiveUp get no fairness. The rest is routine: a gardener with nothing
 \* to water wheels the hose on, the next one collects it, a waiting gardener
-\* with the hose waters, and watering ends (the society's time limit).
+\* with the hose waters, and nobody waters for ever.
 \* WF_vars(Next) would not do: a gardener far from the hose can want and
 \* give up for ever, and those steps alone keep Next busy while the hose
 \* stands still.

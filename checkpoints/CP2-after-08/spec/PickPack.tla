@@ -72,8 +72,8 @@ Next == FALSE                                \* GAP
 Spec == Init                                 \* GAP
 \* <<< GAP g6
 
-\* The witness your cfg must reach: one order has shipped while a picker
-\* still has the other in hand.
+\* The witness your cfg must reach: an order has shipped while a picker
+\* still has an order in hand.
 ShippedWhileBusy ==
     /\ \E o \in Orders : status[o] = "shipped"
     /\ \E p \in Pickers : holding[p] # NoOne

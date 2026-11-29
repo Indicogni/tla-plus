@@ -99,7 +99,7 @@ A record is a function whose domain is a set of field names: `[from |-> u, to |-
 And the log itself is a sequence, written `<< >>` when empty. The standard module `Sequences` gives `Append(s, e)`, `Len(s)` and `Tail(s)`, all but the first element; `s[i]` is the element at position `i`, counting from 1. A sequence is a function too: its domain is `1..Len(s)`. That is why `log[i].rights` works, one application after another. CONCEPTS lists the rest of the module.
 
 :::math src=https://lamport.azurewebsites.net/tla/book.html
-In TLA+, a sequence of length n is a function with domain `1..n`, and a tuple `<<a, b>>` is the sequence of length 2. `Seq(S)` is the set of all finite sequences with elements in `S`. It is infinite for every nonempty `S`. *Specifying Systems* defines all of these in its chapter on the standard modules; the book is free to download from that page.
+In TLA+, a sequence of length n is a function with domain `1..n`, and a tuple `<<a, b>>` is the sequence of length 2. `Seq(S)` is the set of all finite sequences with elements in `S`. It is infinite for every nonempty `S`. *Specifying Systems* covers tuples as functions in section 5.4 and defines `Seq` in chapter 18, on the standard modules; the book is free to download from that page.
 :::
 
 `Seq(S)` being infinite matters to TLC. `TypeOK` may say `log \in Seq(Entry)`, because TLC can test whether one given sequence is a member. But TLC cannot list the members, so `Init` cannot start from `log \in Seq(Entry)`, and a log that only ever grows gives an infinite model. That is why `Record` keeps only the newest `MaxLog` entries:

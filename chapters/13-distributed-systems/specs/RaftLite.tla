@@ -120,9 +120,9 @@ LogMatching ==
 StateMachineSafety ==
     \A x, y \in committed : x[1] = y[1] => x[2] = y[2]
 
-\* Witness: an entry of the second term committed on top of the first
-\* term's history. It needs two elections, replication across the change
-\* of leader, and a commit in each term's spirit.
+\* Witness: an entry of the first term and an entry of the second term are
+\* both committed. It needs two elections, and an entry of the second term
+\* replicated to a majority.
 CommittedAcrossTerms ==
     /\ << 1, 1 >> \in committed
     /\ \E i \in 1..MaxLog : << i, 2 >> \in committed

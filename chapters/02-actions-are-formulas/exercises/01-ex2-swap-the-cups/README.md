@@ -16,7 +16,7 @@ Two cups stand on a tray and share three sugar lumps. `Swap` should exchange the
 3. Fill gap g1 so that each new value is the other position's old value. Delete both `\* GAP` markers.
 4. Run the check again. Then, as an experiment, swap the order of your two lines and run it once more. Does the result change? Why not, this time?
 
-The witness `AllLeft` matters: lumps only ever move to the right, so getting all three into the left-hand cup needs at least one swap. The cfg also checks `SwapsOrMoves`, a claim the course wrote about steps: every step either drops one lump to the right or really swaps the cups. Chapter 04 explains how such claims work; here you only read its verdict.
+The witness `AllLeft` matters: lumps only ever move to the right, so getting all three into the left-hand cup needs at least one swap. The cfg also checks `SwapsOrMoves`, a claim the course wrote about steps: every step either drops one lump to the right or really swaps the cups. Chapter 04 explains how such claims work; here you only read its verdict. Every check uses one tray with three lumps, so an answer that leans on the number 3 instead of the old values can still pass.
 
 Hints: `HINTS.md`, under "02-01-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/02-actions-are-formulas/exercises/01-ex2-swap-the-cups/`; open it after you have a passing answer of your own.
 

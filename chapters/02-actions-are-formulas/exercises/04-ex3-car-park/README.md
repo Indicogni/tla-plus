@@ -17,7 +17,7 @@ The car park:
 - **Enter.** With the barrier up, the car drives in: one more car inside, the barrier comes down, and the sign says "full" exactly when the car park now holds three cars, "free" otherwise.
 - **Leave.** A car leaves by the exit, which has no barrier. One car fewer, and the sign says "free". The entry barrier stays as it is.
 
-The requirements, already in the module: a "full" sign means three cars inside, a "free" sign means there is room, and the barrier is never up when there is no room. The cfg also checks `OneCarAtATime`, a claim the course wrote about steps: the count changes by at most one car, and a car leaving does not move the entry barrier.
+The requirements, already in the module: a "full" sign means three cars inside, a "free" sign means there is room, and the barrier is never up when there is no room. The cfg also checks two claims the course wrote: `OneCarAtATime`, about steps (the count changes by at most one car, a car comes in only through a raised barrier, and a car leaving does not move the entry barrier), and `CanLeave` (whenever a car is inside, one can leave).
 
 1. Run `./tla check 02-04-ex3`. With every action `FALSE`, what does TLC report, and in which state?
 2. Write the three actions, one gap at a time, as bulleted `/\` lists. For each one, name the guards first, then give every variable exactly one line: its new value, or `UNCHANGED`. Delete each gap's `\* GAP` marker as you finish it.

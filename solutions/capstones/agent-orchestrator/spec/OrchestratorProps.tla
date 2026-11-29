@@ -3,8 +3,9 @@
 ------------------------- MODULE OrchestratorProps -------------------------
 (* Your properties for the orchestrator capstone: the owner's requirements,
    the refinement mapping onto the task ledger, and the symmetry you argue
-   for. The grader checks Safety and Liveness on your spec, on the reference
-   spec and on every mutant, and checks Ref!Spec on your spec. *)
+   for. When it ships, the capstone grader will check Safety and Liveness on
+   your spec, on the reference spec and on every hand mutant, and Ref!Spec
+   on your spec. *)
 EXTENDS Orchestrator, TLC
 
 \* >>> GAP g1 (capstone): the owner's safety requirements, as one state predicate.
@@ -24,6 +25,13 @@ DoneDeployed == \A t \in Tasks : status[t] = "done" => effects[t] = 1
 CancelledClean == \A t \in Tasks : status[t] = "cancelled" => effects[t] = 0
 
 Safety == OnceOnly /\ ApprovedFirst /\ WithinBudget /\ DoneDeployed /\ CancelledClean
+
+\* Not an owner's requirement, but a sentence of BRIEF.md that the fairness on
+\* Cancel relies on: the planner cancels only for one of its two reasons. A
+\* step property, so it is not part of Safety.
+CancelReason ==
+    [][\A t \in Tasks : status[t] # "cancelled" /\ status'[t] = "cancelled"
+                          => t \notin approved \/ spent >= Budget]_vars
 \* <<< GAP g1
 
 \* >>> GAP g2 (capstone): every task eventually ends, done or cancelled.

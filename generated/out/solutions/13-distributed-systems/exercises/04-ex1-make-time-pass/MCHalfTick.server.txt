@@ -1,0 +1,11 @@
+solutions/13-distributed-systems/exercises/04-ex1-make-time-pass/MCHalfTick.server  MCHalfTick.server.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=1)
+parse ok
+model check: invariant NoOverlap violated; trace has 6 states (5 steps); 17 distinct states
+expected outcome met: violation NoOverlap
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      serverLeft = 0, holder = "none", clientLeft = (c1 :> 0 @@ c2 :> 0), drift = 0
+  2  NextWith  serverLeft: 0 -> 3, holder: "none" -> c1, clientLeft: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0)
+  3  NextWith  serverLeft: 3 -> 2
+  4  NextWith  serverLeft: 2 -> 1
+  5  NextWith  serverLeft: 1 -> 0
+  6  NextWith  serverLeft: 0 -> 3, holder: c1 -> c2, clientLeft: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 2)

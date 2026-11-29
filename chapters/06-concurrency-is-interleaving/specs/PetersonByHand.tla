@@ -5,8 +5,8 @@
    written by hand. It keeps attempt 2's flags ("I want in") and adds attempt
    3's turn, used only to break a tie: raise your flag, give the turn away,
    then wait until the other does not want in or the turn has come back to
-   you. Every step but Enter reads or writes one shared variable; Enter
-   reads two in one step (see lesson 06-04). A process may also leave for
+   you. Every step but Enter reads or writes at most one shared variable;
+   Enter reads two in one step (see lesson 06-04). A process may also leave for
    good. Abstracted away: what the processes do inside and outside,
    timing, and the hardware's memory ordering (see the lesson). *)
 EXTENDS Naturals
@@ -94,7 +94,9 @@ BothWaiting == \A p \in Procs : pc[p] = "wait"
 \* holds a process back.
 Contended == \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "wait"
 
-\* Witness: one process is inside after the other has left for good, which
-\* attempt 3 can get stuck before.
-AloneInside == \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "gone"
+\* Witness: one process is inside, the other has left for good, and the turn
+\* names the one that left. Attempt 3 lets a process in only on its own turn,
+\* so it never reaches this state.
+AloneInside ==
+    \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "gone" /\ turn = Other(p)
 =============================================================================

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP3 · Checkpoint after chapter 12
 
-Parts III and IV are behind you: liveness, fairness, refinement, and the honest use of a model checker. This checkpoint mixes them with everything before. A liveness question sits next to a race from chapter 06, a refinement trace next to a stutter from chapter 04, and nothing says which is which. In a design review nobody tells you which chapter the bug comes from either. Working that out is the skill.
+Parts III and IV are behind you: liveness, fairness, refinement, and the honest use of a model checker. This checkpoint mixes them with everything before. A liveness question sits next to a race from chapter 06, a refinement trace with a stutter from chapter 04 in it, and nothing says which is which. In a design review nobody tells you which chapter the bug comes from either. Working that out is the skill.
 
 ## Before you start
 
@@ -11,7 +11,7 @@ Parts III and IV are behind you: liveness, fairness, refinement, and the honest 
 
 ## Rules
 
-- **No AI answers, no hints.** As `AGENTS.md` and the course's AI policy say, an assistant does not write checkpoint answers: checkpoints measure what you can do alone. Checkpoints are stricter than chapters in one more way: do not ask an assistant anything about an item until you have committed your answer and run the check. After that it may explain a TLC message, as anywhere in the course. There are no hint files here. If you are stuck, stop, note where, and go back to the chapter.
+- **No AI, no hints.** The course's AI policy rules assistants out for checkpoints: they measure what you can do alone. If a coding assistant is open in this repository, `AGENTS.md` tells it not to write checkpoint answers; do not ask it about a checkpoint item at all, and do not paste the checkpoint into a third-party AI tool. There are no hint files here. If you are stuck, stop, note where, and go back to the chapter.
 - **Commit before you check.** Write every answer down before you run anything or open a solution. The traces and probes are predictions; a prediction made after the run measures nothing.
 - **Do not edit the checks.** The cfgs, the `@expect` lines, `GateRef.tla` and the solutions are not yours to change. The review asks you to change one cfg, and says which.
 
@@ -36,9 +36,9 @@ From the repository root:
 ./tla check --checkpoint 3
 ```
 
-The spec is graded like a chapter gate, with the two extra steps that chapters 09 and 11 added: interface, your own cfg, hidden safety and liveness checks, coverage, witnesses, your `Safety` and `Liveness` against hand-written and systematic mutants, and your refinement mapping. A pass records `CP3` in your local progress (`./tla progress`). If it fails, the grader names the lessons to revisit; take the twin, `./tla check --checkpoint 3 --twin`, at least a day later.
+The spec is graded like a chapter gate, with the two extra steps that chapters 09 and 11 added: interface, your own cfg, hidden safety and liveness checks, coverage, witnesses, your `Safety` and `Liveness` against hand-written and systematic mutants, and your refinement mapping. A pass records `CP3` in your local progress (`./tla progress`), for the spec only: the other parts are yours to mark. If it fails, the grader names the lessons to revisit (at the refinement step, `spec/README.md` says which); take the twin, `./tla check --checkpoint 3 --twin`, at least a day later. <!-- lint-allow: number reason=chapter numbers, not counts -->
 
-You have passed CP3 when the spec passes, eight of the ten calls are right with their reasons, on each trace you named the step (or the loop) where the property breaks and the action that fired, and the review's two cfgs reach their goal. The transfer probes are not part of the pass: they measure what stayed with you, not what you can do today.
+You have passed CP3 when the spec passes and you can name the real mechanism behind each of its fairness conditions, eight of the ten calls are right with their reasons, on each trace you named the step (or the loop) where the property breaks and the action that fired, and the review's two cfgs reach their goal. The transfer probes are not part of the pass: they measure what stayed with you, not what you can do today.
 
 ## Solutions
 

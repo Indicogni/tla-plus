@@ -16,4 +16,8 @@ Safety ==
 \* >>> GAP g2 (drill): everyone gets outside.
 Liveness == <>(\A c \in Crew : where[c] = "outside")
 \* <<< GAP g2
+
+\* For your own runs of AirlockProps.live.cfg: a witness written over the
+\* variables, so that the check needs your spec to get everyone outside.
+ShiftDone == \A c \in Crew : where[c] = "outside"
 =============================================================================

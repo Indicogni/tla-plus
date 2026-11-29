@@ -36,7 +36,7 @@ The bug is in `orch_b.py`: the key is stored on each `DeployRequest`, and a retr
 Two things to notice:
 
 - The TraceSpec stops at the first record that breaks the contract, which comes before the double charge. That is the point of checking the call record's key: the divergence is reported where the code went wrong, not where the money went.
-- A log of `orch_b` with no retry would be accepted. This implementation passes every run in which nothing goes wrong, which is why a test suite of happy runs would not have caught it.
+- A log of `orch_b` with no retry would be accepted: a task's first call takes the same number in both designs. This implementation passes every run in which each task calls once, which is why a test suite without retries would not have caught it. Nothing went wrong in this run either: no request was lost and no worker crashed.
 
 ## `orch_a-nodedupe-seed2.ndjson`: rejected at record 13
 
@@ -44,7 +44,7 @@ Two things to notice:
 ./tla check capstones/agent-orchestrator/spec/MCOrchestratorTrace.nodedupe.cfg
 ```
 
-The same run as `orch_a-seed2`, except that the simulated tool was started with `--no-dedupe`. Record 13 is the repeat of key 1, and the tool reports `"ran":true`: it deployed `t1` a second time. Your spec's `Execute` does not deploy a key already in `seen`, so no behavior matches. The planner did nothing wrong; the world broke the one promise the contract takes on trust. That is the answer to the rubric's question about switching deduplication off: requirement 1 fails at the first repeat, and no planner code can prevent it. The TraceSpec is how you would find out, provided the tool's answer is in the log.
+The same run as `orch_a-seed2`, except that the simulated tool was started with `--no-dedupe`. Record 13 is the repeat of key 1, and the tool reports `"ran":true`: it deployed `t1` a second time. Your spec's `Execute` does not deploy a key already in `seen`, so no behavior matches. The planner did nothing wrong; the world broke the one promise the contract takes on trust. That is the answer to the rubric's question about switching deduplication off: requirement 1 fails at the first repeat that reaches the tool, and no planner code can prevent it. The TraceSpec is how you would find out, provided the tool's answer is in the log.
 
 ## If your verdicts differ
 

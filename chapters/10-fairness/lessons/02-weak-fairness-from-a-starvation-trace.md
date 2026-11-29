@@ -40,10 +40,8 @@ prompt: Under WFSpec, which of Progress and NoStarvation does TLC find no violat
 choice: x | Both. | misc=enabled-sometimes-is-enough
 choice: y | Progress only. | correct
 choice: z | Neither. | misc=liveness-without-fairness
-choice: w | NoStarvation only. | misc=fairness-defs-vague
 feedback: x | NoStarvation needs the waiting process's own Acquire to happen. Ask whether that step is possible at every moment of the scheduler's favouritism trick, or only at some.
 feedback: z | The rule throws out every behavior that stops while a release or an acquire stays possible. That is enough for someone to get the lock; check it against the trace in the lab.
-feedback: w | NoStarvation is the stronger property: it implies Progress. A spec cannot satisfy the stronger one and break the weaker.
 ```
 
 ## LAB
@@ -78,7 +76,7 @@ If you picked `Acquire(A)` in the first question, you named the step you wanted,
 
 **At every moment from some point on.** `<>[]P` is read "eventually always `P`": from some point on, `P` holds in every state. The word for that is *continuously*.
 
-Put the three together and you have the rule from the first question, for any action: if an `act` step that changes `vars` is continuously enabled, then such steps happen infinitely often. `[]<>` is read "infinitely often". TLA+ has a name for this rule, `WF_vars(act)`, *weak fairness* of `act`, and the Core exercise asks you to turn the sentence into a formula yourself. The exact definition is printed after the exercises, below; write yours first.
+Put the three together and you have the rule from the first question, for any action. TLA+ has a name for it, `WF_vars(act)`, *weak fairness* of `act`, and the Core exercise asks you to write it as a formula yourself. The exact definition is printed after the exercises, below; write yours first.
 
 :::fold Write something before opening: the rule switches on when the action is possible "from some point on". Why not "from the very first state"?
 Because most actions are not possible in the first state. `Release(B)` is not: nobody holds the lock yet. A rule that applied only to actions possible from the very first state would never apply to it, and the behavior from the first question, where `B` sits in its critical section for ever, would escape. "From some point on" lets the rule switch on whenever an action becomes possible for good, however late. The promise needs "infinitely often" and not "once" for a similar reason: after one step the action may become possible again and stay so for ever, and the promise has to cover that stretch too.
@@ -103,11 +101,11 @@ The same three words fit any system. The lift in `specs/Elevator.tla` gets weak 
 Notice what the lift's fairness does not say. It does not say the car is quick, or that it answers calls in the order they came, or that anyone presses a button at all. It says only that the car does not stop for good while it has something it could do. Every stronger promise about the lift needs a property of its own, checked on its own, not more fairness.
 
 :::fold Write something before opening: why put fairness on each Acquire(p) separately, instead of one WF on \E p \in Procs : Acquire(p)?
-`WF_vars(\E p \in Procs : Acquire(p))` is satisfied whenever *some* process acquires infinitely often. A process whose acquire stays enabled while others keep acquiring gets nothing from it. With the quantifier outside, `\A p \in Procs : WF_vars(Acquire(p))`, each process has its own promise. Where the quantifier sits is the difference between "the system makes progress" and "every process does".
+`WF_vars(\E p \in Procs : Acquire(p))` is one promise, kept whenever *some* process acquires. With the quantifier outside, `\A p \in Procs : WF_vars(Acquire(p))`, each process has its own. On `FairLock` the two happen to allow the same behaviors: there is one lock, so every acquire disables every other process's `Acquire`, and no waiter's `Acquire` can stay enabled while others keep acquiring. Where one process's step does not disable another's, such as one queue per region, the placement is the difference between "the system makes progress" and "every process does". The review item `10-review` is such a system.
 :::
 
 :::did-not-show
-TLC checked two processes and one lock under weak fairness on each `Acquire(p)` and `Release(p)`. It did not check a version with the quantifier inside `WF`, or other numbers of processes. `Progress` passing says the lock keeps being used; it says nothing about who uses it, how soon, or whether a real scheduler gives weak fairness at all. Lesson 10-05 asks that last question.
+TLC checked two processes and one lock under weak fairness on each `Acquire(p)` and `Release(p)`. None of this lesson's runs puts the quantifier inside `WF` (the fold above argues it would change nothing on this lock), and none uses another number of processes. `Progress` passing says the lock keeps being used; it says nothing about who uses it, how soon, or whether a real scheduler gives weak fairness at all. Lesson 10-05 asks that last question.
 :::
 
 ## IN YOUR EDITOR
@@ -132,7 +130,7 @@ When you add fairness, write one conjunct per action and per process, and next t
 
 :::exercises
 
-Read the callout below only once your Core passes both cfgs, and compare it with what you wrote.
+Read the callout below only once your Core passes all four cfgs, and compare it with what you wrote.
 
 :::math src=chapters/10-fairness/specs/FairLock.tla
 `WF_v(A)` is defined as `<>[](ENABLED <<A>>_v) => []<><<A>>_v`. It is equivalent to `[]<>(~ENABLED <<A>>_v) \/ []<><<A>>_v`: either the action is disabled infinitely often, or it is taken infinitely often. Weak fairness says nothing about an action that keeps being disabled, however briefly.

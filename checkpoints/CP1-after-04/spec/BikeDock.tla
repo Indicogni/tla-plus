@@ -8,10 +8,10 @@
 EXTENDS Naturals
 
 CONSTANTS
-    Slots,  \* slots at the station; the grader uses 2, so the dock can be
-            \* full while a rider waits to return a bike
+    Slots,  \* slots at the station; the grader uses 2
     Fleet   \* bikes that belong to the station; the grader uses 3, one more
-            \* than the slots, so a spare starts in the shed
+            \* than the slots, so a spare starts in the shed and a rider can
+            \* be out while the dock is full
 
 ASSUME Slots > 0 /\ Fleet >= Slots
 

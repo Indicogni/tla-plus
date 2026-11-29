@@ -109,8 +109,9 @@ Spec ==
     \* printer comes back online and sends the waiting job on that notice
     \* rather than polling at random moments. Broken by a printer that drops
     \* offline again faster than the server can react, every time.
-    \* Weak: only the arbiter's own step moves the turn on, and a desk that
-    \* queues hands the job to Grant. Kept by the arbiter's process being
+    \* Weak: while the printer is free and the turn's desk has nothing
+    \* queued, Skip stays enabled until it happens, unless that desk queues
+    \* and hands the job to Grant. Kept by the arbiter's process being
     \* scheduled; broken if the arbiter crashes.
     /\ WF_vars(Skip)
     \* Weak: nothing but Finish frees a busy printer. Kept by the printer

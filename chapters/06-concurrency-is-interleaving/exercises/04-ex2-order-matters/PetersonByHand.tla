@@ -97,7 +97,9 @@ BothWaiting == \A p \in Procs : pc[p] = "wait"
 \* holds a process back.
 Contended == \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "wait"
 
-\* Witness: one process is inside after the other has left for good, which
-\* attempt 3 can get stuck before.
-AloneInside == \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "gone"
+\* Witness: one process is inside, the other has left for good, and the turn
+\* names the one that left. Attempt 3 lets a process in only on its own turn,
+\* so it never reaches this state.
+AloneInside ==
+    \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "gone" /\ turn = Other(p)
 =============================================================================

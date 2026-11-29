@@ -11,7 +11,7 @@ The worked example's `PROPERTIES.md`, filled in from `templates/PROPERTIES.md`. 
 | `NoConfirmWithoutBooking` | invariant | `RelayProps.cfg`, `RelayProps.sym.cfg` | `hand-mutants/M2-confirm-on-send` |
 | `ConfirmedStays` | action property | `RelayProps.cfg`, `RelayProps.sym.cfg` | `hand-mutants/M3-shop-forgets` |
 | `EveryEventConfirmed` | liveness | `RelayProps.live.cfg` | `hand-mutants/M4-ignore-duplicates` |
-| The relay implements `RelayPromise` | refinement | `MCRelay.cfg`, `MCRelay.live.cfg` | `hand-mutants/M1-no-dedup` |
+| The relay implements `RelayPromise` | refinement | `MCRelay.cfg`, `MCRelay.live.cfg` | `hand-mutants/M1-no-dedup` (safety half), `hand-mutants/M4-ignore-duplicates` (liveness half) |
 
 ## `AtMostOnce`
 
@@ -95,7 +95,9 @@ Promise == INSTANCE RelayPromise WITH times <- booked, delivered <- confirmed
 
 `MCRelay.cfg` checks `PromiseInit` and `PromiseStep`, the safety half of `Promise!Spec`, with the witness `ShadowAllDelivered` on the promise's side. `MCRelay.live.cfg` checks `PromiseLiveness` under `FairSpec`.
 
-**The mutant it kills.** `M1-no-dedup` again: its `MCRelay.cfg` expects `property PromiseStep`, because a second booking is a step the promise does not allow. The promise counts bookings instead of keeping a set of booked events on purpose: with a set, a second booking would leave the promise's state unchanged, a stutter, and the refinement could not see it.
+**The mutants it kills.** `M1-no-dedup` again: its `MCRelay.cfg` expects `property PromiseStep`, because a second booking is a step the promise does not allow. The promise counts bookings instead of keeping a set of booked events on purpose: with a set, a second booking would leave the promise's state unchanged, a stutter, and the refinement could not see it. `M4-ignore-duplicates` again: its `MCRelay.live.cfg` expects `property PromiseLiveness`, because a booked event whose ack is lost is never shown as delivered.
+
+Neither mutant dies on the refinement alone: `M1` also breaks `AtMostOnce`, and `M4` also breaks `EveryEventConfirmed`. No mutant here is caught by the refinement and nothing else. What it adds is the owner's promise in a second form, with no network, acks or dedup table in it, that a reader can hold against the owner's sentence directly.
 
 **What it does not say.** Anything the promise leaves out: which message carried what, how many resends it took.
 

@@ -22,7 +22,7 @@ The folder has two cfgs for the same model with three participants. `TwoPhaseCom
 ```commit
 id: a
 kind: choice
-prompt: Both cfgs describe the same participants. Compared with the safety run, how many distinct states will the liveness run report?
+prompt: The safety cfg and the liveness cfg of TwoPhaseCommit use the same three participants. Compared with the safety run, how many distinct states will the liveness run report?
 choice: x | The same number. | correct
 choice: y | More: a liveness check also has to store the loops it searches. | misc=liveness-adds-states
 choice: z | Fewer: fairness rules out the behaviors that stall, so their states go too. | misc=fairness-changes-states
@@ -37,7 +37,7 @@ prompt: TLC does not store each state it has seen. It stores a fingerprint, a 64
 choice: x | Nothing: a hash of the whole state identifies it exactly, so two different states never share one. | misc=fingerprint-is-exact
 choice: y | Two different states may share a fingerprint; TLC then never explores one of them and may miss a violation. | correct
 choice: z | Two different states may share a fingerprint; TLC may then report a violation in a state no behavior reaches. | misc=fingerprint-invents-violation
-feedback: x | Many different states map to each hash value, so two reachable states can collide; the odds grow roughly with the square of the number of distinct states. For the models in this course they are tiny, which is why TLC estimates them instead of ignoring them.
+feedback: x | Many different states map to each hash value, so two reachable states can collide; the odds grow with the number of states found and the number generated. For the models in this course they are tiny but never zero, so TLC prints an estimate rather than ignoring them.
 feedback: z | A collision makes TLC believe it has already seen a state it has not. The effect is a state it never explores, so the risk runs the other way: a violation missed, never one invented.
 ```
 
@@ -68,7 +68,7 @@ TLC has two data structures. The first is a **set of fingerprints**: one short, 
 
 That loop is **breadth-first search**. Every state one step from the start is explored before any state two steps away.
 
-:::fold Write something before opening: why does breadth-first search with one worker always print a shortest counterexample?
+:::fold Write something before opening: why does breadth-first search with one worker always print a shortest counterexample to an invariant?
 Because the states come off the queue in order of distance from the start. The first state that breaks an invariant is found while TLC is expanding the level immediately before it, so no state that breaks it can be closer. TLC also records, for each new state, the fingerprint of the state it was found from, so it can walk back to the start and rebuild the trace by re-running the steps. With several workers the levels overlap, and the course runs one worker for exactly this reason.
 :::
 
@@ -87,14 +87,14 @@ An invariant fits this loop perfectly: it is a claim about one state, so TLC che
 There is no bad state. Every state on a stuttering lasso of the starter in 12-01-ex1 is a perfectly good state; what is wrong is staying there for ever. Whether some fair behavior stays for ever depends on which states loop back to which, and on which actions are enabled around the loop. That is a property of the whole graph.
 :::
 
-So a liveness check has two phases. The first is the same breadth-first search, building the same graph, which is why the numbers in the summary line agree. While it builds the graph, TLC also records the edges. Then it combines the graph with, when the property needs one, a small automaton for the negation of the property, called a tableau, and searches the combination for a loop that is fair and never satisfies the property. That second phase is what the summary line leaves out. Your raw log shows where it starts: a line beginning "Checking temporal properties for the complete state space".
+So a liveness check has two phases. The first is the same breadth-first search, building the same graph, which is why the numbers in the summary line agree. While it builds the graph, TLC also records the edges. Then it combines the graph with, when the property needs one, a small automaton for the negation of the property, called a tableau, and searches the combination for a loop that is fair and never satisfies the property. That second phase is what the summary line leaves out. Your raw log shows where the final search starts: a line beginning "Checking temporal properties for the complete state space". On a model big enough to run past a progress report, TLC also searches the graph built so far at each report ("for the current state space"); this course's models finish too soon for that.
 
 :::lying
 The liveness run reports exactly the same distinct count, generated count and depth as the safety run. It looks as if checking `Termination` cost nothing. Before you read on, predict where the extra work went and how you would see it.
 :::
 
 :::fold Write something before opening: if the numbers are the same, what did the liveness check pay for?
-Memory for the edges, and time for the second phase, which grows with the graph times the tableau. On a model with millions of states it is often the difference between minutes and hours, and a liveness check can run out of memory where the safety check of the same model finishes. The summary counts states; the cost of liveness is in what TLC does with them afterwards.
+Memory for the edges, and time for the second phase, which grows with the graph times the tableau. On a model with millions of states it can be the difference between minutes and hours, and a liveness check can run out of memory where the safety check of the same model finishes. The summary counts states; the cost of liveness is in what TLC does with them afterwards.
 :::
 
 That cost is the practical reason for the rule you have followed since chapter 09: **safety and liveness go in separate cfgs.** The safety cfg can be fast. It can use the reductions of 12-02 and 12-03, and it reports a broken invariant without waiting for a loop search. The liveness cfg is slower, uses fewer reductions, and carries the fairness the property needs. Fairness belongs there only: in the safety cfg it changes no invariant result, only the reader's idea of what was assumed.

@@ -3,7 +3,7 @@
 
 Template, written by the course. Copy it to `capstones/agent-orchestrator/PROPERTIES.md` and fill it in. Write the English column first, for every row, before any formula.
 
-One row per requirement. "Kills" names a mutant that violates the property while every other property still holds: a hand mutant you wrote, a systematic mutant `./tla mutate` reported, or a one-line change you describe. Say which cfg showed it. A property that kills nothing is a restatement or vacuous; say which, or delete it. It helps to define each requirement as its own operator and let `Safety` be their conjunction: then a cfg can check one of them alone.
+One row per requirement. "Kills" names a mutant that the property rejects when a cfg checks it alone: a hand mutant you wrote, a systematic mutant `./tla mutate` reported, or a one-line change you describe. Say which cfg showed it. Other properties may reject the same mutant; `Refinement` overlaps several rows. A property that kills nothing is a restatement or vacuous; say which, or delete it. It helps to define each requirement as its own operator and let `Safety` be their conjunction: then a cfg can check one of them alone.
 
 | # | Owner's sentence (BRIEF.md) | English, in your words | Formula (operator in `OrchestratorProps.tla`) | Kills | Checked by (cfg) |
 |---|---|---|---|---|---|

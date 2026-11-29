@@ -14,8 +14,7 @@ TypeOK == score \in 0..5
 
 Init == score = 0
 
-\* Two conjuncts: the new score is one more than the old, and the new score
-\* never goes past 5. Together they also disable Point at 5.
+\* One conjunct: the filter is deleted, so Point is enabled at 5.
 Point ==
 \* >>> GAP g1 (warm-up): keep both conjuncts, in an order TLC can compute.
     /\ score' = score + 1

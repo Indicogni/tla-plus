@@ -5,13 +5,13 @@
 
 ## The requirement
 
-Editors in a web app each save one document. The client sends the save to the server over a network that loses messages and delivers the survivors in any order. The client cannot see the network: while it waits it may send the save again at any moment, as often as it likes. A running server takes a save off the network into its memory. Later it writes the save to disk, and only then sends the client an ok. An ok that reaches a client still waiting shows "saved", for good. Stray copies of a save or an ok may still be in flight afterwards. A save that arrives twice is written twice, which changes nothing.
+Editors in a web app each save one document. The client sends the save to the server over a network that loses messages and delivers the survivors in any order. While it waits, the client may send the save again at any moment, as often as it likes. A running server takes a save off the network into its memory. Later it writes the save to disk, and only then sends the client an ok. An ok that reaches a client still waiting shows "saved", for good. Stray copies of a save or an ok may stay in flight. A save that arrives twice is written twice, which changes nothing.
 
-The server may crash, at most `MaxCrashes` times. A crash empties its memory and leaves the disk alone. A supervisor restarts it, with an empty memory. The network may lose any message, as often as it likes, but it is never cut off for good: a message sent again and again gets through sooner or later. Nothing forces it to lose anything, an editor to save, or the server to crash. The client's retry timer, the server's loop that takes saves in and writes them out, the client's listener and the supervisor are machines: assume the least fairness about the system that makes the promise below hold, and no more.
+The server may crash, at most `MaxCrashes` times. A crash empties its memory and leaves the disk alone. A supervisor restarts it. The network may lose any message, as often as it likes, but is never cut off for good. Nothing forces it to lose anything, an editor to save, or the server to crash. The client's retry timer, the server's loop that takes saves in and writes them out, the client's listener and the supervisor are machines: assume the least fairness that makes the promise below hold.
 
 The product owner's sentences, which you write as `Safety` and `Liveness`: **no editor is told "saved" unless the save is on disk, and nothing reaches the server that an editor did not send. Every editor who presses save hears "saved" sooner or later.**
 
-And the product sheet's sentence, which you turn into a mapping: **to the product sheet, a document is sent, then stored, then confirmed.** `GateRef.tla` states that sheet, one step at a time, with its own `Liveness`. Read each document's state off the service's variables, so that every step of the service is a step of the sheet or a stutter.
+The product sheet's sentence, which you turn into a mapping: **to the product sheet, a document is sent, then stored, then confirmed.** `GateRef.tla` states it, with its own `Liveness`. Read each document's state off the service's variables, so that every step of the service is a step of the sheet or a stutter.
 
 ## What you write
 

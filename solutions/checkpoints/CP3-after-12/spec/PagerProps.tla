@@ -9,6 +9,9 @@
 EXTENDS Pager
 
 \* >>> GAP g1 (checkpoint): nobody is woken without an alert, and no alert is closed without the engineer. State it over the variables.
+\* The first and third conjuncts are the operator's two sentences. The
+\* second, about the ack in flight, is a strengthening they do not ask for;
+\* a Safety without it also passes the grader.
 Safety ==
     /\ engineer = "aware" => service # "quiet"
     /\ "ack" \in net => engineer = "aware"

@@ -19,6 +19,6 @@ The check also runs `MCTaskBoard.cfg`, the course's own test of your `Finished`.
 
 Hints: `HINTS.md`, under "06-05-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/05-ex1-a-proper-end/`; open it after you have an answer of your own.
 
-Both cfgs must meet their goals: "goal met: pass" for `TaskBoard.cfg`, and "goal met: deadlock" for `MCTaskBoard.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
+Both cfgs must meet their goals: "goal met: pass" for `TaskBoard.cfg`, and "goal met: deadlock" for `MCTaskBoard.cfg`.
 
 Done when: `./tla check 06-05-ex1` prints "goal met: pass".

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # 16-review · Answer
 
-**The flaw.** `CallModel` counts a call against the budget only when the reply parses: `calls' = IF r = "malformed" THEN calls ELSE calls + 1`. A model that returns malformed output forever never brings `calls` to `Budget`, so `OutOfBudget` never fires and the loop never stops. The pull request's reason, that the provider does not bill malformed completions, confuses the budget's two jobs. It caps cost, and it forces the loop to stop. Uncounted calls keep the first and break the second.
+**The flaw.** `CallModel` counts a call against the budget only when the reply parses: `calls' = IF r = "malformed" THEN calls ELSE calls + 1`. A model that returns malformed output forever never brings `calls` to `Budget`, so `OutOfBudget` never fires and the loop never stops. The pull request's reason, that the provider does not bill malformed completions, is a claim to check in the provider's pricing terms, not in a PR description, and the answer does not depend on it: it confuses the budget's two jobs. It caps cost, and it forces the loop to stop. Uncounted calls keep the first and break the second.
 
 **How TLC shows it.** `WithinBudget` passes, and that was the trap: a call that is never counted can never exceed the budget. The invariant was true and checked the wrong thing. `MCRetryingAgent.fixed.cfg` adds `PROPERTY EventuallyDone`, which is what the budget exists to secure, and TLC prints a lasso: the model returns a malformed reply, the harness queues a repair, and the loop returns to the same call with `calls` unchanged, forever. Weak fairness on `Next` is satisfied the whole time, because every step in the lasso is a real step.
 

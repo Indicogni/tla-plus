@@ -8,8 +8,9 @@ EXTENDS Naturals
 
 CONSTANTS
     Replies,    \* what a model call can return; the cfg uses {"tool", "answer"}
-    Budget      \* model calls allowed; the cfg uses 3, so a run can answer at
-                \* once, answer after using the tool, or run out of budget
+    Budget      \* model calls allowed; the cfg uses 3. Two already allow all
+                \* three endings (answer at once, answer after the tool, run
+                \* out of budget); three adds an answer after two tool runs
 
 VARIABLES
     phase,  \* "model", "tool" or "done"
@@ -61,7 +62,8 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* Weak fairness on the loop only. Nothing is assumed about the model.
+\* Weak fairness on the loop only. Nothing is assumed about which reply the
+\* model gives; each call, to the model or the tool, is assumed to return.
 FairSpec == Spec /\ WF_vars(Next)
 
 WithinBudget == calls <= Budget

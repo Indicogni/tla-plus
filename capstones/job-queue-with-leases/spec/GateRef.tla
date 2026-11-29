@@ -4,9 +4,9 @@
 (* What the queue promises, with no workers, leases or timers in sight.
    Each job is pending until it ends, exactly once, as done or dead, and an
    ended job stays ended. A job ends as done only together with a handler
-   run that finished. Runs may also finish without ending the job (the
-   duplicates that at-least-once delivery allows), at any time, but never
-   more than MaxReceives in all.
+   run that succeeded. Successful runs may also happen without ending the
+   job (the duplicates that at-least-once delivery allows), at any time,
+   but never more than MaxReceives in all.
 
    Supplied by the course. Your JobQueueProps.tla maps your spec onto it
    with Ref == INSTANCE GateRef WITH ..., and the grader checks Ref!Spec
@@ -17,7 +17,7 @@ CONSTANTS Jobs, MaxReceives     \* the same constants as JobQueue
 
 VARIABLES
     outcome,    \* each job: "pending", "done" or "dead"
-    runs        \* handler runs that finished, per job
+    runs        \* handler runs that succeeded, per job
 
 vars == << outcome, runs >>
 
@@ -25,14 +25,14 @@ Init ==
     /\ outcome = [j \in Jobs |-> "pending"]
     /\ runs = [j \in Jobs |-> 0]
 
-\* A run finishes and its result counts: the job is done.
+\* A run succeeds and its result counts: the job is done.
 Finish(j) ==
     /\ outcome[j] = "pending"
     /\ runs[j] < MaxReceives
     /\ outcome' = [outcome EXCEPT ![j] = "done"]
     /\ runs' = [runs EXCEPT ![j] = @ + 1]
 
-\* A run finishes, but its result does not end the job: a duplicate.
+\* A run succeeds, but its result does not end the job: a duplicate.
 ExtraRun(j) ==
     /\ runs[j] < MaxReceives
     /\ runs' = [runs EXCEPT ![j] = @ + 1]

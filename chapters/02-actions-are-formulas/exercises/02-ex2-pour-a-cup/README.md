@@ -15,7 +15,7 @@ lesson: 02-02
 2. Write `Pour` in gap g1 from its comment: pour out one cup, only while the kettle is switched off. Use bulleted `/\` lines, one conjunct per line. Before you run it, check your action against this question: for each of the three variables, which line says what its new value is?
 3. Run the check again. Delete the `\* GAP` marker once your answer works.
 
-The cfg also checks `PourOneCup`, a claim the course wrote about steps: the water goes down only one cup at a time, with the power and the temperature left as they were. If TLC reports it violated, read the last step of the trace.
+The cfg also checks `PourOneCup`, a claim the course wrote about steps: the water goes down only one cup at a time, with the power and the temperature left as they were. If TLC reports it violated, read the last step of the trace. No check here notices a guard the comment does not ask for, such as pouring only hot water, so compare your guards with the comment yourself.
 
 If you see "not completely specified", read which variable TLC names. If you see a violation of `NeverDry`, read the trace: what was the kettle doing when the last cup went?
 

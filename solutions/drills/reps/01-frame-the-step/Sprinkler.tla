@@ -54,6 +54,9 @@ Spec == Init /\ [][Next]_vars
 \* Water only ever flows on a zone the controller has recorded as watered.
 WetIsRecorded == valve = "open" => zone \in watered
 
+\* A zone is recorded as watered only in a step that opens the valve on it.
+RecordedOnlyWhenOpened == [][watered' # watered => valve' = "open"]_vars
+
 \* Witness: every zone has had water, which takes every action.
 AllWatered == watered = 1..Zones
 =============================================================================

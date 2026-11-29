@@ -1,0 +1,8 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M11-rest  MCMutants.M11-rest.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Cancel<-CancelM11)
+parse ok
+model check: no violation found in 2132 distinct states (7331 generated, depth 15)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness RetryInFlightAfterRun reached (trace of 7 states)
+witness AllDoneAfterCrash reached (trace of 13 states)
+witness CancelledOutOfBudget reached (trace of 10 states)

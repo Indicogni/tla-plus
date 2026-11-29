@@ -15,7 +15,7 @@ A successful attempt moves the job from `inflight` to `done`. Does it hand the j
 
 ### 15-01-ex1 hint 3
 
-Add the missing variable to the `UNCHANGED` tuple of `Ack`, next to `pending` and `dead`, and delete the `\* GAP` marker.
+The fix is one name in `Ack`'s frame. Which variable does TLC say is not defined, and does a successful attempt change it? Delete the `\* GAP` marker when you are done.
 
 ### 15-01-ex2 hint 1
 
@@ -87,7 +87,7 @@ Mutant b loses a unit and mutant e makes one: which sum of two quantities should
 
 ### 15-03-ex3 hint 3
 
-`Safety` is a conjunction of three: keep `NeverOversold`, add one equation between `shelf`, the orders in `Holding` and `Stock`, and one rule that ties `bench` to the orders whose state is `"packing"`, in both directions. The cfg needs more orders than units; explain why in a comment. The real bug among the survivors is one only a witness can see.
+`Safety` is a conjunction of three: keep `NeverOversold`, add one equation between `shelf`, the orders in `Holding` and `Stock`, and a rule that ties `bench` to the orders whose state is `"packing"`. Check it against c and d separately: one direction alone misses one of them, unless `OnePacking` stays beside it. The cfg needs more orders than units; explain why in a comment. The real bug among the survivors is one only a witness can see.
 
 ### 15-04-ex1 hint 1
 
@@ -99,7 +99,7 @@ The script is the steps that fill the buffer, followed by the one extra step the
 
 ### 15-04-ex1 hint 3
 
-`Claim` is a sequence of the string `"Put"`, one more time than `Capacity`.
+`Claim` is a sequence of action names. How many `Put` steps fill the buffer, and how many does the review say it accepts?
 
 ### 15-04-ex2 hint 1
 
@@ -147,7 +147,7 @@ Weak fairness only forces an action that stays enabled. `Lose` disables `Deliver
 
 ### 15-mx hint 3
 
-Keep weak fairness on `Send`, and replace the weak fairness on `Deliver` with the stronger kind that also covers an action enabled infinitely often.
+Keep weak fairness on `Send`. Which kind of fairness forces an action that is enabled infinitely often but not continuously (10-03)? That is what `Deliver` needs.
 
 ### 15-review hint 1
 
@@ -235,7 +235,7 @@ Every mutant that lets more processes in than permits is killed. The survivors a
 
 ### 15-ai7 hint 1
 
-The mutant that matters most lets the bridge rise with cars on it. Find it in the report and see what kills it.
+The mutant that matters most lets a car drive onto the raised bridge. Find it in the report and see what kills it.
 
 ### 15-ai7 hint 2
 
@@ -243,7 +243,7 @@ The mutant that matters most lets the bridge rise with cars on it. Find it in th
 
 ### 15-ai7 hint 3
 
-The guard `cars = 0` on `Raise` replaced by `TRUE` is killed by `NoCarOnRaisedBridge`. The survivors either drop an action, which no invariant can catch, or change when cars may drive on, which the rule does not constrain.
+`CarOn` with its guard `bridge = "down"` replaced by `TRUE` is killed by `NoCarOnRaisedBridge`; the other kills push `cars` out of range. The survivors drop an action, which no invariant can catch, or change the starting state or when the last car may leave, which the rule does not constrain.
 
 ### 15-ai8 hint 1
 
@@ -291,7 +291,7 @@ Every retry starts from a timed-out client. The constraint stops TLC there, so `
 
 ### 15-ai11 hint 3
 
-Delete the `CONSTRAINT NoTimeouts` line from the cfg. "As strict as before" is false: the property is the same, the behaviors it is checked against are not.
+One line of the cfg is the agent's whole change to what TLC explores. "As strict as before" is false: the property is the same, the behaviors it is checked against are not.
 
 ### 15-ai12 hint 1
 

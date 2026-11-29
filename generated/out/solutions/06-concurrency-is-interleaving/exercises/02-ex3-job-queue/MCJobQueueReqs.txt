@@ -1,0 +1,7 @@
+solutions/06-concurrency-is-interleaving/exercises/02-ex3-job-queue/MCJobQueueReqs  MCJobQueueReqs.cfg  (Workers={w1, w2}, NumJobs=3)
+parse ok
+model check: no violation found in 31 distinct states (54 generated, depth 9)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness AllRun reached (trace of 7 states)
+witness BothBusy reached (trace of 3 states)

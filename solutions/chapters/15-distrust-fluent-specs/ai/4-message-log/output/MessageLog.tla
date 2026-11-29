@@ -6,7 +6,7 @@
 
    Producers append messages. A consumer processes messages from the log.
    Compaction removes entries from the log to reclaim space. The safety
-   property NoLostMessage states that no delivered message disappears. *)
+   property NoLostMessage states that no appended message disappears. *)
 EXTENDS Naturals
 
 CONSTANTS Msgs          \* message identifiers
@@ -65,7 +65,7 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* Safety: every delivered message is still stored or has been consumed.
+\* Safety: every appended message is still stored or has been consumed.
 \* Rewritten in review: nothing ever writes delivered, so the AI's version
 \* quantified over the empty set. This one is about messages appended.
 NoLostMessage == appended \subseteq log \cup consumed

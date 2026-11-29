@@ -25,7 +25,7 @@ CONSTANTS
 VARIABLES
     status,     \* the queue's view of each job: "queued", "leased", "done" or "dead"
     receives,   \* deliveries of each job so far: its receive count
-    runs,       \* handler runs that finished, per job: the job's side effects
+    runs,       \* handler runs that succeeded, per job: the job's side effects
     doing,      \* the job each worker is working on, or "idle"
     ticket      \* which delivery of that job the worker's lease is for; 0 when idle
 

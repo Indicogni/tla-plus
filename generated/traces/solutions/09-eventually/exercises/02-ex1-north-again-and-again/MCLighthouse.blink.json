@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/02-ex1-north-again-and-again/MCLighthouse.blink",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "SweepsNorth"},
+  "vars": ["beam", "lamp"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"beam": 1, "lamp": "off"},
+      "text": {"beam": "1", "lamp": "\"off\""}
+    },
+    {
+      "n": 2,
+      "action": "BlinkTurn",
+      "v": {"beam": 2, "lamp": "on"},
+      "text": {"beam": "2", "lamp": "\"on\""}
+    },
+    {
+      "n": 3,
+      "action": "BlinkTurn",
+      "v": {"beam": 3, "lamp": "on"},
+      "text": {"beam": "3", "lamp": "\"on\""}
+    },
+    {
+      "n": 4,
+      "action": "BlinkTurn",
+      "v": {"beam": 4, "lamp": "on"},
+      "text": {"beam": "4", "lamp": "\"on\""}
+    }
+  ],
+  "loopTo": 1,
+  "loopAction": "BlinkTurn",
+  "stutter": false
+}

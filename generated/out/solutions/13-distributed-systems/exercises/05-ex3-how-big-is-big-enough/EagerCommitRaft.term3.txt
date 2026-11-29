@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/05-ex3-how-big-is-big-enough/EagerCommitRaft.term3  EagerCommitRaft.term3.cfg  (Servers={s1, s2, s3}, MaxTerm=3, MaxLog=3)
+parse ok
+model check: no violation found in 22744 distinct states (113872 generated, depth 14)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness CommittedAcrossTerms reached (trace of 8 states)

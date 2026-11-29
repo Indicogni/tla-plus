@@ -31,7 +31,7 @@ Copy the structure of `PourSmallIntoBig` and swap the roles of the jugs everywhe
 
 ### 03-02-ex1 hint 1
 
-Look at `NeverFive` in the same file. Your claim has the same shape with a different number.
+What would TLC need to find to refute "the big jug never holds 4 cups"? Write the claim so that exactly that state breaks it.
 
 ### 03-02-ex1 hint 2
 
@@ -127,7 +127,7 @@ In the cfg, add an `INVARIANT` line for the requirement. In `Cool`, one comparis
 
 ### 03-05-ex3 hint 1
 
-Write `TypeOK` and `Init` first, and make every action body `FALSE` for now. Get a run with one state, then add one action at a time and run after each.
+Write `TypeOK` and `Init` first, and make every action body `FALSE` for now. The run then reports a deadlock in the initial state, which is expected until an action exists. Add one action at a time and run after each.
 
 ### 03-05-ex3 hint 2
 
@@ -171,7 +171,7 @@ For each mutant `InBand` kills, the reading leaves the band. For each survivor, 
 
 ### 03-ai2 hint 3
 
-The survivors fall into three groups: they remove an action (which cannot break an invariant, and which the item's deadlock check catches), they drop a `mode` guard so the room warms or cools at the wrong time without leaving the band, or they change when heating starts. None of them moves the reading past `Low` or `High`, so none is a flaw in the claim.
+Sort the survivors by what they change: an action removed, a `mode` guard dropped, a change to when heating starts. For each group, ask whether any behavior of that mutant can take the reading outside `Low..High`, and which other check covers what `InBand` cannot.
 
 ### 03-gate hint 1
 

@@ -30,12 +30,12 @@ state 6: worker busy
 ```commit
 id: a
 kind: choice
-prompt: Can this finite log show that the server will never respond to the request?
-choice: x | Yes. Five quiet states after a request is long enough to call it. | misc=safety-liveness-vague
-choice: y | No. A response could still come in the next state; no finite log can show "never responds". | correct
-choice: z | Yes, if TLC printed it. A trace from TLC counts as evidence by definition. | misc=overclaimed-evidence
-feedback: x | "Long enough" is a timeout, and the claim never mentioned one. Whatever number you pick, the log could have a response in the next state, and then the claim was wrong.
-feedback: z | TLC prints traces, but it cannot print one that settles this, for the same reason you cannot write one: the next state is always missing. When TLC refutes a claim like this, it prints something that is not a finite log at all. That is the LAB.
+prompt: A request arrives, then five more states pass with no response. Can a finite log like this show that the server will never respond to the request?
+choice: x | No. No finite log can show "never responds". | correct
+choice: y | Yes. Five quiet states after a request is long enough to call it. | misc=safety-liveness-vague
+choice: z | Yes, if the log shows the worker idle in every one of those states. | misc=safety-liveness-vague
+feedback: y | "Long enough" is a timeout, and the claim never mentioned one. Whatever number you pick, the claim was about never, not about that number.
+feedback: z | Idle in those states says nothing about the states after them, and "never" is a claim about all of those. When TLC refutes a claim like this, it prints something that is not a finite log at all. That is the LAB.
 ```
 
 The teammate who owns the crossing at the end of the street sent three requirements for its traffic light.
@@ -53,7 +53,7 @@ feedback: y | The deadline makes it refutable: three changes without a green is 
 
 ## LAB
 
-`specs/StuckLight.tla` is a teammate's copy of `specs/TrafficLight.tla` with one line changed. Run its safety cfg, then its liveness cfg:
+`specs/StuckLight.tla` is a teammate's copy of `specs/TrafficLight.tla` whose behavior differs in one line. Run its safety cfg, then its liveness cfg:
 
 ```sh
 ./tla check chapters/09-eventually/specs/StuckLight.cfg
@@ -96,17 +96,19 @@ Never. Take any prefix, as long as you like, with no east-west green in it. It m
 That is a **liveness property**: every finite prefix can be continued into a behavior that satisfies it. "Something good eventually happens" can always still happen. The two definitions are precise, and they split cleanly:
 
 :::math src=chapters/09-eventually/specs/TrafficLight.tla
-A property is a set of behaviors. It is a *safety* property when every behavior outside the set has a finite prefix all of whose continuations are outside the set too. It is a *liveness* property when every finite prefix has at least one continuation inside the set. A theorem of Alpern and Schneider (1985) says every property is the intersection of one safety property and one liveness property. "Every request gets exactly one answer" is "no request ever gets a second answer" (safety) and "every request gets an answer eventually" (liveness).
+A property is a set of behaviors. It is a *safety* property when every behavior outside the set has a finite prefix all of whose continuations are outside the set too. It is a *liveness* property when every finite prefix has at least one continuation inside the set.
 :::
 
-Now look at the stuck light again, with the prefix judge's eyes. Its trace has {{fact 09-eventually/specs/StuckLight.live trace_states}} states. The working light, `specs/TrafficLight.tla`, has exactly one behavior apart from stuttering steps, because in every state exactly one real step is possible, and the `WF_vars(Next)` conjunct (see the callout below) forbids stopping while it is. (Stuttering steps repeat a state, and by the frame-rate test of 04-04 no property in this chapter can tell them apart.) Here is its start, up to east-west's first green, produced by breaking it on purpose (03-03):
+Alpern and Schneider showed in 1985 that every property is the intersection of one safety property and one liveness property; the paper is under "Read more" in `CONCEPTS.md`. "Every request gets exactly one answer" is "no request ever gets a second answer" (safety) and "every request gets an answer eventually" (liveness).
+
+Now look at the stuck light again, with the prefix judge's eyes. Its trace has {{fact 09-eventually/specs/StuckLight.live trace_states}} states. The working light, `specs/TrafficLight.tla`, has exactly one behavior apart from stuttering steps, because in every state exactly one real step is possible, and an assumption in its `Spec` (see the callout below) rules out freezing. (Stuttering steps repeat a state, and by the frame-rate test of 04-04 no property in this chapter can tell them apart.) Here is its start, up to east-west's first green, produced by breaking it on purpose (03-03):
 
 {{trace 09-eventually/specs/TrafficLight.firstew}}
 
 Its first three states are the stuck light's three states. No finite prefix of the stuck light's behavior convicts it: continue any prefix with a light that hands over the turn, and the result gives east-west a green again and again. Only the whole infinite behavior refutes it, so TLC prints the whole behavior in the only form that fits on a page: a finite path, then a step back to an earlier state. Go round the loop forever and east-west is red forever. Lesson 09-03 is about that shape.
 
 :::tlc src=chapters/09-eventually/specs/StuckLight.live.cfg
-Liveness properties go after `PROPERTY` in the cfg, never after `INVARIANT`. From this chapter on, the course keeps them in their own cfg, `<Module>.live.cfg`, next to the safety cfg `<Module>.cfg`. The `Spec` of `TrafficLight` also has a conjunct you have not met: `WF_vars(Next)`. For now, read it as "the light does not freeze while it can still change". Lesson 09-04 shows what goes wrong without it, and chapter 10 derives it.
+Liveness properties go after `PROPERTY` in the cfg, never after `INVARIANT`. From this chapter on, the course keeps them in their own cfg, `<Module>.live.cfg`, next to the safety cfg `<Module>.cfg`. The `Spec` of `TrafficLight` also has a conjunct you have not met: `WF_vars(Next)`. For now, read it as "the light does not freeze while it can still change". Lesson 09-04 takes it apart, and chapter 10 derives it.
 :::
 
 One more consequence of the definitions. "A waiting direction gets a green within three changes" sounds like liveness, but it has a deadline, and a deadline turns "eventually" into something you can point at: three changes with no green. Bounded response is safety. Unbounded response is liveness. When a design document says "promptly", ask which one it means, because only one of them can be checked as an invariant, once the spec counts the changes since the request.
@@ -139,7 +141,7 @@ The stuck light's safety run, which passes:
 
 **Warm-up.** Fix the stuck light, so that its liveness cfg passes as well as its safety cfg.
 
-**Core.** A help desk manager's requirement mixes a safety half and a liveness half. Write each half as its own formula, then make both pass on the real desk, each fail on the broken desks the course supplies, and the liveness half pass on a desk where the customer may stop asking.
+**Core.** A help desk manager's requirement mixes a safety half and a liveness half. Write each half as its own formula, then make both pass on the real desk, each fail on the broken desks the course supplies, and the liveness half pass on a desk where the customer may stop asking. The liveness half needs `~>`, from lesson 09-02: do this Core after 09-02.
 
 Before you write the Core, decide for each half: if it were broken, could you show the breakage with a finite trace?
 

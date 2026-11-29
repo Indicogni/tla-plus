@@ -38,6 +38,11 @@ OnlySubmittedJobsMove ==
 \* @lesson 07-02
 ClosedAfterEveryJob == closed => submitted = Jobs
 
+\* Nobody stops with jobs still waiting: once every process is done, every
+\* job is done.
+\* @lesson 07-05
+FinishedMeansAllDone == (\A p \in ProcSet : pc[p] = "Done") => done = Jobs
+
 \* @lesson 07-05
 PoolFullSeen == Cardinality(pool) = Capacity
 

@@ -1,8 +1,6 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Practice system: a payment webhook
 
-This file is course text, not a fixture.
-
 Use this system if nothing from your work can be modelled or leave your employer's walls, or as a rehearsal. The deliverables and the rubric are the same as for your own system, plus one extension of your choice.
 
 ## The system
@@ -19,16 +17,15 @@ Out of scope: checking the provider's signature, and replays from an attacker. D
 
 ## Your extension
 
-The supplied variables and actions are an abstraction chosen for you. Once the base passes, copy it to `my-system/essentials/`, extend it once, and justify that in `DECISIONS.md`. For example: a handler that credits and records the id in two transactions with a crash between them, or a provider that gives up after a fixed number of retries. Without an extension, abstraction scores 1 at most.
+The supplied variables and actions are an abstraction chosen for you. Once the base passes, copy it to `my-system/essentials/`, extend it once, and justify that in `DECISIONS.md`. For example: a handler that credits and records the id in two transactions, or a provider that gives up after a fixed number of retries. Without an extension, abstraction scores 1 at most.
 
 ## Steps
 
-1. Run `./tla check capstones/essentials/practice`. Both cfgs stop with the TLC error `current state is not a legal state`. Open the file on the `raw log:` line: in the initial state TLC was building, one variable is `null`.
-2. Fill gaps g1 to g9 and the safety cfg. Run until it passes with full coverage and both witnesses reached.
-3. Write the three properties. Which are invariants, and which is not?
-4. Write a mutant per property, as the worked example does. Worth trying: a handler that forgets the dedup table, a table keyed by the wrong thing, a provider that never resends. For one of these no safety property can notice. Which, and why?
-5. Fill gap g10 and write the liveness cfg. Which steps need fairness, and which kind? Commit a cfg with a weaker assumption that fails, and say how its counterexample ends: a loop back to an earlier state, or stuttering forever.
-6. Make your extension, then fill in the five templates.
+1. Run `./tla check capstones/essentials/practice`. Both cfgs stop with the TLC error `current state is not a legal state`. Open the file on the `raw log:` line: in the initial state TLC was building, one variable is `null`. The Java error from `_JsonTrace` below it comes from the same `null`.
+2. Fill g1 to g9 in `PaidWebhook.tla`, the three properties (g1 to g3 in `PaidWebhookProps.tla`) and g1 in `PaidWebhookProps.cfg`. Which properties are invariants, and which is not? Run until the safety cfg passes with full coverage and both witnesses reached. A TLC warning that an invariant is "a constant-level formula" means it mentions no variable: it is still a placeholder.
+3. Write a mutant per property, as the worked example does. Worth trying: a handler that forgets the dedup table, a table keyed by the wrong thing, a provider that never resends. For one of these, none of the owner's invariants can notice. Which? What does your safety cfg report on it instead, and why?
+4. Fill g10 in `PaidWebhook.tla` and g1 in `PaidWebhookProps.live.cfg`. Which steps need fairness, and which kind? Commit a cfg with a weaker assumption that fails, and say how its counterexample ends: a loop back to an earlier state, or stuttering forever. Then run every mutant under the liveness cfg too: a mutant that breaks a sentence but passes that sentence's formula means the formula says something else.
+5. Make your extension, then fill in the five templates.
 
 Stuck? `HINTS.md` has three hints. The reference is in `solutions/capstones/essentials/practice/`; open it after you have a passing answer.
 

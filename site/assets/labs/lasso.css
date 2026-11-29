@@ -28,8 +28,8 @@
 .ls-t:hover { border-color: var(--accent); }
 .ls-t.on { background: var(--mark); border-color: var(--accent); border-width: 2px; }
 .ls-t.on .ls-g { color: var(--accent); }
-.ls-ghost { align-self: flex-end; opacity: .45; }
-.ls-card.ghost { width: 6rem; border-style: dashed; }
+.ls-ghost { align-self: flex-end; }
+.ls-card.ghost { width: 6rem; border-style: dashed; color: var(--muted); }
 .ls-more { align-self: center; padding: 0 .5rem; font: 600 1rem var(--mono); color: var(--muted); }
 
 .ls-edit { margin: .25rem 0 .75rem; }

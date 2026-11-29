@@ -11,7 +11,7 @@
 - `MCClaimReal.cfg`, on the real `Counter`: TLC follows `w1`'s `Acquire` and `Read` and reports a deadlock. The next record is `w2`'s `Release`, and `Release(w)` requires `pc[w] = "written"`. `w2` has not even acquired.
 - `Counter.cfg`, the teammate's own check, passes as before.
 
-**Where the review went wrong.** It read `lock' = NoOne` in `Release` and missed the guard two lines above it. Its trace was precise, numbered, and had the shape of TLC output; it had not been near TLC. The suggested fix, adding `/\ lock = w` to `Release`, is harmless here and should still not be applied: it fixes a bug that is not there, and someone would have to review and maintain it.
+**Where the review went wrong.** It read `lock' = NoOne` in `Release` and missed the guard on the line above it. Its trace was precise, numbered, and had the shape of TLC output; it had not been near TLC. The suggested fix, adding `/\ lock = w` to `Release`, is harmless here and should still not be applied: it fixes a bug that is not there, and someone would have to review and maintain it.
 
 **A reply to the reviewer.**
 

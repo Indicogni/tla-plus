@@ -63,7 +63,7 @@ Retry(o) ==
     /\ UNCHANGED << paid, acks, acked, seen, credits >>
 \* <<< GAP g4
 
-\* >>> GAP g5 (capstone): the shop handles one delivery in one transaction: credit unless the id is in the dedup table, record the id, acknowledge.
+\* >>> GAP g5 (capstone): the shop handles one delivery in one transaction: take the event off the network, credit unless the id is in the dedup table, record the id, acknowledge.
 Handle(o) ==
     /\ o \in hooks
     /\ hooks' = hooks \ {o}
@@ -124,7 +124,8 @@ Spec == Init /\ [][Next]_vars
 
 \* >>> GAP g10 (capstone): the least fairness that makes every paid order credited, each part tied to a real mechanism.
 \* The retry timer: a paid, unacknowledged order with no event in flight
-\* stays retryable until the timer fires, so weak fairness is enough.
+\* stays retryable until the timer fires or an acknowledgement arrives, so
+\* weak fairness is enough.
 \* The network: an event can be lost each time, so Handle(o) is enabled on
 \* and off. Weak fairness would allow "lost every time"; strong fairness says
 \* an event that keeps being offered is handled at last. That is an

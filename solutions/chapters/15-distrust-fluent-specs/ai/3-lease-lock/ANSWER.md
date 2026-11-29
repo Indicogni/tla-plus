@@ -3,7 +3,7 @@
 
 **Verdict: flawed.** Tag: `missing-enabling-condition`.
 
-**What revealed it.** The item's own cfg: TLC reports a violation of `MutualExclusion` in two steps. one client acquires a lease, and then the other acquires one while the first lease is still live. Two clients hold the lock at clock 0.
+**What revealed it.** The item's own cfg: TLC reports a violation of `MutualExclusion` in two steps: one client acquires a lease, and then the other acquires one while the first lease is still live. Two clients hold the lock at clock 0.
 
 **Where the argument broke.** The message's first claim is true: `Acquire(c)` requires that `c`'s own lease is not live, so a client never holds two leases. The conclusion, "a new lease is granted only once the old one has run out", needs a different guard: one about every client's lease, not the caller's. The argument checked the guard against the wrong sentence of the requirement. No sentence in it is false; the step between two of them is.
 

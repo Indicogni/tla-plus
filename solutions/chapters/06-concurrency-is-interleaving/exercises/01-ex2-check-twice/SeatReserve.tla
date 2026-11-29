@@ -9,9 +9,10 @@
 EXTENDS Naturals, FiniteSets
 
 CONSTANTS
-    Clients,  \* the clients booking at the same moment; the cfgs use {c1, c2}
-    Seats     \* seats on sale; the cfgs use 1, so the two clients compete
-              \* for the last seat
+    Clients,  \* the clients booking at the same moment; SeatReserve.cfg uses
+              \* {c1, c2}, MCSeatReserve.cfg {c1, c2, c3}
+    Seats     \* seats on sale; SeatReserve.cfg uses 1, MCSeatReserve.cfg 2:
+              \* one client more than seats, so they compete for the last seat
 
 VARIABLES
     sold,  \* seats sold so far

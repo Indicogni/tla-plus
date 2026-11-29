@@ -27,10 +27,10 @@ def reserve(client):
 3. Before you run it, decide: does the second check fix the overbooking? Then run the check and read the trace.
 4. Write one sentence for the teammate: what the second check does not do.
 
-The check also runs `MCSeatReserve.cfg`, the course's own test of your `Recheck`. It glues the second check to the booking, so that no other client can step in between. With that glue your `Recheck` must never overbook, and must turn a late client away. Leave the two `MC` files as they are.
+The check also runs `MCSeatReserve.cfg`, the course's own test of your `Recheck`. It glues the second check to the booking, so that no other client can recheck or book between a client's second check and its booking, and it sells more than one seat. With that glue your `Recheck` must never overbook, and must turn a late client away. Leave the two `MC` files as they are.
 
 Hints: `HINTS.md`, under "06-01-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/01-ex2-check-twice/`; open it after you have an answer of your own.
 
-Both cfgs must meet their goals: "goal met: violation NoOverbooking" for `SeatReserve.cfg`, and "goal met: pass" for `MCSeatReserve.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
+Both cfgs must meet their goals: "goal met: violation NoOverbooking" for `SeatReserve.cfg`, and "goal met: pass" for `MCSeatReserve.cfg`.
 
 Done when: `./tla check 06-01-ex2` prints "goal met: violation NoOverbooking".

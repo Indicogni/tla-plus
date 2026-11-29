@@ -31,7 +31,7 @@ prompt: In TLA+, what is hour' = hour + 1?
 choice: x | An instruction, run once per step: compute hour + 1 from the current value, then store the result in hour. | misc=action-is-assignment
 choice: y | A claim about a pair of states, an old one and a new one: true when the new hour is one more than the old. | correct
 choice: z | A contradiction, false in every state: no number equals itself plus one, so nothing can ever satisfy it. | misc=prime-means-same-state
-feedback: x | Every language you have programmed in taught you to read = with a variable on the left as "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
+feedback: x | Most languages you have programmed in taught you to read = with a variable on the left as "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
 feedback: z | You read hour' as hour. They are different values: hour is the hour now, hour' is the hour after the step. 3 = 3 + 1 is false, but "the new hour is 4 and the old one was 3" is true.
 ```
 
@@ -85,7 +85,7 @@ SANY said "parse ok". Then TLC computed the initial state, tried the first tick,
 
 ## REASON
 
-If you picked "an instruction", you read `=` the way every programming language taught you to: the thing on the left receives the value on the right. That habit will cost you in TLA+, so take it apart slowly. It is also why specs written by someone thinking in code, a person or a language model, so often contain `:=` or `!=`: both read `=` as assignment, and TLA+ has neither symbol.
+If you picked "an instruction", you read `=` the way most mainstream languages taught you to: the thing on the left receives the value on the right. That habit will cost you in TLA+, so take it apart slowly. Habits from code can also put `:=` or `!=` into a spec, whether a person or a language model wrote it. TLA+ formulas give neither a meaning: `:=` is a spare operator symbol that no standard module defines, and `!=` is not TLA+ at all (not-equal is `#`). `02-ai1` has both.
 
 Start from chapter 01. A *state* gives every variable a value. In `HourClock` there is one variable, so a state is one number: `hour = 3`, say. A *step* is a pair of states, an old one and a new one. To write a claim about a step, you need names for the variable's value in both states. TLA+ uses `hour` for the old state and `hour'` for the new one.
 
@@ -99,7 +99,7 @@ So `hour' = hour + 1` is not a command. It is an equation between two numbers, a
 | `hour = 12` | `hour = 1` | false |
 
 <!-- lint-allow: number reason=hour values on the clock face, not counts of states or steps -->
-The last row is why `HourClock` writes `IF hour = 12 THEN 1 ELSE hour + 1`: without the `IF`, the step from 12 to 1 would not count as a tick. A formula like this, with primed and unprimed variables, is called an *action*. An action is true or false of each pair of states, so you can think of it as the set of pairs it is true of.
+The last row is why `HourClock` writes `IF hour = 12 THEN 1 ELSE hour + 1`: without the `IF`, the step from 12 to 1 would not count as a tick. Formulas that mention both `hour` and `hour'` are the ones this course calls *actions*. Hand one a pair of states and it says yes or no, so each action picks out a set of pairs: the steps it allows.
 
 :::fold Write something before opening: is the pair "old hour = 12, new hour = 13" a step of Tick? Does it matter that 13 is not on any clock face?
 It is not a step of `Tick`: with `hour = 12`, the `IF` gives 1, and 13 is not 1. The clock face plays no part in the answer. The action alone decides which pairs are steps. If `Tick` had said `hour' = hour + 1` with no `IF`, the pair 12 to 13 would be a step, and the spec would describe a clock that runs off its own face. Claims such as `TypeOK` only report on it afterwards.

@@ -3,8 +3,9 @@
 ------------------------- MODULE OrchestratorProps -------------------------
 (* Your properties for the orchestrator capstone: the owner's requirements,
    the refinement mapping onto the task ledger, and the symmetry you argue
-   for. The grader checks Safety and Liveness on your spec, on the reference
-   spec and on every mutant, and checks Ref!Spec on your spec. *)
+   for. When it ships, the capstone grader will check Safety and Liveness on
+   your spec, on the reference spec and on every hand mutant, and Ref!Spec
+   on your spec. *)
 EXTENDS Orchestrator, TLC
 
 \* >>> GAP g1 (capstone): the owner's safety requirements, as one state predicate.

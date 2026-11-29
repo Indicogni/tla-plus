@@ -80,8 +80,11 @@ Next ==
 
 \* >>> GAP g8 (checkpoint): the behavior spec, with a minimal fairness that gets every command confirmed: no condition you cannot attribute to a real mechanism. Put no fairness on dropping.
 \* Each fairness condition, and the mechanism it stands for:
-\* - Repeat, weak: while the command is unconfirmed, Repeat stays enabled
-\*   until it fires. That is the station's retry timer.
+\* - Repeat, weak: while the command is unconfirmed and no command packet
+\*   is in flight, a Repeat step stays possible until one happens or a
+\*   reply confirms the command. That is the station's retry timer. With
+\*   a command packet in flight, Repeat changes nothing, so weak fairness
+\*   does not ask for it.
 \* - Execute and Confirm, strong: Drop can take the packet away again and
 \*   again, so each is enabled only now and then, and weak fairness would
 \*   let the radio win every race. Strong fairness on a receive is the

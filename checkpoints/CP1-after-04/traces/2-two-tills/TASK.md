@@ -15,7 +15,7 @@ NeverOversold == sold <= Stock
 StockAddsUp == stock + sold = Stock
 ```
 
-`TwoTills.cfg` checks only `NeverOversold`. TLC reports it violated, with this trace. The action names are left out on purpose.
+`TwoTills.cfg` checks `TypeOK` and `NeverOversold`, not `StockAddsUp`. TLC reports it violated, with this trace. The action names are left out on purpose.
 
 | State | `stock` | `sold` | `pc1` | `pc2` | `seen1` | `seen2` |
 |---|---|---|---|---|---|---|

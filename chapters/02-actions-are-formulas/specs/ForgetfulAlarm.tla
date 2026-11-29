@@ -54,6 +54,6 @@ Spec == Init /\ [][Next]_vars
 \* The requirement: the alarm rings only at 7. "=>" is read "implies".
 RingsAtSeven == alarm = "ringing" => hour = 7
 
-\* Witness: ringing needs the alarm switched on and seven ticks.
+\* AlarmClock's witness, kept as it was. ForgetfulAlarm.cfg does not use it.
 Ringing == alarm = "ringing"
 =============================================================================

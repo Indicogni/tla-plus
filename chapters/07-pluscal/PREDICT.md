@@ -83,7 +83,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) No violation: PlusCal's Terminating step covers the end.
 - y) A deadlock, once every item has been consumed.
-- z) No violation: the consumer is waiting, and a waiting process is not stuck.
+- z) An error: once the buffer is empty, the looping consumer evaluates the head of an empty sequence.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 

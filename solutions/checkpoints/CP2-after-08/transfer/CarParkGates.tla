@@ -9,8 +9,10 @@
 EXTENDS Integers
 
 CONSTANTS
-    Gates,  \* the entry gates, as model values; the cfg uses {g1, g2}
-    Free    \* free spaces at the start; the cfg uses 10
+    Gates,  \* the entry gates, as model values; the cfg uses {g1, g2}, so
+            \* one gate can run between the other's two calls
+    Free    \* free spaces at the start; the cfg uses the probe's 10, and
+            \* every check is written in terms of Free
 
 (* --algorithm CarParkGates
 variables

@@ -43,7 +43,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **01-03 a.** The job starts queued. How many different behaviors does it have?
 
-- w) One for each state in the table.
+- w) Finitely many: one for each route through the table that never repeats a state.
 - x) Two: either it finishes, or it jams.
 - y) A large but finite number: every route through the table that ends at done.
 - z) Infinitely many.

@@ -28,7 +28,7 @@ OneServer ==
     \A k \in Keys, n, p \in Nodes : (k \in serving[n] /\ k \in serving[p]) => n = p
 
 \* A node answers for a key only if the shard map names it.
-\* @lesson 13-04
+\* @lesson 13-03
 ServerIsOwner == \A k \in Keys, n \in Nodes : k \in serving[n] => n = owner[k]
 
 \* While a key's copy is in flight, nobody answers for it, the copy is
@@ -47,7 +47,7 @@ OneMoveAtATime ==
     \A m, q \in net : (Unlanded(m) /\ Unlanded(q) /\ m.key = q.key) => m = q
 
 \* Versions never go backwards, at the controller or at a node.
-\* @lesson 13-04
+\* @lesson 13-03
 VersionsOnlyGrow ==
     [][/\ version' >= version
        /\ \A n \in Nodes, k \in Keys : installed'[n][k] >= installed[n][k]]_vars

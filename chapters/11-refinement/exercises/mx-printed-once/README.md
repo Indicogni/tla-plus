@@ -21,4 +21,4 @@ Hints: `HINTS.md`, under "11-mx hint 1" to "hint 3". The solution is in `solutio
 
 All three cfgs must meet their goals: "goal met: violation PrintedOnce" for `ReceiptPrinter.cfg` and `MCReceiptPrinter.half.cfg`, and "goal met: pass" for `MCReceiptPrinter.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
 
-Done when: `./tla check 11-mx` prints "goal met: violation PrintedOnce".
+Done when: `./tla check 11-mx` prints "3 of 3 checks met their expected outcome".

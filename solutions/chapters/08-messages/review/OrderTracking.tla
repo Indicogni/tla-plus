@@ -3,8 +3,8 @@
 ----------------------------- MODULE OrderTracking -----------------------------
 (* Order tracking for the web shop. The warehouse sends status events for one
    order, in order: packed, shipped, delivered. Events travel over the message
-   bus, modelled as a set, and the storefront shows the customer the event it
-   processed last. Abstracts away other orders, timestamps and returns. *)
+   bus, modelled as a set, and the storefront shows the customer the furthest
+   status it has processed. Abstracts away other orders, timestamps and returns. *)
 EXTENDS Naturals, Sequences, FiniteSets
 
 \* The statuses, in the order the warehouse sends them.
@@ -67,7 +67,7 @@ Spec == Init /\ [][Next]_vars
 \* is always the furthest status shown so far.
 NeverBackwards == Rank(shown) = best
 
-\* State constraint to keep the model small (see the cfg).
+\* The teammate's state constraint. The review removed it from the cfg.
 OneEventInFlight == Cardinality(bus) <= 1
 
 \* Witness: the customer sees "delivered".

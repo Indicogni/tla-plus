@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/review/SplitFetch  SplitFetch.cfg  (Readers={r1, r2}, Prices={1, 2})
+parse ok
+model check: no violation found in 472 distinct states (1289 generated, depth 18)
+expected outcome met: pass
+coverage: all 5 actions fired
+witness NewPriceCached reached (trace of 6 states)

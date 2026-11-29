@@ -3,10 +3,11 @@
 ---------------------------- MODULE NaiveDecree -----------------------------
 (* SingleDecree with one rule missing, marked below: a ballot's leader waits
    for a quorum's promises, then proposes any value it likes, without
-   asking what that quorum voted for before. A value is chosen once a quorum has voted for it in
-   one ballot. It abstracts away messages (a leader reads its quorum's state
-   in one step), how leaders are picked, and learning the outcome. A crashed
-   acceptor is one that takes no more steps, so crashes need no action. *)
+   asking what that quorum voted for before. A value is chosen once a
+   quorum has voted for it in one ballot. It abstracts away messages (a
+   leader reads its quorum's state in one step), how leaders are picked, and
+   learning the outcome. A crashed acceptor is one that takes no more steps,
+   so crashes need no action. *)
 EXTENDS Naturals, FiniteSets
 
 CONSTANTS

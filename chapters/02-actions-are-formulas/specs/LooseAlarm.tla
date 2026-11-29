@@ -57,7 +57,8 @@ Spec == Init /\ [][Next]_vars
 \* The requirement: the alarm rings only at 7. "=>" is read "implies".
 RingsAtSeven == alarm = "ringing" => hour = 7
 
-\* Witness: ringing needs the alarm switched on and seven ticks.
+\* AlarmClock's witness, kept as it was. LooseAlarm's cfgs do not use it:
+\* here one Tick from the start may set the alarm ringing.
 Ringing == alarm = "ringing"
 
 \* Witness for the explore cfg: an alarm ringing at 1, which AlarmClock never does.

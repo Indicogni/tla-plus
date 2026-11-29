@@ -25,7 +25,7 @@ An implementation's pull request changes files in the last row only. A pull requ
 | Operation | Granted when (in `JobQueue.tla`) | Effect when granted | Effect when refused |
 |---|---|---|---|
 | `receive(w)` | the worker is idle and some job is `queued` (`Receive`) | the job is `leased`, its receive count goes up by one, and the worker gets the receipt `n`, the new count | nothing is handed out; nothing is logged |
-| `ack(w, job, n)` | `LeaseCurrent`: the job is `leased` **and** its receive count equals `n` | the job is `done` | nothing changes in the queue; the handler's run still happened (`LateAck`) |
+| `ack(w, job, n)` | `LeaseCurrent`: `w` holds the job, the job is `leased`, **and** its receive count equals `n` | the job is `done` | nothing changes in the queue; the handler's run still happened (`LateAck`) |
 | `nack(w, job, n)` | `LeaseCurrent`, as for `ack` | the job is `queued`, or `dead` once its count has reached `MaxReceives` (`Returned`) | nothing changes (`LateNack`) |
 | the timer fires for `job` | the job is `leased` (`Expire`) | as for a granted nack | not applicable |
 
@@ -40,7 +40,7 @@ An implementation's pull request changes files in the last row only. A pull requ
 - `Liveness`: every job ends up done or dead-lettered.
 - `Ref!Spec` and `Ref!Liveness`: the queue implements `GateRef`.
 
-The formulas are in `PROPERTIES.md`.
+The formulas are in `JobQueueProps.tla`; `PROPERTIES.md` explains each one.
 
 ## Assumptions about the environment
 
@@ -62,7 +62,7 @@ Every record is written at the moment the decision takes effect, in the order th
 
 A build is accepted when all of these pass, run by CI with networking disabled:
 
-1. `./tla check capstones/job-queue-with-leases/spec`: every cfg meets its goal, with every action firing and every witness reached.
+1. `./tla check capstones/job-queue-with-leases/spec`: every cfg meets its goal; the model cfgs with every action firing and every witness reached, and each trace cfg with its trace verdict.
 2. CI runs the harness itself on the seeds the owner lists, `./tla validate <path to the implementation's .py> --seed <k>`, and each reports "trace accepted", with `Safety` checked in every state of the replay. Logs supplied by the implementer prove nothing beyond their own run.
 3. Every committed log that names the implementation is accepted.
 4. **(added after the handoff)** Among the owner's seeds, at least one log contains an ack or nack from a worker whose job had already been handed out again to another worker. The owner checks the logs for it before accepting the seed list. A build whose runs never contain one has not been tested on the rule that matters most.

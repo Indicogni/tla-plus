@@ -1,0 +1,6 @@
+solutions/09-eventually/exercises/04-ex1-the-kettle-that-never-boils/MCKettleUser  MCKettleUser.cfg  (Boil=3)
+parse ok
+model check: no violation found in 8 distinct states (11 generated, depth 8)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness Boiling reached (trace of 5 states)

@@ -1,0 +1,12 @@
+solutions/13-distributed-systems/exercises/01-ex2-bring-the-coordinator-back/MCRecoverVariants.nofairness  MCRecoverVariants.nofairness.cfg  (Participants={flight, hotel})
+parse ok
+model check: temporal property EveryoneDecides violated; trace of 6 states, then stuttering forever; 145 distinct states
+expected outcome met: property EveryoneDecides
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init     up = TRUE, coord = "collecting", part = (flight :> "working" @@ hotel :> "working"), yes = {}, crashed = FALSE, net = {}
+  2  Abort    coord: "collecting" -> "aborted", net: {} -> {[kind |-> "abort"]}
+  3  Crash    up: TRUE -> FALSE, crashed: FALSE -> TRUE
+  4  Recover  up: FALSE -> TRUE
+  5  VoteYes  part: (flight :> "working" @@ hotel :> "working") -> (flight :> "prepared" @@ hotel :> "working"), net: {[kind |-> "abort"]} -> {[kind |-> "abort"], [kind |-> "yes", from |-> flight]}
+  6  Refuse   part: (flight :> "prepared" @@ hotel :> "working") -> (flight :> "prepared" @@ hotel :> "aborted")
+     (stutter)  nothing changes from here on, forever

@@ -28,6 +28,6 @@ The check also runs `MCLikeCounter.cfg`, the course's own test of your two steps
 
 Hints: `HINTS.md`, under "06-03-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/03-ex2-split-the-step/`; open it after you have an answer of your own.
 
-Both cfgs must meet their goals: "goal met: violation NoLostLike" for `LikeCounter.cfg`, and "goal met: pass" for `MCLikeCounter.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
+Both cfgs must meet their goals: "goal met: violation NoLostLike" for `LikeCounter.cfg`, and "goal met: pass" for `MCLikeCounter.cfg`.
 
 Done when: `./tla check 06-03-ex2` prints "goal met: violation NoLostLike".

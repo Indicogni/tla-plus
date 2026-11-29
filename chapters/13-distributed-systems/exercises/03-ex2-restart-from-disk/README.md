@@ -13,7 +13,7 @@ Servers crash. `LeaderElection.tla` now has a `Restart(s)` action, a crash follo
 
 1. Run `./tla check 13-03-ex2`. The grader passes with a coverage gap: `Restart` never fires. Your cfg stops with an error: a constant has no value.
 2. Fill gap g1 in `LeaderElection.tla`: what a restarted server still knows, and what it has forgotten. It comes back as a follower.
-3. Fill gap g1 in `LeaderElection.cfg`. Its checks are fixed below the gap; you write the model: the behavior spec, three servers, two terms, and your deadlock setting, with a comment that gives a reason about the system and says what the setting would also hide.
+3. Fill gap g1 in `LeaderElection.cfg`. Its checks are fixed below the gap; you write the model: the behavior spec, three servers, two terms, and your deadlock setting, with a comment that gives a reason about the system.
 4. Run the check until both cfgs pass with full coverage and every witness reached.
 
 `LeaderElection.grader.cfg` is the course's check of your `Restart`. Beside `AtMostOneLeaderPerTerm` it checks `FollowersHoldNoVotes`, so a restart that keeps the votes it collected fails there. Leave it as it is. Then make the cheap mistake on purpose: let a restarted server forget whom it voted for. Read the trace and count how many times one server votes in one term.

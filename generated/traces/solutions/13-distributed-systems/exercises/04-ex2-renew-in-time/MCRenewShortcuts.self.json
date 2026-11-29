@@ -1,0 +1,167 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/04-ex2-renew-in-time/MCRenewShortcuts.self",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NoOverlap"},
+  "vars": ["clientLeft", "holder", "serverLeft", "drift"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              0
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "holder": "none",
+        "serverLeft": 0,
+        "drift": 0
+      },
+      "text": {"clientLeft": "(c1 :> 0 @@ c2 :> 0)", "holder": "\"none\"", "serverLeft": "0", "drift": "0"}
+    },
+    {
+      "n": 2,
+      "action": "NextWith",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "holder": {"mv": "c1"},
+        "serverLeft": 3,
+        "drift": 0
+      },
+      "text": {"clientLeft": "(c1 :> 2 @@ c2 :> 0)", "holder": "c1", "serverLeft": "3", "drift": "0"}
+    },
+    {
+      "n": 3,
+      "action": "NextWith",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "holder": {"mv": "c1"},
+        "serverLeft": 2,
+        "drift": 0
+      },
+      "text": {"clientLeft": "(c1 :> 1 @@ c2 :> 0)", "holder": "c1", "serverLeft": "2", "drift": "0"}
+    },
+    {
+      "n": 4,
+      "action": "NextWith",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              2
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "holder": {"mv": "c1"},
+        "serverLeft": 2,
+        "drift": 0
+      },
+      "text": {"clientLeft": "(c1 :> 2 @@ c2 :> 0)", "holder": "c1", "serverLeft": "2", "drift": "0"}
+    },
+    {
+      "n": 5,
+      "action": "NextWith",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "holder": {"mv": "c1"},
+        "serverLeft": 1,
+        "drift": 0
+      },
+      "text": {"clientLeft": "(c1 :> 1 @@ c2 :> 0)", "holder": "c1", "serverLeft": "1", "drift": "0"}
+    },
+    {
+      "n": 6,
+      "action": "NextWith",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              0
+            ]
+          ]
+        },
+        "holder": {"mv": "c1"},
+        "serverLeft": 0,
+        "drift": 1
+      },
+      "text": {"clientLeft": "(c1 :> 1 @@ c2 :> 0)", "holder": "c1", "serverLeft": "0", "drift": "1"}
+    },
+    {
+      "n": 7,
+      "action": "NextWith",
+      "v": {
+        "clientLeft": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              1
+            ],
+            [
+              {"mv": "c2"},
+              2
+            ]
+          ]
+        },
+        "holder": {"mv": "c2"},
+        "serverLeft": 3,
+        "drift": 0
+      },
+      "text": {"clientLeft": "(c1 :> 1 @@ c2 :> 2)", "holder": "c2", "serverLeft": "3", "drift": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -63,6 +63,6 @@ FairSpec ==
 \* A lit call button goes dark sooner or later.
 CallsAnswered == \A f \in Floors : (f \in calls) ~> (f \notin calls)
 
-\* Witness: both buttons lit, with the lift travelling.
+\* Witness: both buttons lit, with the door closed.
 BothCalled == calls = Floors /\ door = "closed"
 =============================================================================

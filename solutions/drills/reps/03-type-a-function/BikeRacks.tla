@@ -10,7 +10,7 @@ EXTENDS Naturals
 CONSTANTS
     Platforms,  \* the racks; the cfg uses {east, west}, model values
     Slots,      \* slots per rack; the cfg uses 2
-    Riders      \* riders who come by bike; the cfg uses 5, more than all the slots
+    Riders      \* riders who come by bike; the cfgs use 3, one more than a rack holds
 
 VARIABLES
     parked,     \* parked[p]: bikes at platform p's rack

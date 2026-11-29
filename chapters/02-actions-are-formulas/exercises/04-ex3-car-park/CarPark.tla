@@ -2,8 +2,8 @@
 \* Copyright (c) 2026 Indicogni LLC
 ------------------------------- MODULE CarPark -------------------------------
 (* A car park with room for three cars, one entry barrier and a sign at the
-   entrance that says "free" or "full". It abstracts away payment, the exit
-   barrier and which space a car takes. Three spaces are enough to fill the
+   entrance that says "free" or "full". It abstracts away payment and which
+   space a car takes. Three spaces are enough to fill the
    car park and empty it again in a graph you can read. *)
 EXTENDS Naturals
 
@@ -51,12 +51,20 @@ FullMeansFull == sign = "full" => cars = 3
 FreeMeansRoom == sign = "free" => cars < 3
 NoLiftWhenFull == barrier = "up" => cars < 3
 
-\* The course's check on steps: the number of cars changes by at most one,
-\* and a car leaving does not move the entry barrier. Chapter 04 explains the
-\* brackets. You do not need to change it.
+\* The course's check on steps: the number of cars changes by at most one, a
+\* car comes in only through a raised barrier, and a car leaving does not
+\* move the entry barrier. Chapter 04 explains the brackets. You do not need
+\* to change it.
 OneCarAtATime ==
     [][/\ cars' \in {cars - 1, cars, cars + 1}
+       /\ cars' > cars => barrier = "up"
        /\ cars' < cars => barrier' = barrier]_vars
+
+\* The course's check that a car can always leave: whenever there is a car
+\* inside, a step that removes one is possible. "ENABLED A" means "a step of
+\* A is possible from this state"; chapter 10 explains it. You do not need to
+\* change it.
+CanLeave == cars > 0 => ENABLED (Next /\ cars' = cars - 1)
 
 \* Witness: the car park fills up.
 Full == cars = 3

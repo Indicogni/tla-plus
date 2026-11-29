@@ -33,9 +33,9 @@ kind: choice
 prompt: FairLock.sf.live.cfg checks NoStarvation and Progress against SFSpec. What does TLC report?
 choice: x | No violation of either. | correct
 choice: y | A violation of NoStarvation: the waiting process's Acquire is still disabled whenever the other holds the lock. | misc=fairness-defs-vague
-choice: z | An error: TLC cannot check strong fairness. | misc=confuses-error-violation
+choice: z | A violation of NoStarvation, with a longer lasso: the scheduler still wins, it just has to let the waiting process see a free lock now and then. | misc=fairness-defs-vague
 feedback: y | That was the escape under weak fairness. Strong fairness does not care how often the action is disabled, only whether it keeps coming back. Count how often the waiting process's Acquire is enabled in the favourites loop.
-feedback: z | TLC checks `SF_vars` like any other temporal formula. Strong fairness is defined from `ENABLED`, `<<A>>_v`, `[]` and `<>`, all of which TLC can evaluate on a lasso.
+feedback: z | Every moment the waiting process sees a free lock is a moment its Acquire is enabled. A loop that does that once has it enabled infinitely often, and strong fairness then demands an Acquire step.
 ```
 
 ```commit
@@ -63,7 +63,7 @@ Under the strong fairness variant, play the trick from 10-02 and count how many 
 :::expected 10-fairness/specs/FairLock.sf.live
 
 :::reveal a
-No violation of `NoStarvation` or `Progress`, with every action firing and the witness `Contended` reached. The favourites loop enables the waiting process's `Acquire` once per round, so infinitely often; strong fairness then demands that it happen infinitely often, and a single acquire already ends the wait.
+No violation of `NoStarvation` or `Progress`, with every action firing and the witness `Contended` reached. The favourites loop enables the waiting process's `Acquire` in every state except the one where the other process holds the lock, so infinitely often; strong fairness then demands that it happen infinitely often, and a single acquire already ends the wait.
 :::
 
 :::reveal b
@@ -80,7 +80,7 @@ If you expected the old lasso back, you were still reading fairness as "continuo
 | `SF_v(A)` | `[]<>(ENABLED <<A>>_v)`: enabled infinitely often | `[]<><<A>>_v` |
 
 :::math src=chapters/10-fairness/specs/FairLock.tla
-`SF_v(A)` is defined as `[]<>(ENABLED <<A>>_v) => []<><<A>>_v`. A behavior in which `A` is continuously enabled from some point on also has it enabled infinitely often, so strong fairness has the weaker hypothesis and implies weak fairness. The converse fails exactly when an action flickers: enabled infinitely often, never continuously.
+`SF_v(A)` is defined as `[]<>(ENABLED <<A>>_v) => []<><<A>>_v`. A behavior in which `A` is continuously enabled from some point on also has it enabled infinitely often, so strong fairness has the weaker hypothesis and implies weak fairness. The converse is not valid in general. The two disagree on a behavior only when `A` flickers, enabled infinitely often but never continuously, and is also taken only finitely often.
 :::
 
 You do not have to take the implication on trust. TLC can check a whole spec, fairness included, as a `PROPERTY` of another spec:
@@ -95,18 +95,18 @@ Look at the two verdicts from the lab. `FairLock.wfstarve.live.cfg` and `FairLoc
 A liveness verdict is not about the graph. It is about which infinite paths through the graph the spec counts as behaviors. Strong fairness declares the starving loop "not a behavior" because it enables an `Acquire` infinitely often without taking it. TLC still sees the loop. It no longer counts as a counterexample, because your spec says it cannot happen.
 :::
 
-Read that last sentence again, slowly: *your spec says it cannot happen*. Nothing about the lock changed. A process that spins on the lock and finds it taken every time it looks is still possible in any real machine you could build from this design. Strong fairness is a claim that the machine will not let that go on for ever. Who makes that claim true is the subject of the last two lessons. Keep the question with you through the philosophers below: for each fairness conjunct you write, who at the table would have to keep it, and how?
+Nothing about the lock changed. A process that spins on the lock and finds it taken every time it looks is still possible in any real machine you could build from this design. Strong fairness is a claim that the machine will not let that go on for ever. Who makes that claim true is the subject of the last two lessons. Keep the question with you through the philosophers below: for each fairness conjunct you write, who at the table would have to keep it, and how?
 
-The same shape appears at a dinner table. In `specs/DiningPhilosophers.tla`, each philosopher needs both of its neighbouring forks and picks them up one at a time; philosopher 0 reaches the other way round, which is what keeps the table from deadlocking. Under weak fairness on every philosopher action, `DiningPhilosophers.wf.live.cfg` violates `NoStarvation`:
+The same shape appears at a dinner table. In `specs/DiningPhilosophers.tla`, each philosopher needs both of its neighbouring forks and picks them up one at a time; philosopher 0 reaches the other way round, which is what keeps the table from deadlocking. Under weak fairness on everything a philosopher does once hungry, `DiningPhilosophers.wf.live.cfg` violates `NoStarvation`:
 
 {{trace 10-fairness/specs/DiningPhilosophers.wf.live}}
 
 :::fold Write something before opening: in that loop, which philosopher starves, and why does weak fairness not save it?
-Read the last state of the stem and the loop. A hungry philosopher waits for a fork that a neighbour keeps picking up and putting down. Its next pick-up is enabled whenever the fork lies on the table, which happens once per round, and disabled whenever the neighbour holds it. That is the flicker again: enabled infinitely often, never continuously. The Core exercise asks you for the fairness that fixes it, and for no more.
+Two starve. Philosopher 0 holds fork 1 throughout the loop and waits for fork 0, which philosopher 2 picks up and puts down every round. Philosopher 0's `TakeSecond` is enabled in every loop state except the one where philosopher 2 holds fork 0. That is the flicker again: enabled infinitely often, never continuously. Philosopher 1 is `"hungry"` and needs fork 1, which philosopher 0 never lets go, so its `TakeFirst` is disabled in every loop state: no fairness on it can help, and it eats only once philosopher 0 does. The Core exercise asks you for the fairness that fixes it, and for no more.
 :::
 
 :::fold Write something before opening: SFSpec keeps weak fairness on Release(p). Why is weak enough there?
-A process in its critical section can always release. Nothing but its own `Release` changes its `pc`, and nobody else can take the lock while it holds it. So from the moment it enters until it leaves, `Release(p)` is enabled in every state: continuously, which is exactly the hypothesis of weak fairness. Strong fairness there would not change a verdict, but it would claim more than the system needs, and every claim is one an implementation has to keep. A rule of thumb: an action that only its own step can disable needs weak fairness at most. An action that other processes can disable may need strong fairness.
+A process in its critical section can always release. Nothing but its own `Release` changes its `pc`, and nobody else can take the lock while it holds it. So from the moment it enters until it leaves, `Release(p)` is enabled in every state: continuously, which is exactly the hypothesis of weak fairness. Strong fairness there would not change a verdict, but it would claim more than the system needs. A rule of thumb: an action that only its own step can disable needs weak fairness at most. An action that other processes can disable may need strong fairness.
 :::
 
 :::fold Write something before opening: under SFSpec, what can the hostile scheduler from 10-01 still do?
@@ -118,7 +118,7 @@ Because a stronger assumption is a bigger promise about the world, and every pro
 :::
 
 :::did-not-show
-TLC checked two processes and one lock under strong fairness on each `Acquire(p)` and weak fairness on each `Release(p)`, and three philosophers under weak fairness. It did not check that any real lock or scheduler provides strong fairness; on most hardware and operating systems nothing promises it. The passes here hold under the stated assumption, in these finite models, and say nothing once the assumption fails.
+TLC checked two processes and one lock under strong fairness on each `Acquire(p)` and weak fairness on each `Release(p)`, and three philosophers under weak fairness. It did not check that any real lock or scheduler provides strong fairness; a plain spin lock does not promise it, because a spinning thread can lose every race. The passes here hold under the stated assumption, in these finite models, and say nothing once the assumption fails.
 :::
 
 ## IN YOUR EDITOR
@@ -133,7 +133,7 @@ The weak-fairness philosophers, failing:
 
 {{output 10-fairness/specs/DiningPhilosophers.wf.live}}
 
-To decide between `WF` and `SF` for an action, find the counterexample under `WF` first. Then look at the action in the loop. If it is enabled in some loop states and disabled in others, `SF` on it rules out this loop; rerun, because there may be others. If it is disabled in every loop state, fairness on this action cannot help. Find the action that keeps it disabled (for example the holder's `Release`) and ask whether that action deserves fairness. Only if no honest fairness breaks the loop does the design have a liveness bug. When you do choose strong fairness, write next to the conjunct the mechanism that would keep it, and if you cannot name one, treat the pass as a question rather than an answer.
+To decide between `WF` and `SF` for an action, find the counterexample under `WF` first. Then look at the action in the loop. If it is enabled in some loop states and disabled in others, `SF` on it rules out this loop; rerun, because there may be others. If it is disabled in every loop state, fairness on this action cannot help. Find the action that keeps it disabled (for example the holder's `Release`) and ask whether that action deserves fairness. Only if no honest fairness breaks the loop does the design have a liveness bug.
 
 ## PRACTICE
 

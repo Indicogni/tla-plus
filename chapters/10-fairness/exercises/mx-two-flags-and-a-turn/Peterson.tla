@@ -2,9 +2,10 @@
 \* Copyright (c) 2026 Indicogni LLC
 ------------------------------- MODULE Peterson -------------------------------
 (* Two processes guard a critical section with two flags and a turn variable,
-   written with hand-made program counters. Each step reads or writes one
-   shared variable. It abstracts away the hardware's memory model: every
-   write is seen at once by both processes. *)
+   written with hand-made program counters. Each step writes at most one
+   shared variable; Enter reads flag and turn together in one step, where the
+   textbook wait loop reads them one at a time. It abstracts away the
+   hardware's memory model: every write is seen at once by both processes. *)
 EXTENDS Naturals
 
 CONSTANTS
@@ -16,7 +17,7 @@ Other(p) == IF p = A THEN B ELSE A
 VARIABLES
     pc,     \* pc[p] is "idle", "turn", "wait" or "cs"
     flag,   \* flag[p] is TRUE while p wants the critical section
-    turn    \* the process that yields when both want in
+    turn    \* the process that goes first when both want in
 
 vars == << pc, flag, turn >>
 

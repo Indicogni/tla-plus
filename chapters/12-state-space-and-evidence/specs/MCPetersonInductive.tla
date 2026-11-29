@@ -2,9 +2,11 @@
 \* Copyright (c) 2026 Indicogni LLC
 ------------------------- MODULE MCPetersonInductive -------------------------
 (* Checks of PetersonInductive that start somewhere other than Init. Each
-   initial predicate below is a set of states, most of them unreachable;
-   TLC takes one step from each, and an invariant violation at the second
-   state means the candidate is not inductive. *)
+   initial predicate below is a set of states, most of them unreachable.
+   The breadth-first cfgs take one step from each, and an invariant
+   violation at the second state means the candidate is not inductive.
+   The simulation cfg walks up to its depth from a random sample, so its
+   trace can be longer. *)
 EXTENDS PetersonInductive, Randomization
 
 \* Every state with the right types in which MutualExclusion holds.

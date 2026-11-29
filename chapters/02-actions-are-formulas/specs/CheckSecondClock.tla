@@ -24,7 +24,7 @@ Next == Tick
 
 Spec == Init /\ [][Next]_vars
 
-\* Witness: the clock reaches 11 only after eleven ticks from 12, so a clock
-\* whose Tick does nothing, or jumps, does not get here the same way.
+\* Witness: the clock reaches 11. A Tick that leaves the hour where it is
+\* never gets here.
 ElevenOClock == hour = 11
 =============================================================================

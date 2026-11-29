@@ -1,0 +1,11 @@
+solutions/checkpoints/CP3-after-12/review/MCGallery.drift  MCGallery.drift.cfg  (Max=2)
+parse ok
+model check: invariant FullMeansFull violated; trace has 6 states (5 steps); 14 distinct states
+expected outcome met: violation FullMeansFull
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       gate = [north |-> "idle", south |-> "idle"], seen = [north |-> 0, south |-> 0], count = 0, inside = 0
+  2  Arrive     gate: [north |-> "idle", south |-> "idle"] -> [north |-> "checking", south |-> "idle"]
+  3  RacyAdmit  gate: [north |-> "checking", south |-> "idle"] -> [north |-> "idle", south |-> "idle"], count: 0 -> 1, inside: 0 -> 1
+  4  Arrive     gate: [north |-> "idle", south |-> "idle"] -> [north |-> "checking", south |-> "idle"], seen: [north |-> 0, south |-> 0] -> [north |-> 1, south |-> 0]
+  5  Leave      count: 1 -> 0, inside: 1 -> 0
+  6  RacyAdmit  gate: [north |-> "checking", south |-> "idle"] -> [north |-> "idle", south |-> "idle"], count: 0 -> 2, inside: 0 -> 1

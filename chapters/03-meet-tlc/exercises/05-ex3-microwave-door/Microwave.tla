@@ -6,7 +6,7 @@
 EXTENDS Naturals
 
 CONSTANT MaxTime    \* the longest time you can set, in ticks; the cfg uses 3,
-                    \* so a run can be paused with time left and then resumed
+                    \* enough for a run to tick, be paused with time left, and resume
 
 VARIABLES
     door,       \* "open" or "closed"

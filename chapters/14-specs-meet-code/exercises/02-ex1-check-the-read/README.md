@@ -15,12 +15,12 @@ lesson: 14-02
 2. Fill gap g1: the value the code returned must be the value the spec holds for that key. Keep it to one conjunct.
 3. Run the check again and watch the grader's verdict change.
 
-`KVTrace.cfg` replays seed 1, which must stay accepted. `KVTrace.grader.cfg` is the course's test of your comparison: on seed 3, the replay must be rejected at the read that returned the lost value. Leave that file as it is.
+`KVTrace.cfg` replays seed 1, which must stay accepted. `KVTrace.grader.cfg` and `KVTrace.invented.cfg` are the course's tests of your comparison. On seed 3, the replay must be rejected at the read that returned the lost value. On `kv-invented-value.ndjson`, a hand-written log in which a read returns more than was ever written to its key, it must be rejected at that read. Leave both files as they are.
 
 If you change only the module and the result does not change, check that you deleted the `\* GAP` marker.
 
 Hints: `HINTS.md`, under "14-02-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/14-specs-meet-code/exercises/02-ex1-check-the-read/`; open it after you have a passing answer of your own.
 
-Both cfgs must meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, and "goal met: trace-rejected at=6" for `KVTrace.grader.cfg`.
+You are done when all three cfgs meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=6" for `KVTrace.grader.cfg`, and "goal met: trace-rejected at=2" for `KVTrace.invented.cfg`.
 
 Done when: `./tla check 14-02-ex1` prints "goal met: trace-rejected at=6".

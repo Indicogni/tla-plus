@@ -1,0 +1,9 @@
+solutions/capstones/agent-orchestrator/spec/MCMutants.M11  MCMutants.M11.cfg  (Tasks={t1, t2}, Workers={w1, w2}, Budget=3, MaxCrashes=1, Cancel<-CancelM11)
+parse ok
+model check: action property CancelReason violated; trace has 4 states (3 steps); 25 distinct states
+expected outcome met: property CancelReason
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       status = (t1 :> "queued" @@ t2 :> "queued"), approved = {}, spent = 0, wire = {}, key = (t1 :> 0 @@ t2 :> 0), owner = (t1 :> "none" @@ t2 :> "none"), seen = {}, effects = (t1 :> 0 @@ t2 :> 0), crashes = 0
+  2  Dispatch   status: (t1 :> "queued" @@ t2 :> "queued") -> (t1 :> "working" @@ t2 :> "queued"), owner: (t1 :> "none" @@ t2 :> "none") -> (t1 :> w1 @@ t2 :> "none")
+  3  Approve    approved: {} -> {t1}
+  4  CancelM11  status: (t1 :> "working" @@ t2 :> "queued") -> (t1 :> "cancelled" @@ t2 :> "queued"), owner: (t1 :> w1 @@ t2 :> "none") -> (t1 :> "none" @@ t2 :> "none")

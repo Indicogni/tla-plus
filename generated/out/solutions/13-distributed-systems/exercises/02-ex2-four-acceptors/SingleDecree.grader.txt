@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/02-ex2-four-acceptors/SingleDecree.grader  SingleDecree.grader.cfg  (Acceptors={a1, a2, a3, a4}, Values={v1, v2}, MaxBallot=2)
+parse ok
+model check: no violation found in 3665 distinct states (16211 generated, depth 17)
+expected outcome met: pass
+coverage: all 3 actions fired
+witness ChosenTwice reached (trace of 14 states)

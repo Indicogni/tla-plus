@@ -10,8 +10,8 @@ EXTENDS Naturals
 CONSTANTS
     Stations,  \* the packing stations; the cfg uses {s1, s2}: two can
                \* interleave
-    RollSize   \* labels on a new roll; the cfg uses 3, odd, so the two
-               \* stations cannot print the same number of labels each
+    RollSize   \* labels on a new roll; the cfg uses 3, so at least one
+               \* station goes round the loop more than once
 
 (* --algorithm LabelRoll
 variables roll = RollSize, printed = 0;

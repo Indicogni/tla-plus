@@ -25,11 +25,11 @@ OneStampPerPurchase ==
 
 Read `LoyaltyPoints.tla`, then answer:
 
-1. Label each step, from state 1 to 2 through state 5 to 6, with the action that fired and its argument, as in `Report(u1)`. Which purchase got a second stamp?
+1. Label each step, from state 1 to 2 through state 5 to 6, with the action that fired and its argument, as in `Report(u1)`. Which purchase got a second stamp? <!-- lint-allow: number reason=state numbers of the trace above, which matches generated/out for LoyaltyPoints -->
 2. The service has a duplicate check. Why did it let that message through? Say what the service would have to remember instead.
-3. The engineer who wrote the check tested it against a queue that keeps messages in order and sometimes delivers the message at its head twice in a row. Would this bug have shown up there? Name the two things the set lets the network do that this trace needs.
+3. The engineer who wrote the check tested it against a queue that keeps messages in order and sometimes delivers the message at its head twice in a row. Would this bug have shown up there? What does the set let the network do that this queue cannot, and which step of the trace uses it?
 
-Then check your answers against the trace `./tla` prints, which names each action:
+Then check your answers against the trace `./tla` prints, which names each action but not its argument: read that from the variables that changed.
 
 ```sh
 ./tla check checkpoints/CP2-after-08/traces/2-loyalty-points

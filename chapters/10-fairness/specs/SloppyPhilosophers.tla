@@ -66,10 +66,10 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* Weak fairness on everything a philosopher does once hungry. This is what
-\* a preemptive time-slicing scheduler without strict priorities is designed
-\* to give: a thread that can run, and stays able to run, eventually runs.
-\* It is still an assumption, and a crashed or starved-out thread breaks it.
+\* Weak fairness on everything a philosopher does once hungry: a thread that
+\* can run, and stays able to run, eventually runs. That is the scheduler's
+\* promise from lesson 10-05, still an assumption: a crashed or starved-out
+\* thread breaks it.
 WFSpec ==
     /\ Spec
     /\ \A p \in Phils : WF_vars(TakeFirst(p))

@@ -12,12 +12,11 @@ You are the scheduler, and you are hostile. Two processes share a lock. Starve p
 
 You will manage it, more than once. Each time you win, you find one cheat, and the course takes that cheat away with a single conjunct. Write the conjuncts down and you have weak fairness and strong fairness, derived from your own counterexamples instead of handed to you as definitions. Then the chapter turns round. Fairness is an assumption about the world, and an assumption that is too strong makes a broken design pass. So the last two lessons ask what fairness can hide, and what real mechanism, if any, keeps each promise.
 
-The goals: derive `WF` from a starvation trace; read `ENABLED` and "continuously" precisely; derive `SF` from an action that keeps flickering on and off; see why fairness can hide liveness bugs but never safety bugs; name where real fairness comes from; and write fairness in PlusCal.
-
 ## Before you start
 
 - Chapter 09: liveness, `~>`, lassos, and the `.live.cfg` split.
 - Chapters 04 and 06: `<<A>>_v`, and processes that interleave.
+- On the essentials track: 10-05 writes fairness on PlusCal processes (`fair`, `fair+`) and reads their translation. Read the recaps of 04-03, 07-01 and 07-02 (`chapters/04-stuttering/CONCEPTS.md`, `chapters/07-pluscal/CONCEPTS.md`) before that lesson.
 - Time: the chapter page shows the estimate, generated from the lessons.
 
 ## Lessons
@@ -36,12 +35,10 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`; 10-05 adds a Stre
 
 ## What else is here
 
-- `specs/`: `FairLock`, `Elevator`, `DiningPhilosophers` (with a left-handed philosopher), `TaskBoard` in TLA+ and in PlusCal, and the one-change variants the lessons run.
-- `review/` (`10-review`): a teammate's mail relay, where one quantifier sits in the wrong place.
-- `ai/1-wf-not-sf/` (`10-ai1`): a single-track railway, and an assistant's account of its fairness.
-- `ai/2-sf-everywhere/` (`10-ai2`): a two-priority scheduler, and an assistant's claim that nothing starves.
-- `ai/3-correct-fair-lock/` (`10-ai3`): a queue lock. Decide, with evidence, whether its claim holds.
-- `gate/` (`10-gate`): round-robin printer arbitration, with a printer that goes offline between jobs; `gate/twin/` (`10-gate-twin`): a shared charging station whose power can be cut. The skeletons supply the interface only.
+- `specs/`: `FairLock`, `Elevator`, `DiningPhilosophers`, `TaskBoard` in TLA+ and in PlusCal, and the one-change variants the lessons run.
+- `review/` (`10-review`): a mail relay with one quantifier in the wrong place.
+- `ai/` (`10-ai1` to `10-ai3`): a single-track railway, a two-priority scheduler and a queue lock, each with an assistant's claim to judge.
+- `gate/` (`10-gate`): round-robin printer arbitration; `gate/twin/` (`10-gate-twin`): a shared charging station. The skeletons supply the interface only.
 
 ## Run it
 
@@ -62,4 +59,4 @@ From the repository root:
 - Web version: https://indicogni.com/learn/tla-plus/10-fairness/
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/10-fairness/`, including the gate references and their mutants.
-- Further reading: the dining philosophers problem goes back to Edsger W. Dijkstra's 1971 paper *Hierarchical ordering of sequential processes*. This table, its left-handed philosopher and its names are the course's own. Two flags and a turn (`10-mx`) is Gary L. Peterson's 1981 mutual-exclusion algorithm (*Myths About the Mutual Exclusion Problem*, Information Processing Letters 12(3)); this model and its names are the course's own.
+- Further reading: the dining philosophers problem was first published in Edsger W. Dijkstra's 1971 paper *Hierarchical ordering of sequential processes*. Two flags and a turn (`10-mx`) is Gary L. Peterson's 1981 mutual-exclusion algorithm (*Myths About the Mutual Exclusion Problem*, Information Processing Letters 12(3)). Both models and their names are the course's own.

@@ -31,8 +31,9 @@ VARIABLES
     pick,     \* pick[t]: the link tab t submitted, or 0 for none
     changes,  \* changes[n]: how many password changes link n has caused
     raced     \* the links two tabs have waited on at the same moment: a
-              \* history variable. No action reads it; it is there so that a
-              \* witness can ask about the past (RaceHandled in the Props)
+              \* history variable. No guard reads it and no other variable
+              \* depends on it; it is there so that a witness can ask about
+              \* the past (RaceHandled in the Props)
 
 vars == << issued, link, inbox, tab, pick, changes, raced >>
 
@@ -117,8 +118,10 @@ Refuse(t) ==
     /\ UNCHANGED << issued, link, inbox, pick, changes, raced >>
 
 \* The user reads the answer and closes the tab. The tab can be used again,
-\* which is also why the model never stops: someone can always click an old
-\* email once every email has arrived.
+\* which is also why the model never stops: until every link exists and its
+\* email has arrived, Request or Deliver is enabled; after that every tab
+\* can always take its next step: submit a delivered link, get an answer, or
+\* close.
 Close(t) ==
     /\ tab[t] \in {"changed", "refused"}
     /\ tab' = [tab EXCEPT ![t] = "idle"]

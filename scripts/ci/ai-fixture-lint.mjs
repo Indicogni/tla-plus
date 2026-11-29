@@ -26,7 +26,8 @@
 
 import { listFiles, readText, Findings } from './lib.mjs';
 
-const SCOPE = [/^chapters\/[^/]+\/ai\//, /^chapters\/[^/]+\/review\//, /^capstones\/[^/]+\/impl\//];
+// checkpoints/*/review/ holds a teammate's (in CP4, a coding agent's) pull request, like chapters/*/review/.
+const SCOPE = [/^chapters\/[^/]+\/ai\//, /^(chapters|checkpoints)\/[^/]+\/review\//, /^capstones\/[^/]+\/impl\//];
 const ALLOW_HOSTS = [
   (h) => h === 'lamport.azurewebsites.net',
   (h, path) => h === 'github.com' && /^\/tlaplus(\/|$)/i.test(path),
@@ -89,7 +90,7 @@ for (const p of listFiles().filter(inScope)) {
   n++;
   const name = p.split('/').pop();
   const isOutput = /^chapters\/[^/]+\/ai\/[^/]+\/output\//.test(p);
-  const isReview = /^chapters\/[^/]+\/review\//.test(p);
+  const isReview = /^(chapters|checkpoints)\/[^/]+\/review\//.test(p);
   const isImpl = /^capstones\/[^/]+\/impl\//.test(p);
   const aiTop = /^chapters\/[^/]+\/ai\/[^/]+\/[^/]+$/.test(p);
   const isTaskText = (isReview && name === 'REVIEW.md') || (aiTop && ['README.md', 'PROMPT.md'].includes(name)) || /\/README\.md$/.test(p) && isImpl;

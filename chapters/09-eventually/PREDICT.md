@@ -9,11 +9,11 @@ Answers: `solutions/chapters/09-eventually/PREDICT-ANSWERS.md`.
 
 ## 09-01 · The prefix judge
 
-**09-01 a.** Can this finite log show that the server will never respond to the request?
+**09-01 a.** A request arrives, then five more states pass with no response. Can a finite log like this show that the server will never respond to the request?
 
-- x) Yes. Five quiet states after a request is long enough to call it.
-- y) No. A response could still come in the next state; no finite log can show "never responds".
-- z) Yes, if TLC printed it. A trace from TLC counts as evidence by definition.
+- x) No. No finite log can show "never responds".
+- y) Yes. Five quiet states after a request is long enough to call it.
+- z) Yes, if the log shows the worker idle in every one of those states.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -45,25 +45,25 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 ## 09-03 · Why TLC shows you a lasso
 
-**09-03 a.** TLC runs Elevator.trap.cfg with PROPERTY AllAnswered. What does it report?
+**09-03 a.** TLC runs Elevator.trap.cfg, whose only check is PROPERTY AllAnswered, with AllAnswered == queue = << >>. What does it report?
 
 - x) A violation: the first call puts a floor in the queue.
-- y) No violation, plus a warning that the formula was checked in the initial state only.
-- z) An error: a state predicate is not allowed after PROPERTY.
+- y) An error: a state predicate is not allowed after PROPERTY.
+- z) No violation, plus a warning that the formula was checked in the initial state only.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**09-03 b.** NearestElevator.live.cfg checks EveryCallAnswered. What does TLC print?
+**09-03 b.** NearestElevator.live.cfg checks EveryCallAnswered on the lift that heads for the nearest waiting floor. What does TLC print?
 
 - x) A trace that ends in a state where the top floor has waited too long.
-- y) A stem, then a loop that repeats for ever, with the top floor waiting in every state of the loop.
+- y) A stem, then a loop in which the top floor waits in every state.
 - z) No violation: every action fires and the car never stops moving.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
 ## 09-04 · Doing nothing is legal
 
-**09-04 a.** BoundedBuffer.nofair.cfg checks EventuallyDone == <>Done against this Spec. What does TLC report?
+**09-04 a.** BoundedBuffer.nofair.cfg checks EventuallyDone == <>Done against Spec == Init /\ [][Next]_vars, with no other conjunct. What does TLC report?
 
 - x) No violation: until Done, some step is always possible, so the batch gets through.
 - y) A violation: a trace that gets partway, then stutters for ever.
@@ -73,7 +73,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **09-04 b.** BoundedBuffer.live.cfg checks the same EventuallyDone against FairSpec. What does TLC report?
 
-- x) No violation: the extra conjunct rules out stopping while a step is possible.
+- x) No violation: the extra conjunct rules out stopping while a real step, one that changes something, is possible.
 - y) The same violation: fairness is about sharing time between processes, and here there is nothing to share.
 - z) A new failure: once Done, the buffer cannot take a step, and the conjunct demands steps.
 
@@ -81,18 +81,18 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 ## 09-05 · Deadlock, termination, liveness
 
-**09-05 a.** Both runs report a deadlock. Which of the two buffers has a bug?
+**09-05 a.** HaltingBuffer has no Finished step and deadlocks where the batch is done. HaltingBuffer.live.cfg turns deadlock checking off and checks EventuallyDone == <>Done against the fair spec. What does TLC report?
 
-- x) Both. A deadlock is a state the system cannot leave, and that is always a bug.
-- y) Only StuckBuffer. HaltingBuffer stops exactly where the batch is done, which is where it should stop.
-- z) Neither. TLC reports a deadlock for every spec that finishes.
+- x) A violation: the behavior stops for ever, and a system that stops makes no progress.
+- y) No violation: every behavior reaches Done, and <>Done asks for nothing after that.
+- z) A deadlock again: switching the check off in one cfg does not remove it from the spec.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**09-05 b.** FussyBuffer.live.cfg checks EventuallyDone against the fair spec. What does TLC report?
+**09-05 b.** FussyBuffer.live.cfg checks EventuallyDone against the fair spec of a buffer whose consumer may send an item back after inspecting it. What does TLC report?
 
 - x) No violation: there is no deadlock, and fairness keeps the buffer moving.
-- y) A violation with a loop: taking an item and returning it can repeat for ever.
-- z) A violation that stutters: fairness does not cover the new action.
+- y) A violation that stutters: fairness does not cover the new action.
+- z) A violation with a loop: taking an item and returning it can repeat for ever.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %

@@ -16,6 +16,19 @@
 /scripts/            @Indicogni/maintainers
 /.github/            @Indicogni/maintainers
 
+# The root shims every required check runs through (specs-shard.sh, labs.yml, weekly.yml and
+# devcontainer.yml call ./tla), and the instructions coding agents follow.
+/tla                 @Indicogni/maintainers
+/tla.cmd             @Indicogni/maintainers
+/tla.ps1             @Indicogni/maintainers
+/AGENTS.md           @Indicogni/maintainers
+
+# The site build (its lint, test goldens and the cross-checks the labs check runs), the labs,
+# and the TLC message table the engine and the site read.
+/site/               @Indicogni/maintainers
+/labs/               @Indicogni/maintainers
+/generated/tlc-codes.json @Indicogni/maintainers
+
 # Supply chain (AUTHORING §12.8): pinned tool checksums and the dev container.
 /tools.lock          @Indicogni/maintainers
 /.devcontainer/      @Indicogni/maintainers

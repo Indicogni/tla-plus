@@ -9,7 +9,8 @@
 // Rules:
 //   1. Prose (*.md) and figures (*.svg) are CC-BY-NC-SA-4.0 wherever they live.
 //   2. Everything NOTICE.md lists as code is MIT: *.tla, *.cfg, *.py, scripts/**, site/**/*.{mjs,js,css},
-//      the shims, tools.lock, .devcontainer/**, .vscode/**, .github/**, labs/**/*.json, generated/**.
+//      the shims, tools.lock, .devcontainer/**, .vscode/**, .github/**, .gitignore, site/templates/**,
+//      labs/**/*.json, generated/**, and data and fixture files anywhere (*.json, *.ndjson, *.txt, *.dot).
 //   3. A file in a format with comments carries `SPDX-License-Identifier: <id>` in its header:
 //      after a shebang, after front matter (and then on the first line after it), after a cfg's
 //      `\* @key:` header block, and after an untrusted-fixture banner. The id must match rule 1 or 2.
@@ -36,6 +37,8 @@ export function licenceFor(p) {
   if (/^(scripts|\.devcontainer|\.vscode|\.github|generated)\//.test(p)) return MIT;
   if (/^site\/.*\.(mjs|js|css)$/.test(p)) return MIT;
   if (/^labs\/.*\.json$/.test(p)) return MIT;
+  if (p === '.gitignore' || /^site\/templates\//.test(p)) return MIT;
+  if (/\.(json|ndjson|txt|dot)$/.test(p)) return MIT;
   return null;
 }
 

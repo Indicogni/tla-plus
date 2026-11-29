@@ -7,7 +7,7 @@
 
 An operator issues one command per pass. The ground station transmits it to a spacecraft over a radio link that loses packets and delivers the survivors in any order. The station cannot see the link: while the command is unconfirmed it may transmit the command again at any moment, as often as it likes. A command packet that reaches the craft makes it carry the command out and reply over the same link. The command is idempotent: carrying the same command out twice is harmless. A reply that reaches a station still sending confirms the command, for good. Stray copies of a command or a reply may still be in flight afterwards; they change neither the station's state nor the craft's.
 
-The radio may lose any packet at any time, and it promises nothing about any one copy: put no fairness on dropping. Mission engineers have learned that it does promise this much: a command the station keeps transmitting does reach the craft in the end, though any single packet may vanish, and the same holds for replies on the way down. The station retries on a timer, and the craft acts on every command packet that reaches it. Give your spec a minimal fairness: no condition you cannot attribute to one of those mechanisms.
+The radio may lose any packet at any time, and it promises nothing about any one copy: put no fairness on dropping. Assume it does promise this much: a command the station keeps transmitting reaches the craft in the end, though any single packet may vanish, and the same holds for replies on the way down. The station retries on a timer, and the craft acts on every command packet that reaches it. Give your spec a minimal fairness: no condition you cannot attribute to one of those mechanisms.
 
 Those are assumptions about the radio and the craft, not facts about your design. A craft out of contact for good, or one that has failed, breaks them. A pass here says what TLC found under these assumptions, and nothing about a world without them.
 
@@ -38,13 +38,13 @@ The skeleton's first run stops with a TLC error. Run `Uplink.cfg` for the spec a
 
 1. Every name in the table exists.
 2. Your own `Uplink.cfg` passes, with every action firing and `Confirmed` reached.
-3. Hidden checks hold on your spec: the types, when the craft may act and when the station may confirm, that a confirmed command stays confirmed, that issuing sends a command packet, that every issued command is carried out and confirmed, and two that read your mapping: the manual sees the command issued, carried out and confirmed, and every uplink step is a manual step or a stutter.
+3. Hidden checks hold on your spec: the types, when the craft may act and when the station may confirm, that a reply is on the link only after the craft carried the command out, that a confirmed command stays confirmed, that issuing sends a command packet, that every issued command is carried out and confirmed, and two that read your mapping: the manual sees the command issued, carried out and confirmed, and every uplink step is a manual step or a stutter.
 4. Every action fires under the hidden checks.
-5. Hidden witnesses are reached: a command packet lost before it reached the craft, a reply lost on its way down while the station still sends, a stray command still in flight after confirmation, a stray reply sent after confirmation, and a command and a reply in flight at once.
+5. Hidden witnesses are reached: a command packet lost before it reached the craft, a reply lost on its way down while the station still sends, a stray command still in flight after confirmation, the craft still able to act on such a command, and a command and a reply in flight at once.
 6. Your `Safety` and `Liveness` hold on the reference spec, and between them catch every hand mutant and every systematic mutant that the reference properties catch. A hand mutant that survives is named, with the lesson to revisit.
-7. Your spec implements `Ref!Spec` and `Ref!Liveness`: seen through your mapping, every behavior of your uplink is a behavior of the manual, and keeps its promise. The engine does not yet name a lesson when this step fails. If it does, reread [11-03](../../../../chapters/11-refinement/lessons/03-refinement-mappings.md) and [11-04](../../../../chapters/11-refinement/lessons/04-break-the-mapping.md), and run `UplinkProps.live.cfg`: it checks `Ref!Spec` in two halves, `ManualInit` and `ManualSteps`, so TLC names the half that fails. If only `ManualLiveness` fails, reread [11-05](../../../../chapters/11-refinement/lessons/05-when-no-mapping-exists.md) and look at your fairness.
+7. Your spec implements `Ref!Spec` and `Ref!Liveness`: seen through your mapping, every behavior of your uplink is a behavior of the manual, and keeps its promise. When this step fails, the grader names no lesson: reread [11-03](../../../../chapters/11-refinement/lessons/03-refinement-mappings.md) and [11-04](../../../../chapters/11-refinement/lessons/04-break-the-mapping.md), and run `UplinkProps.live.cfg`: it checks `Ref!Spec` in two halves, `ManualInit` and `ManualSteps`, so TLC names the half that fails. If only `ManualLiveness` fails, reread [11-05](../../../../chapters/11-refinement/lessons/05-when-no-mapping-exists.md) and look at your fairness.
 
-Step 3 is where too little fairness shows up, and a mapping that never moves the manual; step 6 is where a property that is too weak does. The grader does not check that your fairness is minimal: too much fairness of any kind, on `Drop` or `Issue` included, is not graded. That part of the requirement is yours to argue. Ask yourself, for each fairness condition, which real mechanism it stands for.
+Step 3 is where too little fairness shows up, and a mapping that never moves the manual; step 6 is where a property that is too weak does. The grader does not check that your fairness is minimal: too much fairness of any kind, on `Drop` or `Issue` included, is not graded. That part of the requirement is yours to argue. Ask yourself, for each fairness condition, which real mechanism it stands for. <!-- lint-allow: number reason=grader step numbers (AUTHORING 7.8), not counts -->
 
 Run it from the repository root:
 
@@ -52,4 +52,4 @@ Run it from the repository root:
 ./tla check --checkpoint 3 --twin
 ```
 
-The checkpoint has no hints: it measures what you can do alone. If it does not pass, revisit the lessons the grader names.
+If it does not pass, revisit the lessons the grader names.

@@ -13,23 +13,23 @@ For each piece of evidence in `MESSAGE.md`, imagine the bug is real and ask whet
 
 ### 00-ai1 hint 3
 
-The stale value is written on the line that sets the source balance from `available`. Each dictionary read and each dictionary write is atomic on its own, but the race sits between a read and a later write. A fix has to make the read, the check and the write happen with no other transfer in between.
+The stale value is written on the line that sets the source balance from `available`. Each dictionary read and each dictionary write is atomic on its own, but the race sits between a read and a later write. A fix has to stop a write that is based on a stale read: either no other transfer runs between the read and the write (a lock), or the write fails and is retried when the balance has changed since the read (a conditional update).
 
 ### 00-01 check your explanation
 
-**A good answer:** "The balance can end at 70 because both transfers read 100 before either wrote. T2 wrote 50, then T1 wrote 70, computed from its old copy, and T2's debit vanished. This depends on the two threads really overlapping; if every call ran to completion first, it could not happen. Nothing here was checked by a tool yet: I traced one order by hand, and the lab's tree came from a model, not from the Python code."
+**A good answer:** "The balance can end at 70 because both transfers read 100 before either wrote. T2 wrote 50, then T1 wrote 70, computed from its old copy, and T2's debit vanished. This depends on the two threads really overlapping; if every call ran to completion first, it could not happen. TLC explored a model of the code, not the Python itself: the lab's tree comes from `Transfer.tla`, and matching its three steps to the code is my claim."
 
 **A weak answer:** "Because of a race condition." It names the category without saying which two steps race, what value is lost, or what has to be true for it to happen.
 
 ### 00-02 check your explanation
 
-**A good answer:** "Most interleavings are bad because the only condition is that both reads come before either debit, and more than half of the orders meet it. The bug is still rare in real runs because a scheduler does not pick orders at random; the other thread must read inside the short gap between this thread's read and write. TLC visited every reachable state of one model with two transfers and fixed amounts, which covers every interleaving of that model, because each interleaving passes only through reachable states. It did not say how likely any of them is."
+**A good answer:** "Most interleavings are bad because the only condition is that both reads come before either debit, and more than half of the orders meet it. The bug is still rare in real runs because the orders do not happen equally often: on one core or several, the other thread must read inside the short gap between this thread's read and write. TLC visited every reachable state of one model with two transfers and fixed amounts, which covers every interleaving of that model, because each interleaving passes only through reachable states. It did not say how likely any of them is."
 
 **A weak answer:** "TLC tries every possibility, so it finds bugs that tests miss." It is true but gives no reason why tests miss this bug, and it leaves out the bounds of the model, which are what the claim depends on.
 
 ### 00-03 check your explanation
 
-**A good answer:** "The trace shows both transfers reading 100 before either writes. Then one writes its result and the other writes over it, computed from its own old copy, and one payee is paid. At that point the account plus the payments come to more than 100, so `NoFreeMoney` fails, and TLC stops there; the other payee is never reached. If the Debit step computed from the current balance instead of from its own copy, the bad state would not be reachable. TLC checked the model, not `transfer.py`, and only for two transfers with these amounts."
+**A good answer:** "The trace shows both transfers reading 100 before either writes. Then one writes its result and the other writes over it, computed from its own old copy, and one payee is paid. At that point the account plus the payments come to more than 100, so `NoFreeMoney` fails, and TLC stops there; the other payee is never reached. In the model, a Debit that subtracted from the current `balance` would make the read and the write one indivisible step, and the bad state would not be reachable. The Python cannot get that by rewriting the line: `ledger.set_balance(src, ledger.balance(src) - amount)` is still a read and a later write, so the code needs a lock or a conditional update. TLC checked the model, not `transfer.py`, and only for two transfers with these amounts." <!-- lint-allow: number reason=100 is the opening balance the cfgs give Start (Transfer.tla), a constant, not a result -->
 
 **A weak answer:** "TLC found a violation of NoFreeMoney in the trace." It repeats the verdict without walking through the steps, and it says nothing about what TLC did not check.
 

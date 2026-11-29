@@ -15,7 +15,7 @@ The lesson's `OracleLoop` has the shape you need: one `\E` over the replies, and
 
 ### 16-01-ex1 hint 3
 
-Replace the two placeholder lines with one conjunct: there exists an `r` in `Replies` such that `reply'` is `r` and `phase'` is `"done"` when `r` is `"answer"` and `"search"` otherwise. Keep the guard and the `calls'` line above the gap.
+Replace the two placeholder lines with one `\E r \in Replies : …` conjunct. Inside it, `reply'` takes the chosen reply, and `phase'` is an `IF` on which reply it was. Keep the guard and the `calls'` line above the gap.
 
 ### 16-01-ex2 hint 1
 
@@ -27,7 +27,7 @@ Read the lasso: the model writes a failing patch, the tests run, and the loop go
 
 ### 16-01-ex2 hint 3
 
-Inside the gap, define an action that is `WritePatch` with `patch'` equal to `"passing"`. `FixSpec` is `FairSpec` conjoined with strong fairness, subscripted by `vars`, on that action. In the cfg, `SPECIFICATION` names `FixSpec`, and the property line names the requirement.
+Inside the gap, define the part of `WritePatch` in which the patch passes, the way the lesson defined `ModelAnswers`. Then ask which kind of fairness still forces an action that blinks. In the cfg, `SPECIFICATION` names `FixSpec`, and the property line names the requirement.
 
 ### 16-02-ex1 hint 1
 
@@ -39,7 +39,7 @@ In the last state of the trace, the phase is `"model"` and `calls` equals `Budge
 
 ### 16-02-ex1 hint 3
 
-Guard on the phase being `"model"` and `calls` being equal to `Budget`; set `phase'` to `"done"`; leave the other four variables unchanged. `MCAgentToolLoop.cfg` fails if any of those three parts is missing.
+Two guards, one new value for `phase`, and every other variable unchanged. `MCAgentToolLoop.cfg` fails if any of those parts is missing.
 
 ### 16-02-ex2 hint 1
 
@@ -51,7 +51,7 @@ Two things must match, not one: the approval's call and the entry's call, and th
 
 ### 16-02-ex2 hint 3
 
-For every index `i` of `audit`: if `audit[i].tool` is in `Risky`, then `audit[i].grant` equals the record whose `call` is the entry's call and whose `amount` is the entry's amount. In the cfg, give `Amounts` two values; `Budget = 1` is enough.
+For every index `i` of `audit` whose tool is in `Risky`, compare `audit[i].grant` with one record built from the entry itself. Which two fields does that record need? In the cfg, give `Amounts` two values; `Budget = 1` is enough.
 
 ### 16-03-ex1 hint 1
 
@@ -63,7 +63,7 @@ The agent keeps the key in two places. One of them is wiped by `Crash`; the othe
 
 ### 16-03-ex1 hint 3
 
-If `logKey` is not 0, the next send reuses it; otherwise the send mints `KeyBase + attempts + 1`, a key the service has never seen, and `Send` writes it to the log. One `IF`, no `memKey`.
+One `IF` on `logKey`, and no `memKey`. A fresh key is `KeyBase + attempts + 1`, one the service has never seen, and `Send` already writes the key it sends to the log.
 
 ### 16-03-ex2 hint 1
 
@@ -75,7 +75,7 @@ The service charges when it has not seen the key, or when it does not deduplicat
 
 ### 16-03-ex2 hint 3
 
-`charges'` stays the same exactly when `ServiceDedupes` holds and `k` is already in `seen`; otherwise it goes up by one. Each cfg names `Spec`, both constants with `MaxAttempts = 2`, and the two invariants; only `ServiceDedupes` differs.
+`charges'` is an `IF` whose condition has two conjuncts: one about the service's constant, one about `seen`. Each cfg names `Spec`, both constants with `MaxAttempts = 2`, and the two invariants; only `ServiceDedupes` differs.
 
 ### 16-04-ex1 hint 1
 
@@ -87,7 +87,7 @@ A note's content comes from the message it summarises. Its label should say what
 
 ### 16-04-ex1 hint 3
 
-`NoteLabel(m)` is the label of `m`, unchanged. Do not use `m.origin`: the real harness has no such field to read.
+The harness can read one field of `m` that describes its content, and the note should carry it over. Do not use `m.origin`: the real harness has no such field, and `MCTaintRouting.cfg` fails an answer that reads it.
 
 ### 16-04-ex2 hint 1
 
@@ -99,7 +99,7 @@ The owner's sentence is about who wrote the content. Which field of an action re
 
 ### 16-04-ex2 hint 3
 
-For every action in `carriedOut`: if its author is an outsider, then it was confirmed. In the cfg, name `Spec`, `TypeOK` and `OwnerInControl`.
+Quantify over `carriedOut` and use `=>`: the left side reads `author`, and neither side reads `tag`. In the cfg, name `Spec`, `TypeOK` and `OwnerInControl`.
 
 ### 16-05-ex1 hint 1
 
@@ -111,7 +111,7 @@ The store knows the task's latest token. A write whose token is older came from 
 
 ### 16-05-ex1 hint 3
 
-`Accepts(t, k)` holds exactly when `k` equals the latest token for `t`. Not when `k` is 1, and not when `k` is merely positive.
+`Accepts` compares `k` with a board variable, as it is when the write lands. A comparison with a constant fails a course check: no constant can tell a first lease that was replaced from one that was not.
 
 ### 16-05-ex2 hint 1
 
@@ -123,7 +123,7 @@ A task is still to do in the queue's eyes whether it is open or leased. A cancel
 
 ### 16-05-ex2 hint 3
 
-`QTodo` is the set of tasks whose `status` is `"open"` or `"leased"`; `QFinished` is a board variable, unchanged; `QWithdrawn` is the set of tasks whose status is `"cancelled"`. The cfg names `Spec`, the three constants, `TypeOK`, `OneWriter` and `PROPERTY Refines`.
+`QTodo` covers two of the board's statuses, `QFinished` needs no new expression, and `QWithdrawn` covers the status the lesson's board did not have. The cfg names `Spec`, the three constants, `TypeOK`, `OneWriter` and `PROPERTY Refines`.
 
 ### 16-05-ex3 hint 1
 
@@ -135,7 +135,7 @@ Write `TypeOK` and `Init` first, then `Halt`, and run: the starter error tells y
 
 ### 16-05-ex3 hint 3
 
-`Reserve(w)`: `w` holds nothing and spent plus `Held` is below `Budget`; `w` now holds a unit. `NeverOverspent` has two conjuncts: one about `spent`, one about `spent + Held`. The cfg needs `INVARIANT` lines for `TypeOK` and `NeverOverspent`.
+`Reserve(w)` has two guards: one about `w`, and one comparison that adds `spent` and `Held`. `NeverOverspent` has two conjuncts: one about `spent`, one about `spent + Held`. The cfg needs `INVARIANT` lines for `TypeOK` and `NeverOverspent`.
 
 ### 16-mx hint 1
 
@@ -147,7 +147,7 @@ With `Resend` in place, the lasso loses the request every time it is sent. Which
 
 ### 16-mx hint 3
 
-Weak fairness on `Resend`, strong fairness on `Deliver` and on `Receive`. Each says something about the world; write down what.
+Three conditions. Once something is lost, `Resend` stays enabled until it fires, so the weaker kind is enough there. Loss keeps disabling `Deliver` and `Receive`: which kind survives that? Write down what each condition says about the world.
 
 ### 16-review hint 1
 
@@ -171,7 +171,7 @@ A crash restarts the process: its memory is gone, while the task record, the net
 
 ### 16-ai1 hint 3
 
-`Crash` sets `status` back to `"idle"` and `dedupKey` to 0, while the status is idle or in flight, and leaves the other five variables unchanged. Add it to `Next`.
+A restarted process starts idle and remembers no key. Everything outside the process is untouched, and `CrashIsHonest` in `MCChargeAgent.tla` lists what that means. Add `Crash` to `Next`.
 
 ### 16-ai2 hint 1
 
@@ -211,7 +211,7 @@ The external id is in the log, so it survives a restart. Reuse it on every attem
 
 ### 16-01 check your explanation
 
-**A good answer:** "I defined `WritesPassingPatch`, the model writing a passing patch, and assumed strong fairness on it: a model asked infinitely often eventually writes one. Fairness on `RunTests` would ask for nothing, because the lasso never tests a passing patch; weak fairness fails because the action is disabled while the tests run. The assumption breaks for a model that sees the same prompt every time; it is plausible only because test output changes the context, and a limit on attempts would remove the need for it. TLC checked one model with two outcomes; the `nofix` world shows my fairness assumes something about the model and not the merge itself, but nothing shows a real model satisfies it."
+**A good answer:** "I defined `WritesPassingPatch`, the model writing a passing patch, and assumed strong fairness on it: a model asked infinitely often eventually writes one. Fairness on `RunTests` would ask for nothing, because the lasso never tests a passing patch; weak fairness fails because the action is disabled while the tests run. The assumption breaks for a model that sees the same prompt every time; it is plausible only because test output changes the context, and a limit on attempts would remove the need for it. TLC checked one model, with passing and failing patches; the `nofix` world, where every patch fails, shows that my fairness is an assumption about the model and does not force the merge by itself, but nothing shows a real model satisfies it."
 
 **A weak answer:** "I added SF and now it terminates." It does not say which action the assumption is about, what it claims about the model, when it would be false, or why WF was not enough.
 
@@ -229,7 +229,7 @@ The external id is in the log, so it survives a restart. Reuse it on every attem
 
 ### 16-03 your own agent
 
-**A good answer**, for one tool: "`send_invoice_email`: the key is the invoice id plus the revision, written in the job table before the first send; the job table survives a crash, process memory does not. The mail provider drops a repeated `Idempotency-Key` for 24 hours, by their documentation, and our retries stop after 10 minutes, so the window is covered. A worker whose job lease expired can still send; the provider's key catches that, since both workers use the same key."
+**A good answer**, for one tool: "`send_invoice_email`: the key is the invoice id plus the revision, written in the job table before the first send; the job table survives a crash, process memory does not. The mail provider drops a repeated `Idempotency-Key` for 24 hours, by their documentation, and our retries stop after 10 minutes, so the window is covered. A second worker that picks up the job after a timeout can still send; the provider's key catches that, since both workers use the same key."
 
 **A weak answer:** "We use idempotency keys everywhere." It does not say where any key lives, whether it survives a crash, what the other side promises or for how long, or who could act on a stale lease.
 

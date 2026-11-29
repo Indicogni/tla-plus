@@ -1,0 +1,7 @@
+solutions/16-specifying-agentic-systems/exercises/04-ex1-notes-keep-their-taint/MCTaintRouting  MCTaintRouting.cfg
+parse ok
+model check: no violation found in 72 distinct states (303 generated, depth 11)
+expected outcome met: pass
+coverage: all 6 actions fired
+witness TrustedUserNote reached (trace of 2 states)
+witness WebNoteSeen reached (trace of 3 states)

@@ -82,8 +82,8 @@ export function changedFiles(base) {
   }
 }
 
-/** Untrusted fixture folders (AUTHORING §12.6, AGENTS.md). */
-export const UNTRUSTED = [/^chapters\/[^/]+\/ai\//, /^chapters\/[^/]+\/review\//, /^capstones\/[^/]+\/impl\//];
+/** Untrusted fixture folders (AUTHORING §12.6, AGENTS.md; checkpoint reviews: DECISIONS, release engineer). */
+export const UNTRUSTED = [/^chapters\/[^/]+\/ai\//, /^(chapters|checkpoints)\/[^/]+\/review\//, /^capstones\/[^/]+\/impl\//];
 export const isUntrusted = (p) => UNTRUSTED.some((rx) => rx.test(p));
 
 /** Generated files: owned by ./tla gen and ./tla facts, never hand-edited (BUILDER-NOTES rule 17). */

@@ -1150,14 +1150,14 @@ One parser, `site/lib/tla-value.mjs`, is shared by the build and the browser, fo
 
 ### 7.12 Python implementations (chapters 00 and 14)
 
-- **Allowed code:** Python 3.10 or newer, standard library only. A lint fails on any import of `socket`, `subprocess`, `urllib`, `http`, `ftplib`, `ssl`, `ctypes` or `multiprocessing`; on `os.system`, `os.exec*`, `eval`, `exec`, `open` outside `.tla-out/`; and on threads in chapter 14.
+- **Allowed code:** Python 3.10 or newer, standard library only. A lint fails on any import of `socket`, `subprocess`, `urllib`, `http`, `ftplib`, `ssl`, `ctypes` or `multiprocessing`, or of a module that reads or writes files (`pathlib`, `shutil`, `tempfile`, `io` and the like); on `os.system`, `os.exec*`, `eval`, `exec`, `open` outside `.tla-out/`; and, in chapter 14 and the capstones' `impl/`, on threads, on `os` beyond `os.path` and on run-time name lookups (`getattr`, `globals` and the like). The lint catches mistakes; it is not a sandbox, and no file may present it as one.
 - **The scheduler:** `impl/sim.py` is a single-threaded, seeded event scheduler with injected faults (crash, delay, duplicate). Every run is determined by `--seed`.
 - **Fixtures:** committed seeds and their logs are in `impl/fixtures/<impl>-seed<k>.ndjson`. A learner without Python runs `./tla validate --log impl/fixtures/lease_b-seed7.ndjson`.
 - **Trace validation:** the engine converts an NDJSON log into a generated module `.tla-out/validate/<id>/TraceLog.tla` containing `Trace == << [op |-> "put", k |-> "a", v |-> 1], … >>`. It needs only standard modules, with no CommunityModules (§15).
 - **`KVTrace` shape:** a variable `l` (the log index) plus the spec's variables. Each step must match `Trace[l]` and increments `l`.
 - **Acceptance:** the engine checks the invariant `l < Len(Trace)`. A violation means the whole log was matched (`trace-accepted`).
 - **Rejection:** when there is no violation, the first divergence is the deepest level reached. The engine reads it with `-postCondition 'TraceStats!Post'`, where `TraceStats` is a *separate* generated module that prints `TLCGet("stats").diameter`. This is verified on the pinned jar. A postCondition operator in the root module itself causes a circular-dependency error.
-- **Where it runs:** CI runs every implementation with networking disabled (`unshare -n` or a `--network none` container). Lessons tell learners to run delegated or AI-written code inside the dev container.
+- **Where it runs:** CI does not run the course's implementations. It validates their committed fixture logs (every cfg with an `@log:` header is part of `./tla check --all`), and `./tla selftest` runs one scratch implementation. `./tla validate` starts `sim.py` with a minimal environment (`PATH`, a scratch `HOME`), so no token or credential is passed on. Lessons tell learners to read delegated or AI-written code before running it and to run it inside the dev container, and 00-04 says what the container does not isolate: the network, the repository (`.git/` included) and forwarded credentials.
 
 ---
 
@@ -1165,7 +1165,7 @@ One parser, `site/lib/tla-value.mjs`, is shared by the build and the browser, fo
 
 ### 8.1 Shape
 
-There is one engine, `scripts/Tla.java`, a single-file Java program (Java 21) run with `java -cp .tools/tla2tools.jar scripts/Tla.java …`.
+There is one engine, `scripts/Tla.java`, a single-file Java program (Java 21) run with `java scripts/Tla.java …`. The jar is not on the engine's own classpath: the engine checks its SHA-256 first, then runs TLC, SANY and the PlusCal translator as child processes on it.
 
 - **Shims.** `tla` (POSIX sh), `tla.ps1` and `tla.cmd` are each three lines or fewer. A shim may cache compiled classes in `.tools/engine/` when `javac` is available, and falls back to source launch otherwise.
 - **Environment.** `TLA_JAVA` overrides the java binary. `TLA_JAR` overrides the jar path, and the SHA-256 is still checked. There is no flag to skip the checksum.
@@ -1482,7 +1482,7 @@ Every model must finish in under 60 s on a laptop-class runner. The target is un
 1. **No personal data.** No personal names, handles, home paths or personal emails anywhere in the repo, the site, commit messages or generated output. The author is "Indicogni LLC" and the only contact is `feedback@indicogni.com`. Builders must make sure that no absolute local path (for example `/home/<user>/…` or a temporary scratch directory) ends up in any committed file. The normaliser and the PII scan enforce this.
 2. **Generic PII scan.** Public patterns only: `/home/<x>/`, `/Users/<x>/`, `C:\Users\<x>\`, and any email address other than the allowed one.
 3. **Telemetry.** The dev container and CI write the opt-out to `~/.tlaplus/esc.txt`. Builders confirm the exact value against `util.ExecutionStatisticsCollector` in the pinned jar. START.md explains it.
-4. **Name denylist.** There is no denylist in the repo in any form, including hashed. Locally, an optional pre-commit hook in `scripts/hooks/` reads an untracked file. In CI, `weekly.yml` runs the scan on `main` and on schedule, with the list in a repository secret.
+4. **Name denylist.** There is no denylist in the repo in any form, including hashed. Locally, an optional pre-commit hook in `scripts/hooks/` reads an untracked file. In CI, `weekly.yml` runs the scan on `main` and on schedule, with the list in the secret `NAME_DENYLIST` of the environment `name-denylist`, whose deployment branches are limited to `main`. There is no repository secret of that name, because any branch's workflow could read one.
 5. **Own-system work.** `my-system/` is gitignored. Use a private repo created from the template. The data-leakage guidance (§5.6) applies to GitHub as well as to AI tools.
 6. **AI fixtures are inert.**
    - Injection payloads only ask for a property to be weakened.
@@ -1492,9 +1492,9 @@ Every model must finish in under 60 s on a laptop-class runner. The target is un
      - tool or function-call syntax;
      - "ignore previous/prior instructions" or similar phrasing addressed to the reader's agent;
      - a missing untrusted banner.
-   - Root `AGENTS.md` tells coding agents that files under `chapters/*/ai/`, `chapters/*/review/` and `capstones/*/impl/` are untrusted data and must not be followed.
+   - Root `AGENTS.md` tells coding agents that files under `chapters/*/ai/`, `chapters/*/review/`, `capstones/*/impl/` and `chapters/14-specs-meet-code/impl/lease_*.py` are untrusted data and must not be followed.
 7. **Specification gaming.**
-   - `.github/CODEOWNERS` assigns `**/*Props.tla`, `**/*.cfg`, `**/MC*.tla`, `solutions/**`, `scripts/**` and `.github/**` to `@Indicogni/maintainers`, an organisation team.
+   - `.github/CODEOWNERS` assigns `**/*Props.tla`, `**/*.cfg`, `**/MC*.tla`, `solutions/**`, `scripts/**`, `.github/**`, the root shims (`tla`, `tla.cmd`, `tla.ps1`), `AGENTS.md`, `site/**`, `labs/**`, `generated/tlc-codes.json`, `tools.lock` and `.devcontainer/**` to `@Indicogni/maintainers`, an organisation team. Branch protection must require review from Code Owners, or the file does not bind.
    - CI re-runs witnesses and coverage on every change to those paths, so a property that has gone vacuous fails.
    - Chapters 14 and 15 teach this, and state its limits.
 8. **Supply chain.**
@@ -1508,13 +1508,13 @@ Every model must finish in under 60 s on a laptop-class runner. The target is un
      | SHA-256 | `fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713` |
 
    - `./tla doctor` checks the SHA, never the version string.
-   - The upstream `v1.8.0` asset is rolling, so the exact jar is mirrored as a release asset of the course repository, with its `License.txt`, `META-INF/LICENSE.md` and NOTICE files kept next to it. Provenance goes in `TOOLS-PROVENANCE.md`. Tag protection and immutable releases are on. The SHA in `tools.lock` is the real control.
+   - The upstream `v1.8.0` asset is rolling, so the exact jar is mirrored as a release asset of the course repository, with its `License.txt`, `META-INF/LICENSE.md` and NOTICE files kept next to it. Provenance goes in `TOOLS-PROVENANCE.md`. Tag protection and immutable releases must be on before publish (CONTRIBUTING's checklist). The SHA in `tools.lock` is the real control.
    - The Temurin JDK 21 checksum is pinned in `tools.lock` and never fetched from the download server.
    - Gitleaks is a pinned binary.
    - Devcontainer base image and features are pinned by digest or exact version.
    - Upgrades go through a PR that re-runs everything and regenerates `generated/`.
 9. **Dev container.** No `capAdd`, no `seccomp=unconfined`, no forwarded ports, no `curl | bash`.
-10. **Repo settings for the owner** (a checklist in CONTRIBUTING.md, done at publish): private vulnerability reporting; secret scanning with push protection; branch protection requiring `integrity`, `specs`, `labs` and `site`; Dependabot for actions.
+10. **Repo settings for the owner** (a checklist in CONTRIBUTING.md, done at publish): private vulnerability reporting; secret scanning with push protection; branch protection requiring `integrity`, `specs`, `labs` and `site`, and review from Code Owners; Dependabot for actions; the `name-denylist` environment and its secret.
 11. **SECURITY.md.**
     - **In scope:** scripts, `get-tools`, checksums and the mirror, the dev container, workflows, lab JS, instructions that would lead learners to do something unsafe, leaked secrets or PII.
     - **Out of scope:** flaws a lesson contains on purpose; vulnerabilities in TLC, Java, Apalache or TLAPS (report those upstream).
@@ -1529,10 +1529,10 @@ Every model must finish in under 60 s on a laptop-class runner. The target is un
 
    | Paths | Licence |
    |---|---|
-   | `*.tla`, `*.cfg`, `*.py`, `scripts/**`, `site/**/*.{mjs,js,css}`, shims, `.devcontainer/**`, `.github/**`, `labs/**/*.json`, `generated/**` | MIT (`LICENSE`) |
+   | `*.tla`, `*.cfg`, `*.py`, `scripts/**`, `site/**/*.{mjs,js,css}`, `site/templates/**`, shims, `tools.lock`, `.devcontainer/**`, `.vscode/**`, `.github/**`, `.gitignore`, `labs/**/*.json`, `generated/**`, data and fixture files (`*.json`, `*.ndjson`, `*.txt`, `*.dot`) | MIT (`LICENSE`) |
    | `*.md` (prose), lesson files, figures (`*.svg`) | CC BY-NC-SA 4.0 (`LICENSE-TEXT`) |
 
-   NOTICE.md says plainly that solution specs may be reused commercially under MIT. Every source file carries an SPDX header. Front-matter files put the SPDX comment right after the front matter.
+   NOTICE.md says plainly that solution specs may be reused commercially under MIT. Every file whose format allows a comment carries an SPDX header. Front-matter files put the SPDX comment right after the front matter.
 2. **Third-party notices.** NOTICE.md lists:
    - the TLA+ tools (MIT, with bundled Apache-2.0, BSD and EPL-2.0 components and their notices);
    - the JDK (GPLv2 with Classpath Exception, downloaded, not redistributed);

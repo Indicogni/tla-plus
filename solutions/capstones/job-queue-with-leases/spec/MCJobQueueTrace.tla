@@ -7,8 +7,10 @@
 
    Each log record is one step of JobQueue. A matcher uses your spec's own
    action for that step and adds only what the record pins down: who, which
-   job, which delivery, and where the job went. It never restates a guard,
-   so a guard you got wrong in JobQueue.tla shows up here too.
+   job, which delivery, and where the job went. It never restates a guard.
+   So a guard that is too strong rejects a good log here, and a calibration
+   log can expose one that is too weak; a guard no log exercises stays
+   unchecked.
 
    The log format is in BRIEF.md under "The log". *)
 EXTENDS Naturals, Sequences, TraceLog

@@ -68,10 +68,10 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* Weak fairness on everything a philosopher does once hungry. This is what
-\* a preemptive time-slicing scheduler without strict priorities is designed
-\* to give: a thread that can run, and stays able to run, eventually runs.
-\* It is still an assumption, and a crashed or starved-out thread breaks it.
+\* Weak fairness on everything a philosopher does once hungry: a thread that
+\* can run, and stays able to run, eventually runs. That is the scheduler's
+\* promise from lesson 10-05, still an assumption: a crashed or starved-out
+\* thread breaks it.
 WFSpec ==
     /\ Spec
     /\ \A p \in Phils : WF_vars(TakeFirst(p))
@@ -97,8 +97,9 @@ NoStarvation == \A p \in Phils : (state[p] = "hungry") ~> (state[p] = "eating")
 \* Liveness, weaker: if anyone is hungry, someone eventually eats.
 SomeoneEats == (\E p \in Phils : state[p] = "hungry") ~> (\E p \in Phils : state[p] = "eating")
 
-\* Witness: a philosopher eats while a neighbour holds one fork and waits.
-\* It needs two philosophers to get hungry and three fork pick-ups.
+\* Witness: philosopher 0, the one that reaches the other way round, eats
+\* while a neighbour holds one fork and waits. It needs two philosophers to
+\* get hungry and three fork pick-ups.
 EatsWhileNeighbourWaits ==
-    \E p, q \in Phils : state[p] = "eating" /\ state[q] = "holding"
+    \E q \in Phils : state[0] = "eating" /\ state[q] = "holding"
 =============================================================================

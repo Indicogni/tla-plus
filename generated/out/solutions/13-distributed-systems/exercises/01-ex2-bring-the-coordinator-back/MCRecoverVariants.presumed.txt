@@ -1,0 +1,5 @@
+solutions/13-distributed-systems/exercises/01-ex2-bring-the-coordinator-back/MCRecoverVariants.presumed  MCRecoverVariants.presumed.cfg  (Participants={flight, hotel})
+parse ok
+model check: no violation found in 105 distinct states (297 generated, depth 10)
+expected outcome met: pass
+witness CommittedAfterCrash reached (trace of 10 states)

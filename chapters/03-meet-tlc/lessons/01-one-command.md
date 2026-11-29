@@ -92,7 +92,7 @@ INVARIANT EmptyOrFull
 
 Line by line: which formula is the system, what the constants are, and which claims to check. An *invariant* is a claim about a single state that should be true in every state the system can reach. `INVARIANT` is the cfg's way of asking "check this one too".
 
-A module can also say what it needs from the cfg. `ASSUME` states a fact about the constants, and TLC checks it before it computes a single state. This chapter's thermostat, which you meet in 03-05, says `ASSUME Band \in 1..Target`: the band is a whole number from 1 up to the target (`\in` is read "is an element of"). `specs/Thermostat.assume.cfg` gives it `Band = 0`, and TLC stops at once instead of checking a thermostat with no band:
+A module can also say what it needs from the cfg. `ASSUME` states a fact about the constants, and TLC checks it before it computes a single state. This chapter's thermostat, which 03-04 and 03-05 use, says `ASSUME Band \in 1..Target`: the band is a whole number from 1 up to the target (`\in` is read "is an element of"). `specs/Thermostat.assume.cfg` gives it `Band = 0`, and TLC stops at once instead of checking a thermostat with no band:
 
 {{output 03-meet-tlc/specs/Thermostat.assume}}
 

@@ -7,7 +7,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 ## 12-01 · Inside TLC
 
-**12-01 a.** Both cfgs describe the same participants. Compared with the safety run, how many distinct states will the liveness run report?
+**12-01 a.** The safety cfg and the liveness cfg of TwoPhaseCommit use the same three participants. Compared with the safety run, how many distinct states will the liveness run report?
 
 - x) The same number. **(correct)**
 - y) More: a liveness check also has to store the loops it searches.
@@ -18,7 +18,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 **12-01 b.** TLC does not store each state it has seen. It stores a fingerprint, a 64-bit hash of the state. What can go wrong because of that?
 
 - x) Nothing: a hash of the whole state identifies it exactly, so two different states never share one.
-  - Many different states map to each hash value, so two reachable states can collide; the odds grow roughly with the square of the number of distinct states. For the models in this course they are tiny, which is why TLC estimates them instead of ignoring them.
+  - Many different states map to each hash value, so two reachable states can collide; the odds grow with the number of states found and the number generated. For the models in this course they are tiny but never zero, so TLC prints an estimate rather than ignoring them.
 - y) Two different states may share a fingerprint; TLC then never explores one of them and may miss a violation. **(correct)**
 - z) Two different states may share a fingerprint; TLC may then report a violation in a state no behavior reaches.
   - A collision makes TLC believe it has already seen a state it has not. The effect is a state it never explores, so the risk runs the other way: a violation missed, never one invented.
@@ -55,7 +55,7 @@ Answer: **27**
 - high: More than double. A symmetry set can only merge states, never add them, so the count cannot grow.
 - other: If you divided by the six orderings of three workers, you assumed every state has six versions. Only states with two or three tasks in progress do.
 
-**12-03 b.** What does ./tla report for MCRelay.cfg?
+**12-03 b.** Relay.cfg reports EventuallyFinished violated by an endless relay of two weakly fair runners. MCRelay.cfg runs the same check with a symmetry set over the runners. What does ./tla report for MCRelay.cfg?
 
 - x) The same violation: the runners are interchangeable, so the reduction is sound.
   - The reduction is sound for invariants, where a state's verdict is all that matters. A liveness property depends on paths, and a symmetry set keeps states, not paths.
@@ -68,9 +68,9 @@ Answer: **27**
 **12-04 a.** What does ./tla report for the simulation run with ten participants?
 
 - x) The violation: more participants give the bug more ways to happen.
-  - More participants give the bug more ways to happen and make each one much rarer. The bug needs every participant to vote yes before anything else ends the transaction, and a random walk rarely does ten things in a row.
+  - More participants give the bug more ways to happen and make each one much rarer. The bug needs every participant to vote yes before anything else ends the transaction, and a random walk rarely collects ten votes first.
 - y) No violation. **(correct)**
-- z) It does not finish: ten participants are far too many states, for simulation as for breadth-first search.
+- z) It does not finish: ten participants make the state space huge, for simulation as for breadth-first search.
   - Simulation stores no set of seen states and never tries to finish the model, so its size barely matters: it stops after the behaviors the cfg asks for. That is its strength, and the reason it can be silent about almost everything.
 
 **12-04 b.** TLC found no violation of Consistent in TwoPhaseCommit with three participants. Your cluster runs five. Which sentence can you sign?
@@ -93,7 +93,7 @@ Answer: **27**
 - z) A violation, but only after several steps, from a state Peterson reaches.
   - From the states Peterson reaches, no number of steps breaks MutualExclusion: PetersonInductive.cfg checked all of them. The violation starts in one of WeakInit's extra states, which Peterson never reaches, and it takes a single step. INIT may be any state predicate TLC can enumerate; TLC neither knows nor cares which of those states the real system reaches.
 
-**12-05 b.** How many distinct states will the strong check report?
+**12-05 b.** MCPetersonInductive.strong.cfg starts from every typed state in which Inv holds and checks Inv. How many distinct states will it report?
 
 Answer: **28**
 
@@ -113,7 +113,7 @@ Answer: **28**
 - z) A pass: TLC skips the proof steps and checks TypeOK on the clock, as for HourClock.cfg.
   - TLC does skip proof steps in a module it can read, and HourClock.cfg does pass. But this module extends TLAPS, a module that only the proof system ships, so SANY stops before any state is computed.
 
-**12-06 b.** Which evidence can support that claim as worded?
+**12-06 b.** Which evidence can support the claim "MoneyConserved holds for every opening balance and every transfer limit" as worded?
 
 - x) TLC breadth-first search of the model with an opening balance of two and a limit of two, every action firing and the witness reached.
   - That covers every reachable state of one model. "Every opening balance" is infinitely many models.

@@ -26,7 +26,7 @@ kind: number
 prompt: Three wheels from 0 to 9, a shackle that is open or closed, and wheels that turn whether the shackle is open or not. How many different states can this lock be in?
 answer: {{fact 01-states-steps-behaviors/specs/DialLock.real distinct}}
 band: exact | Right. Every combination of the three wheels, once with the shackle closed and once with it open.
-band: close | Close, but not the count. A state picks one value for each wheel and one for the shackle, and a near miss usually means one of those choices was counted a little differently from the rest. Recount them one variable at a time before you open the reveal.
+band: close | Close, but not the count. A state picks one value for each wheel and one for the shackle, so multiply the number of choices for each, and check that every wheel got all its digits, 0 to 9.
 band: low | Under by more than half. You may have counted the shackle's two positions, or the wheels' digits one wheel at a time (10 + 10 + 10). A state fixes every wheel and the shackle at once, so the choices multiply. | misc=state-is-one-variable
 band: high | More than double. You may have counted the order in which the wheels reached their digits, or the direction they turned. A state records what the lock shows now, not how it got there. | misc=counts-orderings
 band: other | If you said 1000, you counted the wheels and left out the shackle. The same three digits with the shackle open and with it closed are two different states. | misc=forgets-a-variable
@@ -66,7 +66,7 @@ TLC, run on a TLA+ copy of the lock with Digits = 10, counted {{fact 01-states-s
 
 ## REASON
 
-If you said 1000, you did what almost everyone does first. You described the lock by the part you find interesting, the wheels, and dropped the part that seemed too obvious to count. The shackle is not decoration. A lock at `2-0-1` with its shackle closed is in a different situation from a lock at `2-0-1` with its shackle open: you can pull one bag open and not the other.
+If you said 1000, you described the lock by the part you find interesting, the wheels, and dropped the part that seemed too obvious to count. The shackle is not decoration. A lock at `2-0-1` with its shackle closed is in a different situation from a lock at `2-0-1` with its shackle open: you can pull one bag open and not the other.
 
 So here is the first idea of the course, stated carefully. **A state is a value for every variable, all at the same instant.** Not the variables you care about at the moment. Every one of them. Think of a photograph taken with the shutter open for no time at all. It catches the wheels and the shackle together, whether or not you were looking at the shackle.
 
@@ -76,7 +76,7 @@ Two snapshots are the same state exactly when every variable has the same value 
 A state assigns a value to each variable. Two states are equal when they agree on every variable. Strictly, TLA+'s semantics gives a state a value for every variable name there is, and a spec only ever looks at its own variables. The lock's are `a`, `b`, `c` and `shackle`.
 :::
 
-Who decides what the variables are? You do. That is less obvious than it sounds.
+Who decides what the variables are? You do.
 
 :::fold Write something before opening: the code `2-0-1` is part of the lock. Is it part of the state?
 Not in this model. The code never changes, so it is part of the rules: it appears in the condition for opening, not in any snapshot. Now imagine a lock with a button that lets you set a new code. The code can change, so it has to become a variable, and every state must say what the code currently is. Same object, different model. The Core below builds that lock and asks you how many states it has.
@@ -99,7 +99,7 @@ Different states. The data is the same, but the program is somewhere else, and w
 
 There is nothing special about a program counter. It is one more variable, often called `pc`, whose values are places in the code. Write it down, and the program's states are pairs: `pc` and `count`. Leave it out, and two moments that behave differently look identical, which is the forgotten-shackle mistake again. The lock, on the other hand, has no program counter at all. Nobody missed it. A model needs a `pc` only when "where we are in a procedure" matters, and chapter 07 shows a language that adds one for you.
 
-Now the second question. "Open" is not a state, because many states have the shackle up. It is not an event either, because you can look at a lock and see that it is open. It is a *condition on states*: true of some, false of others. The event, pulling the shackle, is a change from one state to another. Lesson 01-02 gives that change its name.
+The definition of a state also settles the second question. "Open" fixes one variable, `shackle`, and leaves the wheels free, so it is a *condition on states* that many states meet, not a state.
 
 :::did-not-show
 The builder showed one lock with three digits a wheel; TLC counted that lock, the ten-digit one and the Core's lock with a code button. Neither looked at a real lock. In these models the wheels click forward only, and nothing covers force, wear or a wheel stuck between digits. A count of states is a fact about the model you chose, not about the lock on your suitcase.
@@ -117,7 +117,7 @@ It checks both sizes of the lock, then the Core's lock. That last block contains
 
 {{output 01-states-steps-behaviors/specs/DialLock.real}}
 
-Read it as one long sentence: TLC found no violation of `TypeOK` in the model with `Digits = 10`, in which every action fired and the witness was reached. That is all it was asked. `TypeOK` says only that each wheel shows one of its digits and the shackle is open or closed, so the pass is no surprise. The number of distinct states is the count you predicted. The coverage line says every one of the five actions happened at least once, and the witness line says TLC reached an open lock with the wheels off the code. Lesson 03-03 explains why the course always asks for those two lines.
+Read it as one long sentence: TLC found no violation of `TypeOK`, the only invariant `DialLock.real.cfg` asks for, in the model with `Digits = 10`, in which every action fired and the witness was reached. That is all it was asked. `TypeOK` says only that each wheel shows one of its digits and the shackle is open or closed, so the pass is no surprise. The number of distinct states is the count you predicted. The coverage line says every one of the five actions happened at least once, and the witness line says TLC reached an open lock with the wheels off the code. Lesson 03-03 explains why the course always asks for those two lines.
 
 ## PRACTICE
 
@@ -132,7 +132,7 @@ Now someone turns wheel B one click. Write the new state, all four values.
 **Core.** Give the builder's lock a code button. Many luggage locks have one: with the shackle open, you set the wheels to a new code and press the button, and from then on the lock opens at that code. The code can now change, so it has to be part of the state.
 
 1. Add three variables, `ka`, `kb` and `kc`, each with the values 0..2, starting at 2, 0 and 1. Together they are the current code.
-2. In each of the five existing actions, set the three new variables to "unchanged". If you skip one, the builder warns that TLC would refuse to run the model.
+2. Check that each of the five existing actions leaves the three new variables unchanged. The builder fills that in when you add a variable.
 3. Add an action SetCode, allowed when the shackle is open, that sets `ka` to `a`, `kb` to `b` and `kc` to `c`, and leaves the wheels and the shackle unchanged.
 4. Change Open's condition so that it compares the wheels with `ka`, `kb` and `kc` instead of with 2, 0 and 1.
 
@@ -140,7 +140,7 @@ Before you look at the builder's count, write down how many states you expect, a
 
 :::fold Write something before opening: what did you expect, and why?
 <!-- lint-allow: number reason=product of the domain sizes of the Core's lock, each named in the sentence and confirmed by the TLC fact beside it -->
-TLC, run on a TLA+ copy of this lock, counted {{fact 01-states-steps-behaviors/specs/RecodableDialLock distinct}} states. That is 27 × 27 × 2: every setting of the wheels, times every code, times the two shackle positions. Every combination can happen: open the lock, turn the wheels to any code, press the button, turn the wheels to anything else, and close it. If you expected {{fact 01-states-steps-behaviors/specs/DialLock distinct}}, you kept the code in the rules, where it was before the button existed. If the builder disagrees with TLC, check the "unchanged" updates first: the builder computes the states your rules reach, not the states you meant.
+TLC, run on a TLA+ copy of this lock, counted {{fact 01-states-steps-behaviors/specs/RecodableDialLock distinct}} states. That is 27 × 27 × 2: every setting of the wheels, times every code, times the two shackle positions. Every combination can happen: open the lock, turn the wheels to any code, press the button, turn the wheels to anything else, and close it. If you expected {{fact 01-states-steps-behaviors/specs/DialLock distinct}}, you kept the code in the rules, where it was before the button existed. The count cannot tell you whether you did steps 3 and 4: a SetCode allowed while the shackle is closed, or an Open that still compares with `2-0-1`, reaches the same number. Check steps instead. The closed state with wheels `0-0-0` and code `0-0-0` must have an Open step out; the closed state with wheels `2-0-1` and code `0-0-0` must not; and no closed state may have a SetCode step out.
 :::
 
 ## EXPLAIN IT

@@ -26,7 +26,7 @@ The spec reads well. It has a comment for every action, helper operators that ma
 4. In `output/RetryQueue.cfg`, change `MaxAttempts` to the smallest value that lets a job be retried. Run the check again and read the trace.
 5. Write two sentences in `NOTES.md`: what is wrong with the spec, and why the assistant's own check could not show it.
 
-Coverage said every action fired. It counts actions, and `Fail` fired through its other branch. Keep that in mind when you read any "every action fires" claim.
+The message says every action fired, and `./tla ai-check` on the delivered spec agrees. Coverage counts actions, and `Fail` fired through its other branch. Keep that in mind when you read any "every action fires" claim.
 
 The goal is the counterexample. A repaired spec is in the solutions folder.
 

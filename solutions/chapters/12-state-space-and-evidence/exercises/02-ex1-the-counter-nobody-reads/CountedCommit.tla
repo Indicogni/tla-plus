@@ -105,8 +105,10 @@ Consistent ==
 TickCap == ticks <= 3
 
 \* >>> GAP g1 (warm-up): the variables TLC should compare when it decides whether it has seen a state before. Leave out the ones nothing reads.
-\* Everything an action reads or a property mentions. ticks is neither, so
-\* two states that differ only in ticks have the same future.
+\* Everything an action reads. No action reads ticks, and the only property
+\* that mentions it, TypeOK's ticks \in Nat, holds in every state, so two
+\* states that differ only in ticks have the same future and the same
+\* verdicts.
 Protocol == << part, coord, sent >>
 \* <<< GAP g1
 

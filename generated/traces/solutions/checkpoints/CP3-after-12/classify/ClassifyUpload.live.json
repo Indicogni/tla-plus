@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP3-after-12/classify/ClassifyUpload.live",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "RefinesLive"},
+  "vars": ["pc"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"pc": "idle"},
+      "text": {"pc": "\"idle\""}
+    },
+    {
+      "n": 2,
+      "action": "Start",
+      "v": {"pc": "sending"},
+      "text": {"pc": "\"sending\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

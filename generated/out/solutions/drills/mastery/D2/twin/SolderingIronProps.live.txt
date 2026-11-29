@@ -4,3 +4,4 @@ model check: no violation found in 60 distinct states (217 generated, depth 9)
 expected outcome met: pass
 coverage: all 6 actions fired
 witness LastBenchSoldering reached (trace of 7 states)
+witness ClipboardIronLent reached (trace of 3 states)

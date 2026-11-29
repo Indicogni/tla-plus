@@ -2,8 +2,8 @@
 \* Copyright (c) 2026 Indicogni LLC
 ---------------------------- MODULE ConfigPushQueue ----------------------------
 (* A teammate's ConfigPush with the network as a sequence: "a queue, so the
-   replica sees versions in order." The replica may take any version in the
-   sequence. It abstracts away the setting's contents, timing, and every
+   replica sees versions in order." As delivered, the replica may take any
+   version in the sequence; gap g1 is where that changes. It abstracts away the setting's contents, timing, and every
    other replica. *)
 EXTENDS Naturals, Sequences
 

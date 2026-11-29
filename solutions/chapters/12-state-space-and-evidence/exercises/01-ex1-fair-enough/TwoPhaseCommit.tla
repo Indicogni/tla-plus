@@ -108,6 +108,10 @@ Termination == <>AllDecided
 \* Used by the course's grader cfg: the coordinator eventually decides.
 CoordinatorDecides == <>(coord # "collecting")
 
+\* Used by the course's abort cfg, which expects it to fail: some fair
+\* behavior aborts, so a FairSpec under which it holds has lost behaviors.
+EventuallyCommits == <>(coord = "committed")
+
 \* Witness: the happy path, which needs every vote, the decision and every
 \* participant learning it.
 AllCommitted == \A p \in Participants : part[p] = "committed"

@@ -13,4 +13,4 @@ It is enough for two reasons. First, until every boat is up, the standing orders
 
 "`WF_vars(Next)` is enough because the standing orders leave the keeper one useful move at a time."
 
-Why it is weak: it is false (with the lower gate open, any waiting boat may enter, and the keeper may close the gate once the chamber is full), and it skips the step that does the work: showing that no cycle of real steps leaves every boat where it is.
+Why it is weak: even where it holds of the keeper's own moves, it says nothing about the boats' moves, which `Next` includes too (with the lower gate open and room in the chamber, any waiting boat may enter), and it skips the step that does the work: showing that no cycle of real steps leaves every boat where it is.

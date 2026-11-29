@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Hints: a job queue with leases
 
-This file is task text, not a fixture. Three hints for each of the four moves that stop most people. Open one at a time, and try again after each. Hint 3 is nearly the answer but never the formula. A capstone passed with a hint 3 open counts as "passed with help", in your own notes.
+This file is task text, not a fixture. Three hints for each of the four hardest moves. Open one at a time, and try again after each. Hint 3 is nearly the answer but never the formula. A capstone passed with a hint 3 open counts as "passed with help", in your own notes.
 
 ### Requirement 5 hint 1
 
@@ -13,7 +13,7 @@ Look at the step in which a job turns done. In the state before it, some worker 
 
 ### Requirement 5 hint 3
 
-`AckRule` uses `status`, `status'`, `doing`, `doing'`, `ticket` and `receives`, inside `[][...]_vars`. For the `Safety` clause, ask what a single state can still show after a wrong ack: who might still be holding what, while the job is already done? Then find a history that breaks the requirement and leaves no such state behind: that history is how much weaker the clause is.
+`AckRule` uses `status`, `status'`, `doing`, `doing'`, `ticket`, `receives` and `receives'`, inside `[][...]_vars`. For the `Safety` clause, ask what a single state can still show after a wrong ack: who might still be holding what, while the job is already done? Then find a history that breaks the requirement and leaves no such state behind: that history is how much weaker the clause is.
 
 ### Fairness hint 1
 

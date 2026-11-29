@@ -16,7 +16,7 @@ In the lesson the coordinator crashes and never returns, and the participants th
 3. Fill gap g1 in `CoordinatorRecovery.cfg`. Its checks are fixed below the gap; you write the model they run on. The module defines two behavior specs. Decide which one a liveness check needs, and why, then give the participants. Leave deadlock checking on.
 4. Run the check until both cfgs pass.
 
-`CoordinatorRecovery.grader.cfg` is the course's check of your `Recover`: it runs the same properties whatever your cfg says. Leave it as it is.
+`CoordinatorRecovery.grader.cfg` is the course's check of your `Recover`: it runs the same properties whatever your cfg says. Leave it as it is. Nothing checks the participants you give your own cfg: one participant passes too, and checks nothing, since `Consistent` needs two to disagree.
 
 Then try the tempting wrong answer: let `Recover` start over with `coord` back at `"collecting"`. Predict what TLC will say before you run it.
 

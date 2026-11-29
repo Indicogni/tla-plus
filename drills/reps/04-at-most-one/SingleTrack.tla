@@ -8,7 +8,7 @@
 EXTENDS Naturals
 
 CONSTANTS
-    Trains  \* the trains; the cfg uses {t1, t2}, model values
+    Trains  \* the trains; the cfgs use {t1, t2} or {t1, t2, t3}, model values
 
 VARIABLES
     pos     \* pos[t]: "waiting", "clear" (has looked), "track" or "gone"
@@ -51,6 +51,20 @@ SafeNext ==
     \/ \E t \in Trains : Leave(t)
 
 SafeSpec == Init /\ [][SafeNext]_vars
+
+\* A weaker rule, for the course's third check: a driver drives on unless two
+\* trains are already on the track. Two trains can still meet; three cannot.
+\* SingleTrack.three.cfg runs this spec with three trains.
+GoUnlessTwo(t) ==
+    /\ ~\E u, v \in Trains : u # v /\ pos[u] = "track" /\ pos[v] = "track"
+    /\ Go(t)
+
+PairNext ==
+    \/ \E t \in Trains : Look(t)
+    \/ \E t \in Trains : GoUnlessTwo(t)
+    \/ \E t \in Trains : Leave(t)
+
+PairSpec == Init /\ [][PairNext]_vars
 
 \* >>> GAP g1 (warm-up): at most one train is on the single track.
 OneOnTrack == TRUE                           \* GAP

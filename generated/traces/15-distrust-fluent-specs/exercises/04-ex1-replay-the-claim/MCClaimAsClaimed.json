@@ -3,7 +3,7 @@
   "key": "15-distrust-fluent-specs/exercises/04-ex1-replay-the-claim/MCClaimAsClaimed",
   "id": "15-04-ex1",
   "jar": "fdffef24",
-  "verdict": {"kind": "violation", "name": "ClaimRunsOut"},
+  "verdict": {"kind": "deadlock", "name": null},
   "vars": ["step", "buf", "next"],
   "states": [
     {

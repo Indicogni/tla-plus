@@ -7,13 +7,13 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 ## 09-01 · The prefix judge
 
-**09-01 a.** Can this finite log show that the server will never respond to the request?
+**09-01 a.** A request arrives, then five more states pass with no response. Can a finite log like this show that the server will never respond to the request?
 
-- x) Yes. Five quiet states after a request is long enough to call it.
-  - "Long enough" is a timeout, and the claim never mentioned one. Whatever number you pick, the log could have a response in the next state, and then the claim was wrong.
-- y) No. A response could still come in the next state; no finite log can show "never responds". **(correct)**
-- z) Yes, if TLC printed it. A trace from TLC counts as evidence by definition.
-  - TLC prints traces, but it cannot print one that settles this, for the same reason you cannot write one: the next state is always missing. When TLC refutes a claim like this, it prints something that is not a finite log at all. That is the LAB.
+- x) No. No finite log can show "never responds". **(correct)**
+- y) Yes. Five quiet states after a request is long enough to call it.
+  - "Long enough" is a timeout, and the claim never mentioned one. Whatever number you pick, the claim was about never, not about that number.
+- z) Yes, if the log shows the worker idle in every one of those states.
+  - Idle in those states says nothing about the states after them, and "never" is a claim about all of those. When TLC refutes a claim like this, it prints something that is not a finite log at all. That is the LAB.
 
 **09-01 b.** Which of these requirements can never be refuted by any finite stretch of the light's behavior?
 
@@ -43,25 +43,25 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 ## 09-03 · Why TLC shows you a lasso
 
-**09-03 a.** TLC runs Elevator.trap.cfg with PROPERTY AllAnswered. What does it report?
+**09-03 a.** TLC runs Elevator.trap.cfg, whose only check is PROPERTY AllAnswered, with AllAnswered == queue = << >>. What does it report?
 
 - x) A violation: the first call puts a floor in the queue.
   - That is what INVARIANT AllAnswered would report. Under PROPERTY, a formula is a claim about a whole behavior, and a state predicate on its own is a claim about the behavior's first state. The queue is empty there.
-- y) No violation, plus a warning that the formula was checked in the initial state only. **(correct)**
-- z) An error: a state predicate is not allowed after PROPERTY.
+- y) An error: a state predicate is not allowed after PROPERTY.
   - TLC accepts it, and that is the trouble. It does warn, in one long line among the rest of the output. A cousin of this formula gets no warning at all; see REASON.
+- z) No violation, plus a warning that the formula was checked in the initial state only. **(correct)**
 
-**09-03 b.** NearestElevator.live.cfg checks EveryCallAnswered. What does TLC print?
+**09-03 b.** NearestElevator.live.cfg checks EveryCallAnswered on the lift that heads for the nearest waiting floor. What does TLC print?
 
 - x) A trace that ends in a state where the top floor has waited too long.
   - "Too long" is a deadline, and the property has none. No finite trace can refute "sooner or later": the car might reach the top floor in the very next state.
-- y) A stem, then a loop that repeats for ever, with the top floor waiting in every state of the loop. **(correct)**
+- y) A stem, then a loop in which the top floor waits in every state. **(correct)**
 - z) No violation: every action fires and the car never stops moving.
   - Moving is not arriving. A car that shuttles for ever between two floors takes a step in every state and still never reaches the third.
 
 ## 09-04 · Doing nothing is legal
 
-**09-04 a.** BoundedBuffer.nofair.cfg checks EventuallyDone == <>Done against this Spec. What does TLC report?
+**09-04 a.** BoundedBuffer.nofair.cfg checks EventuallyDone == <>Done against Spec == Init /\ [][Next]_vars, with no other conjunct. What does TLC report?
 
 - x) No violation: until Done, some step is always possible, so the batch gets through.
   - "Possible" is not "happens". The spec says which steps are allowed. It never says that an allowed step is taken.
@@ -71,7 +71,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 **09-04 b.** BoundedBuffer.live.cfg checks the same EventuallyDone against FairSpec. What does TLC report?
 
-- x) No violation: the extra conjunct rules out stopping while a step is possible. **(correct)**
+- x) No violation: the extra conjunct rules out stopping while a real step, one that changes something, is possible. **(correct)**
 - y) The same violation: fairness is about sharing time between processes, and here there is nothing to share.
   - Fairness constrains which infinite behaviors count, for any spec, with one process or many. This conjunct says: do not stop while a real step remains possible.
 - z) A new failure: once Done, the buffer cannot take a step, and the conjunct demands steps.
@@ -79,18 +79,18 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 ## 09-05 · Deadlock, termination, liveness
 
-**09-05 a.** Both runs report a deadlock. Which of the two buffers has a bug?
+**09-05 a.** HaltingBuffer has no Finished step and deadlocks where the batch is done. HaltingBuffer.live.cfg turns deadlock checking off and checks EventuallyDone == <>Done against the fair spec. What does TLC report?
 
-- x) Both. A deadlock is a state the system cannot leave, and that is always a bug.
-  - A batch job that has moved every item has nothing left to do. Being unable to leave that state is the point of finishing. Look at where each trace stops before you call it a bug.
-- y) Only StuckBuffer. HaltingBuffer stops exactly where the batch is done, which is where it should stop. **(correct)**
-- z) Neither. TLC reports a deadlock for every spec that finishes.
-  - It reports one for every spec that finishes without saying so. StuckBuffer has not finished: an item is still owed. Same report, different story.
+- x) A violation: the behavior stops for ever, and a system that stops makes no progress.
+  - Stopping is how a TLA+ behavior terminates: it stutters for ever in its last state. <>Done asks only that Done holds somewhere, and here it holds in that last state.
+- y) No violation: every behavior reaches Done, and <>Done asks for nothing after that. **(correct)**
+- z) A deadlock again: switching the check off in one cfg does not remove it from the spec.
+  - The deadlock check is something TLC adds, per cfg; it is not part of the spec. With CHECK_DEADLOCK FALSE, this cfg judges only the property.
 
-**09-05 b.** FussyBuffer.live.cfg checks EventuallyDone against the fair spec. What does TLC report?
+**09-05 b.** FussyBuffer.live.cfg checks EventuallyDone against the fair spec of a buffer whose consumer may send an item back after inspecting it. What does TLC report?
 
 - x) No violation: there is no deadlock, and fairness keeps the buffer moving.
   - Moving is not finishing. Fairness rules out stopping; it does not rule out going round in circles, and "take, return, take, return" never stops.
-- y) A violation with a loop: taking an item and returning it can repeat for ever. **(correct)**
-- z) A violation that stutters: fairness does not cover the new action.
+- y) A violation that stutters: fairness does not cover the new action.
   - WF_vars(Next) covers every step of Next, the new one included. That is why the buffer cannot stop: the counterexample has to keep moving, so it loops.
+- z) A violation with a loop: taking an item and returning it can repeat for ever. **(correct)**

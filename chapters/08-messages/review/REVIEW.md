@@ -6,16 +6,16 @@
 
 A teammate opened the pull request in `PR.md`. It has an invariant, full coverage, a witness, and a reason for its one cfg setting. Review it the way this chapter taught you: TLC first, close reading second.
 
-A *state constraint*, written `CONSTRAINT P` in a cfg, tells TLC not to explore past any state where `P` is false. It is a way to keep a model small, and it removes behaviors from the check. Chapter 12 covers constraints properly; for now, that one sentence is all you need.
+A *state constraint*, written `CONSTRAINT P` in a cfg, tells TLC not to explore past any state where `P` is false. It is a way to keep a model small, and it removes behaviors from the check. Chapter 12 covers constraints properly; for now, this paragraph is all you need.
 
 1. Read `PR.md`. Do not read `OrderTracking.tla` closely yet.
-2. Run the review's two cfgs:
+2. Run the review's checks:
 
    ```sh
    ./tla check 08-review
    ```
 
-   `OrderTracking.cfg` is the teammate's. `OrderTracking.fixed.cfg` is the same check without the constraint. Compare the results and read the trace of the one that fails.
+   The command runs three cfgs; for now, compare the teammate's two (step 4 covers `MCOrderTracking.cfg`). `OrderTracking.cfg` is the teammate's. `OrderTracking.fixed.cfg` is the same check without the constraint. Compare the results and read the trace of the one that fails. <!-- lint-allow: number reason=a step number of this list, not a count -->
 3. Decide what the constraint removed. Is the PR's sentence "this does not remove any interesting behavior" true?
 4. Fix `OrderTracking.tla` so that both cfgs pass with every action firing and the witness reached. Then delete the constraint from the teammate's cfg.
 

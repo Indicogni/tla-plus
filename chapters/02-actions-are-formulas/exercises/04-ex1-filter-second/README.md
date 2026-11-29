@@ -11,7 +11,7 @@ lesson: 02-04
 
 `Point` in `Scoreboard.tla` is two conjuncts: the new score is never above 5, and the new score is one more than the old. As a formula, it is right. TLC cannot compute it.
 
-1. Run `./tla check 02-04-ex1`. The summary's "unexpected exception" is TLC's wrapper for an evaluation error, as in 02-01, not a crash. In your terminal, open the file on the `raw log:` line and find the sentence that names an identifier. Which conjunct was TLC evaluating when it stopped?
+1. Run `./tla check 02-04-ex1`. The summary's "unexpected exception" is the wrapper from 02-01. In your terminal, open the file on the `raw log:` line and find the sentence that names an identifier. Which conjunct was TLC evaluating when it stopped?
 2. Read the two conjuncts as filters on candidate next states. Which one produces a candidate, and which one only accepts or rejects one?
 3. Fill gap g1: keep both conjuncts, in the order TLC needs. Delete both `\* GAP` markers.
 4. Run the check again. Then delete the `score' <= 5` line and run it once more. What does the second conjunct do at score 5, and what happens without it? Put the line back.

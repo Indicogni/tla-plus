@@ -10,7 +10,7 @@ gate: true
 
 Two-phase commit is "solved". So where does it block? This chapter specifies real protocols with their failures switched on: coordinators that crash, votes that never arrive, clocks that run slow, leaders that have been replaced and do not know it. Each lesson checks the safety a protocol can keep, and names the assumption its liveness rests on.
 
-The goals: specify protocols with failures included; separate the safety you check from the liveness you can only argue for; model time without clocks; and check one industrial-shaped spec, a cut-down Raft log.
+The goals: specify protocols with failures included; separate safety from liveness, and name the assumption each one rests on; model time without clocks; and check a cut-down version of Raft's log replication.
 
 ## Before you start
 
@@ -35,8 +35,8 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`. 13-05 adds a Stre
 ## What else is here
 
 - `specs/`: `TwoPhaseCommit`, `SingleDecree`, `LeaderElection`, `LeaseLock` and `RaftLite`, plus the broken variants the lessons run.
-- `review/` (`13-review`): a teammate's stock reservation, which lets a warehouse give up after it voted yes.
-- `ai/1-two-leaders/` (`13-ai1`): an agent's "refactor" of `LeaderElection` that lets one server vote twice in a term.
+- `review/` (`13-review`): a teammate's stock reservation that fixes a stuck-order incident.
+- `ai/1-two-leaders/` (`13-ai1`): an agent's refactor of `LeaderElection`, and a message that says nothing changed.
 - `ai/2-correct-lease/` (`13-ai2`): an AI-written lease with renewal. Decide, with evidence, whether its claim holds.
 - `gate/` (`13-gate`): a leader lease with crashes; `gate/twin/` (`13-gate-twin`): shard ownership. The skeletons supply the interface only; you write the cfg too.
 

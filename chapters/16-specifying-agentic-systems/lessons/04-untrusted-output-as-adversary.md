@@ -34,7 +34,7 @@ id: a
 kind: choice
 prompt: LaunderingRouter.cfg checks NoUntrustedExec. What does TLC report?
 choice: x | No violation: the web page is still labelled untrusted, and Exec checks labels. | misc=labels-are-truth
-choice: y | A violation, through a note. | correct
+choice: y | A violation, through a note the agent wrote from the page. | correct
 choice: z | No violation: the model would have to choose to act on the note, and nothing makes it. | misc=oracle-is-random
 feedback: x | Exec checks the label of the command, and the command takes its label from the message it came from. Follow the web page's content into a note, and ask what label it is wearing there.
 feedback: z | The model is an oracle: the spec allows every choice it could make, so TLC explores the one where it acts on the note. A planted instruction exists to make that choice likely.
@@ -47,7 +47,7 @@ prompt: If TLC finds a violation, how many steps (not states) does its trace tak
 answer: {{fact 16-specifying-agentic-systems/specs/LaunderingRouter trace_steps}}
 band: exact | Right: fetch the page, summarise it, propose from the summary, run.
 band: close | Within 10 %. List the steps from the user's request to a web command running.
-band: low | Under by more than half. The web page's own label is honest, so a command straight from the page waits for approval. The shortest bad run goes through a note. | misc=labels-are-truth
+band: low | Under by more than half. Nothing runs that was not proposed, and nothing from the web can be proposed before the page arrives. Count from the user's request to a web command running. | misc=assumes-atomic-steps
 band: high | More than double. TLC prints a shortest run, and this one needs no approvals or rejections. | misc=counts-paths-not-states
 band: other | One under: you skipped the note. A command straight from the page wears the page's honest label and waits for approval, so the bad run must summarise first. One over: you counted states, not steps. Otherwise, list the steps: the page must arrive, be summarised, be proposed from, and run. | misc=states-vs-steps
 ```
@@ -84,7 +84,7 @@ Because the mechanism would then be checked against itself. `Exec` already refus
 :::
 
 :::fold Write something before opening: a cautious teammate labels everything untrusted, the user's own request included. Does NoUntrustedExec still hold? What did they break?
-It still holds. Soundness asks only that web content never wears a trusted label, and nothing does now. What breaks is the product: every command, including the ones the user typed, waits for a human. That is why `TaintRouting.cfg` names the witness `UserCommandRan`, a user's command that ran without approval. `specs/MCCautiousRouter.cfg` runs the cautious design and finds no violation of `EveryRunApproved`, which says that every command that ran was approved: no state matches `UserCommandRan`, because the user's request starts out labelled untrusted and every command made from it inherits the label. A safety invariant is happy with a system that does nothing useful; a witness is how you insist that it does something.
+It still holds. Soundness asks only that web content never wears a trusted label, and nothing does now. What breaks is the product: every command, including the ones the user typed, waits for a human. That is why `TaintRouting.cfg` names the witness `UserCommandRan`, a user's command that ran without approval. `specs/MCCautiousRouter.cfg` runs the cautious design and finds no violation of `EveryRunApproved`, which says that every command that ran was approved, in {{fact 16-specifying-agentic-systems/specs/MCCautiousRouter distinct}} distinct states. So no reachable state satisfies `UserCommandRan`: the user's request starts out labelled untrusted, and every command made from it inherits the label. A safety invariant is happy with a system that does nothing useful; a witness is how you insist that it does something.
 :::
 
 Now the adversary. Look at `Propose`:
@@ -97,9 +97,9 @@ Propose(m) ==
     /\ UNCHANGED << context, executed >>
 ```
 
-The model may propose a command from *any* message it can see. In a real system it will usually follow its user. The spec does not care about "usually". A web page written by an attacker exists to move the model toward the bad choice, so the safe reading of the oracle is the worst one: every message in context is a message the model may act on. Untrusted output is not noise; treat it as a party with goals.
+The model may propose a command from *any* message it can see. However often a real model follows its user, the spec does not rely on it. A web page written by an attacker exists to move the model toward the bad choice, so the safe reading of the oracle is the worst one: every message in context is a message the model may act on. Untrusted output is not noise; treat it as a party with goals.
 
-Notice where the weight now rests. For content from the web, `Approve` is the only door to `Exec`, so the whole requirement leans on a person. That is a reasonable design when untrusted commands are rare and each one deserves a look. It decays when they are common: a reviewer shown forty commands an hour approves by habit. The spec cannot see habit. When you estimate how often `Approve` will fire in production, you are checking an assumption hidden in the requirement: it treats every approval as safe, which assumes the approver pays attention.
+Notice where the weight now rests. For content from the web, `Approve` is the only door to `Exec`, so the whole requirement leans on a person. That is a reasonable design when untrusted commands are rare and each one deserves a look. It decays when they are common: a person shown prompt after prompt starts approving without reading, which is the weakness that "MFA fatigue" attacks exploit by flooding a user with login prompts. The spec cannot see habit. When you estimate how often `Approve` will fire in production, you are checking an assumption hidden in the requirement: it treats every approval as safe, which assumes the approver pays attention.
 
 :::fold Write something before opening: taint must flow through every step that copies content. Name one step this spec does not have.
 Any of: a tool that takes a command's output and feeds it back as input; a memory store that keeps notes between sessions; a second agent that reads this agent's notes. Each copies content, and each needs the same rule as `Summarise`: the copy keeps the label of what it copied. A step that forgets is a laundering step, whatever it is called.
@@ -127,7 +127,7 @@ The correct router, with every action firing and all three witnesses reached:
 
 {{output 16-specifying-agentic-systems/specs/TaintRouting}}
 
-For an agent of your own, draw every path by which text gets into the model's context, and every step that copies text from one place to another. Mark each copy with the rule for its label. Then write the requirement over where content came from, not over what it is labelled, and let TLC compare the two. Do this in `my-system/` (a private repository). Don't paste your harness, prompts or tool list into third-party AI tools without your organisation's approval (see 00-04).
+For an agent of your own, draw every path by which text gets into the model's context, and every step that copies text from one place to another. Mark each copy with the rule for its label. Then write the requirement over where content came from, not over what it is labelled, and let TLC compare the two. Do this in `my-system/` (a private repository; see 00-04 before you share any of it).
 
 ## PRACTICE
 

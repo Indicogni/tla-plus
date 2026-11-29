@@ -1,9 +1,0 @@
-solutions/checkpoints/CP3-after-12/transfer/ShortExport.live  ShortExport.live.cfg  (Rows=3)
-parse ok
-model check: temporal property EventuallyAllCopied violated; trace of 3 states, then stuttering forever; 3 distinct states
-expected outcome met: property EventuallyAllCopied
-trace (changed variables only; ./tla trace --full shows all):
-  1  Init  copied = 0
-  2  Copy  copied: 0 -> 1
-  3  Copy  copied: 1 -> 2
-     (stutter)  nothing changes from here on, forever

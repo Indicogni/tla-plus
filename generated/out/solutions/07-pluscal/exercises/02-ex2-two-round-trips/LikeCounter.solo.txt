@@ -1,4 +1,4 @@
-solutions/07-pluscal/exercises/02-ex2-two-round-trips/LikeCounter.solo  LikeCounter.solo.cfg  (Servers={s1})
+solutions/07-pluscal/exercises/02-ex2-two-round-trips/LikeCounter.solo  LikeCounter.solo.cfg  (Servers={s1}, Start=2)
 PlusCal translated (translation up to date)
 parse ok
 model check: no violation found in 3 distinct states (4 generated, depth 3)

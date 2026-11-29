@@ -23,4 +23,4 @@ Hints: `HINTS.md`, under "07-04-ex2 hint 1" to "hint 3". The solution is in `sol
 
 If TLC finds no violation but `Debit` or `Credit` never fires or the witness `BothDone` is not reached, `./tla` prints "goal not met" and exits with code 1.
 
-Done when: `./tla check 07-04-ex2` prints "goal met: pass".
+Done when: `./tla check 07-04-ex2` prints "2 of 2 checks met their expected outcome".

@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "key": "solutions/10-fairness/exercises/01-ex1-name-the-starvation/MCFairLock.mirror",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoStarvation"},
+  "vars": ["pc", "lock"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "idle"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"idle\")", "lock": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "idle"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"idle\" @@ B :> \"waiting\")", "lock": "FALSE"}
+    },
+    {
+      "n": 3,
+      "action": "Request",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "waiting"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": false
+      },
+      "text": {"pc": "(A :> \"waiting\" @@ B :> \"waiting\")", "lock": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Acquire",
+      "v": {
+        "pc": {
+          "fn": [
+            [
+              {"mv": "A"},
+              "cs"
+            ],
+            [
+              {"mv": "B"},
+              "waiting"
+            ]
+          ]
+        },
+        "lock": true
+      },
+      "text": {"pc": "(A :> \"cs\" @@ B :> \"waiting\")", "lock": "TRUE"}
+    }
+  ],
+  "loopTo": 2,
+  "loopAction": "Release(A)",
+  "stutter": false
+}

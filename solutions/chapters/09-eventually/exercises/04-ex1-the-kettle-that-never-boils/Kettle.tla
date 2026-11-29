@@ -54,7 +54,7 @@ Next ==
     \/ ClickOff
     \/ Cool
 
-\* >>> GAP g1 (warm-up): the behaviors of the kettle, plus the assumption that a switched-on kettle does not sit there doing nothing.
+\* >>> GAP g1 (warm-up): the behaviors of the kettle, plus the assumption that rules out stopping while a real step is possible.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 \* <<< GAP g1
 

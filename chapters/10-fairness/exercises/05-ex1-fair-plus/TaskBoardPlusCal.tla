@@ -1,12 +1,13 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
 ---------------------------- MODULE TaskBoardPlusCal ----------------------------
-(* The TaskBoard of chapter 10 in PlusCal. Each worker claims the one open
-   task and resends its claim until the task has an owner. The courier
-   delivers claims to the board; the network loses them. Fairness is written
-   on the process lines: "fair" is weak fairness, "fair+" strong fairness,
-   and a process with neither may stop for good. It abstracts away the same
-   things as TaskBoard.tla. *)
+(* The TaskBoard of chapter 10 in PlusCal. Each worker may claim the one
+   open task, and then resends its claim until the task has an owner. The
+   courier delivers claims to the board; the network loses them. Fairness is
+   written on the process lines: "fair" is weak fairness, "fair+" strong
+   fairness, and a process with neither may stop for good. The label "Claim:-"
+   leaves the first claim out of the workers' fairness: nobody has to ask.
+   It abstracts away the same things as TaskBoard.tla. *)
 EXTENDS Naturals
 
 CONSTANTS
@@ -18,7 +19,7 @@ variables net = {}, owner = NoOne;
 
 fair process Worker \in Workers
 begin
-  Claim:
+  Claim:-
     net := net \cup {self};
   Resend:
     while owner = NoOne do
@@ -111,7 +112,7 @@ Next == Courier \/ Network
            \/ (\E self \in Workers: Worker(self))
 
 Spec == /\ Init /\ [][Next]_vars
-        /\ \A self \in Workers : WF_vars(Worker(self))
+        /\ \A self \in Workers : WF_vars((pc[self] # "Claim") /\ Worker(self))
         /\ WF_vars(Courier)
 
 \* END TRANSLATION
@@ -120,7 +121,16 @@ TypeOK ==
     /\ net \subseteq Workers
     /\ owner \in Workers \cup {NoOne}
 
-EventuallyClaimed == <>(owner # NoOne)
+\* The most fairness the board may have: weak on each worker's resends,
+\* strong on the courier, none on a worker's first claim or on the network.
+\* TaskBoardPlusCal.ceiling.cfg checks Spec against it. Leave it as it is.
+CeilingSpec ==
+    /\ Init /\ [][Next]_vars
+    /\ \A self \in Workers : WF_vars((pc[self] # "Claim") /\ Worker(self))
+    /\ SF_vars(Courier)
+
+\* Liveness: once a worker has asked, the task eventually has an owner.
+EventuallyClaimed == (\E w \in Workers : pc[w] # "Claim") ~> (owner # NoOne)
 
 \* Witness: a claim was lost and the task is still open.
 LostAndOpen == \E w \in Workers : pc[w] = "Resend" /\ w \notin net /\ owner = NoOne

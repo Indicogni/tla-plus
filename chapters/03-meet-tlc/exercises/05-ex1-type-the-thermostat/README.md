@@ -16,7 +16,7 @@ A teammate's thermostat deadlocks. TLC prints a trace that ends with the room at
 3. Run the check again and compare the two traces. Where does each one stop? Which action does the new trace end on, and what is wrong in it?
 4. Why did the room keep cooling for a while after the bad value appeared, instead of getting stuck at once? Read the guard of `Cool`.
 
-Your goal is the `TypeOK` violation, not the fix. Write the fix in your notes; then try it in a copy if you like.
+Your goal is the `TypeOK` violation, not the fix. The check accepts any `TypeOK` that the bad value breaks, even one with no `temp` conjunct, so compare yours with step 2 yourself. Write the fix in your notes; then try it in a copy if you like. <!-- lint-allow: number reason=a step number of this README's list, not a count -->
 
 Hints: `HINTS.md`, under "03-05-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/03-meet-tlc/exercises/05-ex1-type-the-thermostat/`; open it after you have a passing answer of your own.
 

@@ -23,9 +23,15 @@ ShippedWasPacked ==
     \A o \in Orders : status[o] = "shipped" =>
         \E p \in Pickers : [type |-> "packed", order |-> o, by |-> p] \in net
 
+\* A step that changes nothing is no way out of a dead end, so only steps
+\* that change some variable count.
 \* @lesson 06-05
 StuckOnlyWhenDone ==
-    ~(ENABLED Next) => \A o \in Orders : status[o] = "shipped"
+    ~(ENABLED <<Next>>_vars) => \A o \in Orders : status[o] = "shipped"
+
+\* A message, once sent, stays on the network.
+\* @lesson 08-01
+NetNeverShrinks == [][net \subseteq net']_net
 
 \* Once an order has a picker, a repeated request never gives it another one.
 \* @lesson 08-05

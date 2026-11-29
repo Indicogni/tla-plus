@@ -15,10 +15,13 @@ LockstepInit ==
     /\ clock = "tick"
 
 \* >>> GAP g1 (warm-up): the clock swings only on a step that changes the primary's map, and stays put otherwise.
+ClockRule ==
+    clock' = IF primary' # primary THEN Swing(clock) ELSE clock
+\* <<< GAP g1
+
 LockstepNext ==
     /\ Next
-    /\ clock' = IF primary' # primary THEN Swing(clock) ELSE clock
-\* <<< GAP g1
+    /\ ClockRule
 
 LockstepSpec == LockstepInit /\ [][LockstepNext]_<< vars, clock >>
 

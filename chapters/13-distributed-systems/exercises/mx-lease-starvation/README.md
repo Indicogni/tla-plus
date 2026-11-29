@@ -15,9 +15,9 @@ A lock server leases one lock to two clients, one at a time. Every clock keeps p
 2. Fill gap g1 in `FairLease.tla`: the weakest fairness you can defend under which every client keeps getting a turn. You may not force a holder to release early: real clients release when they are done, or never.
 3. Run the check until both cfgs pass with `AboutToExpire` reached.
 
-`FairLease.grader.cfg` is the course's check of your `Fairness`. It runs the same server with `Releasers = {}`: clients that never hand the lock back early. A fairness that gets turns going only by forcing a release has nothing to force there, and fails. Leave it as it is.
+`FairLease.grader.cfg` is the course's check of your `Fairness`. It runs the same server with `Releasers = {}`: clients that never hand the lock back early. A fairness that gets turns going only by forcing a release has nothing to force there, and fails. Leave it as it is. Two things it cannot see, so check them yourself against the rule above: a conjunct on `Release`, which never fires there, and strong fairness where weak fairness would do.
 
-For each conjunct of your `Fairness`, write one line in `NOTES.md`: what real mechanism makes that assumption true. A server that grants "to whoever asks first" does not make it true. What would?
+For each conjunct of your `Fairness`, write one line in `NOTES.md`, under 13-04: what real mechanism makes that assumption true. A server that grants "to whoever asks first" does not make it true. What would?
 
 Hints: `HINTS.md`, under "13-mx hint 1" to "hint 3". The solution is in `solutions/chapters/13-distributed-systems/exercises/mx-lease-starvation/`; open it after you have a passing answer of your own.
 

@@ -22,9 +22,9 @@
             ]
           ]
         },
-        "riding": 5
+        "riding": 3
       },
-      "text": {"parked": "(east :> 0 @@ west :> 0)", "riding": "5"}
+      "text": {"parked": "(east :> 0 @@ west :> 0)", "riding": "3"}
     },
     {
       "n": 2,
@@ -42,9 +42,9 @@
             ]
           ]
         },
-        "riding": 4
+        "riding": 2
       },
-      "text": {"parked": "(east :> 1 @@ west :> 0)", "riding": "4"}
+      "text": {"parked": "(east :> 1 @@ west :> 0)", "riding": "2"}
     },
     {
       "n": 3,
@@ -62,9 +62,9 @@
             ]
           ]
         },
-        "riding": 3
+        "riding": 1
       },
-      "text": {"parked": "(east :> 2 @@ west :> 0)", "riding": "3"}
+      "text": {"parked": "(east :> 2 @@ west :> 0)", "riding": "1"}
     },
     {
       "n": 4,
@@ -82,9 +82,9 @@
             ]
           ]
         },
-        "riding": 2
+        "riding": 0
       },
-      "text": {"parked": "(east :> 3 @@ west :> 0)", "riding": "2"}
+      "text": {"parked": "(east :> 3 @@ west :> 0)", "riding": "0"}
     }
   ],
   "loopTo": null,

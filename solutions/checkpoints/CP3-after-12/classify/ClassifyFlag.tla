@@ -13,4 +13,7 @@ Store ==
     /\ stored' = TRUE
 
 Spec == Init /\ [][Store]_stored
+
+\* Item 2's second question: the same intent, promising the file is stored.
+LiveSpec == Spec /\ WF_stored(Store)
 =============================================================================

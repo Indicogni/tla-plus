@@ -61,7 +61,9 @@ Next ==
     \/ Move
     \/ Arrive
 
-\* The last conjunct: the car does not stop while it can still move.
+\* The last conjunct: the system does not stop while a real step is possible.
+\* Call is part of Next, so when no floor is waiting it also makes someone
+\* press a button; Elevator.callers.cfg checks CallsKeepComing below.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 
 \* Safety: a floor waits at most once, so the queue never outgrows the building.
@@ -69,6 +71,10 @@ NoDoubleCalls == Len(queue) = Cardinality(Range(queue))
 
 \* Liveness: every call is answered, sooner or later.
 EveryCallAnswered == \A f \in 1..Floors : Waiting(f) ~> ~Waiting(f)
+
+\* Not a requirement: what the fairness in Spec says about the people. Some
+\* floor is waiting again and again, for ever.
+CallsKeepComing == []<>(queue # << >>)
 
 \* The same, for every floor except the top one.
 LowerCallsAnswered == \A f \in 1..(Floors - 1) : Waiting(f) ~> ~Waiting(f)

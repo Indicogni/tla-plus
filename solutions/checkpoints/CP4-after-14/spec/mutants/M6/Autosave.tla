@@ -1,5 +1,6 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
+\* Hand mutant M6: the comments are the reference's, so some no longer fit; WHAT.md says what changed.
 -------------------------------- MODULE Autosave --------------------------------
 (* Editors save one document each to a server over a network that loses
    messages and delivers the survivors in any order. The server buffers a

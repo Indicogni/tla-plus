@@ -16,7 +16,7 @@ Two cards from 02-01 (what a primed variable stands for, and why TLC wants it on
 
 ## COMMIT
 
-`specs/AlarmClock.tla` adds an alarm to the hour clock. The alarm is "off", "on" (set for 7) or "ringing". It may start ringing while the hand is at 7 and the alarm is on, and then it rings until someone stops it. Nothing forces it to ring: the hand may also move on silently (chapter 10 covers how to require the ring). This is its `Tick`:
+`specs/AlarmClock.tla` adds an alarm to the hour clock. The alarm is "off", "on" (set for 7) or "ringing". It may start ringing while the hand is at 7 and the alarm is on, and then it rings until someone stops it. Nothing forces it to ring: the hand may also move on silently. This is its `Tick`:
 
 ```tla
 Tick ==
@@ -84,7 +84,7 @@ Now check the loose clock against the requirement:
 
 If you picked "whatever it was before", you assumed what every programmer assumes: a line of code that does not touch a variable leaves it alone. In a program that is true, because a program is a list of changes and everything not on the list stays put. An action is not a list of changes. It is a claim about a pair of states, and it constrains only what it says.
 
-Check that with pairs, as in 02-01. Here is the forgetful `Tick` judged on three steps from midnight:
+Check that with pairs, as in 02-01. Here is the forgetful `Tick` judged on three steps out of the state where the hour is twelve:
 
 | Old state | New state | Forgetful `Tick` |
 |---|---|---|
@@ -93,13 +93,13 @@ Check that with pairs, as in 02-01. Here is the forgetful `Tick` judged on three
 | `hour = 12`, `alarm = "off"` | `hour = 2`, `alarm = "off"` | false |
 
 <!-- lint-allow: number reason=hour values on the clock face, not counts of states or steps -->
-The second row is the bug, stated as mathematics: a tick past midnight that starts the alarm ringing at 1 is a step this spec allows. Nothing in the formula rules it out.
+The second row is the bug, stated as mathematics: a tick past 12 that starts the alarm ringing at 1 is a step this spec allows. Nothing in the formula rules it out.
 
 :::fold Write something before opening: what would you have to add to the forgetful Tick to make the second row false and keep the first row true?
 A conjunct that ties the new alarm to the old one: `alarm' = alarm`. That is exactly what `UNCHANGED alarm` means. For several variables, `UNCHANGED << b, c, open >>` says each of them keeps its value, as `DialLock`'s actions do in 02-03.
 :::
 
-The conjuncts that say which variables an action leaves alone are called its *frame condition*, or its *frame* for short. Most of the time, most actions leave most variables alone, and TLA+ makes you say so, line by line. That feels like bureaucracy until you notice what it buys: every action states its whole effect on the world. Nothing happens off the page.
+The conjuncts that say which variables an action leaves alone are called its *frame condition*, or its *frame* for short. Most of the time, most actions leave most variables alone, and TLA+ makes you say so, line by line. In return, every action states its whole effect on the world. Nothing happens off the page.
 
 :::fold Write something before opening: a language could have made "unchanged" the default for anything an action does not mention. Why might TLA+ refuse to?
 Because an action is a formula, and a formula means what it says and nothing more. A default would be a hidden conjunct. It would also get in the way later. In chapter 06, two processes share one spec, and `Next` is "the first process takes a step, or the second one does". Each process's action must say that it leaves the *other* process's variables alone, and a reader can check that by looking at the action. With a hidden default, the most important fact about the step, what it does not touch, would be the one fact you cannot see.
@@ -117,11 +117,11 @@ TLC must give every variable a value in every next state it computes. If no conj
 Because "every value" has no end. TLC can only try the elements of a finite set, and nothing in the formula says which finite set you meant. It could guess the values `TypeOK` allows, but then it would be checking a spec you did not write and hiding your mistake. Refusing is the honest move.
 :::
 
-Notice what kind of help that refusal is. It is not a check of your design. It is TLC's machinery hitting a limit, and the limit happens to fall exactly on a common mistake. Write the loose version on purpose, with `alarm' \in {"off", "on", "ringing"}`, and TLC runs it without a word of complaint. Then only a claim about the system, such as `RingsAtSeven`, stands between you and an alarm that rings at 1 in the morning.
+Notice what kind of help that refusal is. It is not a check of your design. It is TLC's machinery hitting a limit, and the limit happens to fall exactly on the mistake this lesson is about. Write the loose version on purpose, with `alarm' \in {"off", "on", "ringing"}`, and TLC runs it without a word of complaint. Then only a claim about the system, such as `RingsAtSeven`, stands between you and an alarm that rings at 1.
 
 :::fold Write something before opening: the loose clock's violation trace is as short as a trace can be while still taking a step. Why does TLC stop so soon?
 <!-- lint-allow: number reason=hour values on the clock face, not counts of states or steps -->
-The very first tick from midnight may set the alarm to "ringing", and in that state the hour is 1, so `RingsAtSeven` is false. An invariant fails in the first state where it is false, and TLC stops there: a trace of {{fact 02-actions-are-formulas/specs/LooseAlarm trace_states}} states, {{fact 02-actions-are-formulas/specs/LooseAlarm trace_steps}} step.
+The very first tick from 12 may set the alarm to "ringing", and in that state the hour is 1, so `RingsAtSeven` is false. An invariant fails in the first state where it is false, and TLC stops there: a trace of {{fact 02-actions-are-formulas/specs/LooseAlarm trace_states}} states, {{fact 02-actions-are-formulas/specs/LooseAlarm trace_steps}} step.
 :::
 
 A worked example with more variables. `DialLock`, in the next lesson, has four variables: three wheels and the shackle. Its `TurnA` turns the first wheel, so it gives `a'` a value and adds `UNCHANGED << b, c, open >>` for the rest. Delete `c` from that tuple and you have the forgetful clock's mistake again: in the logic, the third wheel could spin to anything every time you touch the first.
@@ -142,7 +142,7 @@ The real alarm clock on its own prints:
 
 {{output 02-actions-are-formulas/specs/AlarmClock}}
 
-When TLC says "not completely specified", read the variable it names, then the last line of the trace: the `null` shows which variable no conjunct gave a value. Then find the action named in the message and ask, for that variable, which line was supposed to say what happens to it.
+When TLC says "not completely specified", read the variable it names, then the last line of the trace: the `null` shows which variable no conjunct gave a value. Then find the action (the message names it when `Next` is a disjunction of named actions; with a single action it says "the next-state action") and ask, for that variable, which line was supposed to say what happens to it.
 
 ## PRACTICE
 
@@ -162,7 +162,7 @@ Which assumption, if false, breaks it:
 What TLC did not check here:
 ```
 
-If you want the optional fourth prompt in `NOTES.md`: which fields does a handler in your own system leave alone, and where is that written down?
+If you answer the optional fourth prompt in `NOTES.md`, try this question: which fields does a handler in your own system leave alone, and where is that written down?
 
 Compare your answers with "02-02 check your explanation" in `HINTS.md`.
 

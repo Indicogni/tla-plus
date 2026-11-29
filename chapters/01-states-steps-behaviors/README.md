@@ -11,7 +11,7 @@ gate: false
 
 A luggage lock with three wheels. How many states can it be in? And when it springs open, is "open" a state, or an event?
 
-Those two questions hold the whole chapter. A *state* is a snapshot: a value for every variable at one instant. A *step* is a pair of states, before and after. A *behavior* is an infinite sequence of states, even for a system that stops. A *spec* is a filter that lets some behaviors through and holds the rest back. TLA+ is built from these four ideas, so you meet them first, before any syntax.
+Those two questions open the chapter. A *state* is a snapshot: a value for every variable at one instant. A *step* is a pair of states, before and after. A *behavior* is an infinite sequence of states, even for a system that stops. A *spec* is a filter that lets some behaviors through and holds the rest back. The logic underneath TLA+ is built from these four ideas, so you meet them first, before any syntax.
 
 There is no TLA+ to write here. You draw state graphs by hand, then build small models in the state-graph builder, which computes every reachable state in your browser. The numbers the lessons quote come from TLC, run on TLA+ copies of the same models. Chapter 02 reads the traffic light, and a close variant of the dial lock, in TLA+.
 
@@ -33,13 +33,12 @@ All four lessons are on the essentials track.
 | 01-03 | Behaviors are infinite | A print job that finishes, jams, or jams forever; termination, the graph versus the behaviors, lassos |
 | 01-04 | A spec is a filter | Finish a traffic light in the builder and judge which behaviors it allows; milestone 1 |
 
-Practice lives in the lessons as task cards for the builder, each with a Warm-up and a Core; 01-04 adds a Stretch, the dial lock built from nothing.
+Practice is builder task cards inside the lessons, each with a Warm-up and a Core; 01-04 adds a Stretch, the dial lock built from nothing.
 
 ## What else is here
 
-- `specs/`: TLA+ copies of the builder models and of the Core results, plus a few cfgs that back claims in the prose. You do not need to read them yet.
-- The builder models themselves are in `labs/models/state-graph/` at the repository root.
-- No review, AI item or gate: this chapter is about seeing. The AI thread resumes in chapter 02, and gates start in chapter 03.
+- `specs/`: TLA+ copies of the builder models (which are in `labs/models/state-graph/`) and of the Core results, plus a few cfgs that back claims in the prose.
+- No review, AI item or gate. The AI thread resumes in chapter 02, and gates start in chapter 03.
 
 ## Run it
 

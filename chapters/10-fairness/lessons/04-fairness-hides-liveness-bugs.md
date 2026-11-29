@@ -49,9 +49,9 @@ kind: choice
 prompt: DiningPhilosophers.hunger.live.cfg checks HungryAgain, "every philosopher is hungry infinitely often", against SFEverywhereSpec. What does TLC report?
 choice: x | A violation: nothing in the spec forces anyone to get hungry. | misc=fairness-is-free
 choice: y | No violation: the spec now says every philosopher gets hungry again and again. | correct
-choice: z | An error: a property about the environment cannot be checked against a spec. | misc=confuses-error-violation
+choice: z | A violation: TLC gives no fairness to GetHungry, because getting hungry is the environment's choice. | misc=fairness-is-free
 feedback: x | Look at the first conjunct of SFEverywhereSpec again. GetHungry is enabled whenever a philosopher is thinking, and strong fairness demands that an action enabled infinitely often happens infinitely often.
-feedback: z | To TLC, HungryAgain is a temporal formula like any other. It does not know which variables you think of as "the environment". That is your job.
+feedback: z | TLC does not know which actions you think of as "the environment". To TLC, SF_vars(GetHungry(p)) is a conjunct like any other, and it is honoured. Keeping fairness off the environment is your job.
 ```
 
 ## LAB
@@ -89,17 +89,17 @@ A spec `Init /\ [][Next]_v /\ L` is *machine closed* when every finite prefix th
 
 TLC takes a shortcut that agrees with the theorem: when it checks an invariant, it builds the graph from `Init` and `Next` and never uses the fairness conjuncts at all. That is why the counts are identical. Notice that the shortcut is safe only because of the theorem. If fairness could rule out a finite prefix, an invariant checked without it could report a bad state that no behavior of the spec reaches. The end of this lesson builds a spec like that on purpose.
 
-So fairness on subactions of `Next` can never hide a safety bug. It can hide a liveness bug, and the second question shows how. `NoStarvation` passes under `SFEverywhereSpec` and fails under weak fairness, on the same table, with the same {{fact 10-fairness/specs/DiningPhilosophers.sf.live distinct}} distinct states. Nothing about the forks changed. Two promises were added:
+So fairness on subactions of `Next` can never hide a safety bug. It can hide a liveness bug, and the second question shows how. `NoStarvation` passes under `SFEverywhereSpec` and fails under weak fairness, on the same table, with the same {{fact 10-fairness/specs/DiningPhilosophers.sf.live distinct}} distinct states. Nothing about the forks changed. Two kinds of promise were added (strong fairness on `PutDown(p)` adds nothing, since only a philosopher's own `PutDown` can disable it):
 
-| Conjunct | What it promises about the world | Who could keep it |
+| Conjuncts | What they promise about the world | Who could keep it |
 |---|---|---|
-| `SF_vars(TakeFirst(p))` | A philosopher whose fork keeps reappearing eventually wins it | A waiter or a queue that remembers who asked first. Not an ordinary scheduler. |
+| `SF_vars(TakeFirst(p))`, `SF_vars(TakeSecond(p))` | A philosopher whose next fork keeps reappearing eventually wins it | A waiter or a queue that remembers who asked first. Not an ordinary scheduler. |
 | `SF_vars(GetHungry(p))` | Every philosopher wants to eat again and again | Nobody. People, clients and users do what they like. |
 
 The first is a design you have not built. The second is the world doing your job for you. Strip both and the starvation from 10-03 is back, because it never left. A pass that rests on a promise nobody keeps is a liveness bug with the alarm turned off.
 
 :::fold Write something before opening: strong fairness on GetHungry did not change NoStarvation's verdict here. Why is it still a bad conjunct?
-Because it changes what every other liveness property means. A property such as `\A p : []<>(state[p] = "eating")`, "every philosopher eats again and again", can pass only because philosophers are forced to keep getting hungry, and a property about a server can pass only because clients are forced to keep sending. Fairness on what the environment does turns "the system responds" into "the system responds, provided everyone keeps asking". Put fairness on what your components and infrastructure do, each with a named mechanism, and never on what users or clients do.
+Because it changes what every other liveness property means. A property such as `\A p : []<>(state[p] = "eating")`, "every philosopher eats again and again", can pass only because philosophers are forced to keep getting hungry, and a property about a server can pass only because clients are forced to keep sending. Fairness on what the environment does turns "the system responds" into "the system responds, provided everyone keeps asking".
 :::
 
 That covers fairness on actions inside `Next`. What about an action outside it?
@@ -112,11 +112,11 @@ Follow a process that asks. It waits for ever, the lock stays free, so `Acquire`
 
 The invariant shortcut now misleads too. Every behavior of `MergedSpec` satisfies `ANeverWaits`, "`A` never waits", because the fairness forbids every behavior in which `A` asks. Yet `LostAcquire.inv.cfg` reports it violated by a trace of {{fact 10-fairness/specs/LostAcquire.inv trace_states}} states: TLC checked it without the fairness that rules that state out.
 
-Two of `./tla`'s checks see through the vacuous pass. The masked run's coverage line reports that `Release` never fires, which is why its outcome is `coverage-gap Release`. And `LostAcquire.live.cfg`, with deadlock checking left on, reports the stuck state where both processes wait:
+Two of `./tla`'s checks see through the vacuous pass. The masked run's outcome is `coverage-gap Release`: `Release` never fires, and the coverage section of the raw TLC log shows it with a count of 0. And `LostAcquire.live.cfg`, with deadlock checking left on, reports the stuck state where both processes wait:
 
 {{trace 10-fairness/specs/LostAcquire.live}}
 
-Here is the rule this lesson leaves you with. Put fairness only on actions `A` such that every `A` step is a `Next` step, such as the named disjuncts of `Next`, and write each conjunct next to the sentence about the real system that justifies it. Then fairness cannot hide a safety bug, and every liveness pass is as honest as those sentences.
+Here is the rule this lesson leaves you with. Put fairness only on actions `A` such that every `A` step is a `Next` step, such as the named disjuncts of `Next`. Then fairness cannot hide a safety bug, and every liveness pass is as honest as the promises its fairness makes.
 
 :::did-not-show
 TLC checked three philosophers, two processes and one lock, under the fairness each cfg names. It did not check any fairness against a real scheduler, a real lock or real people. The machine-closure argument is a theorem about specs, not something TLC tested here. A vacuous liveness pass prints the same "no violation" as an honest one; only coverage, witnesses and deadlock checking told them apart.
@@ -134,7 +134,7 @@ The merged lock, with deadlock checking on:
 
 {{output 10-fairness/specs/LostAcquire.live}}
 
-Before you add a fairness conjunct, write the sentence it stands for about the running system, and the name of what makes the sentence true. Then sort the action into one of three groups. **Your components**, such as the lock, the scheduler or a retry loop: fairness allowed, with the mechanism named. **Infrastructure**, such as the network, timers, the operating system or the power supply: fairness allowed only with a named mechanism and the thing that breaks it. **Users and clients**, anyone who decides whether to ask: never. If the subject of the sentence is a user, a client or a philosopher, delete the conjunct.
+Before you add a fairness conjunct, sort its action into one of three groups. **Your components**, such as the lock, the scheduler or a retry loop: fairness allowed, with the mechanism named. **Infrastructure**, such as the network, timers, the operating system or the power supply: fairness allowed only with a named mechanism and the thing that breaks it. **Users and clients**, anyone who decides whether to ask: never. If the subject of the conjunct's sentence (lesson 10-02) is a user, a client or a philosopher, delete the conjunct.
 
 ## PRACTICE
 

@@ -1,4 +1,4 @@
-{"#":"Hand-written for exercises 14-01-ex1 and 14-03-ex1: the second crash was never logged. SPDX-License-Identifier: MIT"}
+{"#":"Hand-written for exercises 14-01-ex1, 14-03-ex1 and 14-03-ex2: the second crash was never logged. SPDX-License-Identifier: MIT"}
 {"op":"crash"}
 {"op":"recover"}
 {"op":"recover"}

@@ -1,0 +1,4 @@
+solutions/15-distrust-fluent-specs/exercises/02-ex2-evidence-of-none/MCVault.probe  MCVault.probe.cfg  (Keys={k1, k2, k3})
+parse ok
+model check: no violation found in 7 distinct states (14 generated, depth 1)
+expected outcome met: pass

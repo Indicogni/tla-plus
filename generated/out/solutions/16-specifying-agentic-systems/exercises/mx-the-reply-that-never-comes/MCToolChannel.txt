@@ -1,0 +1,11 @@
+solutions/16-specifying-agentic-systems/exercises/mx-the-reply-that-never-comes/MCToolChannel  MCToolChannel.cfg  (ToolUp=TRUE)
+parse ok
+model check: temporal property NoFairAnswerAfterLoss violated; trace of 5 states, then stuttering forever; 7 distinct states
+expected outcome met: property NoFairAnswerAfterLoss
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init         req = TRUE, resp = FALSE, answered = FALSE, lost = FALSE
+  2  LoseRequest  req: TRUE -> FALSE, lost: FALSE -> TRUE
+  3  Resend       req: FALSE -> TRUE
+  4  Deliver      req: TRUE -> FALSE, resp: FALSE -> TRUE
+  5  Receive      resp: TRUE -> FALSE, answered: FALSE -> TRUE
+     (stutter)    nothing changes from here on, forever

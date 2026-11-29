@@ -211,7 +211,7 @@ Nothing is ever taken out of `uplink` or `confirms`. `Store` and `Reconfirm` dif
 
 ### 08-01 check your explanation
 
-**A good answer:** "My replica applies a version only if it is newer than the one it holds, and takes every version out of the network either way, so a late older version cannot overwrite a newer one, and the system still finishes. It assumes version numbers are assigned in push order by one service; with two services numbering independently, 'newer' would mean nothing. TLC checked `FinalIsLatest` with two versions over a network that reorders, with both witnesses reached; it did not check duplicates, more versions, or several replicas."
+**A good answer:** "My replica applies a version only if it is newer than the one it holds, and takes every version out of the network either way, so a late older version cannot overwrite a newer one, and the system still finishes. It assumes version numbers are assigned in push order by one service; with two services numbering independently, 'newer' would mean nothing. TLC checked `FinalIsLatest` with two versions, and the course's grader with three, over a network that reorders, with both witnesses reached; it did not check duplicates, more than three versions, or several replicas."
 
 **A weak answer:** "I added an if statement so the version doesn't go backwards, and TLC passed." It says what was typed, not why it is right, and says nothing about the numbering assumption or what the pass covers.
 

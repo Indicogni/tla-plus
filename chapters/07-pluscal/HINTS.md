@@ -53,7 +53,7 @@ The process already has a local variable, `seen`, that nothing uses yet. The fir
 
 ### 07-02-ex2 hint 3
 
-Replace the `Like` line with two labelled lines: `Read`, which copies `likes` into `seen`, and `Write`, which sets `likes` from `seen`.
+Replace the `Like` line with two labelled lines, `Read` and `Write`. Each holds one assignment: `Read` assigns to `seen`, and `Write` assigns to `likes`.
 
 ### 07-03-ex1 hint 1
 
@@ -121,7 +121,7 @@ In the last state of the trace, the barista is done and the pass is empty. What 
 
 ### 07-05-ex2 hint 2
 
-`Terminating` is one disjunct for the whole algorithm, possible only when every process is `"Done"`. A `while TRUE` loop never finishes, so its process is never `"Done"`, and the translator leaves `Terminating` out.
+`Terminating` is one disjunct for the whole algorithm, possible only when every process is `"Done"`. A process whose whole body is a `while TRUE` loop is never `"Done"`, and the translator leaves `Terminating` out.
 
 ### 07-05-ex2 hint 3
 
@@ -145,7 +145,7 @@ Start from the translation, not the algorithm. The `VARIABLES` line lists every 
 
 ### 07-mx hint 2
 
-A process-local variable becomes a function from the processes to values. `pc` is a function too, and its values are label names, plus one label nobody wrote.
+A local variable of a process set (`process p \in S`) becomes a function from the processes to values. `pc` is a function too, and its values are label names, plus one label nobody wrote.
 
 ### 07-mx hint 3
 
@@ -207,7 +207,7 @@ When must a printer stop for good, and what must be true before it can grab a do
 
 ### 07-02 check your explanation
 
-**A good answer:** "I split the like into `Read` and `Write`, one label per database call, because a label is where another server may run. With two servers, both can read the same value before either writes, so one like is lost, and TLC reports `AllCounted` violated; with one server it passes. The model assumes each call is atomic on its own, which a database gives for single statements. TLC checked two servers with one like each, and nothing about retries, transactions or a server that crashes between its calls."
+**A good answer:** "I split the like into `Read` and `Write`, one label per database call, because a label is where another server may run. With two servers, both can read the same value before either writes, so one like is lost, and TLC reports `AllCounted` violated; with one server it passes. The model assumes each call is atomic on its own: a database makes a single statement atomic, but another server can run between two separate calls unless a suitably isolated transaction wraps them. TLC checked two servers with one like each, and nothing about retries, transactions or a server that crashes between its calls."
 
 **A weak answer:** "I added a label and now TLC finds a bug." It does not say why the label belongs there, or what the atomic model had promised that the code does not do.
 

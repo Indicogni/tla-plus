@@ -15,12 +15,12 @@ lesson: 14-01
 2. Fill gap g1 in `KVStore.tla`: the step that explains a recovery. Ask what a recovery needs, what it changes, and what it must leave alone.
 3. Run the check again.
 
-The check also runs `KVTrace.grader.cfg`, the course's test of your `Recover`, on the seed 3 log, in which `kv.py` really did lose an acknowledged put. A `Recover` that explains too much (one that may also set the store to whatever the code later reads) would explain that loss too, and the grader would accept a run that broke the contract. There, the replay must be rejected at the read that shows the loss. `KVTrace.crash.cfg` replays a short hand-written log, `kv-unlogged-crash.ndjson`, whose second crash was never logged. A `Recover` that may fire while the server is up, or one that may leave it down, would explain the missing crash away; the replay must be rejected at the second recovery. Leave both files as they are.
+The check also runs two of the course's tests of your `Recover`; leave both files as they are. `KVTrace.grader.cfg` replays the seed 3 log, in which `kv.py` really did lose an acknowledged put: the replay must be rejected at the read that shows the loss. `KVTrace.crash.cfg` replays a short hand-written log, `kv-unlogged-crash.ndjson`, whose second crash was never logged: the replay must be rejected at the second recovery. Before you write `Recover`, ask which mistakes in it would let each log through.
 
 If you change only the module and the result does not change, check that you deleted the `\* GAP` marker.
 
 Hints: `HINTS.md`, under "14-01-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/14-specs-meet-code/exercises/01-ex1-explain-the-recovery/`; open it after you have a passing answer of your own.
 
-All three cfgs must meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=3" for `KVTrace.crash.cfg`, and "goal met: trace-rejected at=6" for `KVTrace.grader.cfg`. The line below is the one to look for first; you are done when every one of them appears.
+You are done when all three cfgs meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=3" for `KVTrace.crash.cfg`, and "goal met: trace-rejected at=6" for `KVTrace.grader.cfg`.
 
 Done when: `./tla check 14-01-ex1` prints "goal met: trace-accepted".

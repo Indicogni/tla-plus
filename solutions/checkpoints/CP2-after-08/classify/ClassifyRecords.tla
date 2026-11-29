@@ -6,7 +6,8 @@
    it receives a request for. Abstracted away: everything after the pick. *)
 EXTENDS Naturals
 
-CONSTANT Orders   \* model values; the cfgs use {o1, o2}
+CONSTANT Orders   \* model values; the cfgs use {o1, o2}, so the set the
+                  \* colon form sends holds two records, not one
 
 \* The set of every pick request: a set of records, one per order.
 Messages == [type : {"pick"}, order : Orders]

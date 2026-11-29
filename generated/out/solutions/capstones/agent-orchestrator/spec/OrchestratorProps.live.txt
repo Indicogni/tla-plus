@@ -3,5 +3,6 @@ parse ok
 model check: no violation found in 1890 distinct states (6477 generated, depth 15)
 expected outcome met: pass
 coverage: all 9 actions fired
+witness RetryInFlightAfterRun reached (trace of 7 states)
 witness AllDoneAfterCrash reached (trace of 13 states)
 witness CancelledOutOfBudget reached (trace of 10 states)

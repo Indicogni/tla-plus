@@ -553,7 +553,7 @@ function build(fig, data, variants, api) {
     const cols = path.map((p, k) => ({ ...p, k }));
     tlHead.replaceChildren(h('th', { scope: 'col', text: 'Step' }),
       ...cols.map((c) => h('th', { scope: 'col', class: loop !== null && c.k >= loop ? 'in-loop' : '' }, h('span', { text: String(c.k + 1) }), h('span', { class: 'sg-sid', text: `s${c.id}` }))),
-      loop !== null ? h('th', { scope: 'col', class: 'in-loop' }, h('span', { 'aria-hidden': 'true', text: '↩' }), h('span', { class: 'vh', text: 'loop' })) : null);
+      ...(loop !== null ? [h('th', { scope: 'col', class: 'in-loop' }, h('span', { 'aria-hidden': 'true', text: '↩' }), h('span', { class: 'vh', text: 'loop' }))] : []));
     const rows = [];
     for (const v of data.vars) {
       rows.push(h('tr', { class: 'sg-var' }, h('th', { scope: 'row' }, h('code', { text: v })),

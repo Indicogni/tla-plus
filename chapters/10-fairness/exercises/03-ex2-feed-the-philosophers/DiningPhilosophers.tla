@@ -3,9 +3,9 @@
 --------------------------- MODULE DiningPhilosophers ---------------------------
 (* N philosophers sit at a round table with one fork between each pair of
    neighbours. A philosopher needs both of their forks to eat and picks them
-   up one at a time. Philosopher 0 is left-handed: it reaches for the other
-   fork first, and that asymmetry is what rules out the circular wait. It
-   abstracts away thinking, eating and how long either takes. *)
+   up one at a time. Philosopher 0 reaches for its right fork first, the
+   others for their left, and that asymmetry is what rules out the circular
+   wait. It abstracts away thinking, eating and how long either takes. *)
 EXTENDS Integers
 
 CONSTANT N  \* philosophers, numbered 0..N-1; the cfg uses 3, the smallest

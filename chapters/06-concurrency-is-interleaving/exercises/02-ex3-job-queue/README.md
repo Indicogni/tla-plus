@@ -31,12 +31,12 @@ Steps:
 2. Decide where the labels go before you write any action. One label per point in the loop where another worker could step in. The skeleton already commits you to three: `"take"`, `"run"` and `"done"`. Say to yourself why `pop_head()` and the `if` share a label.
 3. Fill gaps g1 to g8 in `JobQueue.tla`, then gap g1 in `JobQueue.cfg`: the spec, two workers, three jobs, and every invariant worth checking. `Head(s)` and `Tail(s)` from the standard module `Sequences` give the first element of a sequence and the rest.
 4. Run the check until it passes with full coverage and both witnesses.
-5. Read the trace of `MCJobQueueSplit.cfg`, and ten minutes are well spent here: which job runs twice, and what happens to the job behind it?
+5. Read the trace of `MCJobQueueSplit.cfg`: which job runs twice, and what happens to the job behind it?
 
-The check also runs two course-written cfgs that test your requirements, so that `TRUE` cannot pass for them. `MCJobQueueSplit.cfg` runs your workers against an older library whose `pop_head()` read the head and then removed it in two calls; your `NoJobTwice` must report a violation there. `MCJobQueueDrop.cfg` runs them against a queue that can lose its first job; your `NoJobLost` must report a violation there. Leave the two `MC` files as they are.
+The check also runs course-written cfgs that test your requirements. `MCJobQueueReqs.cfg` runs your `Spec` with `NoJobTwice` and `NoJobLost` whatever your own cfg checks, and checks that a worker holds a job only at `"run"`. `MCJobQueueSplit.cfg` runs your workers against an older library whose `pop_head()` read the head and then removed it in two calls; your `NoJobTwice` must report a violation there, so `TRUE` cannot pass. `MCJobQueueDrop.cfg` runs them against a queue that can lose its first job; your `NoJobLost` must report a violation there. Leave the `MC` files as they are.
 
 Hints: `HINTS.md`, under "06-02-ex3 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/02-ex3-job-queue/`; open it after you have a passing answer of your own.
 
-All three cfgs must meet their goals: "goal met: pass" for `JobQueue.cfg`, "goal met: violation NoJobTwice" for `MCJobQueueSplit.cfg`, and "goal met: violation NoJobLost" for `MCJobQueueDrop.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
+All four cfgs must meet their goals: "goal met: pass" for `JobQueue.cfg` and `MCJobQueueReqs.cfg`, "goal met: violation NoJobTwice" for `MCJobQueueSplit.cfg`, and "goal met: violation NoJobLost" for `MCJobQueueDrop.cfg`.
 
 Done when: `./tla check 06-02-ex3` prints "goal met: pass".

@@ -30,11 +30,11 @@ so try `t` for order `o` gets the key `<< o, t >>`. The requirement is `NoDouble
 id: a
 kind: choice
 prompt: TLC checks NoDoubleCharge on NaiveRetry. What will it report?
-choice: x | No violation: the server never charges the same key twice. | misc=retry-is-new-request
-choice: y | A violation: one order, two tries, two keys, two charges. | correct
-choice: z | A violation, but only when the network duplicates a request. | misc=faults-need-actions
-feedback: x | True, and beside the point. The server deduplicates keys, and the client gave the retry a new key. To the server, the retry is a different payment.
-feedback: z | No duplicate is needed. The client's own retry is the second request. A network copy and a retry look the same to the server; here they do not even have the same key.
+choice: x | A violation: one order, two tries, two keys, two charges. | correct
+choice: y | A violation, but only when the network duplicates a request. | misc=faults-need-actions
+choice: z | No violation: the server never charges the same key twice. | misc=retry-is-new-request
+feedback: y | No duplicate is needed. The client's own retry is the second request. A network copy and a retry look the same to the server; here they do not even have the same key.
+feedback: z | True, and beside the point. The server deduplicates keys, and the client gave the retry a new key. To the server, the retry is a different payment.
 ```
 
 `specs/PaymentRetry.tla` is the same spec with `Key(o, t) == o`: one key per order, reused on every try.
@@ -44,10 +44,10 @@ id: b
 kind: choice
 prompt: In PaymentRetry, the client retries order o1. Its new request record is exactly the old one. What does the retry step change?
 choice: x | requests now holds two copies of the record. | misc=set-holds-copies
-choice: y | Only tries: the record is already in requests. | correct
-choice: z | Nothing at all, so TLC treats the retry as a stuttering step. | misc=state-is-one-variable
+choice: y | Nothing at all, so TLC treats the retry as a stuttering step. | misc=state-is-one-variable
+choice: z | Only tries: the record is already in requests. | correct
 feedback: x | requests is a set. Adding an element it already holds leaves it as it was (08-03).
-feedback: z | tries[o1] goes up by one, so the step changes a variable and is not stuttering. Only the network stays the same.
+feedback: y | tries[o1] goes up by one, so the step changes a variable and is not stuttering. Only the network stays the same.
 ```
 
 ## LAB
@@ -73,7 +73,7 @@ Only `tries` changes. The retry sends the record `[order |-> o1, key |-> o1]` ag
 
 If you picked "no violation", you checked the server's rule and found it sound. It is sound. The bug is in what the key identifies. An operation is *idempotent* when doing it twice has the same effect as doing it once. "Charge for key k" is idempotent. "Charge for this attempt" is not, because every attempt is new. The key has to name the thing that must happen once: the payment, not the try.
 
-Why does this matter so much on a network? Because the client can never know whether its request arrived. No reply means one of two things. Either the request was lost or is still in flight, and nothing was charged; or the reply was lost or is still in flight, and the charge happened. The client cannot tell which. Its only safe move is to ask again in a way the server can recognise as the same question, and even that is safe only if the server keeps the key long enough and records it in the same step as the work (the three questions below).
+On a network, the client can never know whether its request arrived. No reply means one of two things. Either the request was lost or is still in flight, and nothing was charged; or the reply was lost or is still in flight, and the charge happened. The client cannot tell which. Its only safe move is to ask again in a way the server can recognise as the same question.
 
 :::fold Write something before opening: the client could avoid retrying altogether. Why is that not a fix?
 Then a lost request means an order never paid for, and the client cannot tell that case from a lost reply. Every retry policy picks a side: retry and risk a duplicate, or don't and risk a loss. "At least once" plus an idempotent receiver is how you get the effect of "once" from a network that offers neither. Notice the wording: the effect is once. The messages are not.
@@ -83,7 +83,7 @@ Then a lost request means an order never paid for, and the client cannot tell th
 TLC found no violation of `NoDoubleCharge` or `PaidMeansCharged` (the client never believes an order is paid that was never charged) in the model with two orders and `MaxTries = 2`, where every action fires and the witness `PaidAfterRetry`, an order paid after a retry, is reached. The cfg uses two orders so that "one charge per key" cannot be confused with "one charge in total": with a single order, the two rules allow the same behaviors.
 :::
 
-The same shape is everywhere. Look at the running system. In `specs/TaskBoard.tla` a worker asks the board for a task by sending a claim, and claims, like everything on a set network, can arrive twice. "Give me a task" is not idempotent: a board that answers every claim with a fresh task gives one worker two tasks, and the worker only ever works on one. The other task is assigned and abandoned. The fix has to make the claim idempotent.
+In `specs/TaskBoard.tla` a worker asks the board for a task by sending a claim, and claims, like everything on a set network, can arrive twice. "Give me a task" is not idempotent: a board that answers every claim with a fresh task gives one worker two tasks, and the worker only ever works on one. The other task is assigned and abandoned. The fix has to make the claim idempotent.
 
 :::fold Write something before opening: what does the board already know that would let a second copy of the same claim change nothing? And who answers the copy?
 The board records who holds which task, so it can tell a worker that already holds one from a worker that holds none. A copy of a claim from the first kind needs no new task, and no new grant either: the grant for the first copy is still in the network, and the network may hand it over as often as it likes. The Core exercise has you write that rule as a guard.

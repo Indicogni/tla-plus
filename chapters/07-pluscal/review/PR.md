@@ -4,7 +4,7 @@
 
 **From:** a teammate on the release tooling team
 
-Releases feel slow: the installer upload takes minutes, and only then does `latest` move. I changed the pipeline to move `latest` first and upload second, so the new version shows up on the download page straight away. I updated our PlusCal model of the pipeline to match, with one label per call to the object store, as the pipeline makes them.
+Releases feel slow: the installer upload takes minutes, and only then does `latest` move. I changed the pipeline to move `latest` first and upload second, so the new version shows up on the download page straight away. I updated our PlusCal model to match, with one label per call to the object store.
 
 Moving `latest` and uploading the installer write two different keys, so they are two independent writes. Each one is still a single atomic call, and both still happen. It is the same pipeline with two independent writes reordered.
 
@@ -15,5 +15,3 @@ How I checked it:
 - a client downloads the old installer in some runs and the new one in others (`GotOld` and `GotNew` are both reached), so the model is not vacuous.
 
 `ReleasePointer.cfg` also names `NoBrokenDownload`, as before.
-
-Next up: deleting installers older than two releases.

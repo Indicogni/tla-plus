@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP2 transfer · Answers
 
-Compare these with your first answers to the original prompts, by hand: nothing records probe answers yet. A probe you got right in the chapter and wrong here is the one to revisit.
+Compare these with your first answers to the original prompts, by hand; the course does not record probe answers. A probe you got right in the chapter and wrong here is the one to revisit.
 
-**Probe 1** re-poses 05-02 a (the seating chart as a function). **Answer: x) 81.**
+**Probe 1** re-poses 05-02 a and b (counting a function set, then the states TLC reaches). **Answer: x) 81.**
 
 A function in `[Rooms -> Modes]` picks one mode for every room at once. Each of the four rooms has three choices, made independently, so there are 3 × 3 × 3 × 3 of them. Every one is reachable, because any room can change on its own, and each is one state. `RoomModes.cfg` in this folder runs exactly this model; the summary line of `./tla check solutions/checkpoints/CP2-after-08/transfer/RoomModes.cfg` gives the count.
 

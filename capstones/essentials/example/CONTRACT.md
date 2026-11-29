@@ -56,7 +56,7 @@ A build is accepted when all of these pass:
 2. Three tests, each derived from a counterexample, run against the real handler and a real database at its production isolation level:
    - **two tabs** (`MCTwoStepReset`): submit the same token from two concurrent requests, released together. Exactly one succeeds; the password changes once. Repeat it many times.
    - **replaced link** (`MCKeepOldLinks`, `MCAcceptStaleLinks`): request twice, submit the first token. Refused.
-   - **late mail** (`MCClockOnArrival`): create a link, hold its email past the lifetime, then deliver and submit it. Refused.
+   - **lost mail** (`MCClockOnArrival`): create a link and deliver no email. Once the lifetime has passed, submit its token directly. Refused.
 3. Any change to a protected file is reviewed on its own, and the reviewer reruns the first acceptance check and compares the witness and coverage lines with the previous run.
 
 Acceptance covers the model's two links and two tabs, and the runs the tests made. It does not cover every interleaving of the real code: the tests sample them. Checking the code's own logs against the spec (chapter 14's trace validation) would cover more, and is not done here.

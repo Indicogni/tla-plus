@@ -7,7 +7,7 @@ revisit: 05-01
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # rep-05 · Count with a filter
 
-**Tier:** idiom rep. **Time:** about 10 minutes. AI is allowed for reps, as for Warm-up and Core practice; it will not make you faster at the thing a rep trains, and a rep it makes green by editing a cfg is not done.
+**Tier:** idiom rep. **Time:** about 10 minutes.
 
 A guest enters the sauna only if fewer than `Seats` guests are inside. The guard is written; the set it counts is not.
 

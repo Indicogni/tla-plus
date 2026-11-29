@@ -45,7 +45,7 @@ Pay(o) == FALSE                              \* GAP
 Retry(o) == FALSE                            \* GAP
 \* <<< GAP g4
 
-\* >>> GAP g5 (capstone): the shop handles one delivery in one transaction: credit unless the id is in the dedup table, record the id, acknowledge.
+\* >>> GAP g5 (capstone): the shop handles one delivery in one transaction: take the event off the network, credit unless the id is in the dedup table, record the id, acknowledge.
 Handle(o) == FALSE                           \* GAP
 \* <<< GAP g5
 

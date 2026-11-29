@@ -4,7 +4,7 @@
 (* A lock with three wheels, each showing a digit from 0 to 2, and the code
    2-0-1. While the lock is shut you may turn any wheel one click either way;
    it opens only at the code, and you may shut it again. It abstracts away
-   the shackle, the springs and how fast hands move. Three digits per wheel
+   the springs and how fast hands move. Three digits per wheel
    keep the whole graph small enough to read. This is the lock from the
    lesson, with one requirement still to write. *)
 EXTENDS Naturals

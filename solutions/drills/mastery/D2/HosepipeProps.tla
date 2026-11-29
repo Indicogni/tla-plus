@@ -20,7 +20,8 @@ Ref == INSTANCE GateRef WITH wants <- {p \in Plots : gardener[p] = "waiting"},
                              turn <- {p \in Plots : gardener[p] = "watering"}
 \* <<< GAP g3
 
-\* For your own runs of HosepipeProps.live.cfg: the cfg names these two.
+\* For your own runs of HosepipeProps.live.cfg: the cfg names these three.
 FollowsRota == Ref!Spec
 RotaLiveness == Ref!Liveness
+RotaTurnTaken == Ref!TurnTaken
 =============================================================================

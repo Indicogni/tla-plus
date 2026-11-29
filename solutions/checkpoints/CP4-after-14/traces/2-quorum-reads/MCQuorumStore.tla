@@ -15,4 +15,8 @@ ShortestShape ==
 
 \* Witness: a read has run, which needs a write to succeed first.
 ReadDone == result # "none"
+
+\* Witness for ShortestShape: a violating state within five states, so its
+\* pass is not vacuous.
+ShortViolation == TLCGet("level") <= 5 /\ ~ReadsLatest
 =============================================================================

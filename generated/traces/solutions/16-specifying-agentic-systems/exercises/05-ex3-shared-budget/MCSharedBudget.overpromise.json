@@ -1,0 +1,237 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/05-ex3-shared-budget/MCSharedBudget.overpromise",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NeverOverspent"},
+  "vars": ["spent", "holding", "used"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "spent": 0,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              false
+            ],
+            [
+              {"mv": "w2"},
+              false
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "0", "holding": "(w1 :> FALSE @@ w2 :> FALSE)", "used": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "OverReserve",
+      "v": {
+        "spent": 0,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              true
+            ],
+            [
+              {"mv": "w2"},
+              false
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "0", "holding": "(w1 :> TRUE @@ w2 :> FALSE)", "used": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "OverReserve",
+      "v": {
+        "spent": 0,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              true
+            ],
+            [
+              {"mv": "w2"},
+              true
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              0
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "0", "holding": "(w1 :> TRUE @@ w2 :> TRUE)", "used": "(w1 :> 0 @@ w2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "OverpromiseNext",
+      "v": {
+        "spent": 1,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              false
+            ],
+            [
+              {"mv": "w2"},
+              true
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              1
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "1", "holding": "(w1 :> FALSE @@ w2 :> TRUE)", "used": "(w1 :> 1 @@ w2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "OverReserve",
+      "v": {
+        "spent": 1,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              true
+            ],
+            [
+              {"mv": "w2"},
+              true
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              1
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "1", "holding": "(w1 :> TRUE @@ w2 :> TRUE)", "used": "(w1 :> 1 @@ w2 :> 0)"}
+    },
+    {
+      "n": 6,
+      "action": "OverpromiseNext",
+      "v": {
+        "spent": 2,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              false
+            ],
+            [
+              {"mv": "w2"},
+              true
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              2
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "2", "holding": "(w1 :> FALSE @@ w2 :> TRUE)", "used": "(w1 :> 2 @@ w2 :> 0)"}
+    },
+    {
+      "n": 7,
+      "action": "OverReserve",
+      "v": {
+        "spent": 2,
+        "holding": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              true
+            ],
+            [
+              {"mv": "w2"},
+              true
+            ]
+          ]
+        },
+        "used": {
+          "fn": [
+            [
+              {"mv": "w1"},
+              2
+            ],
+            [
+              {"mv": "w2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"spent": "2", "holding": "(w1 :> TRUE @@ w2 :> TRUE)", "used": "(w1 :> 2 @@ w2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

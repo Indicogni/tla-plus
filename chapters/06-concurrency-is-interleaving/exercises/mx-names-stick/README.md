@@ -20,6 +20,6 @@ The check also runs `MCTaskBoard.cfg`, the course's own test of your property: o
 
 Hints: `HINTS.md`, under "06-mx hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/mx-names-stick/`; open it after you have an answer of your own.
 
-All three cfgs must meet their goals: "goal met: property OwnerSticks" for `TaskBoard.cfg` and `MCTaskBoardReuse.cfg`, and "goal met: pass" for `MCTaskBoard.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
+All three cfgs must meet their goals: "goal met: property OwnerSticks" for `TaskBoard.cfg` and `MCTaskBoardReuse.cfg`, and "goal met: pass" for `MCTaskBoard.cfg`.
 
 Done when: `./tla check 06-mx` prints "goal met: property OwnerSticks".

@@ -28,9 +28,9 @@ The spec uses its own names (`owner`, `srvTicks`, `Guard`), so you have to read 
    ./tla ai-check chapters/13-distributed-systems/ai/2-correct-lease/output/RenewableLease.tla
    ```
 
-   Most mutants survive. For each survivor, decide: a gap in the properties, or a change that cannot matter in this model? Several of them touch guards of `Renew`. What does that say about those guards?
+   For each survivor, decide: a gap in the properties, or a change that cannot matter in this model? Several of them touch guards of `Renew`. What does that say about those guards?
 3. The message predicts that more lag than `Guard` covers breaks `Exclusive`, and says it has not checked. Decide how you would check it without changing `output/`.
-4. Write your verdict in `NOTES.md`: correct or flawed, and the three pieces of evidence you would put in a review.
+4. Write your verdict in `NOTES.md`, under 13-04: correct or flawed, and the three pieces of evidence you would put in a review.
 
 You change no files under `output/`.
 

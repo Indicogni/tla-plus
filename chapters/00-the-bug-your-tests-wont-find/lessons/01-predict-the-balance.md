@@ -12,7 +12,7 @@ skills: [counterexamples, evidence]
 
 ## RECALL
 
-This is the first lesson, so there is nothing to recall yet. From the next lesson on, this beat shows three short review cards from earlier lessons. You can always skip them.
+This is the first lesson, so there is nothing to recall yet. Later lessons open with up to three short review cards from earlier lessons. You can always skip them.
 
 ## COMMIT
 
@@ -34,26 +34,26 @@ Account `a` holds 100. Two requests arrive at the same moment. One sends 30 from
 id: a
 kind: choice
 prompt: Account `a` holds 100. Two calls to transfer() run at once: one sends 30 from `a` to `b`, the other sends 50 from `a` to `c`. Both finish without raising an error. Which final balances of `a` are possible?
-choice: w | Only 20. Each transfer takes its amount out, 100 - 30 - 50 = 20, and 200 passing tests would have caught anything else. | misc=assumes-atomic-steps
-choice: x | 20 or 70, but never 50. | misc=assumes-impossible
-choice: y | 20, 50 or 70. | correct
+choice: w | 20, 50 or 70. | correct
+choice: x | Only 20. Each transfer takes its amount out, 100 - 30 - 50 = 20, and 200 passing tests would have caught anything else. | misc=assumes-atomic-steps
+choice: y | 20 or 70, but never 50. | misc=assumes-impossible
 choice: z | 20, 50, 70, or even less than 20: working from a stale balance, the funds checks can let the account be overdrawn. | misc=assumes-impossible
-feedback: w | The arithmetic is right, but it treats each transfer as one event that runs from its first line to its last with nothing in between. And tests only report on the situations they create. Look for a gap between the line that reads the balance and the line that writes it.
-feedback: x | You saw that the 50 can go missing when the other transfer writes last. Now swap the roles. Which transfer writes last is up to the scheduler, so either debit can be the one that disappears.
-feedback: y | Right. Two of those three balances are wrong, and both come from the same gap in the code.
-feedback: z | Both funds checks do pass on the same stale balance. But each write is that transfer's own copy minus its own amount, and its check made sure the copy covered the amount, so no write goes below zero. Here a stale read loses a debit. It never takes out more than was asked.
+feedback: w | Right. Two of those three balances are wrong, and both come from the same gap in the code.
+feedback: x | The arithmetic is right, but it treats each transfer as one event that runs from its first line to its last with nothing in between. And tests only report on the situations they create. Look for a gap between the line that reads the balance and the line that writes it.
+feedback: y | You saw that the 50 can go missing when the other transfer writes last. Now swap the roles. Which transfer writes last is up to the scheduler, so either debit can be the one that disappears.
+feedback: z | Both funds checks do pass on the same stale balance. But each write is that transfer's own copy minus its own amount, and its check made sure the copy covered the amount, so no write goes below zero. Here the stale read loses a debit. With amounts that add up to more than 100, the same stale read would let both checks pass and pay out more than the account held, still without a negative balance.
 ```
 
 ```commit
 id: b
 kind: choice
 prompt: How many of the 200 tests ever have two calls to transfer() in flight at the same time?
-choice: x | Most of them: the suite is large. | misc=tests-cover-interleavings
+choice: x | None of them. | correct
 choice: y | A quarter of them: the "two transfers in a row" tests make two transfers from the same account. | misc=tests-cover-interleavings
-choice: z | None of them. | correct
-feedback: x | Size is not the same as reach. A thousand tests that each call transfer() once explore the same single situation a thousand times, with different numbers.
+choice: z | Most of them: the suite is large. | misc=tests-cover-interleavings
+feedback: x | Right. Every test calls transfer() and waits for it to return before doing anything else.
 feedback: y | Those tests make two transfers, but one after the other: the second call starts after the first has returned. Two calls in a row are not two calls at once.
-feedback: z | Right. Every test calls transfer() and waits for it to return before doing anything else.
+feedback: z | Size is not the same as reach. A thousand tests that each call transfer() once explore the same single situation a thousand times, with different numbers.
 ```
 
 ## LAB
@@ -70,10 +70,6 @@ The leaves show three different final balances. The expected one is 20, which is
 :::reveal b
 None. Open `impl/py/test_transfer.py` and look at the four checks. Each one builds a fresh ledger, calls `transfer()`, waits for it to return, and then checks the result. The two-in-a-row check calls it two times, one after the other. No test ever has two calls running at once, so no test can see what happens when they overlap.
 :::
-
-**TLC's counterexample.** The lab shows every run. TLC can also hunt for a single bad one. Below, it was asked to check one claim: the money left in `a` plus the money paid out never comes to more than 100. It stopped at the first state where that claim is false and printed the shortest run that gets there. Lesson 00-03 has you run this yourself and reads it line by line. For now, find the two Reads at the top: both transfers read the balance before either one writes it back.
-
-:::expected 00-the-bug-your-tests-wont-find/specs/Transfer
 
 ## REASON
 
@@ -105,9 +101,9 @@ Both reads must happen before either debit. Then both transfers compute from the
 
 So why does a suite of 200 passing tests say nothing about this? Because a test only reports on the situations it creates. Every test here runs one call to `transfer()` to completion before the next starts. Of all the ways the two transfers' steps can be ordered, the tests only ever produce the two where one transfer runs from start to finish before the other begins. The bad orders need a second transfer to start while the first is still between its Read and its Debit. No sequential test can make that happen.
 
-Be honest about the other side too. Stress tests do catch some races. If you started thousands of threads that all called `transfer()` and checked the total afterwards, you might see a wrong balance. You might also not. The window is narrow: the other transfer has to read after this one reads and before this one writes, and that gap lasts a tiny fraction of the time each request takes. Whether a stress run lands in it depends on the machine, the interpreter and the load. A test that fails once in a while is a flaky test, and flaky tests tend to get rerun until they are green.
+Be honest about the other side too. Stress tests do catch some races. If you started thousands of threads that all called `transfer()` and checked the total afterwards, you might see a wrong balance. You might also not. The window is narrow: the other transfer has to read after this one reads and before this one writes, and that gap lasts a tiny fraction of the time each request takes. Whether a stress run lands in it depends on the machine, the interpreter and the load. A test that fails once in a while looks flaky, and a rerun that passes says nothing about the race.
 
-A test samples the possible orders. The model checker you will meet in this course, TLC, covers all of them, within the model's bounds. It does not list the orders one by one. It visits every state the model can reach and checks the claim in each one. A claim about single states that holds in every reachable state holds along every order, because every order passes only through reachable states. The tree in the lab was not drawn by hand. TLC produced it from `specs/Transfer.tla`, a short description of the same three steps.
+A test samples the possible orders. The model checker you will meet in this course, TLC, covers all of them, within the model's bounds. It does not list the orders one by one. It visits every state the model can reach and checks a claim you give it, such as "the account plus what was paid out never exceeds 100", in each one. A claim about single states that holds in every reachable state holds along every order, because every order passes only through reachable states. The tree in the lab was not drawn by hand. It is TLC's state graph of `specs/Transfer.tla`, a short description of the same three steps, unfolded so that each path appears on its own.
 
 :::tlc src=chapters/00-the-bug-your-tests-wont-find/specs/Transfer.tla
 In `Transfer.tla`, each transfer has three named steps, `Read(t)`, `Debit(t)` and `Credit(t)`, and the next step of the whole system is a step by either transfer. TLC starts from the initial state, tries every step that is possible in it, and repeats for every new state it finds, until no new states appear. That is why the lab can show you all the orders: TLC has visited every state reachable from the start.
@@ -133,7 +129,7 @@ The lab's data comes from this command, run from the repository root. Lesson 00-
 ./tla check 00-01
 ```
 
-It runs both configurations this lesson uses: the one behind the lab, and the one behind TLC's counterexample above. The lab's block reads:
+It runs the configuration behind the lab and prints:
 
 {{output 00-the-bug-your-tests-wont-find/specs/Transfer.explore}}
 
@@ -150,12 +146,12 @@ Now fill in the two blanks for this order: `T2` reads, `T1` reads, `T1` debits, 
 **Core.** Find, in the lab, a leaf that ends at 70 and a leaf that ends at 20 whose paths both start with `T1` reading. Write down each path as a list of steps. Then say in one sentence what the two paths do differently.
 
 :::fold Write something before opening: what separates the two paths?
-In the path to 70, `T2` reads before `T1` debits, so both transfers work from 100 and `T2` debits first, then `T1` writes over it. In the path to 20, `T1` debits before `T2` reads. The only thing that matters is whether `T2`'s read lands inside `T1`'s window between Read and Debit.
+In the path to 70, `T2` reads before `T1` debits, so both transfers work from 100 and `T2` debits first, then `T1` writes over it. In the path to 20, `T1` debits before `T2` reads. Whether the balance goes wrong depends only on whether `T2`'s read lands inside `T1`'s window between Read and Debit. Which wrong value you get depends on which debit lands last.
 :::
 
 ## EXPLAIN IT
 
-Open `NOTES.md` in this chapter's folder and answer the three prompts under 00-01. If the file is missing, `./tla notes 00` writes it. Then compare your answers with "00-01 check your explanation" in `HINTS.md`. You grade yourself here, and the course says so plainly: the point is to put the idea in your own words.
+Open `NOTES.md` in this chapter's folder and answer the three prompts under 00-01. If the file is missing, `./tla notes 00` writes it. Then compare your answers with "00-01 check your explanation" in `HINTS.md`. You grade yourself here: the point is to put the idea in your own words.
 
 ```text
 What I built, and why it is correct:

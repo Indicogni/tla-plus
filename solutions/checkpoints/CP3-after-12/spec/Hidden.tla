@@ -68,10 +68,10 @@ AckLostSeen == service = "paging" /\ engineer = "aware" /\ net = {}
 \* @lesson 08-03
 StrayPageAfterAck == service = "acked" /\ "page" \in net
 
-\* A stray page reached the phone after the alert closed, and the phone
-\* answered it: the phone cannot see the service.
+\* The alert has closed, and the phone can still answer a stray page: the
+\* phone cannot see the service.
 \* @lesson 08-05
-StrayAckAfterAck == service = "acked" /\ "ack" \in net
+StrayPageAnswerable == service = "acked" /\ ENABLED Answer
 
 \* @lesson 10-05
 BothInFlight == "page" \in net /\ "ack" \in net

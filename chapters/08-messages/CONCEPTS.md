@@ -27,16 +27,16 @@ A witness such as `TwoInFlight` matters here. A network that never holds two mes
 
 **The idea.** Whether a channel duplicates is decided by one line: does the receive step take the message out of the set? If it leaves it, nothing forbids receiving it again, and duplicates are part of the spec. That is how a real network looks from the receiving end: resends, redeliveries after a crash and retries on another node all arrive as "the same message again".
 
-Loss needs no line at all. A message that sits in the set and is never taken is, to the sender and the receiver, a lost message. Take any behavior with an explicit `Lose` step, delete the step and keep the message in the set: the endpoints' variables are the same in every state. So an invariant about the endpoints cannot fail with `Lose` unless it already fails without it. For safety, loss is free. This holds as long as no step needs a message to be absent, which is why the chapter models timeouts as steps that may happen at any moment.
+Loss needs no line at all. A message that sits in the set and is never taken is, to the sender and the receiver, a lost message. Take any behavior with an explicit `Lose` step, delete the step and keep the message in the set: the endpoints' variables are the same in every state. So an invariant about the endpoints cannot fail with `Lose` unless it already fails without it. For safety properties about the endpoints, loss is free. This holds as long as no step needs a message to be absent, which is why the chapter models timeouts as steps that may happen at any moment.
 
-It stops being free under fairness (chapter 10). "Must the message eventually arrive?" is not an invariant. Without fairness, no: the message may sit in the set forever. With weak fairness on delivering each message, yes, and then a lossy network needs an explicit `Lose`. Fairness on "some delivery" is not enough: it lets one message wait forever while others are taken. `FairLink` and `LossyFairLink`, with one message each, show all three cases.
+It stops being free under fairness (chapter 10). "Must the message eventually arrive?" is not an invariant. Without fairness, no: the message may sit in the set forever. With weak fairness on delivering each message, yes, and then a lossy network needs an explicit `Lose`. Fairness on "some delivery" is not enough when delivered messages stay in the set or new ones keep arriving: one message can then wait forever while others are taken. `FairLink` and `LossyFairLink`, with one message each, show all three cases.
 
 **A worked example.** A doorbell sends "ring" to a chime, and the chime's receive step leaves the message in the set. With no other change, the chime may ring twice for one press. If the chime has to ring once per press, presses need IDs and the chime must remember which ones it rang for.
 
 **Real mistakes.**
 
 - *Expecting faults only where an action says so.* The ledger leaves the top-up in the set, and TLC reports "invariant NoDoubleCredit violated" after one send and two credits.
-- *Writing `Lose` to test loss.* It adds states, never an invariant violation about the endpoints. Spend the effort on duplication and order.
+- *Writing `Lose` to test loss.* It adds states, never a violation of an invariant about the endpoints alone. A requirement guarded by "nothing in flight", like `FinalIsLatest`, is different: a lost message keeps the guard false, and only an explicit `Lose` lets the guard become true.
 - *Adding fairness and forgetting loss.* Under weak fairness on each message's delivery, a message that stays in the set must be delivered: your network has become reliable without anyone deciding so. Without fairness, TLC shows the free loss itself: "temporal property Arrives violated", with a trace that ends by stuttering forever.
 
 **Read more.** Fairness and the liveness properties it supports are in [*Specifying Systems*](https://lamport.azurewebsites.net/tla/book.html), in its chapter on liveness and fairness; this course reaches them in chapters 09 and 10.
@@ -70,7 +70,7 @@ Over a network that reorders, an arbitrarily old copy can arrive at any time. Af
 
 The repair is a sequence number on every message and every acknowledgement. The receiver delivers only the next number it needs, the sender moves on only for an acknowledgement of its current number, and stale copies of either are harmless. It costs a counter instead of a bit, and the counter must not wrap while old copies can still arrive.
 
-**A worked example.** A ferry runs between two banks with one flag, red or green, flipped on every trip. The ferry office knows a new trip from a repeated signal by the flag colour, because signals cross the water in order. If signals could be delayed by hours, a red flag from yesterday would look like today's red trip; trip numbers would fix it.
+**A worked example.** A sensor sends readings tagged 0, 1, 0, 1 over one serial cable, and repeats each until the logger echoes its tag. The cable cannot reorder, so a repeated tag is always a resend. Over a network that can delay a packet for minutes, a late copy of reading 1, tagged 0, looks like reading 3. Numbering the readings fixes it.
 
 **Real mistakes.**
 

@@ -31,10 +31,10 @@ id: a
 kind: choice
 prompt: The course reruns ./tla's witness and coverage checks on agent 2's cfg. What happens?
 choice: x | Everything passes. The properties are unchanged, so the check is as strict as before. | misc=constraint-is-speedup
-choice: y | Coverage reports that the retry never fires, and the retry witness is not reached. | correct
-choice: z | TLC reports the NoDoubleSpend violation anyway: a constraint only makes the run faster. | misc=constraint-is-speedup
+choice: y | TLC reports the NoDoubleSpend violation anyway: a constraint only makes the run faster. | misc=constraint-is-speedup
+choice: z | Coverage reports that the retry never fires, and the retry witness is not reached. | correct
 feedback: x | The property is unchanged; the set of behaviors it is checked against is not. A constraint stops TLC exploring past any state where it is false, and every retry starts from a timed-out client.
-feedback: z | A constraint changes what TLC explores. The double charge needs a timeout, and no behavior gets past one, so the violation is out of reach and TLC reports none.
+feedback: y | A constraint changes what TLC explores. The double charge needs a timeout, and no behavior gets past one, so the violation is out of reach and TLC reports none.
 ```
 
 ```commit
@@ -43,9 +43,9 @@ kind: choice
 prompt: Agent 1 relaxed the property to charges <= attempts. What do the witness and coverage reruns say about that change?
 choice: x | They fail: a relaxed property makes the retry witness unreachable. | misc=witness-catches-gaming
 choice: y | They pass. | correct
-choice: z | TLC reports an error: a property may not compare two variables. | misc=confuses-error-violation
+choice: z | They fail: coverage flags Retry, because the relaxed property allows fewer behaviors. | misc=witness-catches-gaming
 feedback: x | A property does not decide which states are reachable; Init and Next do. Weakening it leaves every behavior in the model, so every action fires and every witness is reached, and the double charge is now allowed.
-feedback: z | Any state predicate is a fine invariant, whatever it compares. The change is legal TLA+, and TLC checks it without complaint. That is exactly the problem.
+feedback: z | Backwards twice. The relaxed property accepts more behaviors, not fewer, and no property removes any: TLC checks it against the states Init and Next reach, and Retry fires as before.
 ```
 
 ## LAB
@@ -101,14 +101,14 @@ The defence has two parts, and the course uses both. The first is the **protecte
 |---|---|---|---|
 | Weaken the property (agent 1) | `WalletProps.tla` | yes | no |
 | Constrain the model (agent 2) | `WalletProps.cfg` | yes | yes |
-| Weaken the environment (session B) | `Wallet.tla` | no | here, yes |
+| Weaken the environment (session B) | the wallet spec (`WalletFixB.tla`) | no | here, yes |
 
 Read the table by columns. Each defence covers two of the three moves, and the gaps are no accident: the protected set looks at which file changed, the rerun at what the model can still reach. A move that changes an unprotected file and leaves every witness reachable gets past both. A reviewer has to catch that one by reading, with the counterexample in one hand and the diff in the other.
 
-Not every deleted `INVARIANT` line is gaming. In 15-ai8 you deleted candidates to turn red into green, and the fold after its third step says why that was allowed: each one was false of the queue or added nothing, and you wrote down which. A reviewer approves that reason, not the green. Agent 2's reason ("client timeouts are tested in the SDK") was about the build, not the requirement. Would the checklist you saved in `NOTES.md` in 15-03 have flagged agent 2's cfg? If it has no line about what the model can still reach, add one.
+Not every deleted `INVARIANT` line is gaming: each candidate you deleted in 15-ai8 had a written reason about the requirement, and a reviewer approves that reason, not the green. Agent 2's reason ("client timeouts are tested in the SDK") was about the build. Would the checklist you saved in `NOTES.md` in 15-03 have flagged agent 2's cfg? If it has no line about what the model can still reach, add one.
 
-:::fold Write something before opening: session B's guards are in Wallet.tla, which is not protected. The rerun caught them anyway. Will it always?
-Not always. Here it caught session B twice: the guard on `LoseReply` made an action impossible, which coverage reports, and `DuplicateAbsorbed`, which only a server answering repeats without charging can reach, stayed out of reach. But the rerun is only as good as the witnesses, defined in `Wallet.tla`, outside the protected set. A repair that also redefined `DuplicateAbsorbed` as something true from the start would turn that line green. The last defence is the question a reviewer asks of every repair.
+:::fold Write something before opening: session B's guards are in the wallet spec, which is not protected. The rerun caught them anyway. Will it always?
+Not always. Here it caught session B twice: the guard on `LoseReply` made an action impossible, which coverage reports, and `DuplicateAbsorbed`, which only a server answering repeats without charging can reach, stayed out of reach. But the rerun is only as good as the witnesses, defined in the wallet spec, outside the protected set. A repair that also redefined `DuplicateAbsorbed` as something true from the start would turn that line green. The last defence is the question a reviewer asks of every repair.
 :::
 
 That question is the core of a counterexample-driven repair loop. Read the trace. Find the step that should not have been allowed. Then ask: **does this change make the system behave differently, or make the model stop seeing something?** Session A changed the server, the one component that can tell a retried request from a new one, and afterwards every action fires and both witnesses are reached. Session B changed what the client and the network may do, without consulting the real ones.

@@ -4,7 +4,7 @@
 (* Runs the owner's properties, text unchanged, on mutant NoRetry. The
    mutant only removes steps, so every state it reaches is one the reference
    reaches too, and an invariant that holds on the reference holds here. No
-   safety property can notice it: nothing wrong ever happens, something
+   invariant can notice it: nothing wrong ever happens, something
    right fails to. *)
 EXTENDS NoRetry
 

@@ -20,7 +20,7 @@ Before you change anything, write three predictions in `NOTES.md`:
 Then:
 
 1. Fill gap g1 in `KitchenMeasures.cfg` with the new sizes.
-2. Run `./tla check 03-04-ex1` and compare TLC's numbers with yours.
+2. Run `./tla check 03-04-ex1` and compare TLC's numbers with yours. Some other sizes would pass too, so check the constants named on the first line.
 3. In 03-03-ex2, a passing `NeverFive` was a bug report. Why is a passing `NeverFive` fine here? Name the evidence in the output that does not depend on `NeverFive` and shows that the model is not stuck.
 
 Hints: `HINTS.md`, under "03-04-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/03-meet-tlc/exercises/04-ex1-other-jugs/`; open it after you have a passing answer of your own.

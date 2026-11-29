@@ -40,8 +40,6 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - y) Progress only. **(correct)**
 - z) Neither.
   - The rule throws out every behavior that stops while a release or an acquire stays possible. That is enough for someone to get the lock; check it against the trace in the lab.
-- w) NoStarvation only.
-  - NoStarvation is the stronger property: it implies Progress. A spec cannot satisfy the stronger one and break the weaker.
 
 ## 10-03 · When WF is not enough
 
@@ -50,8 +48,8 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - x) No violation of either. **(correct)**
 - y) A violation of NoStarvation: the waiting process's Acquire is still disabled whenever the other holds the lock.
   - That was the escape under weak fairness. Strong fairness does not care how often the action is disabled, only whether it keeps coming back. Count how often the waiting process's Acquire is enabled in the favourites loop.
-- z) An error: TLC cannot check strong fairness.
-  - TLC checks `SF_vars` like any other temporal formula. Strong fairness is defined from `ENABLED`, `<<A>>_v`, `[]` and `<>`, all of which TLC can evaluate on a lasso.
+- z) A violation of NoStarvation, with a longer lasso: the scheduler still wins, it just has to let the waiting process see a free lock now and then.
+  - Every moment the waiting process sees a free lock is a moment its Acquire is enabled. A loop that does that once has it enabled infinitely often, and strong fairness then demands an Acquire step.
 
 **10-03 b.** Compared with FairLock.live.cfg, which has no fairness, how many distinct states does the SFSpec run report?
 
@@ -76,8 +74,8 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - x) A violation: nothing in the spec forces anyone to get hungry.
   - Look at the first conjunct of SFEverywhereSpec again. GetHungry is enabled whenever a philosopher is thinking, and strong fairness demands that an action enabled infinitely often happens infinitely often.
 - y) No violation: the spec now says every philosopher gets hungry again and again. **(correct)**
-- z) An error: a property about the environment cannot be checked against a spec.
-  - To TLC, HungryAgain is a temporal formula like any other. It does not know which variables you think of as "the environment". That is your job.
+- z) A violation: TLC gives no fairness to GetHungry, because getting hungry is the environment's choice.
+  - TLC does not know which actions you think of as "the environment". To TLC, SF_vars(GetHungry(p)) is a conjunct like any other, and it is honoured. Keeping fairness off the environment is your job.
 
 ## 10-05 · Where fairness comes from
 

@@ -20,6 +20,8 @@ The two cfgs pull in opposite directions, and that is the point:
 - `AtomicLock.cfg` checks `NoSteal`, the course's property that the lock never passes straight from one client to another. An intent so loose that it allows that fails here.
 - `MCLockServer.cfg` checks that the real server, seen through `holder <- owner`, is a behavior of your intent, with the witness `ShadowHeld` on the shadow. An intent so tight that the server cannot keep it fails here.
 
+Neither cfg pins down `Init`: the server starts with no owner, which a looser `Init` also allows, and `NoSteal` judges only steps. Make yours say exactly what step 2 says. <!-- lint-allow: number reason=a step number of this README's list, not a count -->
+
 Leave `MCLockServer.tla`, `MCLockServer.cfg` and `LockServer.tla` as they are.
 
 Hints: `HINTS.md`, under "11-02-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/11-refinement/exercises/02-ex2-lock-intent/`; open it after you have a passing answer of your own.

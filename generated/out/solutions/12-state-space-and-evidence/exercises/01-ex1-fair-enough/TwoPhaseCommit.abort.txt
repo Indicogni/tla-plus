@@ -1,0 +1,11 @@
+solutions/12-state-space-and-evidence/exercises/01-ex1-fair-enough/TwoPhaseCommit.abort  TwoPhaseCommit.abort.cfg  (Participants={p1, p2, p3})
+parse ok
+model check: temporal property EventuallyCommits violated; trace of 5 states, then stuttering forever; 99 distinct states
+expected outcome met: property EventuallyCommits
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    part = (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working"), coord = "collecting", sent = {}
+  2  GiveUp  part: (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working") -> (p1 :> "working" @@ p2 :> "working" @@ p3 :> "aborted")
+  3  Abort   coord: "collecting" -> "aborted", sent: {} -> {[kind |-> "abort"]}
+  4  GiveUp  part: (p1 :> "working" @@ p2 :> "working" @@ p3 :> "aborted") -> (p1 :> "aborted" @@ p2 :> "working" @@ p3 :> "aborted")
+  5  GiveUp  part: (p1 :> "aborted" @@ p2 :> "working" @@ p3 :> "aborted") -> (p1 :> "aborted" @@ p2 :> "aborted" @@ p3 :> "aborted")
+     (stutter)  nothing changes from here on, forever

@@ -1,0 +1,6 @@
+15-04-ex2  MCClaimReal.ends.cfg  (Cars={c1, c2}, c1=c1, c2=c2)
+parse ok
+model check: deadlock reached; an initial state violates it; 1 distinct states
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  step = 1, inside = {}, count = 0

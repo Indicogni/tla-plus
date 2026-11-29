@@ -8,9 +8,9 @@ gate: true
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # 15 · Distrust fluent specs
 
-Two specs of a bounded retry queue. A teammate drafted one by hand; an AI assistant wrote the other, with a comment on every action and a message saying TLC found nothing wrong. Which one is buggy? Both are, and only one of them looks it.
+Two specs of a bounded retry queue. A teammate drafted one by hand; an AI assistant wrote the other, with a comment on every action and a message saying TLC found nothing wrong. Which one is buggy? Run both before you decide.
 
-Fluent, plausible specs are cheap now. This chapter is about what you do with one: a spec that parses, reads well, and passes its author's own check. You learn the failure taxonomy the course uses for AI output, a clinic routine that runs the tools before you read, mutation testing as a measurement of a property set, how to refute a bug claim by replaying its trace, and how a check gets gamed: a weakened property, a constraint that hides the bug, a repair that makes the world too polite to fail. AI is shown in both directions. Two of the clinic's specs are correct, and an assistant's invariant list catches mutants the course's own list misses.
+Fluent, plausible specs are cheap now. This chapter is about what you do with one: a spec that parses, reads well, and passes its author's own check. You learn the failure taxonomy the course uses for AI output, a clinic routine that runs the tools before you read, mutation testing as a measurement of a property set, how to refute a bug claim by replaying its trace, and how a check gets gamed: a weakened property, a constraint that hides the bug, a repair that makes the world too polite to fail. AI is shown in both directions. Two of the clinic's specs are correct, and one lesson measures an assistant's invariant list against the course's own.
 
 ## Before you start
 

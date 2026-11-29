@@ -29,7 +29,7 @@ One card from 14-02 on why acceptance is an invariant that fails, one from 14-01
 8  {"op":"put","k":"b","v":2}
 ```
 
-Record 3 is a duplicate delivery of the put in record 1; `sim.py` injects those too.
+Record 3 repeats the put in record 1.
 
 ```commit
 id: a
@@ -37,10 +37,10 @@ kind: number
 prompt: KVTrace replays the seed 3 log. At which record will ./tla report the first divergence?
 answer: {{fact 14-specs-meet-code/specs/KVTrace.seed3 depth}}
 band: exact | Right. The loss happened earlier; this is the first record that shows it.
-band: close | For an answer this small, within 10 % is the answer itself. If you were off by one, count again from the top: the replay numbers records from 1, skipping the comment line.
+band: close | For an answer this small, within 10 % is the answer itself.
 band: low | Under by more than half. The first records are ordinary puts and reads that KVStore allows; nothing had gone wrong yet. | misc=divergence-is-the-bug
 band: high | More than double. Something visible goes wrong much earlier than that. Look for the first record whose content contradicts what the spec would hold. | misc=log-sees-everything
-band: other | If you said 4 or 5, you pointed at the crash or the recovery, where the value was lost. KVStore allows a crash and a recovery at that point, so both records match. The replay can only diverge at a record that says something the spec cannot. | misc=divergence-is-the-bug
+band: other | If you said 4 or 5, you pointed at the crash or the recovery, where the value was lost. KVStore allows a crash and a recovery at that point, so both records match. The replay can only diverge at a record that says something the spec cannot. If you said 7, count again from the top: the replay numbers records from 1, skipping the comment line. | misc=divergence-is-the-bug
 ```
 
 ```commit
@@ -94,8 +94,8 @@ MatchGet ==
 
 `store["b"] = 0` is false, so no step matches that read, and the deepest state TLC reaches is the one right after the recovery.
 
-:::fold Write something before opening: record 3 is a duplicate of record 1, injected by sim.py. Why does KVTrace match it with the ordinary put matcher, with no special case?
-Because writing a key's current value into it is a `Put` step that leaves `store` as it was. `KVStore` allows it, so the duplicate fits the contract, and the replay does not need to know it was a duplicate. That is what makes a put idempotent: doing it twice is indistinguishable from doing it once. An increment is not. A duplicated increment is matched as a second, legitimate increment, and the double count looks correct to the replay, because the log cannot say that the second record was a retry. Catching it needs a request id in the record and in the spec. When you design an interface, idempotent operations buy you this twice over: retries become safe, and logs with duplicates stay easy to validate.
+:::fold Write something before opening: record 3 repeats record 1. Had it been a retried delivery, which `sim.py` also injects (record 13 of seed 1 is one), why could KVTrace still match it with the ordinary put matcher, with no special case?
+Because writing a key's current value into it is a `Put` step that leaves `store` as it was. `KVStore` allows it, so the repeat fits the contract, and the replay does not need to know whether it was a retry. That is what makes a put idempotent: doing it twice in a row is indistinguishable from doing it once. An increment is not. A duplicated increment is matched as a second, legitimate increment, and the double count looks correct to the replay, because the log cannot say that the second record was a retry. Catching it needs a request id in the record and in the spec. Even a put is safe to repeat only if no other write to the key comes in between: a retry delivered after a newer put brings the old value back, and the replay accepts it as a fresh put for the same reason. That lost update also needs a request id or a version to catch.
 :::
 
 So a first divergence is the first record that the spec cannot explain. The bug is somewhere at or before it, and you find it by reading backwards. Three moments are worth naming separately, because they are three different questions:
@@ -106,10 +106,10 @@ So a first divergence is the first record that the spec cannot explain. The bug 
 | The damage happens | 4: the crash empties the buffer | When did the state go bad? |
 | The damage shows | 6: a read returns the old value | When could anyone tell? |
 
-A replay reports the third. A unit test that asserted the store's contents right after the crash would have caught the second, if anyone had thought to write it. Nobody had. That is why you replay logs.
+A replay reports the third. A unit test that asserted the store's contents right after the crash would have caught the second. A replay catches the third without anyone thinking of that test, but only because a later record reads the key.
 
 :::fold Write something before opening: which three things could be wrong when a replay diverges, and how would you rule each one out here?
-The code, the contract, or the bridge between them (the matchers and the logging). The bridge: `get` logs the value it returns at the moment it returns it, and `MatchGet` compares exactly that, so the record and its reading are honest. The contract: `KVStore` says an acknowledged put survives a crash, and the store's documentation says the same. That leaves the code: `put` answers "ok" once the value is in memory and the write buffer, and `crash` empties the buffer. The fix is a decision. Flush before acknowledging, or change the contract and tell the clients.
+The code, the contract, or the bridge between them (the matchers and the logging). The bridge: `get` logs the value it returns at the moment it returns it, and `MatchGet` compares exactly that, so the record and its reading are honest. The contract: `KVStore` says an acknowledged put survives a crash, and `kv.py`'s docstring names `KVStore` as its contract. That leaves the code: `put` answers "ok" once the value is in memory and the write buffer, and `crash` empties the buffer. The fix is a decision. Flush before acknowledging, or change the contract and tell the clients.
 :::
 
 Now read the divergence a second way, inside `./tla check` and the Trace Theater. `specs/MCKVTraceProbe.tla` adds one invariant to `KVTrace`:
@@ -121,7 +121,7 @@ StillFollowing == l < Len(Trace) => ENABLED Next
 "While there are records left, some step is possible." It fails in the state where the replay is stuck before the end, and its counterexample is the path that got there: the longest prefix of the log the spec can follow. That is exact here because every `KVTrace` step is forced by its record. From each state at most one matcher is enabled, so there is one path and one dead end.
 
 :::tlc src=chapters/14-specs-meet-code/specs/MCKVTraceProbe.tla
-`ENABLED Next` is true in a state when `Next` has at least one successor from it. TLC evaluates it by trying to compute a successor, so an invariant that mentions `ENABLED` costs more than one that reads only variables. On a replay with one state per record, that cost is nothing.
+`ENABLED Next` is true in a state when `Next` has at least one successor from it. TLC evaluates it by trying to compute a successor, so an invariant that mentions `ENABLED` costs more than one that reads only variables. On a replay with one state per record, that cost is negligible.
 :::
 
 :::fold Write something before opening: the probe's trace ends with the recovery. Why does it not show the read that failed?
@@ -152,7 +152,7 @@ When a replay of your own system diverges, read in this order: the record that f
 
 ## PRACTICE
 
-**Warm-up.** A teammate's `MatchRecover` and a replay that diverges at a recovery. Decide whether the code, the contract or the matcher is wrong, and fix that one.
+**Warm-up.** A teammate's `MatchRecover` and a replay that diverges at the read right after a recovery. Decide whether the code, the contract or the matcher is wrong, and fix that one.
 
 **Core.** Suppose the owner decides that a store which loses unflushed puts is acceptable, if it says so. Write that weaker contract, `BufferedKV`, so that the seed 3 log is accepted and a store that loses flushed data is still rejected.
 

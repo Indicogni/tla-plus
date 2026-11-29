@@ -1,0 +1,23 @@
+capstones/your-system/example/hand-mutants/M4-ignore-duplicates/MCRelay.live  MCRelay.live.cfg  (Events={e1, e2, e3})
+parse ok
+model check: temporal property PromiseLiveness violated; lasso of 17 states, looping back to state 14; 1000 distinct states
+expected outcome met: property PromiseLiveness
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init     booked = (e1 :> 0 @@ e2 :> 0 @@ e3 :> 0), confirmed = {}, seen = {}, net = {}
+   2  Send     net: {} -> {[type |-> "event", id |-> e1]}
+   3  Send     net: {[type |-> "event", id |-> e1]} -> {[type |-> "event", id |-> e1], [type |-> "event", id |-> e2]}
+   4  Apply    booked: (e1 :> 0 @@ e2 :> 0 @@ e3 :> 0) -> (e1 :> 1 @@ e2 :> 0 @@ e3 :> 0), seen: {} -> {e1}, net: {[type |-> "event", id |-> e1], [type |-> "event", id |-> e2]} -> { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1] }
+   5  Lose     net: { [type |-> "event", id |-> e1], [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1] } -> {[type |-> "event", id |-> e2], [type |-> "ack", id |-> e1]}
+   6  Apply    booked: (e1 :> 1 @@ e2 :> 0 @@ e3 :> 0) -> (e1 :> 1 @@ e2 :> 1 @@ e3 :> 0), seen: {e1} -> {e1, e2}, net: {[type |-> "event", id |-> e2], [type |-> "ack", id |-> e1]} -> { [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1], [type |-> "ack", id |-> e2] }
+   7  Lose     net: { [type |-> "event", id |-> e2], [type |-> "ack", id |-> e1], [type |-> "ack", id |-> e2] } -> {[type |-> "event", id |-> e2], [type |-> "ack", id |-> e1]}
+   8  Lose     net: {[type |-> "event", id |-> e2], [type |-> "ack", id |-> e1]} -> {[type |-> "event", id |-> e2]}
+   9  Send     net: {[type |-> "event", id |-> e2]} -> {[type |-> "event", id |-> e2], [type |-> "event", id |-> e3]}
+  10  Lose     net: {[type |-> "event", id |-> e2], [type |-> "event", id |-> e3]} -> {[type |-> "event", id |-> e3]}
+  11  Apply    booked: (e1 :> 1 @@ e2 :> 1 @@ e3 :> 0) -> (e1 :> 1 @@ e2 :> 1 @@ e3 :> 1), seen: {e1, e2} -> {e1, e2, e3}, net: {[type |-> "event", id |-> e3]} -> {[type |-> "event", id |-> e3], [type |-> "ack", id |-> e3]}
+  12  Confirm  confirmed: {} -> {e3}
+  13  Lose     net: {[type |-> "event", id |-> e3], [type |-> "ack", id |-> e3]} -> {[type |-> "event", id |-> e3]}
+  14  Lose     net: {[type |-> "event", id |-> e3]} -> {}
+  15  Send     net: {} -> {[type |-> "event", id |-> e1]}
+  16  Send     net: {[type |-> "event", id |-> e1]} -> {[type |-> "event", id |-> e1], [type |-> "event", id |-> e2]}
+  17  Lose     net: {[type |-> "event", id |-> e1], [type |-> "event", id |-> e2]} -> {[type |-> "event", id |-> e1]}
+      Lose([type  back to state 14

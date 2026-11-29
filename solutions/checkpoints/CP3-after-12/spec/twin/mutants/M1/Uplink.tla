@@ -78,21 +78,8 @@ Next ==
     \/ \E p \in Packets : Drop(p)
 
 \* >>> GAP g8 (checkpoint): the behavior spec, with a minimal fairness that gets every command confirmed: no condition you cannot attribute to a real mechanism. Put no fairness on dropping.
-\* Each fairness condition, and the mechanism it stands for:
-\* - Repeat, weak: while the command is unconfirmed, Repeat stays enabled
-\*   until it fires. That is the station's retry timer.
-\* - Execute and Confirm, strong: Drop can take the packet away again and
-\*   again, so each is enabled only now and then, and weak fairness would
-\*   let the radio win every race. Strong fairness on a receive is the
-\*   fair-loss assumption, written on the receive step: a packet sent
-\*   again and again is not lost every time. On Execute it also assumes
-\*   that the craft acts on every command packet that reaches it.
-\* - Issue: none. Nothing promises a command. Drop: none. Dropping is
-\*   allowed, never owed.
-\* These are assumptions about the radio and the craft, not facts about
-\* the design. A craft out of contact for good, or one that has failed,
-\* breaks them. What a pass says: TLC found no violation of Liveness in
-\* this one-command model, under these fairness assumptions.
+\* Mutant: see WHAT.md. The fairness is the reference's, but this file's
+\* actions differ, so the reference's argument for it does not apply here.
 Spec ==
     /\ Init
     /\ [][Next]_vars

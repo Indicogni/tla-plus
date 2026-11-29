@@ -6,7 +6,7 @@ minutes: 120
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # D2 twin · One soldering iron
 
-**Tier:** mastery drill twin, timed. **Time:** two hours, from a skeleton: names and `Next` given, nothing else. **Grading:** not wired into `./tla` yet (see "The clock and the grade"). No AI and no hints for this one: it measures what you can do alone.
+**Tier:** mastery drill twin, timed. **Time:** two hours, from a skeleton: names and `Next` given, nothing else. **Grading:** `./tla check --drill 2 --twin` (see "The clock and the grade"). No AI and no hints for this one: it measures what you can do alone.
 
 ## The requirement
 
@@ -44,7 +44,7 @@ Write your fairness argument as comments above `Spec`, in gap g10: for each cond
 ## What the grader checks
 
 1. Every name in the table exists. (`Ref` and the witnesses are checked later, by the checks that use them.)
-2. Your own `SolderingIron.cfg` passes, with every action firing and both witnesses reached.
+2. Your own `SolderingIron.cfg` passes, with every action firing and both witnesses reached. `MCSolderingIron.cfg` must also meet its goal: your fairness may not promise more than the mechanism gives.
 3. Hidden checks hold on your spec: the types, the café's rule, that nothing the requirement allows is forbidden, which way and when the iron moves, who may solder and find another way, that finishing passes the iron on, that no volunteer waits for ever, that the iron keeps moving, and that your mapping sees who has the iron on loan.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: one bench soldering while every other volunteer waits, the iron on its way to a waiting bench, and a volunteer with the iron and nothing to solder while someone else waits.
@@ -53,16 +53,16 @@ Write your fairness argument as comments above `Spec`, in gap g10: for each cond
 
 A pass means TLC found no violation in the grader's model (`N` = 4) under your fairness. It says nothing about larger halls.
 
-Too little fairness shows up in the hidden checks or the refinement check. When the hidden checks report `hidden property ?` (a liveness check the engine cannot name yet), revisit lessons 10-02, 10-03 and 10-05. When the refinement check fails on `RefLiveness`, add 11-05; on `RefSpec`, revisit 11-03 and 11-04.
+Too little fairness shows up in the hidden checks or the refinement check. When the hidden checks report `hidden property ?` (a liveness check the engine cannot name yet), revisit lessons 10-02, 10-03 and 10-05. When the refinement check fails on `RefLiveness` (`ClipboardLiveness` in your own run), add 11-05; on `RefSpec` (`FollowsClipboard`), revisit 11-03 and 11-04.
 
-Too much fairness shows up in your own run of `MCSolderingIron.cfg`, the course's check that your `Spec` allows every behavior the café allows (the most it gives you is strong fairness on the four routine steps). If it fails, your `Spec` rules out something real, such as a session in which nobody needs to solder.
+Too much fairness shows up in your own run of `MCSolderingIron.cfg`, the course's check that your fairness rules out no behavior that strong fairness on your four routine steps allows. If it fails, your `Spec` rules out something real, such as a session in which nobody needs to solder.
 
 ## The clock and the grade
 
 Note the time, then write. Stop when you are done, or when two hours are up, whichever comes first.
 
-Grading is not wired yet: `./tla check --drill 2 --twin` does not exist, and `./tla check drills/mastery/D2/twin` runs only your own cfgs (`SolderingIron.cfg`, `SolderingIronProps.live.cfg` and `MCSolderingIron.cfg`), nothing hidden. Until the grader lands, those three passing is as far as the drill can be checked, and it does not count as a mastery item. A pass within the two hours will be a pass of the drill; a pass that took longer is a pass of the spec, so write down how long it took.
+Grade it with `./tla check --drill 2 --twin`. It runs the steps above and ends "gate passed" or "gate not passed"; a pass is recorded in `./tla progress`, so the progress page can count it as a mastery item. `./tla check drills/mastery/D2/twin` runs only your own cfgs, nothing hidden: useful while you write, but not a grade. A pass within the two hours is a pass of the drill; a pass that took longer is a pass of the spec, so write down how long it took. The grader does not see the clock.
 
-The reference solution, its fairness argument (`EXPLAIN.md`), the hidden checks and the mutants are in `solutions/drills/mastery/D2/twin/`; open them only after your attempt.
+The reference solution, its fairness argument (`EXPLAIN.md`, with a good and a weak justification), the hidden checks and the mutants are in `solutions/drills/mastery/D2/twin/`; open them only after your attempt.
 
-Afterwards, optionally, in your notes: which component at your job passes ownership round a ring, a round-robin scheduler or a token or lease that moves between nodes, and what in it plays the part of `WF_vars(Receive(b))`?
+Afterwards, optionally, in your notes: which component at your job passes ownership round a ring, a round-robin scheduler or a token or lease that moves between nodes, and what real mechanism plays the part of your fairness conditions?

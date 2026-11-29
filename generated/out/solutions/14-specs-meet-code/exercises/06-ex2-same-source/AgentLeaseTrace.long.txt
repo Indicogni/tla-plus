@@ -1,0 +1,8 @@
+solutions/14-specs-meet-code/exercises/06-ex2-same-source/AgentLeaseTrace.long  AgentLeaseTrace.long.cfg  (Clients={"c1", "c2"}, Dur=3, MaxTime=12, Vals={1, 2})
+parse ok
+model check: invariant ContractLeaseNeverTooLong violated; trace has 2 states (1 steps); 2 distinct states
+trace validation: after matching 1 entry of 2, the spec reached a state that violates ContractLeaseNeverTooLong
+expected outcome met: violation ContractLeaseNeverTooLong
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init          now = 0, holder = "nobody", expires = 0, granted = 0, val = 0, l = 0
+  2  MatchAcquire  holder: "nobody" -> "c1", expires: 0 -> 5, l: 0 -> 1

@@ -23,7 +23,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **00-02-b** Most interleavings of the two transfers are bad. Why is the bug still rare in real runs?
 
-> A real scheduler does not pick interleavings at random. The bad ones need the other thread to read inside a tiny window between this thread's Read and Debit, so they are common in the count and rare in time.
+> Interleavings do not happen equally often. The bad ones need the other thread to reach its Read inside the short gap between this thread's Read and Debit, on one core or several, so they are common in the count and rare in time.
 
 ## 00-03 · Your first TLC run
 
@@ -33,7 +33,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **00-03-b** What is the difference between a TLC error and a violation?
 
-> A violation means TLC found a reachable state where your invariant is false (or a deadlock), and it shows a trace to it. An error means TLC could not evaluate, parse or configure something, so there is no verdict. TLC's raw log prints both after "Error:"; the distinction is the course's.
+> A violation means TLC found a reachable state where your invariant is false, and it shows a trace to it (so does a deadlock, a reachable state where no step is possible). An error means TLC could not evaluate, parse or configure something, so there is no verdict.
 
 ## 00-04 · How this course works
 
@@ -77,7 +77,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 ## 01-04 · A spec is a filter
 
-**01-04-a** A spec is a filter on behaviors. What are its two meshes?
+**01-04-a** A spec made only of an initial condition and actions is a filter on behaviors. What are its two meshes?
 
 > The first state must be an initial state, and every step must be allowed by one of the actions or change nothing. A behavior that passes both is allowed.
 
@@ -161,9 +161,9 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 > No. Generated counts every successor it computed, including repeats; distinct counts each state once.
 
-**03-04-b** A trace has k states. How many steps does it have, and why?
+**03-04-b** What does the depth in TLC's summary line measure, and in what unit?
 
-> k - 1, because the first state comes before any step.
+> The length of a shortest path from an initial state to the reachable state farthest from it, counted in states: an initial state is at depth one, so the farthest state is one step fewer than the depth away.
 
 ## 03-05 · TypeOK, and the check you didn't configure
 
@@ -293,7 +293,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **06-03-b** How big should each step of a concurrency model be?
 
-> As big as the implementation's real indivisible operation: one atomic hardware instruction (such as compare-and-swap), one SQL statement or transaction at an isolation level that makes it atomic, one thread-safe call. Bigger hides interleavings; smaller reports races the system rules out.
+> As big as the implementation's real indivisible operation: one atomic hardware instruction (such as compare-and-swap), one single-row SQL update or a transaction run at SERIALIZABLE isolation, one thread-safe call. Bigger hides interleavings; smaller reports races the system rules out.
 
 ## 06-04 · Mutual exclusion
 
@@ -383,7 +383,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **08-02-b** Why does adding an explicit Lose action never make an invariant about the sender and receiver fail?
 
-> Any behavior with a lost message matches one where the message stays in the set and is never taken, with the same endpoint states. Loss only matters once fairness says messages must arrive.
+> Any behavior with a lost message matches one where the message stays in the set and is never taken, with the same endpoint states. Loss matters for a property that mentions the network, and once fairness says messages must arrive.
 
 ## 08-03 · Queues versus sets
 
@@ -451,15 +451,15 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 > [][Next]_vars allows stuttering steps, so every behavior may stop at any point and repeat its state for ever. Unless Done already holds there, <>Done fails.
 
-**09-04-b** A liveness check's summary line ends "then stuttering forever". What are the two possible causes?
+**09-04-b** A liveness check's summary line ends "then stuttering forever". What do you look at first, and what can it mean?
 
-> The spec is missing an assumption, such as WF_vars(Next), so it is allowed to stop while a step is possible; or no real step is possible there, which is a deadlock.
+> Whether a real step is possible in the last state. If one is, the spec is missing an assumption, such as WF_vars(Next). If none is, the system stopped for good: stuck in a deadlock, or at an end the spec allows before the property was met.
 
 ## 09-05 · Deadlock, termination, liveness
 
-**09-05-a** TLC reports "deadlock reached". Is the spec wrong?
+**09-05-a** A spec deadlocks in its goal state. Can it still satisfy a liveness property such as <>Done?
 
-> Not necessarily. Deadlock means no Next step is possible. If that state is the intended end, add a guarded Finished disjunct (Done /\ UNCHANGED vars); if not, it is a bug.
+> Yes. A deadlock is about what can happen next in one state; <>Done is about what has happened in a behavior. A behavior that reaches Done and then stutters there for ever satisfies it, as HaltingBuffer does with deadlock checking off.
 
 **09-05-b** A spec never deadlocks and has WF_vars(Next). Can a liveness property still fail? How would the trace end?
 
@@ -467,7 +467,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 ## 10-01 · Be the scheduler
 
-**10-01-a** FairLock's Spec is Init /\ [][Next]_vars, with no fairness. Why can TLC show a behavior in which a waiting process never gets the lock, even though the lock is free?
+**10-01-a** FairLock's Spec is Init /\ [][Next]_vars, with no fairness. Why can TLC show a behavior in which a waiting process never gets the lock?
 
 > Spec only constrains each step. A behavior that stops and stutters for ever satisfies it, so nothing forces the step the waiting process needs.
 
@@ -513,7 +513,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **10-05-b** A set network leaves messages in the set, so loss is free. What happens to that loss when you add weak fairness on Receive?
 
-> It disappears. A message that stays in the set stays receivable, so weak fairness forces it to be received. To keep a lossy network under fairness, add an explicit Lose action that takes the message out.
+> It disappears for every message that stays receivable: its receive stays enabled, so weak fairness forces it to happen. To keep a lossy network under fairness, add an explicit Lose action that takes the message out.
 
 ## 11-01 · One system, three granularities
 
@@ -609,7 +609,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **12-05-a** What makes an invariant inductive, and how do you check that with TLC?
 
-> It holds initially and every step from any state satisfying it leads to a state satisfying it. Check it with INIT TypeOK /\ Inv, NEXT Next and INVARIANT Inv: a breadth-first search from every typed state that satisfies Inv. If Inv is inductive (and steps keep the types), every successor is one of those starting states, so the search ends after one step; if it is not, the violation is one step from the start.
+> It holds initially and every step from any state satisfying it leads to a state satisfying it. Define IndInit == TypeOK /\ Inv and check INIT IndInit, NEXT Next and INVARIANT Inv: a breadth-first search from every typed state that satisfies Inv. If Inv is inductive (and steps keep the types), every successor is one of those starting states, so the search ends after one step; if it is not, the violation is one step from the start.
 
 **12-05-b** An AI summary says "the induction check of Inv passes, so Inv describes exactly the reachable states." Is it accurate?
 
@@ -643,13 +643,13 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **13-02-b** SingleDecree has no Crash action. How does the model cover acceptor crashes?
 
-> A crashed acceptor is one that takes no more steps. Every prefix in which an acceptor stops acting is a behavior of the spec, so its states are among those TLC checks. That covers crash-stop only; an acceptor that restarts with lost state is a different model.
+> A crashed acceptor is one that takes no more steps. The spec has no fairness, so a behavior in which an acceptor stops acting satisfies it, and its states are among those TLC checks. That covers crash-stop only; an acceptor that restarts with lost state is a different model.
 
 ## 13-03 · Leader election, simplified
 
 **13-03-a** Why does a leader election over a real network allow two leaders at the same time?
 
-> A leader of an old term keeps acting until a message from the newer term reaches it, and the network can delay that message. Without a bound on delay or clock drift, only "at most one leader per term" can hold.
+> A leader of an old term keeps acting until a message from the newer term reaches it, and the network can delay that message. Without a bound on delay or clock drift, a protocol that can replace a leader it cannot reach can promise only "at most one leader per term".
 
 **13-03-b** A leader of an old term still thinks it leads. How does a Raft-style system stay correct anyway?
 
@@ -673,7 +673,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **13-05-b** TLC finds no violation in EagerCommitRaft with MaxTerm = 2, with full coverage and the witness reached. An AI summary says "EagerCommitRaft passes with full coverage, so the own-term condition is unnecessary." Accurate?
 
-> No. The TLC result is accurate and the conclusion does not follow. With two terms EagerCommitRaft reaches exactly RaftLite's states, so the condition never matters in that model; the bug it prevents needs more terms, as 13-05-ex3 shows.
+> No. The TLC result is accurate and the conclusion does not follow. With two terms EagerCommitRaft reaches the same states as RaftLite, so the condition never matters in that model; the bug it prevents needs more terms, as 13-05-ex3 shows.
 
 ## 14-01 · What to log
 
@@ -733,7 +733,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **14-06-b** An AI summary says "lease_c passed trace validation on seed 8, so it implements the contract." The TLC output shows seed 8 accepted. Is the summary accurate?
 
-> No. One seed was accepted. lease_c writes after its lease runs out whenever a run makes it, and seed 4 does: the replay rejects it. Acceptance covers the run that was logged.
+> No. One seed was accepted. lease_c grants a write after the writer's lease has run out, if a run ever asks for one, and seed 4 does: the replay rejects it. Acceptance covers the run that was logged.
 
 ## 15-01 · How plausible specs fail
 
@@ -761,9 +761,9 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 > It may restate TypeOK, it may mention no variable (an ASSUME, not an invariant), or it may be about a variable nothing writes. A property false of the real spec is a fourth kind: a different requirement.
 
-**15-03-b** Why can no invariant kill a mutant that drops a disjunct of Next, and what can?
+**15-03-b** Why can no ordinary invariant kill a mutant that drops a disjunct of Next, and what can?
 
-> Dropping an action only removes behaviors, and an invariant true of all reachable states is true of any subset. A witness that needs the dropped action, coverage, or deadlock checking catches it.
+> Dropping an action only removes behaviors, and an invariant true of all reachable states is true of any subset (unless it uses ENABLED, which reads Next itself). A witness that needs the dropped action, coverage, or deadlock checking catches it.
 
 ## 15-04 · False alarms
 
@@ -793,7 +793,7 @@ Every review card in the course, for terminal learners. Rate yourself: got it, p
 
 **16-01-b** TLC passes EventuallyDone under SF_vars(ModelAnswers). An AI summary says "the agent is guaranteed to terminate". What is missing?
 
-> The pass depends on an assumption about the model: that it cannot avoid answering forever. The summary must state that assumption and why it holds; a budget gives termination without one.
+> The pass depends on an assumption about the model: that it cannot avoid answering forever. The summary must state that assumption and why it holds; a budget gives termination without assuming anything about what the model says.
 
 ## 16-02 · AgentToolLoop
 

@@ -15,6 +15,7 @@ This chapter models concurrent code the way TLC sees it: as every possible inter
 ## Before you start
 
 - Chapters 03 to 05: cfgs, invariants, witnesses, coverage, functions, `EXCEPT`, `\E` and model values.
+- On the essentials track, which skips chapter 05: read the recaps of 05-01, 05-02 and 05-05 in `chapters/05-just-enough-set-theory/CONCEPTS.md` first. This chapter's specs use model values, `Cardinality`, function sets `[S -> T]` and the `|->` constructor from the first lesson on.
 - A working `./tla doctor` (see `START.md`).
 - Time: the chapter page shows the estimate, generated from the lessons.
 

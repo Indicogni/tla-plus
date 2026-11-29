@@ -13,7 +13,7 @@ milestone: 1
 
 ## RECALL
 
-Two cards from 01-03 on why a behavior never ends, and one from 01-02 on steps versus actions. You need all three today: this lesson puts states, steps and behaviors together into the idea the rest of the course stands on.
+Two cards from 01-03 on why a behavior never ends, and one from 01-02 on steps versus actions. This lesson puts states, steps and behaviors together.
 
 ## COMMIT
 
@@ -60,7 +60,7 @@ The builder opens with Go and Slow already written; read them against the table.
 
 1. Look at the graph as it is. Where does the light end up, and what does its behavior do once it gets there? Answer in the first fold below.
 2. Add Stop, Walk and EndWalk, each with its condition and its change from the table. Every variable an action does not change must stay unchanged.
-3. When all five actions are in, compare the builder's count with the number TLC counted for its copy of the finished light: {{fact 01-states-steps-behaviors/specs/TrafficLight distinct}} states. If yours differs, open the hints below one at a time.
+3. When all five actions are in, compare the builder's counts with TLC's for its copy of the finished light: {{fact 01-states-steps-behaviors/specs/TrafficLight distinct}} states and {{fact 01-states-steps-behaviors/specs/TrafficLight generated}} generated, which is the start plus one per step, so the builder should show one step fewer. If the builder warns that an action does not mention a variable, fix that first. If your counts differ, open the hints below one at a time.
 4. Walk the behavior you picked in the first question along your graph: does it start at the start, and does every step follow an arrow (or stay put)? The reveal does the same for all four.
 
 :::fold Write something before opening: where the light ends up, and what happens after.
@@ -74,7 +74,7 @@ Build one action at a time, and look at the graph after each. With Stop added, t
 :::
 
 :::fold Write something before opening: which action you suspect. Builder hint 2.
-Every action needs a value or "unchanged" for both variables: Stop, Go and Slow leave `walk` unchanged, and Walk and EndWalk leave `light` unchanged. A blank can become any value in its list, and the builder warns that TLC would refuse to run it.
+Every action needs a value or "unchanged" for both variables: Stop, Go and Slow leave `walk` unchanged, and Walk and EndWalk leave `light` unchanged. In the builder, a variable an action does not mention can become any value in its list, and the builder warns you, because TLC would stop with an error on such a model.
 :::
 
 :::fold Write something before opening: your conditions for Walk and EndWalk. Builder hint 3.
@@ -93,7 +93,7 @@ Yes. Red, green, yellow, red, green, yellow, and so on, with walk off in every s
 
 If you picked the first behavior, you checked what Go does and not when it may happen. If you picked the second, you checked every step and forgot the first state. If you picked the third, you assumed that anything the table does not forbid is allowed. Each wrong answer skips one part of a test, and the test has exactly two parts.
 
-Here is the idea. Imagine every possible future of the traffic light, every infinite sequence of states you could ever write down for it: sensible ones, absurd ones, ones that start green, ones that flicker between red and yellow. Each of them is a behavior. Pour all of them into a sieve. **A spec is a filter: it lets through the behaviors the system may have, and holds back all the others.** The sieve has two meshes.
+Here is the idea. Imagine every infinite sequence of states you could ever write down for the traffic light: sensible ones, and absurd ones that start green or flicker between red and yellow. Each of them is a behavior. Pour all of them into a sieve. **A spec is a filter: it lets through the behaviors the system may have, and holds back all the others.** The sieve has two meshes.
 
 1. **The first state.** It must be a state the spec allows to start in. Here, only `red/off`.
 2. **Every step.** Each pair of consecutive states must be a step one of the actions allows, or a step that changes nothing.
@@ -103,16 +103,16 @@ The second behavior was caught by the first mesh: it starts at `red/on`. The fir
 :::
 
 :::math src=chapters/01-states-steps-behaviors/specs/TrafficLight.tla
-A spec is a formula that is true or false of a behavior. For specs of the shape this course uses, it is true exactly when the first state satisfies the initial condition and every step either satisfies one of the actions or leaves all of the spec's variables unchanged. The behaviors a spec allows are the behaviors it is true of. Chapter 02 writes this formula for the traffic light.
+A spec is a formula that is true or false of a behavior. For a spec made only of an initial condition and actions, like every spec in this chapter, it is true exactly when the first state satisfies the initial condition and every step either satisfies one of the actions or leaves all of the spec's variables unchanged. The behaviors a spec allows are the behaviors it is true of. Chapter 02 writes this formula for the traffic light; chapter 10 adds fairness, a further condition on whole behaviors.
 :::
 
-Notice something about the table. It never says "pedestrians must not walk while the cars have green". Yet the conditions keep the two apart: Walk happens only on red, and Go only once walk is off. Both are needed. Without Walk's, walk could come on during green; without Go's, green could come on during a walk. You did not write the rule; the conditions produced it, and the course had TLC check it in `specs/TrafficLight.safe.cfg` (chapter 03 teaches you to write such checks). The Core deletes one condition and lets the dangerous behaviors through. Many spec bugs look like that: not a wrong action, but a filter with a hole in it.
+Notice something about the table. It never says "pedestrians must not walk while the cars have green". Yet the conditions keep the two apart: Walk happens only on red, and Go only once walk is off. Both are needed. Without Walk's, walk could come on during green; without Go's, green could come on during a walk. You did not write the rule; the conditions produced it, and the course had TLC check it in `specs/TrafficLight.safe.cfg` (chapter 03 teaches you to write such checks). The Core deletes one condition and lets the dangerous behaviors through: not a wrong action, but a filter with a hole in it.
 
 :::fold Write something before opening: the light sits at `red/off` and stays there forever. Does the filter let that behavior through?
-Yes. Its first state is the start, and every step changes nothing, which the second mesh allows (01-03 showed that steps that change nothing are always allowed). So the traffic light's spec allows a light that never turns green, and a print job that never prints. A filter on steps can say what must not happen. It cannot say that something must happen eventually. Chapters 09 and 10 add that, and you will see why it needs its own idea.
+Yes. Its first state is the start, and every step changes nothing, which the second mesh allows (01-03 showed that steps that change nothing are always allowed). So the traffic light's spec allows a light that never turns green, and a print job that never prints. A filter on steps can say what must not happen. It cannot say that something must happen eventually. Chapters 09 and 10 add that.
 :::
 
-The builder shows the graph; the filter speaks about whole behaviors. They meet in the rule you used in the lab: a behavior is allowed exactly when it starts at an initial state and every step follows an arrow or stays put. So the graph is a finite description of an infinite set of behaviors. TLC works on the graph; your claims will be about behaviors.
+The graph and the filter meet in the rule you used in the lab: a behavior is allowed exactly when it starts at an initial state and every step follows an arrow or stays put. So a finite graph describes an infinite set of behaviors. TLC works on the graph; your claims will be about behaviors.
 
 :::did-not-show
 The builder and TLC computed the reachable states of the half-built light and the finished one. The runs you see check only `TypeOK`, so their passes say nothing about cars and walkers: the careless light passes too. "Nobody walks on green" was argued here, and checked by the course in a cfg you have not read yet. The light has no timers, no request button and no other road, and nothing says any step ever happens.
@@ -120,7 +120,7 @@ The builder and TLC computed the reachable states of the half-built light and th
 
 ## IN YOUR EDITOR
 
-The TLA+ copies are in `chapters/01-states-steps-behaviors/specs/`: `TrafficLightStarter.tla` for the half-built light and `TrafficLight.tla` for the finished one. In chapter 02 you will read a copy of `TrafficLight.tla` next to the table you typed into the builder. To run every check this lesson uses:
+The TLA+ copies are in `chapters/01-states-steps-behaviors/specs/`: `TrafficLightStarter.tla` for the half-built light and `TrafficLight.tla` for the finished one. Chapter 02 reads a copy of `TrafficLight.tla` next to the builder's table. To run the checks whose numbers this lesson quotes:
 
 ```sh
 ./tla check 01-04
@@ -130,7 +130,7 @@ The finished light's block reads:
 
 {{output 01-states-steps-behaviors/specs/TrafficLight}}
 
-The witness lines say TLC reached a state with walk on and one with the light yellow. The other blocks belong to the half-built light and the exercises; do the Core and the Stretch before you read theirs.
+The witness lines say TLC reached a state with walk on and one with the light yellow. The other blocks belong to the half-built light, the Core and the Stretch; do the Core and the Stretch before you read theirs. The "nobody walks on green" check is separate: `./tla check chapters/01-states-steps-behaviors/specs/TrafficLight.safe.cfg`.
 
 ## PRACTICE
 
@@ -148,12 +148,10 @@ Not allowed. The first mesh passes, and so do the first four steps (Go, Slow, St
 TLC's copy of the careless light reached {{fact 01-states-steps-behaviors/specs/CarelessTrafficLight distinct}} distinct states, with {{fact 01-states-steps-behaviors/specs/CarelessTrafficLight generated}} generated: the start plus one per arrow. Every combination of `light` and `walk` is now reachable. The shortest path to danger is `red/off`, `red/on`, `green/on`: someone is told to walk, then the cars are given green. Check your arrows as well as your states. Deleting Walk's "light is red" instead also reaches every combination, but TLC's copy of that light generated {{fact 01-states-steps-behaviors/specs/WalkAnyLight generated}}, so only the arrow count tells the two edits apart. One deleted condition let in a whole family of behaviors.
 :::
 
-The careless light's block in your terminal also says "no violation found". TLC checked only `TypeOK`, and nobody asked it whether cars and walkers overlap. A pass answers only the question you asked; chapter 03 starts asking.
-
 **Stretch: build the dial lock from nothing.** Clear the builder and build 01-01's dial lock from its description: three wheels from 0 to 2, a shackle that is `"open"` or `"closed"`, and five actions. Don't look at the shipped model until you are done. Three hints are in `HINTS.md`, under "01-04 stretch hint 1" to 3. Then judge this behavior, where each state is the three wheels followed by `c` for closed or `o` for open: `000c`, `100c`, `200c`, `201c`, `201o`, `202o`, `202c`, `202o`, and then `202o` forever. Is it allowed? If not, which mesh catches it, and at which step?
 
 :::fold Write something before opening: your verdict, and the mesh and step that decide it.
-Your lock should reach {{fact 01-states-steps-behaviors/specs/DialLock distinct}} states, as TLC's copy does. The behavior is not allowed. It starts at `000c`, and the next six steps are TurnA, TurnA, TurnC, Open, TurnC and Close. The step from `202c` to `202o` fails the second mesh: Open needs the wheels at `2-0-1`. Yet `202o` is reachable; the lock was there two steps earlier. The filter holds back the opening step, not the state it ends in.
+TLC's copy of the lock reached {{fact 01-states-steps-behaviors/specs/DialLock distinct}} states with {{fact 01-states-steps-behaviors/specs/DialLock generated}} generated, so your builder should show as many states and one step fewer. A mistyped code gives the same two numbers, so check also that exactly one box has an Open step out: `201c`. The behavior is not allowed. It starts at `000c`, and the next six steps are TurnA, TurnA, TurnC, Open, TurnC and Close. The step from `202c` to `202o` fails the second mesh: Open needs the wheels at `2-0-1`. Yet `202o` is reachable; the lock was there two steps earlier. The filter holds back the opening step, not the state it ends in.
 :::
 
 ## EXPLAIN IT
@@ -172,14 +170,14 @@ Write about the traffic light you finished in the lab: why its conditions keep c
 
 Milestone 1: the state and steps of a system you work on, in a paragraph.
 
-Run `./tla my-system init`. It copies `my-system-template/` to `my-system/`, which Git ignores. Keep that work in a private repository made with "Use this template", never in a public fork. Strip the names of your employer, customers and colleagues: the shape of a system teaches as much as its real names. Don't paste this table into third-party AI tools without your organisation's approval, and strip identifiers first even then.
+Run `./tla my-system init`. It copies `my-system-template/` to `my-system/`, which Git ignores. Keep that work in a private repository made with "Use this template", never in a public fork. Strip the names of your employer, customers and colleagues, and don't paste the table into third-party AI tools without your organisation's approval.
 
 1. Pick one small part of a system you know, something with a few moving parts: a job queue, a login flow, a cache, a feature flag rollout.
 2. In `my-system/TEMPLATE.md`, under "State", list the variables a snapshot needs and the values each can take. Ask yourself the 01-01 question: is there a program counter hiding in it?
 3. Under "Steps", list the actions, and for each one say when it is allowed and what it changes, the way the traffic light's table does.
-4. Write one sentence about a behavior your table allows that you hope never happens. That sentence is the seed of milestone 2.
+4. Below the steps, write one sentence about a behavior your table allows that you hope never happens. That sentence is the seed of milestone 2.
 
-If your variables have small sets of values, you can type the table into the builder. It runs in your browser, saves nothing and sends your table nowhere; a reload clears it. It does not check your own models against TLC; that starts in chapter 03.
+If your variables have small sets of values, you can type the table into the builder. It runs in your browser and sends your table nowhere; a reload clears it.
 
 Tick milestone 1 in `my-system/MILESTONES.md` when the paragraph is written.
 
@@ -187,7 +185,7 @@ Tick milestone 1 in `my-system/MILESTONES.md` when the paragraph is written.
 
 ```card
 id: 01-04-a
-q: A spec is a filter on behaviors. What are its two meshes?
+q: A spec made only of an initial condition and actions is a filter on behaviors. What are its two meshes?
 a: The first state must be an initial state, and every step must be allowed by one of the actions or change nothing. A behavior that passes both is allowed.
 ```
 

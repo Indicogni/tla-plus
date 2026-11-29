@@ -11,9 +11,9 @@ lesson: 08-04
 
 The alternating bit fails over set networks: a stale copy of message 1 arrives when the receiver expects its bit again. Repair it with numbers. Each message already carries its number as its data.
 
-1. Run `./tla check 08-04-ex2` and read the trace. With `N = 3` the bit comes back to 0 for message 3, so the same stale copy can confuse the receiver twice.
+1. Run `./tla check 08-04-ex2` and read the trace. With `N = 3`, message 3 carries the same bit as message 1, so after message 2 a stale copy of message 1 looks like message 3.
 2. Gap g1, in `Receive`: the bit cannot tell message 1 from message 3, but the message's number can. Decide what the receiver should compare it with, and what it should send back.
-3. Gap g2, in `GetAck`: once the receiver acknowledges numbers, what must an acknowledgement carry before the sender may move on?
+3. Gap g2, in `GetAck`: once the receiver acknowledges numbers, what must an acknowledgement carry before the sender may move on? In both gaps, each side may read only its own variables (the comments mark them) and the network it receives from.
 4. Run the check until it passes with both witnesses, `AllDelivered` and `AllAcked`.
 
 Before you write g2, predict what the sender does if the receiver acknowledges numbers but the sender still compares them with its bit.

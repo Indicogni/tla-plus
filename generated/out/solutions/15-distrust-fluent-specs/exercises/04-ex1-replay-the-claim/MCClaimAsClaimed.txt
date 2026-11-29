@@ -1,7 +1,7 @@
 solutions/15-distrust-fluent-specs/exercises/04-ex1-replay-the-claim/MCClaimAsClaimed  MCClaimAsClaimed.cfg  (Capacity=2)
 parse ok
-model check: invariant ClaimRunsOut violated; trace has 4 states (3 steps); 4 distinct states
-expected outcome met: violation ClaimRunsOut
+model check: invariant EndsAsClaimed violated; trace has 4 states (3 steps); 4 distinct states
+expected outcome met: violation EndsAsClaimed
 trace (changed variables only; ./tla trace --full shows all):
   1  Init        step = 1, buf = <<>>, next = 1
   2  ScriptStep  step: 1 -> 2, buf: <<>> -> <<1>>, next: 1 -> 2

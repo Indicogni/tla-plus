@@ -7,16 +7,16 @@ For each item, write your answer and one line of reason. A reason that would con
 
 **1.** The owner of a print queue writes a requirement: "once a job is queued, it is printed within three turns of the scheduler." Safety or liveness? What would a counterexample look like?
 
-**2.** An upload takes two steps: `Start` moves `pc` from `"idle"` to `"sending"`, and `Finish` moves it from `"sending"` to `"stored"`. Its intent is a one-variable spec, `ClassifyFlag`, whose only action `Store` sets `stored` from `FALSE` to `TRUE`. The upload's module says:
+**2.** An upload takes two steps: `Start` moves `pc` from `"idle"` to `"sending"`, and `Finish` moves it from `"sending"` to `"stored"`. Its intent is a one-variable spec, `ClassifyFlag`, whose only action `Store` sets `stored` from `FALSE` to `TRUE`. The upload's module says: <!-- lint-allow: number reason=the question number, not a count -->
 
 ```tla
 Intent == INSTANCE ClassifyFlag WITH stored <- (pc = "stored")
 Refines == Intent!Spec
 ```
 
-Is `Refines` a state predicate, an action or a temporal formula? Which line of a cfg does it belong on? And `ClassifyFlag` has no action for starting an upload: does the check fail on the `Start` step?
+Is `Refines` a state predicate, an action or a temporal formula? Which line of a cfg does it belong on? And if `ClassifyFlag`'s spec also had `WF_stored(Store)`, would the upload's `Spec == Init /\ [][Next]_pc`, with no fairness, still pass?
 
-**3.** A client retries a request until a reply comes. Its variable `retries` has no upper bound, so TLC never finishes. You want to limit the search with these two formulas:
+**3.** A client retries a request until a reply comes, and `Restart` begins a new request after a finished one. Its variable `retries` has no upper bound, so TLC never finishes. You want to limit the search with these two formulas:
 
 ```text
 (a)  retries <= 2
@@ -25,15 +25,15 @@ Is `Refines` a state predicate, an action or a temporal formula? Which line of a
 
 Which goes on a `CONSTRAINT` line and which on an `ACTION_CONSTRAINT` line? What does each of them cost you?
 
-**4.** A caller keeps redialling a line that other callers keep taking and freeing. `Flip` changes the line between `"free"` and `"busy"`; `Dial` connects the caller, and needs the line to be free. The spec is
+**4.** A caller keeps redialling a line that other callers keep taking and freeing. While the caller is redialling, `Flip` changes the line between `"free"` and `"busy"`; `Dial` connects the caller, needs the line to be free, and leaves it as it is. With `Spec == Init /\ [][Next]_vars`, the spec is
 
 ```tla
-WFSpec == Init /\ [][Next]_vars /\ WF_vars(Flip) /\ WF_vars(Dial)
+WFSpec == Spec /\ WF_vars(Flip) /\ WF_vars(Dial)
 ```
 
-Does every redialling caller get connected? If not, what is the smallest change to `WFSpec` that makes it so?
+Which of these holds in every behavior of `WFSpec`: (a) `[]<>(line = "free")`, (b) `<>[](line = "free")`? Say why for each.
 
-**5.** A dial has four positions, 0 to 3, starts at 0, and each step turns it on by two: `pos' = (pos + 2) % 4`. TLC finds no violation of the invariant `NeverThree == pos # 3`. Is `NeverThree` an inductive invariant? How would you find out with TLC?
+**5.** A dial has four positions, 0 to 3, starts at 0, and each step turns it on by two: `pos' = (pos + 2) % 4`. TLC finds no violation of the invariant `NeverThree == pos # 3`. Is `NeverThree` an inductive invariant? How would you find out with TLC? <!-- lint-allow: number reason=the question number and the dial positions it defines, not results -->
 
 **6.** The redialling caller of item 4 again:
 

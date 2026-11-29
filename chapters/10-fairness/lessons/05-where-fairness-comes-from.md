@@ -14,6 +14,8 @@ milestone: 4
 
 One card from 08-02 on why loss is free for invariants, one from 07-02 on what one PlusCal step is, and one from 10-04 on reading a liveness pass that rests on strong fairness. Chapter 08 left you a warning: when you add fairness, check that you have not quietly made your network reliable. Today you check.
 
+On the essentials track? This lesson puts fairness on PlusCal processes and reads their translation; PlusCal is chapter 07, which that track skips. Read the recaps of 07-01 and 07-02 in `chapters/07-pluscal/CONCEPTS.md` first.
+
 ## COMMIT
 
 The task board is back, cut down to one open task and two workers. `specs/SilentLossBoard.tla` uses chapter 08's network: `net` is the set of claims ever sent, and receiving a claim leaves it there. A claim nobody ever reads has, in effect, been lost. Without fairness, `SilentLossBoard.live.cfg` shows exactly that: both workers ask, and nothing happens for ever. Now add weak fairness on receiving:
@@ -67,7 +69,7 @@ A violation: a lasso of {{fact 10-fairness/specs/TaskBoard.wf.live trace_states}
 
 ## REASON
 
-If you picked a violation for the first question, you remembered chapter 08 correctly and missed what fairness did to it. In `SilentLossBoard` a lost claim is a claim that sits in `net` unread for ever. Weak fairness on `Receive` forbids exactly that: the claim stays readable, so `Receive` stays enabled, so it happens. The pass is honest about the formula and dishonest about the network. You asked "is the task claimed on a lossy network?" and checked "is it claimed on a network that delivers everything?"
+If you picked a violation for the first question, you remembered chapter 08 correctly and missed what fairness did to it. In `SilentLossBoard` a lost claim is a claim that sits in `net` unread for ever. While the task is open, every claim in `net` stays readable, so its `Receive` stays enabled, and weak fairness forces some claim to be read. The one thing loss could do here, keep the task open for ever, is gone. The pass is honest about the formula and dishonest about the network. You asked "is the task claimed on a lossy network?" and checked "is it claimed on a network that delivers everything?"
 
 :::math src=chapters/10-fairness/specs/SilentLossBoard.tla
 In a set network, loss costs nothing because "never received" and "lost" look the same to every invariant. Fairness on `Receive` breaks that: it rules out "never received". A spec that wants loss and fairness on delivery at the same time needs an explicit action that makes the message unreadable, such as `TaskBoard`'s `Lose`.
@@ -93,18 +95,18 @@ Every fairness conjunct in this chapter can be traced to a mechanism, or to noth
 | `SF` on `Acquire` | Nothing in a plain spin lock; a lock that queues its waiters | Real hardware: a spinning thread can lose every race |
 | Any fairness on `Request` or `GetHungry` | Nobody: these are the environment's choices | Every user who stops asking |
 
-The fourth row is the one to remember. Strong fairness on `Acquire` is a promise no ordinary lock makes. The fix is a design, not a conjunct: make waiting processes queue, so that once the lock is free the head of the queue stays able to enter until it does. Then weak fairness is enough, and weak fairness is what a preemptive time-slicing scheduler without strict priorities is designed to give: still an assumption to write down, but a far smaller one. The AI item `10-ai3` claims exactly that for a queue lock, and the Stretch asks you to build a ticket lock with the same property.
+The fourth row is the one to remember. Strong fairness on `Acquire` is a promise no ordinary lock makes. The fix is a design, not a conjunct: make waiting processes queue, so that once the lock is free the head of the queue stays able to enter until it does. Then weak fairness is enough, and the first row of the table is its mechanism: still an assumption to write down, but a far smaller one. The AI item `10-ai3` claims exactly that for a queue lock, and the Stretch asks you to build a ticket lock with the same property.
 
-PlusCal writes fairness on the process line. In `specs/TaskBoardPlusCal.tla`, the workers are a `fair process`, the courier that carries claims to the board is a `fair+ process`, and the network that drops them is a plain `process`. `fair` is weak fairness on the whole process, all its labels together; `fair+` is strong fairness; no keyword means no fairness. The translator turns those words into conjuncts of `Spec`.
+PlusCal writes fairness on the process line. In `specs/TaskBoardPlusCal.tla`, the workers are a `fair process`, the courier that carries claims to the board is a `fair+ process`, and the network that drops them is a plain `process`. `fair` is weak fairness on the whole process, all its labels together; `fair+` is strong fairness; no keyword means no fairness. A label written with a minus, as in the workers' `Claim:-`, is left out of its process's fairness: nobody has to ask. The translator turns those words into conjuncts of `Spec`.
 
 :::fold Write something before opening: write the `Spec` the translator produces for those three process lines. Where does the quantifier over workers go?
 ```tla src=chapters/10-fairness/specs/TaskBoardPlusCal.tla
 Spec == /\ Init /\ [][Next]_vars
-        /\ \A self \in Workers : WF_vars(Worker(self))
+        /\ \A self \in Workers : WF_vars((pc[self] # "Claim") /\ Worker(self))
         /\ SF_vars(Courier)
 ```
 
-One weak fairness condition per worker, with the quantifier outside `WF`, as 10-02 recommended. One strong fairness condition for the courier. Nothing at all for the network: a plain `process` adds no conjunct. `Worker(self)` and `Courier` are the translator's names for "any step of that process", the disjunction of its labels.
+One weak fairness condition per worker, with the quantifier outside `WF`, as 10-02 recommended; `pc[self] # "Claim"` is what `Claim:-` produced, so the condition covers the resends and not the first claim. One strong fairness condition for the courier. Nothing at all for the network: a plain `process` adds no conjunct. `Worker(self)` and `Courier` are the translator's names for "any step of that process", the disjunction of its labels.
 :::
 
 :::lying
@@ -161,7 +163,7 @@ Keep this work in `my-system/`, which Git ignores, and in a private repository. 
 
 1. Write one liveness property of your system in a sentence: something that must eventually happen, such as "every accepted order is eventually shipped or refunded". Then write it with `~>` or `<>`.
 2. Put it in a `.live.cfg` and check it with no fairness. Read the stuttering counterexample: it is the system doing nothing.
-3. Add fairness one conjunct at a time. Sort each action into one of three groups first. **Your components**, such as the lock, the scheduler or a retry loop: fairness allowed, with the mechanism named. **Infrastructure**, such as the network, timers, the operating system or the power supply: fairness allowed only with a named mechanism and the thing that breaks it. **Users and clients**, anyone who decides whether to ask: never. After each conjunct, run the check and read the new counterexample.
+3. Add fairness one conjunct at a time. Sort each action into the three groups from 10-04 first. After each conjunct, run the check and read the new counterexample.
 4. For every conjunct in the passing version, write one line in `my-system/DECISIONS.md`: the sentence it stands for, the component that makes it true (scheduler, timer, retry loop, queue), and what would break it. If you used `SF`, say why `WF` was not enough.
 
 Tick milestone 4 in `my-system/MILESTONES.md` when the check passes with a witness reached and every conjunct has its line.
@@ -177,5 +179,5 @@ a: A timer that keeps firing while the task is open (broken by a crash or a retr
 ```card
 id: 10-05-b
 q: A set network leaves messages in the set, so loss is free. What happens to that loss when you add weak fairness on Receive?
-a: It disappears. A message that stays in the set stays receivable, so weak fairness forces it to be received. To keep a lossy network under fairness, add an explicit Lose action that takes the message out.
+a: It disappears for every message that stays receivable: its receive stays enabled, so weak fairness forces it to happen. To keep a lossy network under fairness, add an explicit Lose action that takes the message out.
 ```

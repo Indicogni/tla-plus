@@ -35,7 +35,7 @@ feedback: z | From the states Peterson reaches, no number of steps breaks Mutual
 ```commit
 id: b
 kind: number
-prompt: How many distinct states will the strong check report?
+prompt: MCPetersonInductive.strong.cfg starts from every typed state in which Inv holds and checks Inv. How many distinct states will it report?
 answer: {{fact 12-state-space-and-evidence/specs/MCPetersonInductive.strong distinct}}
 band: exact | Right. You counted the typed states in which Inv holds, and saw that no step leads out of that set.
 band: close | Within 10 %. Recount: once the flags follow the program counters, each pair of program counters gives two states, one per value of turn, minus the few that MutualExclusion and TurnDecides forbid.
@@ -66,7 +66,7 @@ The strong check reports {{fact 12-state-space-and-evidence/specs/MCPetersonIndu
 
 ## REASON
 
-If you picked "no violation", you met misconception M18, and you are in good company: it is the first thing everyone believes about invariants.
+If you picked "no violation", you assumed that an invariant keeps itself true. It is a natural assumption, and it is false.
 
 :::lying
 `PetersonInductive.cfg` says `MutualExclusion` holds in every reachable state. `MCPetersonInductive.weak.cfg` says it is violated. Both are about the same spec and the same invariant. Predict which one is lying before you open the fold.
@@ -77,7 +77,7 @@ Neither. They answer different questions. The first asks "is `MutualExclusion` t
 :::
 
 :::math src=chapters/12-state-space-and-evidence/specs/MCPetersonInductive.weak.cfg
-`P` is an **invariant** of a spec when `P` holds in every reachable state. `P` is an **inductive invariant** when it holds in every initial state (`Init => P`) and every step from any state satisfying `P` leads to a state satisfying `P` (`P /\ Next => P'`). Every inductive invariant is an invariant. Not every invariant is inductive (M18).
+`P` is an **invariant** of a spec when `P` holds in every reachable state. `P` is an **inductive invariant** when it holds in every initial state (`Init => P`) and every step from any state satisfying `P` leads to a state satisfying `P` (`P /\ Next => P'`). Every inductive invariant is an invariant. Not every invariant is inductive.
 :::
 
 Why care, if TLC already checked every reachable state? Three reasons.
@@ -97,16 +97,16 @@ It is worth counting the strong check's states once, because the count shows wha
 <!-- lint-allow: number reason=derivation from Procs and the four pc values, checked against the fact in reveal b -->
 Four program counters per process give 4 × 4 = 16 pairs; `MutualExclusion` removes the one pair with both critical, leaving 15, and each pair comes with either value of `turn`: 30. `TurnDecides` removes the two states where one process is critical, the other waits, and the turn belongs to the waiter. That leaves 28, which is the fact in the reveal, and more than Peterson reaches. The difference from the reachable count is states Peterson never visits from `Init`. Which ones they are does not matter: no step leads from any of them to a state `Inv` forbids, and that is all induction asks.
 
-How do you find an inductive invariant? Run the weak check, read the counterexample to induction, ask what is true of every reachable state but false of its first state, add that as a conjunct, and repeat. Each round, the trace tells you exactly which unreachable state was still allowed. The Warm-up takes one round, and the Core takes one good idea. Stop when the one-step check passes and the ordinary check from `Init` still passes too. An `Inv` that is false somewhere reachable can be inductive and useless.
+How do you find an inductive invariant? Run the weak check, read the counterexample to induction, ask what is true of every reachable state but false of its first state, add that as a conjunct, and repeat. Each round, the trace tells you exactly which unreachable state was still allowed. The Warm-up takes one round, and the Core takes one good idea. Stop when the one-step check passes and the ordinary check from `Init` still passes too. The one-step check never tests `Init => Inv`, so an `Inv` that passes it can still be false in a reachable state; the check from `Init` catches that.
 
 :::fold Write something before opening: `Inv == TRUE` holds initially, and no step can break it. Why is it no help?
 Because induction gives you exactly what `Inv` implies, and `TRUE` implies nothing. A useful strengthening has three obligations, and each one fails in its own way. `Inv` must hold in every initial state: the ordinary check from `Init` catches an `Inv` that is too strong. Every step from a state satisfying `Inv` must keep it: the one-step check catches an `Inv` that is too weak. And `Inv` must imply the requirement, which is why `MutualExclusion` is one of its conjuncts. `TRUE` passes the first two obligations and fails the third. `MutualExclusion` alone passes the first and the third, and the weak check showed you it fails the second.
 :::
 
-When the typed states are too many to enumerate, there are two industrial patterns. The first keeps TLC and uses simulation, with an initial predicate that draws typed states at random, so that TLC lists only a sample. `MCPetersonInductive.sim.cfg` does that with `SampledWeakInit` and finds the same kind of violation, from a random sample of starting states instead of all of them. Silence from it means what silence from any simulation means.
+When the typed states are too many to enumerate, there are two standard patterns. The first keeps TLC and uses simulation, with an initial predicate that draws typed states at random, so that TLC lists only a sample. `MCPetersonInductive.sim.cfg` does that with `SampledWeakInit` and finds a violation too, from a random sample of starting states instead of all of them. A random walk need not take the shortest way, so its trace can be longer than one step. Silence from it means what silence from any simulation means.
 
 :::tlc src=chapters/12-state-space-and-evidence/specs/MCPetersonInductive.sim.cfg
-Under `-simulate`, TLC still computes every initial state before it builds the first behavior, then starts each behavior from one of them at random. So `INIT TypeOK /\ Inv` lists every typed state even in simulation. `SampledWeakInit` draws the program counters and the flags with `RandomSubset`, from TLC's `Randomization` module, which picks a few elements of a set of functions without listing the whole set.
+Under `-simulate`, TLC still computes every initial state before it builds the first behavior, then starts each behavior from one of them at random. So an initial predicate such as `WeakInit == TypeOK /\ MutualExclusion` lists every typed state even in simulation. `SampledWeakInit` draws the program counters and the flags with `RandomSubset`, from TLC's `Randomization` module, which picks a few elements of a set of functions without listing the whole set.
 :::
 
 The second uses Apalache, a symbolic model checker. It does not enumerate states; it asks a solver whether any state satisfying the initial predicate has a step to a state breaking the invariant. `PetersonInductive.tla` already carries the `@type` comments Apalache needs, and `IndInv == TypeOK /\ Inv`. The two commands, which check `Init => IndInv` and then one step from any state satisfying `IndInv`, are:
@@ -119,7 +119,7 @@ apalache-mc check --init=IndInv --inv=IndInv --length=1 PetersonInductive.tla
 Apalache is an optional tool and the course's checks do not run it. Output not shown: run it yourself, or see the optional-tools workflow.
 
 :::did-not-show
-The one-step checks covered every typed state of this two-process model, so `Inv` is inductive here, for these two processes and these values. They do not show that it is inductive for three processes, or that the spec matches real hardware, where reads and writes are not atomic. The simulation run sampled starting states. Nothing here is a proof; it is the check you run before attempting one.
+The one-step checks covered every typed state of this two-process model, so `Inv` is inductive here, for these two processes and these values. They say nothing about a version of the algorithm for more processes, which this spec cannot express, or about real hardware, where `Enter`'s two reads are separate operations and the processor may reorder memory operations unless they are fenced. The simulation run sampled starting states. Nothing here is a proof; it is the check you run before attempting one.
 :::
 
 ## IN YOUR EDITOR
@@ -159,7 +159,7 @@ Compare your answers with "12-05 check your explanation" in `HINTS.md`.
 ```card
 id: 12-05-a
 q: What makes an invariant inductive, and how do you check that with TLC?
-a: It holds initially and every step from any state satisfying it leads to a state satisfying it. Check it with INIT TypeOK /\ Inv, NEXT Next and INVARIANT Inv: a breadth-first search from every typed state that satisfies Inv. If Inv is inductive (and steps keep the types), every successor is one of those starting states, so the search ends after one step; if it is not, the violation is one step from the start.
+a: It holds initially and every step from any state satisfying it leads to a state satisfying it. Define IndInit == TypeOK /\ Inv and check INIT IndInit, NEXT Next and INVARIANT Inv: a breadth-first search from every typed state that satisfies Inv. If Inv is inductive (and steps keep the types), every successor is one of those starting states, so the search ends after one step; if it is not, the violation is one step from the start.
 ```
 
 ```card

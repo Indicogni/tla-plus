@@ -283,13 +283,15 @@ function build(fig, runs, api) {
       h('ul', { class: 'ss-chips' }, g.ids.map((id) => {
         const s = byId.get(id);
         const full = text(data, s);
-        const b = h('button', { type: 'button', class: 'ss-chip', 'aria-pressed': String(counted.has(id)), title: full, 'aria-label': `${full}. ${counted.has(id) ? 'Counted' : 'Not counted yet'}.` },
-          h('span', { class: 'ss-tick', 'aria-hidden': 'true', text: counted.has(id) ? '✓' : '' }), compactState(data.vars, s));
+        const shown = compactState(data.vars, s);
+        // The accessible name starts with the visible text (WCAG 2.5.3); the TLA+ form stays in the title.
+        const b = h('button', { type: 'button', class: 'ss-chip', 'aria-pressed': String(counted.has(id)), title: full, 'aria-label': `${shown}. ${counted.has(id) ? 'Counted' : 'Not counted yet'}.` },
+          h('span', { class: 'ss-tick', 'aria-hidden': 'true', text: counted.has(id) ? '✓' : '' }), shown);
         b.addEventListener('click', () => {
           if (counted.has(id)) counted.delete(id); else counted.add(id);
           b.setAttribute('aria-pressed', String(counted.has(id)));
           b.firstChild.textContent = counted.has(id) ? '✓' : '';
-          b.setAttribute('aria-label', `${full}. ${counted.has(id) ? 'Counted' : 'Not counted yet'}.`);
+          b.setAttribute('aria-label', `${shown}. ${counted.has(id) ? 'Counted' : 'Not counted yet'}.`);
           setTally();
         });
         chips.push(b);

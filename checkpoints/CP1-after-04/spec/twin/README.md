@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 twin · The laptop lockers
 
-**Tier:** twin. **Time:** about 60 minutes. Graded by `./tla check --checkpoint 1 --twin` and by the three other cfgs in this folder. No AI for this one: write the spec and both properties yourself.
+**Tier:** twin. **Time:** about 60 minutes. Graded by `./tla check --checkpoint 1 --twin` and by the four cfgs in this folder.
 
 ## The requirement
 
@@ -14,7 +14,7 @@ Over the bank is a light, "green" or "red", so that students across the room kno
 The librarian has two requirements, and you write each one in `LaptopLockersProps.tla`:
 
 - `Safety`: **no laptop is ever lost or counted twice, and the light never lies.**
-- `OneAtATime`: **laptops move one at a time.** No step moves two laptops, however the counts come out afterwards.
+- `OneAtATime`: **laptops move one at a time.** Judged by the counts, no step may look like two laptops moving, even when the total and the light stay right.
 
 Turning those sentences into formulas is your job. Write them in terms of `Lockers` and `Laptops`, never the grader's numbers: `LaptopLockersProps.cfg` and the shortcut cfgs run with other constants, so a typed-in 4 fails there.
 
@@ -46,7 +46,7 @@ The skeleton's first run stops with a TLC error. Read each message you meet on t
 The grader judges only `Safety` among your properties, so `OneAtATime` has its own cfgs, which you run on the folder:
 
 - `LaptopLockersProps.cfg`: both properties hold on your spec, with `Lockers = 2` and `Laptops = 3`.
-- `MCShortcuts.cart.cfg` and `MCShortcuts.pair.cfg`: a teammate's two shortcuts, an IT desk that stores two mended laptops in one step and two students who borrow in one step. Each keeps the count right and the light honest, so `Safety` holds, and each is expected to violate `OneAtATime`. A property that misses either one is too weak.
+- `MCShortcuts.cart.cfg` and `MCShortcuts.pair.cfg`: a teammate's two shortcuts, an IT desk that stores two mended laptops in one step and two students who borrow in one step. Each keeps the count right and the light honest, so `Safety` holds, and each is expected to violate `OneAtATime`. A property that misses either one is too weak; one that catches both can still be wrong, so compare yours with the solution after you have committed.
 
 Run both from the repository root:
 
@@ -57,4 +57,4 @@ Run both from the repository root:
 
 Done when: the grader prints "gate passed", and the second command prints "goal met" for each of the four cfgs.
 
-There are no hint files: the checkpoint measures what you can do alone. If it does not pass, revisit the lessons the grader names.
+If it does not pass, revisit the lessons the grader names.

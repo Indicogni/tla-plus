@@ -46,7 +46,7 @@ Next ==
     \/ Turn
 
 \* The last conjunct says the lighthouse does not stop while it can still move.
-\* Lesson 09-04 shows what goes wrong without it.
+\* It is an assumption; lesson 09-04 takes it apart.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 
 On == lamp = "on"

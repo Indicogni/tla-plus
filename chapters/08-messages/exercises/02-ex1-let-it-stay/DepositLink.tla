@@ -2,8 +2,9 @@
 \* Copyright (c) 2026 Indicogni LLC
 ------------------------------ MODULE DepositLink ------------------------------
 (* A gift-card app sends top-ups to a ledger, one credit each. The network is
-   a set. In this version the ledger's receive step takes the message out of
-   the set, so no top-up can arrive twice. It abstracts away amounts,
+   a set. As delivered, the ledger's receive step takes the message out of
+   the set, so no top-up can arrive twice; gap g1 is where that changes. It
+   abstracts away amounts,
    accounts, acknowledgements and retries. *)
 EXTENDS Naturals
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Rubric · Your system
 
-This capstone is self-checked. No CI job grades it, because no CI job can see your system. The tools still decide everything a tool can decide: whether a cfg meets its `@expect`, whether a witness is reached, whether a mutant dies, whether a log is accepted. You decide the rest, against this rubric, and the course says plainly that it is self-graded. An honest 2 teaches you more than a generous 3.
+This capstone is self-checked. No CI job grades it, because no CI job can see your system. The tools still decide everything a tool can decide: whether a cfg meets its `@expect`, whether a witness is reached, whether a mutant dies, whether a log is accepted. You decide the rest, against this rubric. An honest 2 teaches you more than a generous 3.
 
 Score from the files, not from memory. If you cannot point at the file, the line or the command that shows a level, you are not at that level yet.
 
@@ -80,7 +80,7 @@ Test yourself: hand your claim sentence to someone who has not seen the spec. Ca
 | 0 | Failures were fixed by changing things until TLC went quiet. |
 | 1 | Failures were fixed, but nothing records what each one was. |
 | 2 | `DECISIONS.md` lists every failure you met and says whether it was the design, the mapping or the intent. The memo explains at least one counterexample in the system's own words. |
-| 3 | You read a rejected log to its first divergence and explained it in terms of the code. You describe traces only in ways that hold for every counterexample TLC could have reported (who moved first is TLC's tie-break, not a fact, and a liveness lasso is not the shortest one). |
+| 3 | You read a rejected log to its first divergence and explained it in terms of the code. You describe traces only in ways that hold for every counterexample TLC could have reported (who moved first is TLC's tie-break, not a fact, and a liveness lasso need not be the shortest one). |
 
 Test yourself: take your favourite counterexample. Which step is the first one you would call a mistake, and why that one and not the one before it?
 
@@ -90,7 +90,7 @@ Test yourself: take your favourite counterexample. Which step is the first one y
 |---|---|
 | 0 | No contract, or a contract in prose only. |
 | 1 | `CONTRACT.md` exists but has no logging plan, or no commands that decide acceptance. |
-| 2 | Every section of the template is there: owners, an interface whose guards are formulas, properties, environment assumptions, a logging plan, acceptance commands, out of scope. The files an implementer may not touch are named, and an acceptance command checks that they are unchanged. The logs come from your own runs of the build, not the implementer's choice. At least one implementation, or the worked example's, has been validated. |
+| 2 | Every section of the template is there: owners, an interface whose guards are formulas, properties, environment assumptions, a logging plan, acceptance commands, out of scope. The files an implementer may not touch are named, and an acceptance command checks that they are unchanged. The acceptance section takes the logs from your own runs of the build, not the implementer's choice, and at least one log from your own run of an implementation (yours or someone else's) has been validated. The worked example's canned logs are practice and do not count here. |
 | 3 | You did the handoff, found where the build drifts from the contract, said what the spec caught and what it could not, and tightened the contract. A committed check shows the tightened contract rejects the drift. |
 
 Test yourself: you are the implementer, and you want green checks by Friday without doing the hard part. Which file would you change, and does your contract stop you?

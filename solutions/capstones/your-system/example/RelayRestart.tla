@@ -8,14 +8,18 @@
    database as the bookings, FALSE keeps it in process memory, as the agent's
    build did.
 
-   Read the durable case honestly. With Apply one transaction and the dedup
+   The durable case: with Apply one transaction and the dedup
    table in the same durable store, a restart loses nothing the model holds:
    an ack the process had not yet sent looks to everyone else exactly like
    Lose of that ack, which Relay already has. So under DurableSeen = TRUE,
    Restart changes only the history variable (RestartChangesOnlyHistory,
    checked in RelayRestart.cfg), and that cfg is RelayProps.cfg again by
    construction: a regression check of the tightened spec, not new evidence.
-   The new evidence is RelayRestart.volatile.cfg failing. *)
+   The same holds for liveness (RelayRestart.live.cfg): Relay's fairness and
+   EveryEventConfirmed ignore stuttering steps. A restart here is instant,
+   so a warehouse that crash-loops and never serves is not in the model; it
+   breaks the serving assumption behind Fairness instead. The new evidence
+   is RelayRestart.volatile.cfg failing. *)
 EXTENDS RelayProps
 
 CONSTANTS
@@ -58,6 +62,9 @@ RestartNext ==
     \/ RFinished
 
 RestartSpec == RestartInit /\ [][RestartNext]_allVars
+
+\* Relay's fairness, unchanged. Restart has none: nothing forces a restart.
+RestartFairSpec == RestartSpec /\ Fairness
 
 \* Under DurableSeen = TRUE a restart is a stutter of Relay plus history.
 RestartChangesOnlyHistory == [][Restart => UNCHANGED vars]_allVars

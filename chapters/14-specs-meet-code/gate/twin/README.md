@@ -17,7 +17,7 @@ The operator's contract says that a car may be parked on a level, by arriving or
 
 Two entrances' logs are in `logs/east.ndjson` and `logs/west.ndjson`. The skeleton already holds both as `TraceEast` and `TraceWest`. `Trace` is the east log; a cfg can switch it with `CONSTANT Trace <- TraceWest`.
 
-Write `TypeOK`, `Init` and the three matchers in `GarageTrace.tla`, so that each step matches the next line under the contract and checks what the controller logged. Write the cfg. In `GarageTraceProps.tla`, write the operator's rule as `Safety`: **no level ever holds more cars than it has spaces.** Then decide which of the two logs diverges, and at which line, and write the answer as `Divergence`.
+Write `TypeOK`, `Init` and the three matchers in `GarageTrace.tla`, so that each step matches the next line under the contract and checks what the controller logged. Write the cfg. In `GarageTraceProps.tla`, write the operator's rule as `Safety`: **no level ever holds more cars than it has spaces.** Then decide which of the two logs diverges, and at which entry (the k-th record; the file's first line is a comment, not a record), and write the answer as `Divergence`.
 
 ## Required interface
 
@@ -29,15 +29,15 @@ Write `TypeOK`, `Init` and the three matchers in `GarageTrace.tla`, so that each
 | Supplied | `vars`, `Entry`, `Next`, `Spec`, the witness `Accepted` |
 | You write | `TypeOK`, `Init`, and the matchers `Arrive`, `Leave`, `Shift` (no parameters) |
 | Cfg (`GarageTrace.cfg`) | checks the east log, must pass with every action firing and `Accepted` reached |
-| Properties (`GarageTraceProps.tla`) | `Safety`, a state predicate; `Divergence`, a pair `<<"east" or "west", line>>` |
+| Properties (`GarageTraceProps.tla`) | `Safety`, a state predicate; `Divergence`, a pair `<<"east" or "west", entry>>` |
 
 ## What the grader checks
 
 1. Every name in the table exists.
 2. Your own cfg passes on the east log, with every action firing and `Accepted` reached.
-3. Hidden checks hold on your spec replaying the log that diverges: the replay stops at the right line, no level is ever over capacity, and `Divergence` names the right log and line. During that replay the grader also tries each of your matchers on steps of its own choosing, each one a step the contract forbids or a step whose `free` disagrees with the spec, and your matcher must refuse every one. It also evaluates your `Safety` at states that break the rule, one for each level.
+3. Hidden checks hold on your spec replaying the log that diverges: the replay stops at the right entry, no level is ever over capacity, and `Divergence` names the right log and line. During that replay the grader also tries each of your matchers on steps of its own choosing, each one a step the contract forbids or a step whose `free` disagrees with the spec, and your matcher must refuse every one. It also evaluates your `Safety` at states that break the rule, one for each level.
 4. Every matcher fires under the hidden checks.
-5. The hidden witness is reached: the replay gets as far as the line before the divergence.
+5. The hidden witness is reached: the replay gets as far as the entry before the divergence.
 6. Your `Safety` holds on the reference TraceSpec, and is violated by every hand mutant, each a TraceSpec that checks the contract wrongly. A mutant that survives is named, with the lesson to revisit.
 
 A failed hidden check is named, with the lesson to revisit. The grader does not show the steps it tried.

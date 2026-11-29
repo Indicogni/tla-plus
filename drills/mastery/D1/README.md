@@ -6,7 +6,7 @@ minutes: 120
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # D1 · The canal lock
 
-**Tier:** mastery drill, timed. **Time:** two hours, from a skeleton: names and `Next` given, nothing else. **Grading:** not wired into `./tla` yet (see "The clock and the grade"). No AI and no hints for this one: it measures what you can do alone.
+**Tier:** mastery drill, timed. **Time:** two hours, from a skeleton: names and `Next` given, nothing else. **Grading:** `./tla check --drill 1` (see "The clock and the grade"). No AI and no hints for this one: it measures what you can do alone.
 
 ## The requirement
 
@@ -47,13 +47,13 @@ Each fairness conjunct of `Spec` is a `WF_` or `SF_` condition on an action, pos
 
 A pass means TLC found no violation in the grader's model (three boats, a chamber for two) under your fairness. It says nothing about longer queues or bigger chambers.
 
-The hidden checks are where a missing standing order or too little fairness shows up. A missing order is named, with its lesson. When they report `hidden property ?` (a liveness check the engine cannot name yet), the cause is almost always fairness: revisit lessons 10-02, 10-03 and 10-05.
+The hidden checks are where a missing standing order or too little fairness shows up. A missing order is named, with its lesson. When they report `hidden property ?` (a liveness check the engine cannot name yet), the cause is too little fairness or a guard stricter than the standing orders: reread the orders, then revisit lessons 10-02, 10-03 and 10-05.
 
 ## The clock and the grade
 
 Note the time, then write. Stop when you are done, or when two hours are up, whichever comes first.
 
-Grading is not wired yet: `./tla check --drill 1` does not exist, and `./tla check drills/mastery/D1` runs only your own cfgs (`CanalLock.cfg` and `CanalLockProps.live.cfg`), nothing hidden. Until the grader lands, those two passing is as far as the drill can be checked, and it does not count as a mastery item. A pass within the two hours will be a pass of the drill; a pass that took longer is a pass of the spec, so write down how long it took.
+Grade it with `./tla check --drill 1`. It runs the steps above and ends "gate passed" or "gate not passed"; a pass is recorded in `./tla progress`, so the progress page can count it as a mastery item. `./tla check drills/mastery/D1` runs only your own cfgs, nothing hidden: useful while you write, but not a grade. A pass within the two hours is a pass of the drill; a pass that took longer is a pass of the spec, so write down how long it took. The grader does not see the clock.
 
 The twin, in `twin/`, is the same task in another domain: take it at least a day later, with the clock running again. The reference solution, its fairness argument (`EXPLAIN.md`, with a good and a weak justification), the hidden checks and the mutants are in `solutions/drills/mastery/D1/`; open them only after your attempt.
 

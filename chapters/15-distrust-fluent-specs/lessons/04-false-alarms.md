@@ -54,7 +54,7 @@ and read all three blocks. Before your first run, the teammate's cfg passes, as 
 :::expected 15-distrust-fluent-specs/ai/9-false-alarm/Counter
 
 :::reveal a
-A deadlock. On `CounterAsClaimed` the script runs to the end, and the last state has two writes and a count of 1, exactly as the review says: that cfg checks it, with `EndsAsReviewed`. On the real counter TLC follows `w1`'s `Acquire` and `Read`, then reaches the record where `w2` releases, and stops: `Release(w)` requires `pc[w] = "written"`, and `w2` has not even acquired. The review read `lock' = NoOne` in `Release` and missed the guard two lines above it.
+A deadlock. On `CounterAsClaimed` the script runs to the end, and the last state has two writes and a count of 1, exactly as the review says: that cfg checks it, with `EndsAsReviewed`. On the real counter TLC follows `w1`'s `Acquire` and `Read`, then reaches the record where `w2` releases, and stops: `Release(w)` requires `pc[w] = "written"`, and `w2` has not even acquired. The review read `lock' = NoOne` in `Release` and missed the guard on the line above it.
 :::
 
 :::reveal b
@@ -68,7 +68,7 @@ If you expected the violation, you treated a detailed trace as a checked one. It
 A trace is the most testable claim a reviewer can make. It says: here is a behavior; every step of it is allowed by `Next`; its last state breaks the property. Each part can be checked by machine, and none of it needs you to trust the reviewer, or to out-argue them.
 
 :::fold Write something before opening: how would you settle the review without TLC? What does that cost, and where could you go wrong?
-By hand: start from `Init`, apply each record's action, check its guard in the current state, compute the next state, and repeat. It is seven steps here, and you would probably notice `w2`'s missing `"written"`. On a real spec with twenty variables and a forty-step trace, you would make an arithmetic slip somewhere, and you would be most likely to slip exactly where the reviewer did, because you are reading the same lines.
+By hand: start from `Init`, apply each record's action, check its guard in the current state, compute the next state, and repeat. It is seven steps here, and you would probably notice `w2`'s missing `"written"`. On a real spec with twenty variables and a forty-step trace, you could slip, and you would be reading the same lines the reviewer misread.
 :::
 
 The replay wrapper turns the claim into a spec TLC can check. It adds one variable, `step`, the index of the next record, and allows exactly one kind of step: do what the current record says, and move on.
@@ -88,7 +88,7 @@ There are three outcomes, and each one means something different:
 
 That reading holds here because each record fixes exactly one successor: given the action and the worker, `Counter`'s actions leave nothing to choose. If an action can choose, say a value to write, one choice can get stuck while another runs on, and TLC still reports the deadlock. Then put the claimed values in the record and check them in `Do`. The same goes for the claim's numbers: the records here carry only `a` and `w`, so a script that runs out shows the actions are possible, not that the variables take the values the review wrote down. The cfg for `CounterAsClaimed` checks the review's last state for that reason.
 
-Two of the three outcomes say the behavior exists, and only one says it does not. The replay is not built to find against the claim. It asks one question, whether this behavior exists, and lets TLC answer from `Init` and `Next` alone. Nothing in the wrapper knows what the reviewer feared or what the teammate intended. That is what makes its answer worth sending back to either of them: a verdict neither side could steer is one both sides can accept.
+Nothing in the wrapper knows what the reviewer feared or what the teammate intended. TLC answers from `Init`, `Next` and the script alone, and the run on `CounterAsClaimed` is what keeps the script honest.
 
 :::math src=chapters/15-distrust-fluent-specs/ai/9-false-alarm/MCClaimReal.tla
 A behavior of the wrapper is a behavior of `Counter` in which the `k`-th step is the action named by the `k`-th record. If no state satisfies `Do(Claim[step])` from the current one, `ScriptStep` is not enabled, the wrapper has no successor, and no behavior of `Counter` starts with those records.

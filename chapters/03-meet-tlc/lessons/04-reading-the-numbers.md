@@ -15,7 +15,7 @@ One card on vacuous passes from 03-03, one from chapter 02 on what an action say
 
 ## COMMIT
 
-Every TLC run ends with a few numbers. Most people skip them. This lesson is about why you should predict them first.
+Every TLC run ends with a few numbers. This lesson is about why you should predict them first.
 
 Take the passing check from 03-01: `KitchenMeasures.cfg`, with `Small = 3` and `Big = 7`, checking `TypeOK` and `EmptyOrFull`. Each jug holds a whole number of cups, from empty to full.
 
@@ -54,7 +54,7 @@ band: other | Compare with the five-cup recipe from 03-02. If your answer is its
 The summary line holds three numbers. The raw log, `.tla-out/03-meet-tlc__specs__KitchenMeasures.log`, holds TLC's own wording of them: "states generated", "distinct states found", and "the depth of the complete state graph search".
 
 :::reveal a
-TLC found {{fact 03-meet-tlc/specs/KitchenMeasures distinct}} distinct states. The reasoning section derives that number from `EmptyOrFull`, so you can predict it next time.
+TLC found {{fact 03-meet-tlc/specs/KitchenMeasures distinct}} distinct states. The reasoning section bounds that number with `EmptyOrFull`, and warns that the bound is not always reached.
 :::
 
 :::reveal b
@@ -71,12 +71,12 @@ Start with **distinct states**. A state is one value for every variable; here, o
 Two states are equal exactly when every variable has the same value in both. "Distinct states" counts the different assignments of values to `small` and `big` that are reachable from `Init` by `Next` steps.
 :::
 
-You can predict the count from the invariant you already trust. `EmptyOrFull` says one jug is always empty or full, and the moves can leave the other jug at any amount. So count the states with the small jug empty or full, then add the ones where the small jug is partly full and the big one is empty or full.
+You can bound the count with the invariant you already trust. `EmptyOrFull` says one jug is always empty or full, so count the states it allows: those with the small jug empty or full, plus those with the small jug partly full and the big one empty or full.
 
 <!-- lint-allow: number reason=derivation from the constants Small = 3 and Big = 7, checked against the fact on the next line -->
-With the small jug at 0 or 3, the big jug can hold any of 0 to 7 cups: 2 × 8 = 16 states. With the small jug at 1 or 2, the big jug must be at 0 or 7: 2 × 2 = 4 more. That gives 20.
+With the small jug at 0 or 3, the big jug can hold any of 0 to 7 cups: 2 × 8 = 16 states. With the small jug at 1 or 2, the big jug must be at 0 or 7: 2 × 2 = 4 more. So at most 20 states are reachable.
 
-TLC agrees: {{fact 03-meet-tlc/specs/KitchenMeasures distinct}}. When your count and TLC's disagree, one of you has misunderstood the spec. Sometimes it is you, and the disagreement teaches you something about the system. Sometimes it is the spec, and you have found a bug before any invariant failed.
+TLC reports {{fact 03-meet-tlc/specs/KitchenMeasures distinct}}, so with these jugs every state `EmptyOrFull` allows is reachable. That is a finding, not a given: an invariant says which states are allowed, not which ones the moves reach. With the Warm-up's jugs, the same kind of bound overshoots. When your count and TLC's disagree, one of you has misunderstood the spec. Sometimes it is you, and the disagreement teaches you something about the system. Sometimes it is the spec, and you have found a bug before any invariant failed.
 
 Next, **states generated**: {{fact 03-meet-tlc/specs/KitchenMeasures generated}}. That is bigger than the distinct count, and it is not double counting by mistake.
 
@@ -95,7 +95,7 @@ The depth belongs to the farthest state, and the farthest state is not the one w
 :::
 
 <!-- lint-allow: number reason=k - 1 is the general rule for any trace, not a count from a run -->
-Last, **states versus steps**, because it trips everyone once. A trace of k states has k − 1 steps: the first state comes before any move. The 03-02 trace had {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive trace_states}} states and {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive trace_steps}} steps. The course always says which one it means.
+Last, **states versus steps**, because it is easy to get wrong. A trace of k states has k − 1 steps: the first state comes before any move. The 03-02 trace had {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive trace_states}} states and {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive trace_steps}} steps. The course always says which one it means.
 
 :::fold Write something before opening: if you reorder the disjuncts of Next, can the failing NeverFive run report a different distinct count? A different trace length?
 The trace length cannot change: it is the shortest distance from the start to a five-cup state, a fact about the graph. The distinct count can, because TLC stops in the middle of a level, and how much of that level it has explored depends on the order in which it generates successors. `specs/ReorderedKitchen.tla` lists the six disjuncts of `Next` in reverse order. Checked against `NeverFive`, the original stops after {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive distinct}} distinct states with a trace of {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive trace_states}} states; the reordered spec stops after {{fact 03-meet-tlc/specs/ReorderedKitchen distinct}} distinct states with a trace of {{fact 03-meet-tlc/specs/ReorderedKitchen trace_states}} states. A failing run's counts record how far TLC got, which is one more reason the course quotes them only from generated facts.
@@ -158,6 +158,6 @@ a: No. Generated counts every successor it computed, including repeats; distinct
 
 ```card
 id: 03-04-b
-q: A trace has k states. How many steps does it have, and why?
-a: k - 1, because the first state comes before any step.
+q: What does the depth in TLC's summary line measure, and in what unit?
+a: The length of a shortest path from an initial state to the reachable state farthest from it, counted in states: an initial state is at depth one, so the farthest state is one step fewer than the depth away.
 ```

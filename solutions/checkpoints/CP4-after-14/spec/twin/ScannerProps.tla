@@ -19,7 +19,7 @@ Safety ==
 Liveness == \A s \in Scanners : (scanner[s] = "reporting") ~> (scanner[s] = "confirmed")
 \* <<< GAP g2
 
-\* >>> GAP g3 (checkpoint): the mapping. Which state is each pallet in, as the dock handbook tells it, read off the server's variables?
+\* >>> GAP g3 (checkpoint): the mapping. Which state is each pallet in, as the dock handbook tells it, read off the system's variables?
 Ref == INSTANCE GateRef WITH
     pallet <- [s \in Scanners |->
                   IF scanner[s] = "confirmed" THEN "acknowledged"

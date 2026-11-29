@@ -1,0 +1,4 @@
+15-02-ex2  MCVault.probe.cfg  (Keys={k1, k2, k3})
+parse ok
+model check: TLC error: The invariant of NotSafe is equal to FALSE
+expected outcome met: error The invariant of NotSafe is equal to FALSE

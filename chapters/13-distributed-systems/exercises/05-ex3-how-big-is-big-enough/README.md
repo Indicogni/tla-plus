@@ -16,7 +16,7 @@ Your job is to find out whether that pass means anything.
 1. Run `./tla check 13-05-ex3`. The teammate's bounds pass.
 2. Fill gap g1 in `EagerCommitRaft.cfg`. Keep three servers and choose `MaxTerm` and `MaxLog`. You want the smallest model in which TLC reports a violation of `StateMachineSafety`. Before each run, write down what you expect and why.
 3. Read the trace of the smallest model that fails. For each term in it, say what that term contributes. Why could the teammate's model never contain this behavior?
-4. In `NOTES.md`, write the claim the teammate was entitled to make, in the course's form: "TLC found no violation of … in the model with …".
+4. In `NOTES.md`, under 13-05, write the claim the teammate was entitled to make, in the course's form: "TLC found no violation of … in the model with …".
 
 Do not change `EagerCommitRaft.tla`. Its missing condition is the subject, not the bug to fix.
 

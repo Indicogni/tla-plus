@@ -10,13 +10,13 @@ gate: true
 
 Kitchen Measures. You have a 3-cup jug, a 7-cup jug, a tap and a sink, and no markings on either jug. A recipe needs exactly 5 cups. Can you measure it, and how many moves does the shortest recipe take?
 
-Here you write the puzzle in TLA+, let the model checker TLC search every state it can reach, and learn to read what TLC tells you and what it does not. A green result can mean "no state in this model breaks your claim" or "your model never got anywhere". TLC gives the same verdict, "no error", for both; only the numbers and `./tla`'s coverage and witness checks tell them apart.
+Here you write the puzzle in TLA+, let the model checker TLC search every state it can reach, and learn to read what TLC tells you and what it does not. A green result can mean "no state in this model breaks your claim" or "your model never got anywhere"; lesson 03-03 shows how to tell them apart.
 
 The goals: run SANY and TLC with one command, write a `.cfg`, get counterexamples from invariants, read TLC's numbers, follow the witness rule, write `TypeOK`, and catch the checks you forgot to configure.
 
 ## Before you start
 
-- Chapters 01 and 02: states, steps, behaviors, and actions as formulas.
+- Chapters 01 and 02: states, steps, behaviors, and actions as formulas. <!-- lint-allow: number reason=chapter numbers, not counts -->
 - A working `./tla doctor` (see `START.md`).
 - Time: the chapter page shows the estimate, generated from the lessons.
 
@@ -27,7 +27,7 @@ All five lessons are on the essentials track.
 | ID | Lesson | What you do |
 |---|---|---|
 | 03-01 | One command | SANY, the cfg, TLC, `ASSUME` |
-| 03-02 | Your first counterexample | Claim "never 5 cups"; read the recipe |
+| 03-02 | Your first counterexample | Claim "never five cups"; read the recipe |
 | 03-03 | Break it on purpose | Vacuous passes, witnesses and coverage |
 | 03-04 | Reading the numbers | Distinct, generated, depth; states versus steps |
 | 03-05 | TypeOK, and the check you didn't configure | `TypeOK`, missing invariants, deadlock, debugging aids; milestone 2 |
@@ -61,4 +61,4 @@ From the repository root:
 - Web version: https://indicogni.com/learn/tla-plus/03-meet-tlc/
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/03-meet-tlc/`, including the gate references and their mutants.
-- Further reading: measuring with unmarked vessels appears in Claude-Gaspard Bachet's *Problèmes plaisants et délectables qui se font par les nombres* (1612). This version, its names and its constants are the course's own.
+- Further reading: measuring with unmarked vessels is among the puzzles in Claude-Gaspard Bachet's *Problèmes plaisants et délectables qui se font par les nombres*, a collection first published in the seventeenth century and reprinted many times. The MacTutor essay on Bachet (https://mathshistory.st-andrews.ac.uk/Strick/bachet.pdf) lists it as "Transferring liquids". This version, its names and its constants are the course's own. The best-known TLA+ version of the puzzle is the "Die Hard" lecture of Lamport's [TLA+ Video Course](https://lamport.azurewebsites.net/video/videos.html), with other jug sizes and another goal; watch it after this chapter, because it walks through the same search.

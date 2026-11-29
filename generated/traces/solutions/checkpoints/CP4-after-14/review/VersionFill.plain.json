@@ -1,0 +1,349 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/review/VersionFill.plain",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Fresh"},
+  "vars": ["db", "dbVer", "cache", "cacheVer", "job", "reader", "fetched", "fetchedVer"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "db": 1,
+        "dbVer": 0,
+        "cache": 1,
+        "cacheVer": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              0
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "dbVer": "0", "cache": "1", "cacheVer": "0", "job": "\"idle\"", "reader": "(r1 :> \"idle\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 1 @@ r2 :> 1)", "fetchedVer": "(r1 :> 0 @@ r2 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "WritePrice",
+      "v": {
+        "db": 2,
+        "dbVer": 1,
+        "cache": 1,
+        "cacheVer": 0,
+        "job": "written",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              0
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "2", "dbVer": "1", "cache": "1", "cacheVer": "0", "job": "\"written\"", "reader": "(r1 :> \"idle\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 1 @@ r2 :> 1)", "fetchedVer": "(r1 :> 0 @@ r2 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Invalidate",
+      "v": {
+        "db": 2,
+        "dbVer": 1,
+        "cache": 0,
+        "cacheVer": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              0
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "2", "dbVer": "1", "cache": "0", "cacheVer": "0", "job": "\"idle\"", "reader": "(r1 :> \"idle\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 1 @@ r2 :> 1)", "fetchedVer": "(r1 :> 0 @@ r2 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Fetch",
+      "v": {
+        "db": 2,
+        "dbVer": 1,
+        "cache": 0,
+        "cacheVer": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "fetched"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "2", "dbVer": "1", "cache": "0", "cacheVer": "0", "job": "\"idle\"", "reader": "(r1 :> \"fetched\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 2 @@ r2 :> 1)", "fetchedVer": "(r1 :> 1 @@ r2 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "WritePrice",
+      "v": {
+        "db": 1,
+        "dbVer": 2,
+        "cache": 0,
+        "cacheVer": 0,
+        "job": "written",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "fetched"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "dbVer": "2", "cache": "0", "cacheVer": "0", "job": "\"written\"", "reader": "(r1 :> \"fetched\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 2 @@ r2 :> 1)", "fetchedVer": "(r1 :> 1 @@ r2 :> 0)"}
+    },
+    {
+      "n": 6,
+      "action": "Invalidate",
+      "v": {
+        "db": 1,
+        "dbVer": 2,
+        "cache": 0,
+        "cacheVer": 0,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "fetched"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "dbVer": "2", "cache": "0", "cacheVer": "0", "job": "\"idle\"", "reader": "(r1 :> \"fetched\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 2 @@ r2 :> 1)", "fetchedVer": "(r1 :> 1 @@ r2 :> 0)"}
+    },
+    {
+      "n": 7,
+      "action": "Fill",
+      "v": {
+        "db": 1,
+        "dbVer": 2,
+        "cache": 2,
+        "cacheVer": 1,
+        "job": "idle",
+        "reader": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              "idle"
+            ],
+            [
+              {"mv": "r2"},
+              "idle"
+            ]
+          ]
+        },
+        "fetched": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              2
+            ],
+            [
+              {"mv": "r2"},
+              1
+            ]
+          ]
+        },
+        "fetchedVer": {
+          "fn": [
+            [
+              {"mv": "r1"},
+              1
+            ],
+            [
+              {"mv": "r2"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"db": "1", "dbVer": "2", "cache": "2", "cacheVer": "1", "job": "\"idle\"", "reader": "(r1 :> \"idle\" @@ r2 :> \"idle\")", "fetched": "(r1 :> 2 @@ r2 :> 1)", "fetchedVer": "(r1 :> 1 @@ r2 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

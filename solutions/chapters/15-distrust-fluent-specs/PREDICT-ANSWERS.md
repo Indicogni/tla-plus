@@ -17,11 +17,11 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - w) Neither. Each author ran TLC on their own cfg.
   - One of them did run TLC on its own cfg and got a violation. The other got a pass in a model too small to contain its bug. "I ran TLC" is where a review starts.
 
-**15-01 b.** The assistant's cfg sets MaxAttempts = 1, and ./tla reports that every action in Next fires. What does that tell you about Requeue, the helper that Fail calls when a job has attempts left?
+**15-01 b.** The assistant's cfg sets MaxAttempts = 1, and ./tla ai-check reports that every action in Next fires. What does that tell you about Requeue, the helper that Fail calls when a job has attempts left?
 
-- x) Requeue ran at least once, or coverage would have flagged it.
-  - The coverage line of ./tla counts the named actions of Next, and Requeue is not one: it is a helper inside Fail. Fail fires every time a job fails, through DeadLetter, and Requeue can stay dead code without that line noticing.
-- y) Nothing about Requeue. **(correct)**
+- x) Nothing about Requeue. **(correct)**
+- y) Requeue ran at least once, or coverage would have flagged it.
+  - Requeue is a helper inside Fail, not an action of Next, and Fail fired every time a job failed, through DeadLetter.
 - z) The run is broken: Requeue is not an action of Next, so TLC should have refused it.
   - Helpers are ordinary operators. TLC evaluates Requeue(j) only when Fail's IF picks it, and with MaxAttempts = 1 that condition is never true. Nothing is wrong with the run; it is just not looking where the bug is.
 
@@ -31,27 +31,27 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 - x) No violation: a client can only acquire when its lease has run out.
   - Read the guard again: whose lease does it look at? "My lease has run out" and "nobody holds a live lease" are different conditions, and the message slid from one to the other.
-- y) A violation, with a short trace. **(correct)**
-- z) An error: Live(c) is undefined in the initial state.
+- y) An error: Live(c) is undefined in the initial state.
   - Every lease starts at 0 and the clock at 0, so Live(c) is FALSE for every client in the initial state: well defined, and the reason both clients may acquire.
+- z) A violation, with a short trace. **(correct)**
 
 **15-02 b.** You run ./tla check 15-ai2 on the rate limiter. What stops it first?
 
-- x) TLC, with a violation of RateRespected.
+- x) SANY, on an unknown operator, before TLC starts. **(correct)**
+- y) TLC, with a violation of RateRespected.
   - TLC never gets that far. Before any state is computed, SANY resolves every name in the module against its definitions and the modules it extends.
-- y) SANY, on an unknown operator, before TLC starts. **(correct)**
 - z) TLC, with an error when it first evaluates Refill.
-  - That is how a value of the wrong kind fails, as in the Warm-up exercise. A name that is defined nowhere is caught earlier, by SANY, whether or not the action would ever be taken.
+  - That is how a name that exists fails on the wrong kind of value, such as Len applied to a set; you meet it in the Warm-up. A name that is defined nowhere is caught earlier, by SANY, whether or not the action would ever be taken.
 
 ## 15-03 · Mutation as measurement
 
 **15-03 a.** TLC checks all ten candidate invariants on the real retry queue, the one whose own four invariants pass. What does it report?
 
-- x) No violation. Ten invariants, all true, ten times the confidence.
+- x) No violation. Each candidate restates part of the queue's design, so all ten hold.
   - A candidate is a guess about the queue. Some guesses are false of the queue you have, and TLC refutes one of these on the first step a worker takes.
-- y) A violation of one of the candidates, on the real queue. **(correct)**
-- z) An error: one candidate mentions no variable, and TLC refuses it.
+- y) An error: one candidate mentions no variable, and TLC refuses it.
   - TLC accepts it, evaluates it once, and prints a warning that it is a constant-level formula. A claim about the constants is an assumption, not an invariant, but it is not an error.
+- z) A violation of one of the candidates, on the real queue. **(correct)**
 
 **15-03 b.** The course's four invariants are NoLostJob, NoDoubleDelivery, AttemptsBounded and DeadOnlyAfterLast. Does any of them catch mutant e?
 
@@ -85,14 +85,14 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 - x) Everything passes. The properties are unchanged, so the check is as strict as before.
   - The property is unchanged; the set of behaviors it is checked against is not. A constraint stops TLC exploring past any state where it is false, and every retry starts from a timed-out client.
-- y) Coverage reports that the retry never fires, and the retry witness is not reached. **(correct)**
-- z) TLC reports the NoDoubleSpend violation anyway: a constraint only makes the run faster.
+- y) TLC reports the NoDoubleSpend violation anyway: a constraint only makes the run faster.
   - A constraint changes what TLC explores. The double charge needs a timeout, and no behavior gets past one, so the violation is out of reach and TLC reports none.
+- z) Coverage reports that the retry never fires, and the retry witness is not reached. **(correct)**
 
 **15-05 b.** Agent 1 relaxed the property to charges <= attempts. What do the witness and coverage reruns say about that change?
 
 - x) They fail: a relaxed property makes the retry witness unreachable.
   - A property does not decide which states are reachable; Init and Next do. Weakening it leaves every behavior in the model, so every action fires and every witness is reached, and the double charge is now allowed.
 - y) They pass. **(correct)**
-- z) TLC reports an error: a property may not compare two variables.
-  - Any state predicate is a fine invariant, whatever it compares. The change is legal TLA+, and TLC checks it without complaint. That is exactly the problem.
+- z) They fail: coverage flags Retry, because the relaxed property allows fewer behaviors.
+  - Backwards twice. The relaxed property accepts more behaviors, not fewer, and no property removes any: TLC checks it against the states Init and Next reach, and Retry fires as before.

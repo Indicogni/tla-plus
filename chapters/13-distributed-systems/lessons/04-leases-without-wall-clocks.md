@@ -50,7 +50,7 @@ choice: x | No violation, every action fires, and ActingAfterDrift is reached: a
 choice: y | Still a violation. The margin has to be bigger than the drift, not equal to it. | misc=bound-off-by-one
 choice: z | No violation, but ActingAfterDrift is not reached: with a margin, a client whose clock lost a tick never gets to act. | misc=margin-prevents-drift
 feedback: y | Count it out. The client starts one tick short and loses at most one tick, so its count reaches zero no later than the server's. Equal is enough; the derivation is below.
-feedback: z | The margin does not stop the drift. The clock still loses its tick while the client is acting. The margin only makes the client stop early enough anyway, and the witness shows TLC reached exactly that moment.
+feedback: z | The margin does not stop the drift. The clock still loses its tick while the client is acting. The margin only makes the client stop early enough anyway, and the witness shows TLC reached that moment.
 ```
 
 ## LAB
@@ -96,7 +96,7 @@ Now derive the margin instead of guessing it. Say the client's clock loses `d` t
 `NoOverlap` rests on an assumption that is not about the code at all: a client's clock loses at most `MaxDrift` ticks per lease. `SlowTick` is the only place the model says so, through its guard `drift < MaxDrift`. Change the world so that the guard is false (a clock that drifts more) and the derivation above no longer applies, whatever the server does.
 :::
 
-Look at what `SlowTick` stands for. A cheap clock that runs slow is one cause. A more common one is a client that stops running for a moment: a long garbage-collection pause, a virtual machine that was suspended, a laptop lid that was closed. A paused client sees no ticks at all, and when it wakes up its count says it still has time. To the protocol, a pause is drift.
+Look at what `SlowTick` stands for. A cheap clock that runs slow is one cause. Another is a client that stops running for a moment: a long garbage-collection pause, a virtual machine that was suspended, a laptop lid that was closed. A paused client sees no ticks at all: it checked its count before the pause, and when it wakes it acts on that check. To the protocol, a pause is drift.
 
 :::fold Write something before opening: what if a pause can last any length of time? Which margin is enough then?
 None. If the drift has no bound, `d - Margin` can be positive for any `Margin` you pick. A lease alone cannot keep a client that does not know it has stopped from acting. The fix moves the check to the resource being protected: every grant carries a number that grows, and the resource refuses a request whose number is older than one it has already seen. That is a fencing token. It is the same move as 13-03's terms, and 16-05 builds it.
@@ -138,7 +138,7 @@ Then turn it on your own system. Name one timeout in it. What is it measured aga
 
 The Mixed item, `13-mx`, is on the mastery path: a lease server whose clocks are perfect, and a client that never gets a turn.
 
-The AI item `13-ai2` is a renewable lease an assistant wrote, checked and described. Decide whether its claim is true and scoped to what was checked, starting with `./tla check 13-ai2`. Many of its mutants survive, and you will have to say why; the Core exercise has a guard that raises the same question.
+The AI item `13-ai2` is a renewable lease an assistant wrote, checked and described. Decide whether its claim is true and scoped to what was checked, starting with `./tla check 13-ai2`. For every mutant that survives, you will have to say why.
 
 :::exercises
 

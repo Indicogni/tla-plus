@@ -14,9 +14,10 @@
    not have carried out, and changes nothing. The cfgs also check your Safety
    in every state of the replay.
 
-   Which node starts with which key is not in the log: Init leaves the map
-   open, as your spec does, and a wrong guess dies at the first entry that
-   contradicts it. *)
+   Which node starts with which key is in no entry the replay reads (the
+   log's comment record names it, and the replay skips that record): Init
+   leaves the map open, as your spec does, and a wrong guess dies at the
+   first entry that contradicts it. *)
 EXTENDS Naturals, Sequences, TraceLog
 
 CONSTANTS Keys, Nodes, Vals, Clients, MaxMoves, None    \* as in ShardedKV

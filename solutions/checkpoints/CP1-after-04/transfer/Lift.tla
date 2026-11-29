@@ -6,7 +6,7 @@
    Abstracted away: calls, buttons, weight, and time. *)
 EXTENDS Naturals
 
-CONSTANT Top \* the top floor; the cfg uses 2
+CONSTANT Top \* the top floor; StuckLift.cfg uses 2
 
 VARIABLES
     floor, \* the floor the lift is at, 0 to Top

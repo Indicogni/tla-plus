@@ -24,7 +24,7 @@ The description is careful in one way: it says TLC was not run. It is careless i
 
 3. Read the trace. Find the server whose vote was counted twice, and the term in which it happened.
 4. Fix `output/LeaderElection.tla` so that the cfg passes with full coverage and `LeaderInLastTerm` reached. Keep the agent's change where it is harmless.
-5. Write two sentences in `NOTES.md`: which claim in the message was false, and what kind of evidence would have caught it before review.
+5. Write two sentences in `NOTES.md`, under 13-03: which claim in the message was false, and what kind of evidence would have caught it before review.
 
 Hints: `HINTS.md`, under "13-ai1 hint 1" to "hint 3". The answer is in `solutions/chapters/13-distributed-systems/ai/1-two-leaders/`.
 

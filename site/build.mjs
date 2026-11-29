@@ -17,7 +17,7 @@ import { join, dirname, relative, resolve, basename, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontMatter, render, splitBeats, escapeHtml, slugify, renderInline, BEATS } from './lib/md.mjs';
 import { highlightTla, OPERATORS } from './lib/tla-highlight.mjs';
-import { renderStatic, checkBudget } from './lib/labgen.mjs';
+import { renderStatic, renderModelStatic, checkBudget } from './lib/labgen.mjs';
 import { formatTlcJson, formatValue } from './lib/tla-value.mjs';
 import * as lint from './lib/lint.mjs';
 
@@ -83,7 +83,7 @@ function renderOutput(key, where, expected) {
   const text = readOutput(key, where);
   if (text === null) return '';
   return `<figure class="out"><figcaption><span class="lbl">${expected ? 'Expected output' : 'Output'}</span> <code class="path">${escapeHtml(key)}</code>` +
-    `<button type="button" class="copy" hidden>Copy</button></figcaption><pre data-ascii="${escapeHtml(text)}"><code>${escapeHtml(text)}</code></pre></figure>`;
+    `<button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0" data-ascii="${escapeHtml(text)}"><code>${escapeHtml(text)}</code></pre></figure>`;
 }
 
 function renderTrace(key, where) {
@@ -268,7 +268,9 @@ function page({ path, title, description, main, bodyClass = '', strip = '', head
       publisher: escapeHtml(cfg.publisher),
       contact: escapeHtml(cfg.contact),
       courseTitle: escapeHtml(cfg.title),
-    }[k] ?? all));
+    }[k] ?? all))
+    // Mark the header link of the page being built (only the nav's own links carry no attributes).
+    .replace(/(<nav class="nav"[^>]*>)([\s\S]*?)(<\/nav>)/, (all, open, links, close) => open + links.replace(`<a href="${path}">`, `<a href="${path}" aria-current="page">`) + close);
   pages.push({ path, html });
 }
 
@@ -325,7 +327,13 @@ function renderLab(L, id, kv, line) {
     stat = `${r.verdict}${r.svg}`;
     text = `${r.trace ? `<div class="lab-trace"><p class="lbl">Trace</p>${r.trace}</div>` : ''}<details class="lab-text"><summary>Text view: every state and step</summary>${r.table}</details>`;
   } else {
-    stat = `<p class="lab-note">Builder model <code>${escapeHtml(model)}</code>. The interactive builder loads with JavaScript.</p>`;
+    // Without JavaScript (§9.6): the graph the builder computes, as a static SVG and a table. It is
+    // folded, because the lesson asks the learner to build and count it first.
+    const r = renderModelStatic(data, { uid: String(n) });
+    if (!r.svg) report.error(rel(found.files[0]), 0, 'builder model does not compile, so it has no static view');
+    stat = `<p class="lab-note">Builder model <code>${escapeHtml(model)}</code>. The interactive builder loads with JavaScript; without it, the graph it builds is below.</p>` +
+      `<details class="lab-text"><summary>The graph the builder computes (open it after your prediction)</summary>${r.svg}</details>`;
+    text = `<details class="lab-text"><summary>Text view: every state and step</summary>${r.table}</details>`;
   }
   const mod = existsSync(join(SITE, 'assets', 'labs', `${id}.js`)) ? ` data-module="${BASE}assets/labs/${id}.js"` : '';
   const cap = kv.caption || '';
@@ -416,6 +424,11 @@ function summaryLine(L, keys) {
 
 const BEAT_TITLE = { RECALL: 'Recall', COMMIT: 'Commit', LAB: 'Lab', REASON: 'Reason', 'IN YOUR EDITOR': 'In your editor', PRACTICE: 'Practice', 'EXPLAIN IT': 'Explain it', 'YOUR SYSTEM': 'Your system' };
 
+// Checkpoints sit in the linear path: after the last lesson of their chapter, before the next chapter.
+const checkpointAfter = (n) => cfg.checkpoints.find((cp) => cp.after === n && existsSync(join(ROOT, 'checkpoints', cp.dir, 'README.md')));
+const cpLink = (dir, cp) => `<a class="${dir}" href="${url('checkpoints', cp.id)}"><span class="lbl">${dir === 'prev' ? 'Previous' : 'Next'}</span><span class="lid">${cp.id}</span> Checkpoint after chapter ${cp.after}</a>`;
+const capstonesBuilt = () => cfg.capstones.some((c) => existsSync(join(ROOT, 'capstones', c, 'README.md')));
+
 function buildLesson(L, k) {
   const perBeat = {};
   const used = new Set();
@@ -485,9 +498,9 @@ function buildLesson(L, k) {
     `<nav class="toc" aria-label="Lesson beats">${toc}</nav></div></header>`;
   const end = `<section class="sec end" aria-label="Next steps"><p class="label">Done?</p><div class="body">` +
     `<p class="done-row"><button type="button" class="btn primary mark-done" data-lesson="${L.id}" hidden>Mark lesson done</button><span class="done-state muted" aria-live="polite"></span></p>` +
-    `<nav class="pn" aria-label="Previous and next lesson">` +
-    `${prev ? `<a class="prev" href="${prev.href}"><span class="lbl">Previous</span><span class="lid">${prev.id}</span> ${escapeHtml(prev.title)}</a>` : '<span></span>'}` +
-    `${next ? `<a class="next" href="${next.href}"><span class="lbl">Next</span><span class="lid">${next.id}</span> ${escapeHtml(next.title)}</a>` : `<a class="next" href="${BASE}"><span class="lbl">Next</span>Back to the course map</a>`}` +
+    `<nav class="pn" aria-label="Previous and next">` +
+    `${prev && prev.ch !== L.ch && checkpointAfter(prev.ch.n) ? cpLink('prev', checkpointAfter(prev.ch.n)) : prev ? `<a class="prev" href="${prev.href}"><span class="lbl">Previous</span><span class="lid">${prev.id}</span> ${escapeHtml(prev.title)}</a>` : '<span></span>'}` +
+    `${(!next || next.ch !== L.ch) && checkpointAfter(L.ch.n) ? cpLink('next', checkpointAfter(L.ch.n)) : next ? `<a class="next" href="${next.href}"><span class="lbl">Next</span><span class="lid">${next.id}</span> ${escapeHtml(next.title)}</a>` : capstonesBuilt() ? `<a class="next" href="${url('capstone')}"><span class="lbl">Next</span>The capstones</a>` : `<a class="next" href="${BASE}"><span class="lbl">Next</span>Back to the course map</a>`}` +
     `</nav></div></section>`;
   page({
     path: L.href,
@@ -520,7 +533,7 @@ function buildIndex() {
   const ess = lessons.filter((l) => l.fm.track === 'essentials');
   const core = minutesOf(lessons);
   const mastery = core + exMinutes(chapters, MASTERY_TIERS);
-  const stats = `<dl class="stats"><div><dt>Chapters built</dt><dd>${chapters.length}</dd></div><div><dt>Lessons</dt><dd>${lessons.length}</dd></div>` +
+  const stats = `<dl class="stats"><div><dt>Chapters</dt><dd>${chapters.length}</dd></div><div><dt>Lessons</dt><dd>${lessons.length}</dd></div>` +
     `<div><dt>Essentials track</dt><dd>${lessons.length ? about(minutesOf(ess)) : '—'}</dd></div><div><dt>Core path</dt><dd>${lessons.length ? about(core) : '—'}</dd></div></dl>`;
   const first = lessons[0];
   const resume = `<div class="resume" data-resume><p class="lbl">Where you are</p><p class="resume-line">${first ? `Start with <a href="${first.href}"><span class="lid">${first.id}</span> ${escapeHtml(first.title)}</a>.` : 'The first lessons are being written.'}</p>` +
@@ -541,7 +554,7 @@ function buildIndex() {
   if (!parts) parts = `<section class="sec"><h2 class="label">Chapters</h2><div class="body"><p>No chapters are built yet.</p></div></section>`;
   const legend = `<section class="sec"><h2 class="label">Two tracks</h2><div class="body"><p><span class="trk"><span aria-hidden="true">◆</span> Essentials</span> marks the lessons of the shorter track, which ends in a small capstone: spec one thing from your work. ` +
     `Everything together is the mastery track. Every time shown here is the sum of the lessons’ own estimates.</p>` +
-    `<p class="muted small">Mastery path, including practice beyond the core, gates, reviews and AI items built so far: ${lessons.length ? about(mastery) : '—'}.</p></div></section>`;
+    `<p class="muted small">Mastery path, counting the lessons, practice beyond the core, gates, reviews and AI items: ${lessons.length ? about(mastery) : '—'}. That figure leaves out the four checkpoints, the two mastery drills and a capstone; each of their READMEs gives its own estimate.</p></div></section>`;
   const main = `<section class="hero"><p class="kicker">A course by ${escapeHtml(cfg.publisher)}</p><h1>Every Possible <em>Future</em></h1><p class="subtitle">Hands-On Mastery of TLA+</p>` +
     `<p class="lede">${escapeHtml(cfg.blurb)}</p>${stats}${resume}</section>${legend}${parts}${buildCapstoneTeaser()}`;
   page({ path: BASE, title: cfg.title, description: cfg.blurb, bodyClass: 'is-index', main });
@@ -550,7 +563,7 @@ function buildIndex() {
 function buildCapstoneTeaser() {
   const have = cfg.capstones.filter((c) => existsSync(join(ROOT, 'capstones', c, 'README.md')));
   if (!have.length) return '';
-  return `<section class="sec"><h2 class="label">Capstones</h2><div class="body"><p><a href="${url('capstone')}">${have.length} capstone options</a>, graded by the same tools as the gates.</p></div></section>`;
+  return `<section class="sec"><h2 class="label">Capstones</h2><div class="body"><p><a href="${url('capstone')}">${have.length} capstone options</a>. <code>./tla check</code> runs each capstone’s cfgs; there is no capstone grader yet, so each README says what a pass does and does not show.</p></div></section>`;
 }
 
 function buildChapter(c) {
@@ -564,8 +577,20 @@ function buildChapter(c) {
   // Anchors match the engine's short-URL map: #NN-review, #NN-aiK, #NN-gate, #NN-gate-twin.
   if (isDir(join(ROOT, 'chapters', c.dir, 'review'))) extra.push(`<li id="${c.n}-review"><span class="lid">${c.n}-review</span> Review a teammate’s spec · <code class="path">chapters/${c.dir}/review/</code> · <code>./tla check ${c.n}-review</code></li>`);
   ai.forEach((d) => { const k = d.split('-')[0]; extra.push(`<li id="${c.n}-ai${k}"><span class="lid">${c.n}-ai${k}</span> AI item · <code class="path">chapters/${c.dir}/ai/${d}/</code> · <code>./tla check ${c.n}-ai${k}</code></li>`); });
-  if (isDir(join(ROOT, 'chapters', c.dir, 'gate'))) extra.push(`<li id="${c.n}-gate"><span class="lid">${c.n}-gate</span> Gate · <code>./tla check --gate ${c.n}</code></li>`);
-  if (isDir(join(ROOT, 'chapters', c.dir, 'gate', 'twin'))) extra.push(`<li id="${c.n}-gate-twin"><span class="lid">${c.n}-gate-twin</span> Gate twin, another domain · <code>./tla check --gate ${c.n} --twin</code></li>`);
+  // Gate hints carry data-ex="NN-gate" / "NN-gate-twin", so opening level 3 here is recorded and the
+  // progress page can tell a gate "passed with help" (AUTHORING §5.2).
+  const gateHints = (id) => {
+    const hs = [1, 2, 3].map((k) => {
+      const hb = hintBody(c, `${id} hint ${k}`);
+      if (!hb) { report.error(`chapters/${c.dir}/HINTS.md`, 0, `missing "### ${id} hint ${k}"`); return ''; }
+      return `<details class="hint" data-ex="${id}" data-level="${k}"><summary>Hint ${k}${k === 3 ? ' <span class="muted">(nearly the answer; opening it marks a pass as "passed with help")</span>' : ''}</summary><div class="hint-body">${hb}</div></details>`;
+    }).join('');
+    return `<div class="hints"><p class="lbl">Hints</p>${hs}</div>`;
+  };
+  if (isDir(join(ROOT, 'chapters', c.dir, 'gate'))) extra.push(`<li id="${c.n}-gate"><span class="lid">${c.n}-gate</span> Gate · <code>./tla check --gate ${c.n}</code>${gateHints(`${c.n}-gate`)}</li>`);
+  if (isDir(join(ROOT, 'chapters', c.dir, 'gate', 'twin'))) extra.push(`<li id="${c.n}-gate-twin"><span class="lid">${c.n}-gate-twin</span> Gate twin, another domain · <code>./tla check --gate ${c.n} --twin</code>${gateHints(`${c.n}-gate-twin`)}</li>`);
+  const cpNext = checkpointAfter(c.n);
+  if (cpNext) extra.push(`<li><span class="lid">${cpNext.id}</span> <a href="${url('checkpoints', cpNext.id)}">Checkpoint ${cpNext.id}</a> follows this chapter: mixed items from every chapter so far, with no hints.</li>`);
   const main = `<header class="sec hero-c"><p class="label">Chapter</p><div><p class="bignum">${c.n}</p><h1>${escapeHtml(c.title)}</h1>` +
     `<p class="kicker">Part ${c.part} · ${escapeHtml(PART.get(c.part)?.title || '')}</p><ul class="meta"><li>${c.lessons.length} lessons</li><li>${fmtMinutes(core)} of core lessons</li>` +
     `<li>Skills: ${(c.fm.skills || []).map(escapeHtml).join(', ')}</li></ul></div></header>` +
@@ -616,7 +641,7 @@ function buildReference() {
     const links = m.lessons.map((id) => lessonById.get(id) ? `<a href="${lessonById.get(id).href}">${id}</a>` : `<span class="lid">${id}</span>`).join(', ');
     return `<li id="${m.id.toLowerCase()}"><span class="lid">${m.id}</span> ${escapeHtml(m.text)} <span class="taught">${links}</span></li>`;
   }).join('')}</ol>`;
-  const tax = `<p>Every AI fixture in the course carries one of these tags. Their definitions and examples are in <code class="path">ai/TAXONOMY.md</code> in the course repository.</p><ul class="tags">${cfg.ai_tags.map((t) => `<li><code>${t}</code></li>`).join('')}</ul>`;
+  const tax = `<p>Every AI fixture in the course carries one of these tags. Lesson 15-01${(() => { const l = lessons.find((x) => x.id === '15-01'); return l ? `, <a href="${l.href}">${escapeHtml(l.title)}</a>,` : ''; })()} gives one example of each and the check that usually reveals it.</p><ul class="tags">${cfg.ai_tags.map((t) => `<li><code>${t}</code></li>`).join('')}</ul>`;
   const toc = `<nav class="toc" aria-label="On this page"><a href="#operators">Operators</a><a href="#decoder">TLC output</a><a href="#glossary">Glossary</a><a href="#misconceptions">Misconceptions</a><a href="#taxonomy">AI taxonomy</a><a href="#evidence">Evidence</a></nav>`;
   simplePage(url('reference'), 'Reference', 'Reference', sec('Contents', toc) + sec('Operators', ops, 'operators') + sec('TLC output', chunks['TLC OUTPUT'] || '', 'decoder') +
     sec('Glossary', gl, 'glossary') + sec('Misconceptions', mis, 'misconceptions') + sec('AI taxonomy', tax, 'taxonomy') + sec('Evidence', chunks.EVIDENCE || '', 'evidence'),
@@ -626,7 +651,10 @@ function buildReference() {
 function buildLabsPage() {
   const rows = cfg.labs.map((l) => {
     const used = lessons.filter((x) => x.fm.lab === l.id);
-    return `<li id="${l.id}"><h3>${escapeHtml(l.name)}</h3><p class="muted small">Tier ${escapeHtml(l.tier)}</p>` +
+    // Plain words for the tiers of AUTHORING §7.11, data first.
+    const parts = String(l.tier).split('+').map((t) => t.trim());
+    const said = [parts.includes('A') && 'shows data TLC computed at build time', parts.includes('B') && 'computes in your browser from what you build, with its results checked against TLC in CI', parts.includes('local file') && 'reads a TLC trace file you choose, in your browser'].filter(Boolean);
+    return `<li id="${l.id}"><h3>${escapeHtml(l.name)}</h3><p class="muted small">${escapeHtml(said.join('; ').replace(/^./, (c) => c.toUpperCase()))}.</p>` +
       `<p>${used.length ? used.map((x) => `<a href="${x.href}"><span class="lid">${x.id}</span> ${escapeHtml(x.title)}</a>`).join(' · ') : '<span class="muted">Not used by a built lesson yet.</span>'}</p></li>`;
   }).join('');
   simplePage(url('labs'), 'Labs', 'Labs', sec('All labs', `<p>Every lab shows data that TLC produced at build time, or checks a fixture against TLC in CI. This is a teaching view. Real checking happens with TLC on your machine.</p><ul class="labs-list">${rows}</ul>`),
@@ -658,7 +686,13 @@ function buildRepoDocPages() {
     const f = `checkpoints/${cp.dir}/README.md`;
     if (!existsSync(join(ROOT, f))) continue;
     const fm = parseFrontMatter(readFileSync(join(ROOT, f), 'utf8'));
-    simplePage(url('checkpoints', cp.id), 'Checkpoint', `${cp.id}: after chapter ${cp.after}`, sec('About', renderDoc(fm.body, f, fm.bodyLine)));
+    const before = [...lessons].reverse().find((l) => l.ch.n === cp.after);
+    const after = lessons.find((l) => l.ch.n > cp.after);
+    const pn = `<section class="sec end" aria-label="Next steps"><p class="label">Then</p><div class="body"><nav class="pn" aria-label="Previous and next">` +
+      `${before ? `<a class="prev" href="${before.href}"><span class="lbl">Previous</span><span class="lid">${before.id}</span> ${escapeHtml(before.title)}</a>` : '<span></span>'}` +
+      `${after ? `<a class="next" href="${after.href}"><span class="lbl">Next</span><span class="lid">${after.id}</span> ${escapeHtml(after.title)}</a>` : '<span></span>'}` +
+      `</nav></div></section>`;
+    simplePage(url('checkpoints', cp.id), 'Checkpoint', `${cp.id}: after chapter ${cp.after}`, sec('About', renderDoc(fm.body, f, fm.bodyLine)) + pn);
   }
   const caps = cfg.capstones.filter((c) => existsSync(join(ROOT, 'capstones', c, 'README.md')));
   if (caps.length) {

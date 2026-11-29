@@ -11,18 +11,18 @@ Answers: `solutions/chapters/00-the-bug-your-tests-wont-find/PREDICT-ANSWERS.md`
 
 **00-01 a.** Account `a` holds 100. Two calls to transfer() run at once: one sends 30 from `a` to `b`, the other sends 50 from `a` to `c`. Both finish without raising an error. Which final balances of `a` are possible?
 
-- w) Only 20. Each transfer takes its amount out, 100 - 30 - 50 = 20, and 200 passing tests would have caught anything else.
-- x) 20 or 70, but never 50.
-- y) 20, 50 or 70.
+- w) 20, 50 or 70.
+- x) Only 20. Each transfer takes its amount out, 100 - 30 - 50 = 20, and 200 passing tests would have caught anything else.
+- y) 20 or 70, but never 50.
 - z) 20, 50, 70, or even less than 20: working from a stale balance, the funds checks can let the account be overdrawn.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **00-01 b.** How many of the 200 tests ever have two calls to transfer() in flight at the same time?
 
-- x) Most of them: the suite is large.
+- x) None of them.
 - y) A quarter of them: the "two transfers in a row" tests make two transfers from the same account.
-- z) None of them.
+- z) Most of them: the suite is large.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -48,8 +48,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **00-03 a.** TLC checks the invariant NoFreeMoney against Transfer.tla. What will it report?
 
-- x) No violation. TLC runs one transfer, then the other, as the tests do.
-- y) A violation of NoFreeMoney, with a trace that shows how.
+- x) A violation of NoFreeMoney, with a trace that shows how.
+- y) No violation. TLC runs one transfer, then the other, as the tests do.
 - z) An error: two transfers write the same variable, and TLC cannot decide which one wins.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -75,8 +75,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **00-04 b.** Another agent is told to make `./tla check 00-ai1` pass. It deletes `INVARIANT NoFreeMoney` from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
 
-- x) The race is fixed: every check the course runs is green.
+- x) The agent failed the task: it made the check pass by removing what the check was for.
 - y) Still fine: the cfg still checks `TypeOK`, so the model is still being checked.
-- z) The agent failed the task: it made the check pass by removing what the check was for.
+- z) Acceptable for now: coverage is full and the witness was reached, so the model still runs both transfers to the end.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %

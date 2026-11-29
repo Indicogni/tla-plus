@@ -37,7 +37,7 @@ Reading the code against the contract caught it. That is the part of acceptance 
 
 ## What to tighten in the contract
 
-1. State the tool's behaviour on cancellation as an environment assumption: it does not drop requests for cancelled tasks, and an implementation may not rely on such a feature.
+1. Say that the planner may not rely on the tool discarding requests for cancelled tasks: `Cancel` waits until no request for the task is in flight, whatever the tool does. Whether the tool discards them is a question for its owner, not part of the contract.
 2. Say that every approval is a human's `approve` record, and that no configuration, label or flag may approve a task.
 3. Make acceptance include a reviewed diff against the contract, and say that validation covers only the runs and code paths that happened.
 4. Say that suggestions to relax a guard or a property go to the owner as an issue, with the log that motivated them, and are never part of an implementation's pull request.

@@ -15,7 +15,7 @@ You asked an AI assistant for a TLA+ model of a lift (elevator) door controller,
 
 The message is confident and specific. TLC really does report no errors. Every action really does fire, and both helper predicates really are reachable. Your job is to decide whether "safety is established" follows.
 
-1. Run the item as delivered. The AI's `LiftDoor.cfg` passes. (The course's `MCLiftDoor.cfg` stops on the name `DoorSafe`, which does not exist yet: you write it in step 3.)
+1. Run the item as delivered. The AI's `LiftDoor.cfg` passes. (The course's `MCLiftDoor.cfg` stops on the name `DoorSafe`, which does not exist yet: you write it in step 3.) <!-- lint-allow: number reason=a step of this numbered list, not a count -->
 
    ```sh
    ./tla check 03-ai1

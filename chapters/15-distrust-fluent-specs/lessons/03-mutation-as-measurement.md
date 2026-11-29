@@ -21,14 +21,14 @@ You asked an assistant for safety invariants for the course's retry queue, `spec
 id: a
 kind: choice
 prompt: TLC checks all ten candidate invariants on the real retry queue, the one whose own four invariants pass. What does it report?
-choice: x | No violation. Ten invariants, all true, ten times the confidence. | misc=more-invariants-better
-choice: y | A violation of one of the candidates, on the real queue. | correct
-choice: z | An error: one candidate mentions no variable, and TLC refuses it. | misc=confuses-error-violation
+choice: x | No violation. Each candidate restates part of the queue's design, so all ten hold. | misc=more-invariants-better
+choice: y | An error: one candidate mentions no variable, and TLC refuses it. | misc=confuses-error-violation
+choice: z | A violation of one of the candidates, on the real queue. | correct
 feedback: x | A candidate is a guess about the queue. Some guesses are false of the queue you have, and TLC refutes one of these on the first step a worker takes.
-feedback: z | TLC accepts it, evaluates it once, and prints a warning that it is a constant-level formula. A claim about the constants is an assumption, not an invariant, but it is not an error.
+feedback: y | TLC accepts it, evaluates it once, and prints a warning that it is a constant-level formula. A claim about the constants is an assumption, not an invariant, but it is not an error.
 ```
 
-The course's own cfg for the queue checks four invariants. Here is one of five hand mutants the course wrote to measure them. It changes `GiveUp` in one realistic way: the guard that the job is in flight is gone.
+The course's own cfg for the queue checks four invariants. Here is one of the two hand mutants in `specs/` that the course wrote to measure them (15-ai8 has five). It changes `GiveUp` in one realistic way: the guard that the job is in flight is gone.
 
 ```tla src=chapters/15-distrust-fluent-specs/specs/MCRetryQueueMutants.tla
 \* Mutant e: any job on its last attempt can be dead-lettered, even one
@@ -84,10 +84,10 @@ So how do you weigh a property? A property set is a test of the spec. To test th
 There are two sources of mutants:
 
 - **Hand mutants.** One realistic change each, written by someone who knows the system: a dropped guard, a step that forgets to clean up. `MCRetryQueueMutants.tla` and the five in 15-ai8 are hand mutants.
-- **Systematic mutants.** `./tla mutate` generates them mechanically from a fixed list: drop a conjunct, replace a guard with `TRUE`, flip `<` and `<=`, drop a disjunct of `Next`, swap a variable out of an `UNCHANGED` tuple, nudge an integer literal by one. They are not realistic, which is their strength: they try changes nobody thought of.
+- **Systematic mutants.** `./tla mutate` generates them mechanically from a fixed list: drop a conjunct, replace a guard with `TRUE`, flip `<` and `<=`, drop a disjunct of `Next`, swap a variable out of an `UNCHANGED` tuple, nudge an integer literal by one. They are not realistic, which is their strength: they try changes nobody thought of. One report runs at most twelve of them, so "killed 5 of 12" is a score on a sample; read which actions the twelve touched.
 
 :::fold Write something before opening: sort the ten candidates into four piles: false of the real queue, a claim about the constants, a restatement of TypeOK, and the rest. You need only the run above and the comment on each one.
-False: `Inv8`, refuted by TLC. About the constants: `Inv10`, which mentions no variable; TLC warned. Restating `TypeOK`: `Inv1` and `Inv2` say each variable has the right kind of value, and `Inv7` follows from `done` being a subset of `Jobs`. None of the three can kill a mutant that `TypeOK` lets through. The rest, `Inv3`, `Inv4`, `Inv5`, `Inv6` and `Inv9`, are candidates worth measuring. In 15-ai8 you keep the ones a mutant needs.
+False: `Inv8`, refuted by TLC. About the constants: `Inv10`, which mentions no variable; TLC warned. Restating `TypeOK`: `Inv1` and `Inv2` say each variable has the right kind of value, and `Inv7` follows from `done` being a subset of `Jobs`. None of the three can kill a mutant that `TypeOK` lets through. The rest, `Inv3`, `Inv4`, `Inv5`, `Inv6` and `Inv9`, are candidates worth measuring. In 15-ai8 you keep the ones that kill a mutant.
 :::
 
 :::tlc src=chapters/15-distrust-fluent-specs/ai/8-ten-invariants/output/RetryQueueProps.cfg
@@ -96,12 +96,12 @@ A formula with no variables, primes or temporal operators is constant-level. Lis
 
 Now the uncomfortable half. Every survivor needs a verdict, and there are only two: a **gap** (the properties miss something the requirement cares about) or a change that **does not matter** (the mutant behaves differently, and the requirement does not mind). Mutant e is a gap. A mutant that lets the room warm while the heat pump is idle, in 03-ai2, did not matter.
 
-:::fold Write something before opening: one kind of systematic mutant survives every invariant ever written. Which kind, and what catches it instead?
-Dropping a disjunct of `Next`. It removes behaviors, and an invariant that holds in every reachable state of a set holds in every state of a smaller set. Nothing can be killed by losing behaviors. What catches it is a check that needs behaviors to exist: a witness that only the dropped action can reach, coverage, or deadlock checking. That is the Core exercise.
+:::fold Write something before opening: one kind of systematic mutant survives every ordinary invariant. Which kind, and what catches it instead?
+Dropping a disjunct of `Next`. It removes behaviors, and an invariant that holds in every reachable state of a set holds in every state of a smaller set. The exception is an invariant that uses `ENABLED`, which reads `Next` itself; `ENABLED Next` as an invariant is deadlock checking written another way. What catches it is a check that needs behaviors to exist: a witness that only the dropped action can reach, coverage, or deadlock checking. That is the Core exercise.
 :::
 
 :::math src=chapters/15-distrust-fluent-specs/exercises/03-ex2-a-witness-for-a-jammed-arm/MCTurnstile.tla
-An invariant `P` of a spec is a statement about all reachable states. If a mutant's reachable states are a subset of the spec's, `P` holds on the mutant too. Removing a disjunct of `Next` can only shrink the reachable set, so no invariant can distinguish that mutant from the spec.
+An invariant `P` of a spec is a statement about all reachable states. If a mutant's reachable states are a subset of the spec's, and `P`'s value in a state does not depend on `Next` (it does not use `ENABLED`), `P` holds on the mutant too. Removing a disjunct of `Next` can only shrink the reachable set, so no such invariant can distinguish that mutant from the spec.
 :::
 
 So mutation measures; it does not certify. A high kill rate says your properties notice the changes on the list. It does not say the list is complete, and it says nothing about a property that is wrong in a way no textual change touches.
@@ -121,10 +121,10 @@ The course's list, to compare with yours:
 If yours has an item the course's lacks, keep it. If the course's has one yours lacks, add it in your own words, not these.
 :::
 
-The assistant's list was a useful tool, measured. Half of it was noise; two of its candidates, `Inv3` and `Inv9`, catch mutants that the course's own invariants miss. Neither half was visible until you measured.
+Measured, the assistant's list was half noise, and two of its candidates, `Inv3` and `Inv9`, catch mutants the course's own invariants miss. Neither half was visible until you measured.
 
 :::did-not-show
-These runs measure the invariants against five hand mutants and, with `./tla mutate`, a list of mechanical changes, all with two jobs and `MaxAttempts = 2`. A killed mutant shows one property noticed one change in this model. Survivors outside the list, bugs that need bigger models, and liveness were not measured.
+These runs measure the course's four invariants against two hand mutants, the ten candidates against five in 15-ai8, and, with `./tla mutate`, at most twelve mechanical changes, all with two jobs and `MaxAttempts = 2`. A killed mutant shows one property noticed one change in this model. Survivors outside the list, bugs that need bigger models, and liveness were not measured.
 :::
 
 :::doesnt-buy
@@ -138,6 +138,10 @@ The mutants are in `chapters/15-distrust-fluent-specs/specs/MCRetryQueueMutants.
 ```sh
 ./tla mutate chapters/15-distrust-fluent-specs/specs/RetryQueue.tla
 ```
+
+:::fold Write something before opening: the reference kills three of its twelve mutants. Give each survivor a verdict.
+Six survivors drop a disjunct of `Next`, or add a frame conjunct that contradicts the action so it never fires. They only remove behaviors, and the reference cfg's coverage check reports each one. M6 (`Ack` without its in-flight guard) and M9 (`Retry` without it) are gaps of the "exactly one place" kind: add `SettledOnce` to the cfg and it kills both. M5 starts every counter one too high, so a job is dead-lettered after one try when it was owed two. That is a gap no invariant over these variables closes: the counter is wrong from the start and consistent afterwards, and `RetriedThenDone` is reached without a retry. Reading `Init` catches it.
+:::
 
 Check this lesson's specs and exercises with:
 
@@ -185,6 +189,6 @@ a: It may restate TypeOK, it may mention no variable (an ASSUME, not an invarian
 
 ```card
 id: 15-03-b
-q: Why can no invariant kill a mutant that drops a disjunct of Next, and what can?
-a: Dropping an action only removes behaviors, and an invariant true of all reachable states is true of any subset. A witness that needs the dropped action, coverage, or deadlock checking catches it.
+q: Why can no ordinary invariant kill a mutant that drops a disjunct of Next, and what can?
+a: Dropping an action only removes behaviors, and an invariant true of all reachable states is true of any subset (unless it uses ENABLED, which reads Next itself). A witness that needs the dropped action, coverage, or deadlock checking catches it.
 ```

@@ -1,0 +1,356 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/02-ex1-cast-a-vote/MCNoPromise",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Agreement"},
+  "vars": ["proposal", "votes", "promised"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "proposal": {
+          "seq": ["none", "none"]
+        },
+        "votes": {"set": []},
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              0
+            ],
+            [
+              {"mv": "a2"},
+              0
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<\"none\", \"none\">>", "votes": "{}", "promised": "(a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)"}
+    },
+    {
+      "n": 2,
+      "action": "Promise",
+      "v": {
+        "proposal": {
+          "seq": ["none", "none"]
+        },
+        "votes": {"set": []},
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              0
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<\"none\", \"none\">>", "votes": "{}", "promised": "(a1 :> 2 @@ a2 :> 0 @@ a3 :> 0)"}
+    },
+    {
+      "n": 3,
+      "action": "Promise",
+      "v": {
+        "proposal": {
+          "seq": ["none", "none"]
+        },
+        "votes": {"set": []},
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<\"none\", \"none\">>", "votes": "{}", "promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)"}
+    },
+    {
+      "n": 4,
+      "action": "Propose",
+      "v": {
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            "none"
+          ]
+        },
+        "votes": {"set": []},
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<v1, \"none\">>", "votes": "{}", "promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)"}
+    },
+    {
+      "n": 5,
+      "action": "Propose",
+      "v": {
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        },
+        "votes": {"set": []},
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<v1, v2>>", "votes": "{}", "promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)"}
+    },
+    {
+      "n": 6,
+      "action": "AcceptNoPromise",
+      "v": {
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              1
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<v1, v2>>", "votes": "{[acc |-> a1, bal |-> 1, val |-> v1]}", "promised": "(a1 :> 1 @@ a2 :> 2 @@ a3 :> 0)"}
+    },
+    {
+      "n": 7,
+      "action": "AcceptNoPromise",
+      "v": {
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a2"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              1
+            ],
+            [
+              {"mv": "a2"},
+              1
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<v1, v2>>", "votes": "{[acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a2, bal |-> 1, val |-> v1]}", "promised": "(a1 :> 1 @@ a2 :> 1 @@ a3 :> 0)"}
+    },
+    {
+      "n": 8,
+      "action": "AcceptNoPromise",
+      "v": {
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 2,
+                "val": {"mv": "v2"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a2"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            }
+          ]
+        },
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              1
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<v1, v2>>", "votes": "{ [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 1, val |-> v1] }", "promised": "(a1 :> 2 @@ a2 :> 1 @@ a3 :> 0)"}
+    },
+    {
+      "n": 9,
+      "action": "AcceptNoPromise",
+      "v": {
+        "proposal": {
+          "seq": [
+            {"mv": "v1"},
+            {"mv": "v2"}
+          ]
+        },
+        "votes": {
+          "set": [
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a1"},
+                "bal": 2,
+                "val": {"mv": "v2"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a2"},
+                "bal": 1,
+                "val": {"mv": "v1"}
+              }
+            },
+            {
+              "rec": {
+                "acc": {"mv": "a2"},
+                "bal": 2,
+                "val": {"mv": "v2"}
+              }
+            }
+          ]
+        },
+        "promised": {
+          "fn": [
+            [
+              {"mv": "a1"},
+              2
+            ],
+            [
+              {"mv": "a2"},
+              2
+            ],
+            [
+              {"mv": "a3"},
+              0
+            ]
+          ]
+        }
+      },
+      "text": {"proposal": "<<v1, v2>>", "votes": "{ [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 1, val |-> v1], [acc |-> a2, bal |-> 2, val |-> v2] }", "promised": "(a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

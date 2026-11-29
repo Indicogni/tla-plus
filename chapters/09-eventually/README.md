@@ -36,7 +36,7 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`; 09-05 adds a Stre
 
 ## What else is here
 
-- `specs/`: `TrafficLight`, `Lighthouse`, `Elevator`, `BoundedBuffer`, and the one-change variants the lessons run. Every spec has a safety cfg and, where it matters, a `.live.cfg`.
+- `specs/`: `TrafficLight`, `Lighthouse`, `Elevator`, `BoundedBuffer`, and the one-change variants the lessons run. Every spec but the lighthouse has a safety cfg and, where it matters, a `.live.cfg`; the lighthouse has one cfg per property, for the table in 09-02.
 - `review/` (`09-review`): a teammate's nightly backup, with deadlock checking on and a reason it never fires.
 - `ai/1-guarantees-progress/` (`09-ai1`): an AI-written dispatcher and a message claiming "this guarantees progress".
 - `gate/` (`09-gate`): a three-floor dumbwaiter; `gate/twin/` (`09-gate-twin`): a ticket queue at a deli counter. You write the liveness property and the assumption it needs.

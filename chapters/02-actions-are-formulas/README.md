@@ -30,16 +30,16 @@ All four lessons are on the essentials track.
 |---|---|---|
 | 02-01 | Primes | An action relates two states; why TLC wants the prime on the left |
 | 02-02 | UNCHANGED and the frame | What an action allows for a variable it forgets, and TLC's refusal |
-| 02-03 | Or means "may" | Nondeterminism; the TLA+ twins of `DialLock` and `TrafficLight` |
+| 02-03 | Or means "may" | Nondeterminism; the TLA+ twin of `TrafficLight` and a variant of `DialLock` |
 | 02-04 | Just enough logic | Connectives and quantifiers as filters; conjunct order in TLC |
 
 Each lesson has a Warm-up and a Core exercise in `exercises/`; 02-04 adds a Stretch, a car park written from prose.
 
 ## What else is here
 
-- `specs/`: `HourClock`, `AlarmClock`, `TrafficLight`, `DialLock`, and the small variants the lessons run, one per failure.
+- `specs/`: `HourClock`, `AlarmClock`, `TrafficLight`, `DialLock`, and the small variants the lessons run beside them, some that pass and some that fail.
 - `review/` (`02-review`): a teammate's junction lights. Every check passes; find the bad edge in the state graph.
-- `ai/1-spot-the-hallucination/` (`02-ai1`): eight AI-written snippets. Six are flawed in ways SANY or TLC catch; two are correct and look suspicious.
+- `ai/1-spot-the-hallucination/` (`02-ai1`): eight snippets written in the style of AI output (provenance: curated). Six are flawed in ways SANY or TLC catch; two are correct and look suspicious.
 
 There is no gate in this chapter. Gates start in chapter 03.
 

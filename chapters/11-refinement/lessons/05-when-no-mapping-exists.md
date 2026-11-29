@@ -16,7 +16,7 @@ One card from 11-04 on reading a refinement trace, one from chapter 10 on the di
 
 ## COMMIT
 
-A store keeps a primary and a lazily synced replica, `specs/LazyKV.tla`. A read may go to either copy, so it may return an old value. The product promise is `specs/LooseKV.tla`: "a read returns some value that was written to that key at some point". To state "at some point", `LooseKV` keeps a variable `seen`: for each key, every value it has ever held. `LazyKV` keeps only current values.
+A store keeps a primary and a lazily synced replica, `specs/LazyKV.tla`. A read may go to either copy, so it may return an old value. The product promise is `specs/LooseKV.tla`: "a read returns some value that was written to that key at some point, or `NoVal` if it was never written". To state "at some point", `LooseKV` keeps a variable `seen`: for each key, every value it has ever held. `LazyKV` keeps only current values.
 
 `specs/MCLazyKV.tla` tries the obvious mapping: `seen` is whatever the two copies hold now, plus `NoVal`.
 
@@ -26,11 +26,11 @@ kind: choice
 prompt: MCLazyKV's mapping fails. Could a cleverer expression over primary, replica and got serve as seen, so that the check passes?
 choice: x | Yes: add the replica's old values to the set as well. | misc=mapping-always-exists
 choice: y | Yes: map seen to every value, so any read is allowed. | misc=mapping-always-exists
-choice: z | No: after two writes to one key with no sync between them, the first value is in no variable at all. | correct
-choice: w | No: LooseKV has a variable that LazyKV lacks, so no check is possible. | misc=refinement-is-renaming
-feedback: x | The replica holds one value per key, its current one. Once the primary is overwritten twice without a sync, the value in between was never copied anywhere.
+choice: z | No: after two writes to one key with no sync and no read between them, the first value is in no variable at all. | correct
+choice: w | Yes: add got to every key's set, so a value that was read is kept. | misc=mapping-always-exists
+feedback: x | The replica holds one value per key, its current one. Once a key is written twice with no sync and no read between, the first value was never copied anywhere.
 feedback: y | Then LooseKV's Init fails: before any write, seen must hold NoVal alone. And a write must add exactly the written value, so seen cannot jump.
-feedback: w | 11-03 settled that: a mapping may be any expression. The trouble here is different, and sharper: the information is not in the state at all.
+feedback: w | got holds one value, from the last read, and only a read sets it. Write v1 and then v2 to one key with nobody reading, and v1 was never in got. A read records what it saw, not what was written.
 ```
 
 The alternating bit protocol passed its safety refinement in 11-03. `ReliableChannel` also has a liveness half, `Liveness == WF_vars(Deliver)`: weak fairness on `Deliver`, which together with the safety part means that every message handed over is eventually delivered. `specs/MCAlternatingBit.live.cfg` checks `Chan!Liveness` on the protocol's `Spec`, with no fairness of its own.
@@ -43,7 +43,7 @@ choice: x | No violation: the refinement carries the abstract fairness over. | m
 choice: y | A violation: the protocol may stop after taking a message and never deliver it. | correct
 choice: z | An error: fairness cannot be checked through a mapping. | misc=confuses-error-violation
 feedback: x | WF_vars(Deliver) is part of ReliableChannel's FairSpec, a separate conjunct. The protocol's Spec says what steps may happen, never that any must. Nothing makes the receiver act.
-feedback: z | Chan!Liveness is an ordinary temporal formula over the protocol's variables, with Pending substituted for q, and TLC checks it like any other PROPERTY. Inside WF, ENABLED is computed over the protocol's variables after the substitution; for Deliver that is simply Pending # << >>.
+feedback: z | Chan!Liveness is an ordinary temporal formula over the protocol's variables, with Pending substituted for q, and TLC checks it like any other PROPERTY. Inside WF, ENABLED is computed over the protocol's variables after the substitution; for Deliver it comes to Pending # << >>.
 ```
 
 ## LAB
@@ -88,7 +88,7 @@ It must not change what `LazyKV` can do. No guard reads it, no other variable's 
 :::
 
 :::math src=chapters/11-refinement/specs/HistoryLazyKV.tla
-`\EE x : F` is read "there exists a way to fill in x along the behavior such that F holds". It hides `x`. The real intent is `\EE seen : LooseKV!Spec`: some history of `seen` explains what the store does. TLC cannot check `\EE` directly. Adding a history variable to the implementation, and mapping `seen` to it, exhibits one such history. Hiding a history variable gives back the original spec, so the check covers `LazyKV` itself. Hiding works on the implementation side too: what `ReplicatedKV` shows the world is `\EE net, busy, backup : Spec`, and that hiding is why its internal variables never need a mapping.
+`\EE x : F` is read "there exists a way to fill in x along the behavior such that F holds". It hides `x`. The real intent is `\EE seen : LooseKV!Spec`: some history of `seen` explains what the store does. TLC cannot check `\EE` directly. Adding a history variable to the implementation, and mapping `seen` to it, exhibits one such history. Hiding a history variable gives back the original spec, so the check covers `LazyKV` itself. Hiding works on the implementation side too. If `primary` is what `ReplicatedKV` shows the world, its spec with the rest hidden is `\EE net, busy, backup : Spec`; `KV!Spec` does not mention those variables, so checking `Spec => KV!Spec` is the same as checking the hidden version.
 :::
 
 :::lying
@@ -99,7 +99,7 @@ It must not change what `LazyKV` can do. No guard reads it, no other variable's 
 A state is a value for every variable. Two `LazyKV` states that look alike now can have different pasts, and `written` tells those pasts apart, so they become different states. That is the same split that made the mapping impossible: the history variable stores exactly the information the abstract spec needed and `LazyKV` discarded. The behaviors did not change. The states got more detailed.
 :::
 
-Sometimes the past is not enough. If the abstract spec makes a choice *earlier* than the implementation does, say an abstract read that fixes its answer when the request arrives while the real store decides later, no record of the past can say which choice the abstract spec made. Then you need a *prophecy variable*, which guesses the future and is checked when the future arrives. Prophecy variables are well understood, and Lamport and Merz show how to write them in ordinary TLA+, but this course does not exercise them. When you meet a refinement that fails because the abstract side commits too early, you will know the name to look up.
+Sometimes the past is not enough. If the abstract spec makes a choice *earlier* than the implementation does, say an abstract read that fixes its answer when the request arrives while the real store decides later, no record of the past can say which choice the abstract spec made. Then you need a *prophecy variable*, which guesses the future and is checked when the future arrives. Lamport and Merz show how to write them in ordinary TLA+, but this course does not exercise them. When you meet a refinement that fails because the abstract side commits too early, you will know the name to look up.
 
 The second COMMIT is about the other half of a spec. `Spec => Chan!Spec` covered safety because `Chan!Spec` has no fairness. Liveness does not come for free: the protocol's `Spec` permits stopping, so it cannot imply that anything is delivered. You check liveness through the mapping like any property, and you supply the implementation's own fairness, stated in its own terms: which of *its* actions must keep happening. The Warm-up asks which kind of fairness the receiver needs on a lossy channel.
 

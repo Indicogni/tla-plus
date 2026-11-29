@@ -31,8 +31,8 @@ Init ==
     /\ temp = Target
     /\ heater = "off"
 
-\* The controller reacts at the edge of the band before the room drifts past
-\* it. That is the abstraction: the controller is faster than the room.
+\* The changed character: <= lets the room warm one degree past the top of
+\* the band before SwitchOff reacts.
 Warm ==
     /\ heater = "on"
     /\ temp <= Target + Band

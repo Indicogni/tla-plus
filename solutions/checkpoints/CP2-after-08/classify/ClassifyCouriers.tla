@@ -80,7 +80,7 @@ KeepCourier == \A q \in Parcels : courier[q] # None => courier'[q] = courier[q]
 \* Item 3, the way to check it: a temporal formula, for a PROPERTY line.
 CourierKept == [][KeepCourier]_courier
 
-\* Two couriers out at once, each with room for more.
+\* Each courier carries exactly one parcel.
 SplitLoad == \A c \in Couriers : load[c] = 1
 
 \* Item 1: asking TLC to refute "never split" is how to look for a split.

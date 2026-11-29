@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/05-ex3-token-bucket/MCTokenBucketExtra",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ExtraCheck"},
+  "vars": ["tokens", "now", "admitted"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"tokens": 3, "now": 0, "admitted": 0},
+      "text": {"tokens": "3", "now": "0", "admitted": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Admit",
+      "v": {"tokens": 2, "now": 0, "admitted": 1},
+      "text": {"tokens": "2", "now": "0", "admitted": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Admit",
+      "v": {"tokens": 1, "now": 0, "admitted": 2},
+      "text": {"tokens": "1", "now": "0", "admitted": "2"}
+    },
+    {
+      "n": 4,
+      "action": "Admit",
+      "v": {"tokens": 0, "now": 0, "admitted": 3},
+      "text": {"tokens": "0", "now": "0", "admitted": "3"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

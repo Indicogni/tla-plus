@@ -9,7 +9,7 @@ lesson: 14-03
 
 **Tier:** warm-up. **Time:** about 5 minutes.
 
-A teammate replayed the seed 39 run of `kv.py` and got a rejection at a recovery. Their message: "`kv.py` loses data on restart, opening a bug." The TraceSpec in this folder is the lesson's `KVTrace`, except for `MatchRecover`, which the teammate wrote by hand instead of using `KVStore`'s action.
+A teammate replayed the seed 39 run of `kv.py` and got a rejection at the read right after a recovery, record 10. Their message: "`kv.py` loses data on restart, opening a bug." The TraceSpec in this folder is the lesson's `KVTrace`, except for `MatchRecover`, which the teammate wrote by hand instead of using `KVStore`'s action.
 
 1. Run `./tla check 14-03-ex1` and read the divergence. Then open `chapters/14-specs-meet-code/impl/fixtures/kv-seed39.ndjson` and read the records around it.
 2. Lesson 14-03 named three suspects: the code, the contract, and the bridge (the matchers and the logging). Rule each one in or out. Compare the teammate's `MatchRecover` with `Recover` in `KVStore.tla`, and compare both with what the log says the code did.
@@ -22,6 +22,6 @@ Write one sentence in `NOTES.md` for the teammate: whose divergence it was, and 
 
 Hints: `HINTS.md`, under "14-03-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/14-specs-meet-code/exercises/03-ex1-whose-divergence/`; open it after you have a passing answer of your own.
 
-All three cfgs must meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=3" for `KVTrace.crash.cfg`, and "goal met: trace-rejected at=6" for `KVTrace.grader.cfg`. The line below is the one to look for first; you are done when every one of them appears.
+You are done when all three cfgs meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=3" for `KVTrace.crash.cfg`, and "goal met: trace-rejected at=6" for `KVTrace.grader.cfg`.
 
 Done when: `./tla check 14-03-ex1` prints "goal met: trace-accepted".

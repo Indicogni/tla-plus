@@ -22,43 +22,45 @@ An implementer's pull request changes files in the last row only. If it also cha
 
 ## Interface
 
-The guards are the formulas in `spec/Orchestrator.tla`. Where this table and a formula disagree, the formula is the contract.
+The guards are the formulas in `spec/Orchestrator.tla`; the table names each one and says what it is for, and does not restate it.
 
 | Step | Allowed when (operator) | Effect |
 |---|---|---|
-| dispatch `t` to `w` | `Dispatch(t, w)`: `t` is queued and `w` holds no task | `t` is working, owned by `w` |
-| approve `t` | `Approve(t)`: a worker is on `t` and nobody approved it yet | `t` is approved, for good, across crashes |
-| call deploy for `t` | `Call(t)`: `t` is working and approved, the budget is not spent, and no request for `t` is in flight | the request carries `t`'s key, made now if this is the first call; the budget counter goes up by one |
-| confirm `t` | `Confirm(t)`: `t` is working and the tool has run `t`'s key | `t` is done, and its worker is free |
-| cancel `t` | `Cancel(t)`: `t` is unfinished; it is not approved or the budget is spent; its key has not run; and no request for `t` is in flight | `t` is cancelled, and its worker is free |
+| dispatch `t` to `w` | `Dispatch(t, w)`: a queued task, a free worker | `t` is working, owned by `w` |
+| approve `t` | `Approve(t)`: a human's decision, once per task | `t` is approved, for good, across crashes |
+| call deploy for `t` | `Call(t)`: approval, budget, one request at a time | the request carries `t`'s key, made now if this is the first call; the budget counter goes up by one |
+| confirm `t` | `Confirm(t)`: the tool says `t`'s key ran | `t` is done, and its worker is free |
+| cancel `t` | `Cancel(t)`: one of its two reasons, nothing deployed, nothing pending | `t` is cancelled, and its worker is free |
 | a worker crashes | `Crash(w)` | `w`'s task is queued again, with its approval and key |
 
 A request is *in flight* from the moment it is sent until the tool has handled it or its deadline has passed. The planner learns of the second through the deadline, never by guessing.
 
 Every approval is a human's `approve` record. No configuration, label or flag may approve a task. *(Added after the handoff.)*
 
+The planner may not rely on the tool discarding requests for cancelled tasks: `Cancel` waits until no request for the task is in flight, whatever the tool does. Whether the tool discards them is unconfirmed and outside this contract. *(Added after the handoff.)*
+
 ## Environment assumptions
 
-- **The deploy tool runs each key at most once.** A repeat of a key it has run is answered without a second deploy. The planner relies on this and cannot enforce it. If the tool stops deduplicating, requirement 1 fails for any run with a retry after a lost reply.
+- **The deploy tool runs each key at most once.** A repeat of a key it has run is answered without a second deploy. The planner relies on this and cannot enforce it. If the tool stops deduplicating, a retry that reaches it after the task's key already ran deploys the task a second time (`orch_a-nodedupe-seed2`, record 13).
 - **A request whose deadline has passed never runs.** The tool refuses an expired request. Without this, "no request in flight" cannot be known, and `Cancel` is unsafe.
 - **The planner's log is durable.** Status, owner, approval and key survive a crash. Workers keep nothing a crash could lose.
 - **Nothing makes a human answer.** The planner's approval deadline ends a task whose approver never answers.
-- **The team's own loops keep running.** The planner's scheduling pass and its timer, each worker's retry and confirmation loops. `Liveness` depends on them; a loop that stops can strand a task, and nothing in the spec notices.
-- **The tool does not drop requests for cancelled tasks.** Nothing in this contract tells the tool about cancellations. An implementation may not rely on such a feature. *(Added after the handoff.)*
+- **Every request is resolved.** The tool handles each request it receives, or the request's deadline passes. "Every task eventually ends" depends on it.
+- **The team's own loops keep running.** The planner's scheduling pass and its timer, each worker's retry and confirmation loops. "Every task eventually ends" depends on them; a loop that stops can strand a task, and nothing in the spec notices.
 
 ## Logging plan
 
-One record per step, written when the step happens, in the format of `BRIEF.md`, "The log". The planner writes `dispatch`, `approve`, `call`, `confirm`, `cancel` and `crash` records; the tool (in the course, the simulator) writes `execute` and `lose`. A `call` record carries the key actually sent and the budget counter after the call. Skipping a record, or writing one for a step that did not happen, fails acceptance.
+One record per step, written when the step happens, in the format of `BRIEF.md`, "The log". The planner writes `dispatch`, `approve`, `call`, `confirm`, `cancel` and `crash` records, and the tool writes `execute`. In the course the simulator writes `execute` and `lose`. In production nobody sees a request get lost: a `lose` record has to be derived for a request whose deadline passed with no `execute` record, which is sound only because the tool refuses expired requests. A `call` record carries the key actually sent and the budget counter after the call. Skipping a record, or writing one for a step that did not happen, fails acceptance.
 
 ## Acceptance
 
 A build is accepted when all of these pass, in CI with networking disabled:
 
 1. `./tla check capstones/agent-orchestrator/spec`: every cfg meets its expected outcome.
-2. `./tla validate <impl> --seed k` reports "trace accepted" for every seed from 1 to 60. The TraceSpec checks `Safety` and the refinement during every replay.
-3. Every committed log in `impl/fixtures/` that names the implementation is accepted.
+2. `./tla validate <impl> --seed k` reports "trace accepted" for every seed in a range that CI draws at random for each build and does not publish in advance. The TraceSpec checks `Safety` and the refinement during every replay.
+3. Every committed log of the implementation, in `impl/fixtures/` and `impl/agent-handoff/fixtures/`, is accepted, except a log made with the tool's deduplication switched off (`sim.py --no-dedupe`), which must be rejected: in that run the tool broke its assumption.
 4. A reviewer has read the diff against this contract. Item 2 covers the runs that happened, and only the code paths those runs took.
 
 ## Out of scope
 
-What the agents write, how long anything takes, how deadlines are chosen, the content of a deploy, retries of the confirmation query, more than one planner, and the agents' judgement. A change to any of these is a change to the contract.
+What the agents write, how long anything takes, how deadlines are chosen, the content of a deploy, more than one planner, and the agents' judgement. A change to any of these is a change to the contract.

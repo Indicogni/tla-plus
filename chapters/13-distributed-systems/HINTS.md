@@ -54,7 +54,7 @@ Write down two groups of acceptors, each "at least half" of four. Can they have 
 
 ### 13-02-ex2 hint 3
 
-A quorum is a strict majority: twice its size is greater than the number of acceptors, with `>` where the teammate wrote `>=`. The cfg's gap is the deadlock decision: the model stops when both ballots are used up. Say in a comment why that end is designed, and what the switch would also hide.
+The teammate's comparison admits a size that two disjoint groups of four acceptors can both have; change only the operator. The cfg's gap is the deadlock decision: the model stops when both ballots are used up. Say in a comment why that end is designed, and what the switch would also hide.
 
 
 ### 13-03-ex1 hint 1
@@ -80,7 +80,7 @@ The comments on the variables say which ones are on disk and which are in memory
 
 ### 13-03-ex2 hint 3
 
-Set `role[s]` to `"follower"` with `EXCEPT`, decide what `votes[s]` holds for a server that has started afresh, and leave the on-disk variables unchanged. In the cfg, ask whether any state is a dead end once a server can always restart, and let that decide the deadlock setting.
+Set `role[s]` to `"follower"` with `EXCEPT`, decide what `votes[s]` holds for a server that has started afresh, and leave the on-disk variables unchanged. In the cfg, ask whether TLC can ever find a state with no step out of it once any server can restart at any time, and what that leaves the deadlock check to do.
 
 
 ### 13-04-ex1 hint 1
@@ -93,7 +93,7 @@ Every countdown goes down by one and stops at zero. The holder and the drift bud
 
 ### 13-04-ex1 hint 3
 
-The guard is a disjunction: the server's count is above zero, or some client's is. `serverLeft'` is `Dec` of `serverLeft`, `clientLeft'` is a function over `Clients` that applies `Dec` to each entry, and `holder` and `drift` are unchanged.
+The guard is a disjunction over the server's count and the clients' counts. The new values use `Dec`: once for the server, and inside a function over `Clients` for the clients. Two variables stay unchanged.
 
 ### 13-04-ex2 hint 1
 
@@ -101,7 +101,7 @@ The guard is a disjunction: the server's count is above zero, or some client's i
 
 ### 13-04-ex2 hint 2
 
-The server agrees only if its own records say that `c` holds the lease and its own count is above zero. Then both countdowns start again, exactly as in a grant, and the drift budget restarts.
+The server agrees only if its own records say that `c` holds the lease and its own count is above zero. Then both countdowns start again, as in a grant, and the drift budget restarts.
 
 ### 13-04-ex2 hint 3
 
@@ -126,7 +126,7 @@ Quantify over servers `l`. The left side of an implication says `l` is a leader 
 
 ### 13-05-ex2 hint 2
 
-Entry `i` must exist in `l`'s log and be from `l`'s own term, `l` must lead, and some quorum must hold `l`'s entry at index `i`. Then every entry of `l`'s up to `i` is committed, not only entry `i`.
+Entry `i` must exist in `l`'s log and be from `l`'s own term, and some quorum must hold `l`'s entry at index `i`. Then every entry of `l`'s up to `i` is committed, not only entry `i`. A guard that `l` still leads is customary, and optional here.
 
 
 ### 13-05-ex2 hint 3

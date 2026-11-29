@@ -8,8 +8,8 @@
 EXTENDS Naturals, FiniteSets
 
 CONSTANT
-    N       \* how many nodes; the cfgs use 3, so the token has two hops to
-            \* make before it comes home
+    N       \* how many nodes; the cfgs use 3, so the token visits two other
+            \* nodes before it comes home
 
 Nodes == 1..N
 

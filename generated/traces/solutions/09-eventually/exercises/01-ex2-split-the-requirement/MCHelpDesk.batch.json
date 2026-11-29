@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/09-eventually/exercises/01-ex2-split-the-requirement/MCHelpDesk.batch",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryQuestionAnswered"},
+  "vars": ["asked", "answered"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"asked": 0, "answered": 0},
+      "text": {"asked": "0", "answered": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Ask",
+      "v": {"asked": 1, "answered": 0},
+      "text": {"asked": "1", "answered": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

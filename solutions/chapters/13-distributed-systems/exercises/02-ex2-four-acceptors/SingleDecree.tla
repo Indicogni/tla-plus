@@ -12,7 +12,7 @@ EXTENDS Naturals, FiniteSets
 
 CONSTANTS
     Acceptors,  \* the teammate's cfg uses {a1, a2, a3}; the cluster this is
-                \* for has four acceptors, and the course's grader uses four
+                \* for has four, and SingleDecree.cfg and the grader use four
     Values,     \* the cfgs use {v1, v2}: two values are enough to disagree
     MaxBallot   \* the cfgs use 2: a second ballot is where a new leader can
                 \* contradict a value the first ballot already chose

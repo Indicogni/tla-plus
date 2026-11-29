@@ -5,7 +5,7 @@ Compare these with your first answers to the original prompts. The progress page
 
 **Probe 1** re-poses 04-02 a (the glued clock checked against the hour clock). **Answer: x) No violation.**
 
-A spec says which steps are allowed. It never says that any step has to happen. Every step of `StuckLift` leaves `floor` and `doors` as they were, and for `Lift`'s box that is a stuttering step, which `[Next]_vars` allows. The first state matches `Lift`'s `Init`. So every behavior of `StuckLift` is a behavior of `Lift`. `StuckLift.cfg` in this folder checks `Lift`'s spec as a property of `StuckLift`, with `Top = 2`, and finds no violation. The reasoning above, not the cfg, is why the answer holds for any `Top`.
+A spec of the shape `Init /\ [][Next]_vars`, which `Lift`'s is, says which steps are allowed. It never says that any step has to happen. Every step of `StuckLift` leaves `floor` and `doors` as they were, and for `Lift`'s box that is a stuttering step, which `[Next]_vars` allows. The first state matches `Lift`'s `Init`. So every behavior of `StuckLift` is a behavior of `Lift`. `StuckLift.cfg` in this folder checks `Lift`'s spec as a property of `StuckLift`, with the top floor `Top = 2`, and finds no violation. The reasoning above, not the cfg, is why the answer holds for any `Top`.
 
 - w) TLC reports a deadlock when a state has no `Next` step at all. `StuckLift`'s one action is always enabled: it leads from the state back to itself. And deadlock is TLC's own check on `Next`, not a verdict on a property.
 - y) "Is not doing what `Lift` describes" reads `Lift` as a list of things that must happen. It is a list of things that may. Making a lift move is a different kind of property, which chapter 09 introduces.

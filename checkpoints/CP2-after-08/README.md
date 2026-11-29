@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP2 · Checkpoint after chapter 08
 
-Part II is behind you: sets and functions, interleaving, PlusCal, and networks that lose, repeat and reorder. This checkpoint asks whether those ideas are still there when nobody tells you which chapter a question comes from, and whether Part I's ideas survived the trip. The items are mixed on purpose. A question written in PlusCal may be about interleaving, and a question about messages may be about a set. Working out which idea a problem needs is half the skill, and a chapter's own exercises never ask you to do it.
+Part II is behind you: sets and functions, interleaving, PlusCal, and networks that lose, repeat and reorder. This checkpoint asks whether those ideas are still there when nobody tells you which chapter a question comes from, and whether Part I's ideas survived the trip. The items are mixed on purpose. A question written in PlusCal may be about interleaving, and a question about messages may be about a set.
 
 ## Before you start
 
@@ -36,9 +36,9 @@ From the repository root:
 ./tla check --checkpoint 2
 ```
 
-The spec is graded like a chapter gate: interface, your own cfg, hidden checks, coverage, witnesses, and your `Safety` against hand-written and systematic mutants. Its network is a set, so a message you send once can be received twice; the hidden checks know that, and so should your spec. A pass records `CP2` in your local progress (`./tla progress`). If it fails, the grader names the lessons to revisit; take the twin, `./tla check --checkpoint 2 --twin`, at least a day later.
+The spec is graded like a chapter gate; `spec/README.md` lists the checks. A pass records `CP2` in your local progress (`./tla progress`). If it fails, the grader names the lessons to revisit; take the twin, `./tla check --checkpoint 2 --twin`, at least a day later.
 
-You have passed CP2 when the spec passes, eight of the ten calls are right with their reasons, and the review's two cfgs reach their goal.
+You have passed CP2 when the spec passes, at least eight of the ten calls are right with their reasons, and the review's two cfgs reach their goal.
 
 ## Solutions
 

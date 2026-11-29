@@ -1,4 +1,4 @@
-07-02-ex2  LikeCounter.solo.cfg  (Servers={s1})
+07-02-ex2  LikeCounter.solo.cfg  (Servers={s1}, Start=2)
 PlusCal translated (translation up to date)
 parse ok
 model check: no violation found in 2 distinct states (3 generated, depth 2)

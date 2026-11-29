@@ -8,16 +8,17 @@
 EXTENDS Naturals, FiniteSets
 
 CONSTANTS
-    Servers   \* the app servers, one like each; the cfg uses {s1, s2}, the
-              \* grader also {s1}: one server alone cannot race
+    Servers,  \* the app servers, one like each; the cfg uses {s1, s2}, the
+              \* solo cfg {s1}: one server alone cannot race
+    Start     \* likes the post already had; the cfg uses 0, the solo cfg 2
 
 (* --algorithm LikeCounter
-variables likes = 0;
+variables likes = Start;
 
 process server \in Servers
 variables seen = 0;
 begin
-\* >>> GAP g1 (core): model the real code: one step reads likes into seen, the next writes seen + 1 back. Name the labels Read and Write.
+\* >>> GAP g1 (core): model the real code: one label per database call, named Read and Write.
   Read:  seen := likes;
   Write: likes := seen + 1;
 \* <<< GAP g1
@@ -31,7 +32,7 @@ vars == << pc, likes, seen >>
 ProcSet == (Servers)
 
 Init == (* Global variables *)
-        /\ likes = 0
+        /\ likes = Start
         (* Process server *)
         /\ seen = [self \in Servers |-> 0]
         /\ pc = [self \in ProcSet |-> "Read"]
@@ -67,8 +68,8 @@ TypeOK ==
 
 \* Once every server has finished, every like was counted.
 AllCounted ==
-    (\A s \in Servers : pc[s] = "Done") => likes = Cardinality(Servers)
+    (\A s \in Servers : pc[s] = "Done") => likes = Start + Cardinality(Servers)
 
 \* A witness: every like counted.
-EveryLike == likes = Cardinality(Servers)
+EveryLike == likes = Start + Cardinality(Servers)
 =============================================================================

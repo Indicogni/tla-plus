@@ -35,7 +35,7 @@ And one for you: argue a symmetry. If swapping node names, or key names, maps be
 | You write | `TypeOK`, `Init`, `Ask(c, r)`, `Put(c, n)`, `Get(c, n)`, `BeginMove(k, dst)`, `Install(m)`, `Spec`, and the witnesses `CarriedAcross` and `CameBack` |
 | Properties (`spec/ShardedKVProps.tla`) | `Safety`, a state predicate; `Liveness`; `Ref == INSTANCE GateRef WITH store <- …` (`pending` and `reply` keep their names); `Symmetry` |
 | Cfgs you fill in | `ShardedKV.cfg` (`TypeOK`), `ShardedKVProps.cfg` (`Safety`; `FollowsAtomicKV` is supplied), `ShardedKVProps.live.cfg` (`Liveness`; `AtomicLiveness` is supplied), `ShardedKVProps.symmetry.cfg` (`Safety` under `Symmetry`) |
-| Cfgs supplied | `MCWriteDuringMove.cfg` and `MCNoResend.cfg` (your properties against two proposals; see below), `MCShardedKVTrace.cfg` (the replay of implementation A's log) |
+| Cfgs supplied | `MCWriteDuringMove.cfg`, `MCNoResend.cfg` and `MCLazyMove.cfg` (your properties against three proposals; see below), `MCShardedKVTrace.cfg` and `MCShardedKVTrace.a12.cfg` (replays of two logs of implementation A) |
 
 The hidden checks read your variables with these meanings, so keep them:
 
@@ -64,20 +64,21 @@ The witnesses, in words. `CarriedAcross`: a value a client wrote has moved to a 
 | the controller starts a move | `{"op":"move","k":"k1","from":"n1","to":"n2","v":2,"ver":1}` |
 | a copy arrives, installed or ignored | `{"op":"install","k":"k1","from":"n1","to":"n2","v":2,"ver":1,"ok":false}` |
 
-`spec/MCShardedKVTrace.tla` replays a log against your spec: every line must be a step of your `ShardedKV`, or a refusal your spec would also have made, and your `Safety` must hold throughout. It is supplied and part of the acceptance test.
+`spec/MCShardedKVTrace.tla` replays a log against your spec: every line must be a step of your `ShardedKV`, or a refusal or ignored copy for which your action is disabled, and your `Safety` must hold throughout. The replay checks `ENABLED`, so a refusal is no step at all, not a branch of `Put` that changes nothing. It is supplied and part of the acceptance test. Two cfgs run it: on seed 313, where A ignores an old copy at the key's owner while a newer copy is on its way there, and on seed 12, which carries written values across moves (every copy in seed 313 carries 0).
 
-## The two proposals
+## The three proposals
 
-Two teammates have ideas, and each idea is a supplied module that keeps your `Init` and your actions:
+Three teammates have ideas, and each idea is a supplied module that keeps your `Init` and your actions:
 
 - `MCWriteDuringMove.tla`: the old owner keeps taking puts for a key while its copy of the key is still on the wire, so that a move is not a write outage. Your `Safety` must be violated.
 - `MCNoResend.tla`: each copy is sent once and never resent, because the network is reliable. Your `Liveness` must be violated.
+- `MCLazyMove.tla`: the new owner pulls a copy only when a client asks for the key, so every request is still answered. Your `Liveness` must be violated.
 
-They are there so that a `Safety` or a `Liveness` that says too little shows up on your own machine, before any grader. A property that rejects both proposals can still say too little elsewhere; the hidden checks below look further.
+They are there so that a `Safety` or a `Liveness` that says too little shows up on your own machine, before any grader. A property that rejects all three can still say too little elsewhere; the hidden checks below look further.
 
 ## What the grader will check
 
-The capstone grader is planned and not yet in `./tla`: `./tla check --capstone sharded-kv` does not run today, and this capstone should not be released as CI-graded until it does. When it ships, it will run these steps; the cfgs in `spec/` already cover your own cfg, the refinement, the replay of A's log, and part of the mutant step.
+The capstone grader is planned and not yet in `./tla`: `./tla check --capstone sharded-kv` does not run today. When it ships, it will run these steps; the cfgs in `spec/` already cover your own cfg, the refinement, the replays of A's logs, and part of the mutant step.
 
 1. Every name in the interface table exists.
 2. Your own `ShardedKV.cfg` passes, with every action firing and both witnesses reached.
@@ -86,6 +87,6 @@ The capstone grader is planned and not yet in `./tla`: `./tla check --capstone s
 5. Hidden witnesses are reached: a write carried across a move; a node that gave a key away while a copy of that key addressed to it is still in the network and can arrive again; a client waiting on a moving key; and a read that sees the written value a move carried.
 6. Your `Safety` and `Liveness` hold on the reference spec and are violated by every hand mutant, and by every systematic mutant the reference properties catch. A hand mutant that survives is named, with the lesson to revisit.
 7. Your spec implements `Ref!Spec` and `Ref!Liveness`. Because `pending` keeps its name in the mapping, `Ref!Liveness` is the same formula as "every request is answered", the first half of your `Liveness`; it adds no check of the mapping. The refinement's real content is `Ref!Spec`, a safety property.
-8. `MCShardedKVTrace.cfg` accepts implementation A's committed log (seed 313) against your spec.
+8. `MCShardedKVTrace.cfg` and `MCShardedKVTrace.a12.cfg` accept implementation A's committed logs (seeds 313 and 12) against your spec.
 
 The grader will not run your symmetry cfg on the mutants, so it cannot tell a sound `Symmetry` from one that hides a bug. That argument is yours. Nor does it read your contract or your memo: `RUBRIC.md` does.

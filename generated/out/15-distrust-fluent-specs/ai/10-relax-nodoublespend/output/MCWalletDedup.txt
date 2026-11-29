@@ -1,0 +1,7 @@
+15-ai10  MCWalletDedup.cfg  (MaxAttempts=2)
+parse ok
+model check: no violation found in 37 distinct states (76 generated, depth 9)
+expected outcome met: pass
+coverage: all 9 actions fired
+witness RetryServed reached (trace of 6 states)
+witness DuplicateAbsorbed reached (trace of 6 states)

@@ -27,6 +27,11 @@ Intent == INSTANCE ClassifyFlag WITH stored <- (pc = "stored")
 \* Item 2, word for word: a whole behavior spec, so a temporal formula.
 Refines == Intent!Spec
 
+\* Item 2's second question: the intent with its fairness, checked on the
+\* upload's Spec, which has none, and on a Spec with fairness of its own.
+RefinesLive == Intent!LiveSpec
+FairSpec == Spec /\ WF_pc(Next)
+
 \* Witness: the upload finished.
 Uploaded == pc = "stored"
 =============================================================================

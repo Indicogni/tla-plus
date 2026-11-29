@@ -4,3 +4,4 @@ model check: no violation found in 49 distinct states (158 generated, depth 7)
 expected outcome met: pass
 coverage: all 3 actions fired
 witness ReadDone reached (trace of 5 states)
+witness ShortViolation reached (trace of 5 states)

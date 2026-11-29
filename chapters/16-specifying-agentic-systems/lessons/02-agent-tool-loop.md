@@ -11,7 +11,7 @@ skills: [intent, abstraction, acceptance]
 
 ## RECALL
 
-One card from 16-01 on why fairness does not make a model answer, one from 03-03 on breaking a check on purpose, and one from 12-04 on what the small-scope hypothesis does and does not claim. The third one decides today's first prediction.
+One card from 16-01 on why fairness does not make a model answer, one from 03-03 on what a pass over zero states shows, and one from 12-04 on what the small-scope hypothesis does and does not claim. The third one decides today's first prediction.
 
 ## COMMIT
 
@@ -32,7 +32,7 @@ id: a
 kind: choice
 prompt: StickyApproval.budget2.cfg is the teammate's model with Budget = 2 and nothing else changed. What does TLC report?
 choice: x | No violation: the budget changes how long a run is, not whether approvals are checked. | misc=model-too-small
-choice: y | A violation of ApprovedEffects. | correct
+choice: y | A violation of ApprovedEffects, once one run has room to ask to pay twice. | correct
 choice: z | An error: a second entry in audit breaks TypeOK's bound on its length. | misc=confuses-error-violation
 feedback: x | With one model call there is room for one risky request, so "approved once per session" and "approved per request" cannot differ. Ask what the smallest run is in which they could.
 feedback: z | TypeOK allows up to Budget entries, so two entries are fine with Budget = 2. And a TypeOK violation would be a violation, not an error: TLC evaluates it like any invariant.
@@ -79,7 +79,7 @@ Ask what the smallest scenario is in which the two designs differ. Approval per 
 
 That question, asked before every run, is how you choose constants. Chapter 12's small-scope hypothesis says to start small. It cannot tell you how small is too small. This question can: name the bug you fear, find the smallest run that contains it, and make the constants at least that big.
 
-Now the loop itself. It has five steps, and they are the same five steps as the loop in the course [Build an AI Agent](https://indicogni.com/build-your-own/build-your-agent/), written as actions:
+Now the loop itself. It follows the loop of the course [Build an AI Agent](https://indicogni.com/build-your-own/build-your-agent/), plus the budget check from that course's lesson on knowing when to stop, written as five steps and their actions:
 
 | Step in the loop | Action in the spec |
 |---|---|
@@ -89,13 +89,13 @@ Now the loop itself. It has five steps, and they are the same five steps as the 
 | Check the budget | `CallModel` needs `calls < Budget`; `OutOfBudget` stops |
 | Stop on an answer | `CallModel` with reply `"answer"`, then `Halt` |
 
-The spec says nothing about what the tool returns or what the model makes of it. Those details are where the agent's usefulness lives, and none of them change which runs are safe.
+The spec says nothing about what the tool returns or what the model makes of it. Those details are where the agent's usefulness lives, and for this requirement, approval per request, none of them change which runs are safe. Lesson 16-04 is where tool output matters.
 
 :::fold Write something before opening: a human denies the payment. What may the model do next, and what stops it from asking forever?
-`Deny` sends the refusal back to the model, and the model is an oracle: it may ask for `pay` again at once. Nothing in the spec makes it accept a no. What bounds the asking is the budget, because every request costs a model call, so a human sees at most `Budget` approval prompts in one run. That matters more than it looks. A person asked the same question ten times in a minute starts clicking yes to make it stop, and at that point the gate is still in the spec and no longer in the world.
+`Deny` sends the refusal back to the model, and the model is an oracle: it may ask for `pay` again at once. Nothing in the spec makes it accept a no. What bounds the asking is the budget, because every request costs a model call, so a human sees at most `Budget` approval prompts in one run. Lesson 16-04 says why a limit on prompts matters to the person answering them.
 :::
 
-`AgentToolLoop.live.cfg` checks `EventuallyDone` under `FairSpec` and passes. Read the fairness before you trust that. Weak fairness on `Next` covers every action, including `Approve` and `Deny`, so in the approval phase it says that the human eventually answers, one way or the other. It does not say which. That is a fair description of a harness with an approval timeout that counts as a denial. It is not a fair description of a harness that waits on a person who has gone home, and that harness can hang in the approval phase. If yours has no timeout, the honest spec has no fairness on `Approve` or `Deny`, and then nothing in it makes a waiting request end.
+`AgentToolLoop.live.cfg` checks `EventuallyDone` under `FairSpec` and passes, in {{fact 16-specifying-agentic-systems/specs/AgentToolLoop.live distinct}} distinct states. Read the fairness before you trust that. Weak fairness on `Next` covers every action, including `Approve` and `Deny`, so in the approval phase it says that the human eventually answers, one way or the other. It does not say which. That is a fair description of a harness with an approval timeout that counts as a denial. It is not a fair description of a harness that waits on a person who has gone home, and that harness can hang in the approval phase. If yours has no timeout, the honest spec has no fairness on `Approve` or `Deny`, and then nothing in it makes a waiting request end.
 
 :::fold Write something before opening: why does ApprovedEffects look at a log of the past instead of at the current state?
 Because the question is about the past. "Was this payment approved for this request?" cannot be read off the state after the payment: by then the request is gone. `audit` is a *history variable*: it records what happened, and nothing in the spec reads it to decide what happens next. A requirement about history needs history in the state.

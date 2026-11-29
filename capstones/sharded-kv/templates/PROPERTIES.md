@@ -7,9 +7,9 @@ One row per conjunct of `Safety` and of `Liveness`, and one for `Ref`. For each,
 ./tla mutate capstones/sharded-kv/spec/ShardedKV.tla --props ShardedKVProps --cfg capstones/sharded-kv/spec/ShardedKVProps.cfg
 ```
 
-`./tla mutate` takes a few minutes here, and most of its survivors are changes your properties are not meant to catch (a client that may ask twice, a disjunct of `Next` dropped); decide for each. If no mutant needs a conjunct, say so, say why none can in this model, and say whether you keep it anyway, and why.
+`./tla mutate` takes several minutes here. On the reference spec, most of its survivors turn an action off (a disjunct of `Next` dropped, or a frame change that leaves `Ask` disabled) or start `version` or every key at 1: changes your properties are not meant to catch. Decide for each of yours. If no mutant you found needs a conjunct alone, say so, and say whether you keep it anyway, and why.
 
-| Property | In the owner's words | Formula | The mutant that kills it, and how |
+| Property | In the owner's words | Formula | The mutant it alone kills, and how |
 |---|---|---|---|
 | | | | |
 

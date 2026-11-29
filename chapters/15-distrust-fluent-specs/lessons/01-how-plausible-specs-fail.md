@@ -36,11 +36,11 @@ feedback: w | One of them did run TLC on its own cfg and got a violation. The ot
 ```commit
 id: b
 kind: choice
-prompt: The assistant's cfg sets MaxAttempts = 1, and ./tla reports that every action in Next fires. What does that tell you about Requeue, the helper that Fail calls when a job has attempts left?
-choice: x | Requeue ran at least once, or coverage would have flagged it. | misc=coverage-counts-branches
-choice: y | Nothing about Requeue. | correct
+prompt: The assistant's cfg sets MaxAttempts = 1, and ./tla ai-check reports that every action in Next fires. What does that tell you about Requeue, the helper that Fail calls when a job has attempts left?
+choice: x | Nothing about Requeue. | correct
+choice: y | Requeue ran at least once, or coverage would have flagged it. | misc=coverage-counts-branches
 choice: z | The run is broken: Requeue is not an action of Next, so TLC should have refused it. | misc=confuses-error-violation
-feedback: x | The coverage line of ./tla counts the named actions of Next, and Requeue is not one: it is a helper inside Fail. Fail fires every time a job fails, through DeadLetter, and Requeue can stay dead code without that line noticing.
+feedback: y | Requeue is a helper inside Fail, not an action of Next, and Fail fired every time a job failed, through DeadLetter.
 feedback: z | Helpers are ordinary operators. TLC evaluates Requeue(j) only when Fail's IF picks it, and with MaxAttempts = 1 that condition is never true. Nothing is wrong with the run; it is just not looking where the bug is.
 ```
 
@@ -51,7 +51,10 @@ Run both specs as their authors did:
 ```sh
 ./tla check chapters/15-distrust-fluent-specs/specs/RetryQueueByHand.cfg
 ./tla check 15-ai1
+./tla ai-check chapters/15-distrust-fluent-specs/ai/1-fluent-retry-queue/output/RetryQueue.tla
 ```
+
+The last command is the full report on the assistant's spec, with the coverage and witness lines its message quotes.
 
 :::expected 15-distrust-fluent-specs/specs/RetryQueueByHand
 
@@ -62,14 +65,14 @@ Both. The teammate's draft violates `AttemptsBounded` in a trace of {{fact 15-di
 :::
 
 :::reveal b
-Nothing about `Requeue`. The coverage line of `./tla` reports per named action of `Next`. `Fail` fired, through its `DeadLetter` branch, every time a job failed; the `Requeue` branch needs `attempts[j] < MaxAttempts`, and a job reaches `Fail` only after `Deliver` has raised its count to `MaxAttempts`, so the condition is never true. The claim "every action fires" was true, and the conclusion a reader draws from it was not. TLC's own coverage report, in the raw log that `./tla` names, counts every expression it evaluated; there, the lines of `Requeue` were never evaluated.
+Nothing about `Requeue`. The coverage line of `./tla ai-check` reports per named action of `Next`. `Fail` fired, through its `DeadLetter` branch, every time a job failed; the `Requeue` branch needs `attempts[j] < MaxAttempts`, and a job reaches `Fail` only after `Deliver` has raised its count to `MaxAttempts`, so the condition is never true. The claim "every action fires" was true, and the conclusion a reader draws from it was not. TLC's own coverage report, in the raw log that `./tla` names, counts every expression it evaluated; there, the lines of `Requeue` were never evaluated.
 :::
 
 ## REASON
 
-If you picked the teammate's draft, you did what most reviewers do with a polished document: you let the polish stand in for the check. If you picked the assistant's, you were right about one spec for a reason that would mislead you about the next. TLC does not care who wrote a spec. Neither should your review. And if you read "every action fired" as "every line ran", you read more into the coverage line than it says: it counts named actions, not branches inside them.
+If you picked the teammate's draft, you let the polish stand in for the check. If you picked the assistant's, you were right about one spec for a reason that would mislead you about the next. TLC does not care who wrote a spec. Neither should your review. And if you read "every action fired" as "every line ran", you read more into the coverage line than it says.
 
-So what does a plausible spec look like? It parses. It reads well, often better than yours. And it passes its author's own check. That last part is the trap. Each of the two queues failed in a way its author's cfg could not see, and each way has a name.
+So what does a plausible spec look like? It parses. It reads well. And it passes its author's own check. That last part is the trap. Each of the two queues failed in a way its author's cfg could not see, and each way has a name.
 
 :::fold Write something before opening: the assistant's spec has two flaws working together. Name them in your own words.
 The first is in the spec: `Requeue` frames the wrong variable. "Nothing else changes" is a promise that `inflight` stays as it is, so a requeued job is waiting and running at once. The second is in the configuration: one attempt per job is a model in which no job is ever retried, so the first flaw never runs. The frame bug alone is caught by any model in which a job can retry. The small model alone hides nothing, because there is nothing to hide. Together they pass.

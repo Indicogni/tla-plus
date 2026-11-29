@@ -7,17 +7,18 @@ revisit: 07-02
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # rep-12 · Labels are atomicity
 
-**Tier:** idiom rep. **Time:** about 10 minutes. AI is allowed for reps, as for Warm-up and Core practice; it will not make you faster at the thing a rep trains, and a rep it makes green by editing a cfg is not done.
+**Tier:** idiom rep. **Time:** about 10 minutes.
 
 Each till runs this code against a shared card:
 
 ```python
-balance = db.read_balance(card)          # one call to the database
+balance = db.read_balance(card)   # one call to the database
 if balance >= price:
-    db.write_balance(card, balance - price)   # a second call
+    db.debit(card, price)         # a second call: subtracts price from
+                                  # whatever the balance is by then
 ```
 
-In PlusCal, everything between two labels is one step: nothing else happens in the middle. The starter has one label for the whole purchase, so it claims the read and the write happen together. The code does not do that.
+In PlusCal, everything between two labels is one step: nothing else happens in the middle. The starter has one label for the whole purchase, so it claims the read and the debit happen together. The code does not do that.
 
 1. Run `./tla check drills/reps/12-labels-are-atomicity`. All three cfgs pass.
 2. Fill gap g1 in `CanteenCard.tla`: add one label so that the algorithm takes the steps the code takes. Change nothing else.

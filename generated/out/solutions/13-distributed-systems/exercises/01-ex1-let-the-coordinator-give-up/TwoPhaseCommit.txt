@@ -5,3 +5,4 @@ expected outcome met: pass
 coverage: all 8 actions fired
 witness AllCommitted reached (trace of 8 states)
 witness AbortAfterYes reached (trace of 4 states)
+witness GaveUpUnprompted reached (trace of 2 states)

@@ -23,7 +23,7 @@ You handed `CONTRACT.md` to an implementer. Answer three questions:
 
 ## What I am asking you to believe, and what not
 
-Start with one row per method you used, copied from the evidence table in lesson 12-06 ([`chapters/12-state-space-and-evidence/lessons/06-choosing-your-evidence.md`](../../../chapters/12-state-space-and-evidence/lessons/06-choosing-your-evidence.md), also on the course's reference page), with the bound filled in for your system:
+Start with one row per method you used, copied from the evidence table in lesson 12-06 (`chapters/12-state-space-and-evidence/lessons/06-choosing-your-evidence.md`, also on the course's reference page), with the bound filled in for your system:
 
 | Method | What it covered here | Bound it leaves |
 |---|---|---|

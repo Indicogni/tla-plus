@@ -13,4 +13,4 @@ It is enough for two reasons. First, until everyone is outside, the standing ord
 
 "`WF_vars(Next)` is enough because the standing orders leave the operator one useful move at a time."
 
-Why it is weak: it is false (with the inner hatch open, anyone waiting may enter, and the operator may close the hatch once the airlock is full), and it skips the step that does the work: showing that no cycle of real steps leaves everyone where they are.
+Why it is weak: even where it holds of the operator's own moves, it says nothing about the crew's moves, which `Next` includes too (with the inner hatch open and room in the airlock, anyone waiting may enter), and it skips the step that does the work: showing that no cycle of real steps leaves everyone where they are.

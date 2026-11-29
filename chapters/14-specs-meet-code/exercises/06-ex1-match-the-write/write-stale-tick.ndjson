@@ -1,0 +1,4 @@
+{"#":"Hand-written for exercise 14-06-ex1: a granted write stamped with a tick the clock has already passed. SPDX-License-Identifier: MIT"}
+{"op":"acquire","c":"c1","t":0,"ok":true,"exp":3}
+{"op":"tick","t":1}
+{"op":"write","c":"c1","t":0,"ok":true,"v":1}

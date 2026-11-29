@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "key": "solutions/16-specifying-agentic-systems/exercises/mx-the-reply-that-never-comes/MCToolChannel",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "NoFairAnswerAfterLoss"},
+  "vars": ["req", "resp", "answered", "lost"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"req": true, "resp": false, "answered": false, "lost": false},
+      "text": {"req": "TRUE", "resp": "FALSE", "answered": "FALSE", "lost": "FALSE"}
+    },
+    {
+      "n": 2,
+      "action": "LoseRequest",
+      "v": {"req": false, "resp": false, "answered": false, "lost": true},
+      "text": {"req": "FALSE", "resp": "FALSE", "answered": "FALSE", "lost": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "Resend",
+      "v": {"req": true, "resp": false, "answered": false, "lost": true},
+      "text": {"req": "TRUE", "resp": "FALSE", "answered": "FALSE", "lost": "TRUE"}
+    },
+    {
+      "n": 4,
+      "action": "Deliver",
+      "v": {"req": false, "resp": true, "answered": false, "lost": true},
+      "text": {"req": "FALSE", "resp": "TRUE", "answered": "FALSE", "lost": "TRUE"}
+    },
+    {
+      "n": 5,
+      "action": "Receive",
+      "v": {"req": false, "resp": false, "answered": true, "lost": true},
+      "text": {"req": "FALSE", "resp": "FALSE", "answered": "TRUE", "lost": "TRUE"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

@@ -14,7 +14,7 @@ A parking office has one space left (`Spaces = 1`) and two clerks. In `ParkingPe
 Break it on purpose, as in 03-03: make TLC show you the double issue.
 
 1. Run `./tla check 07-04-ex1`. It passes.
-2. Fill gap g1: add one label, named `Issue`, so that two clerks can both hand out a permit for the last space. Delete the `\* GAP` marker. Change nothing outside the gap.
+2. Fill gap g1: add one label, named `Issue`, so that two clerks can both hand out a permit for the last space. Delete the `\* GAP` marker. Change nothing but labels.
 3. Run the check and read the trace: at which step did the second clerk decide, and what did it see?
 
 Before you run it, predict where the label must go. There is a place for one more label that does not break anything; if you find it first, TLC will tell you.

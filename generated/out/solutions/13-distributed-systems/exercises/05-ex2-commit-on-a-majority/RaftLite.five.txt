@@ -1,0 +1,6 @@
+solutions/13-distributed-systems/exercises/05-ex2-commit-on-a-majority/RaftLite.five  RaftLite.five.cfg  (Servers={s1, s2, s3, s4, s5}, MaxTerm=2, MaxLog=2)
+parse ok
+model check: no violation found in 74646 distinct states (388146 generated, depth 16)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness CommittedAcrossTerms reached (trace of 10 states)

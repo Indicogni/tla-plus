@@ -9,7 +9,7 @@ EXTENDS Naturals, FiniteSets
 
 CONSTANTS
     Jobs,      \* the jobs to run; the grader uses {j1, j2, j3}, one more
-               \* than Capacity, so the submitter must wait for room
+               \* than Capacity, so some runs fill the pool with a job to go
     Workers,   \* the workers; the grader uses {w1, w2}, so two workers can
                \* reach for the same job
     Capacity,  \* how many jobs the pool holds at once; the grader uses 2

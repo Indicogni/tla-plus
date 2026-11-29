@@ -39,7 +39,7 @@ prompt: Process 0 is at Wait and its await condition is false. What can process 
 choice: x | It takes a Wait step that changes nothing and tries again: it spins. | misc=await-is-busy-wait
 choice: y | Nothing. Its Wait step is not enabled, so only process 1 can move. | correct
 choice: z | Nothing, and TLC reports a deadlock, because a process is blocked. | misc=blocked-is-deadlock
-feedback: x | That is how the code might do it, with a loop. The model has no such step. The translator turns the await into a conjunct of the Wait action, so while it is false the action is simply not available.
+feedback: x | That is how the code might do it, with a loop. The model has no such step. The translator turns the await into a conjunct of the Wait action, so while it is false the action is not available.
 feedback: z | A deadlock is a state where no process at all can move. Here process 1 can: it is the one the turn favours. One blocked process is normal; Peterson relies on it.
 ```
 
@@ -105,13 +105,13 @@ Wait(self) == /\ pc[self] = "Wait"
 
 The await is a guard, one more conjunct. When it is false, the whole action is false, and no `Wait` step exists for that process. A busy loop would add steps that change nothing; the model leaves them out, and TLC still explores everything the other process does in the meantime.
 
-Look at the step right after it, too. `CS: skip;` becomes an action whose only change is `pc`. The critical section is not an action that does something; it is a place a process can be. `MutualExclusion` says that no two processes are at that place in the same state, and that is why `CS` needs a label of its own: without it there would be no state in which a process is inside.
+Look at the step right after it, too. `CS: skip;` becomes an action whose only change is `pc`. The critical section is not an action that does something; it is a place a process can be. `MutualExclusion` says that no two processes are at that place in the same state. `CS` gets a label of its own so that being inside has its own `pc` value for the property to name; without it, a process that had passed `Wait` would be at `"Leave"`, and the property would have to say that instead.
 
 :::fold Write something before opening: Peterson writes `flag[self]` and then `turn`, in two labelled steps. Why would merging them under one label make the check weaker, not stronger?
-One label is one atomic step. A real processor does two separate writes, and the other process can run between them. Merging the two removes exactly the interleavings between the writes. For an invariant such as `MutualExclusion`, a pass on the merged model then covers fewer runs than the hardware has. (For deadlock the direction can flip: a coarser step can block where the finer steps would not.) The labels give TLC the hard case, the writes split, and in that case it finds no violation of `MutualExclusion`.
+One label is one atomic step. A real processor does two separate writes, and the other process can run between them. Merging the two removes exactly the interleavings between the writes. For an invariant such as `MutualExclusion`, a pass on the merged model then covers fewer runs than the hardware has. (For deadlock the direction can flip: an `await` merged into one label with the writes before it holds those writes back too, as in 07-01's Core exercise.) The labels give TLC the hard case, the writes split, and in that case it finds no violation of `MutualExclusion`.
 :::
 
-Every PlusCal construct translates into something you already know. That is the point of this lesson: there is no new semantics, only shorthand.
+Every PlusCal construct translates into something you already know:
 
 | PlusCal | Translation | Read it as |
 |---|---|---|
@@ -121,7 +121,7 @@ Every PlusCal construct translates into something you already know. That is the 
 | `either A or B end either` | `\/` between the branches, inside one action | the step may do `A` or `B` |
 | `with x \in S do ... end with` | `\E x \in S :` around the body | the step picks any `x` in `S` |
 
-The two forms of `process` differ only in how many copies there are. `process transfer \in Transfers` makes one copy per element and gives each its name as `self`. `process producer = "producer"` makes exactly one, whose name is the string, so its entries in the translation are `pc["producer"]` and its local variables are indexed the same way. You will meet both in 07-05.
+The two forms of `process` differ only in how many copies there are. `process transfer \in Transfers` makes one copy per element and gives each its name as `self`. `process producer = "producer"` makes exactly one, whose name is the string, so its entry in `pc` is `pc["producer"]`, and its local variables stay plain variables, with no index, because there is only one copy. You will meet both in 07-05.
 
 Here are `Take` and `Deliver`, translated:
 

@@ -30,6 +30,4 @@ The message explains its fairness conjunct by conjunct, and leaves arrivals unfo
 
 Hints: `HINTS.md`, under "10-ai1 hint 1" to "hint 3". The answer is in `solutions/chapters/10-fairness/ai/1-wf-not-sf/`.
 
-Both cfgs must meet their goals: "goal met: pass" for `SingleTrack.cfg` and for `MCSingleTrack.cfg`.
-
-Done when: `./tla check 10-ai1` prints "goal met: pass".
+Done when: `./tla check 10-ai1` prints "2 of 2 checks met their expected outcome".

@@ -6,11 +6,12 @@ skills: [evidence, abstraction]
 gate: true
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- lint-allow: number reason=the chapter number in the title, not a count -->
 # 12 · Taming the state space, choosing your evidence
 
 Two-phase commit with two, three and four participants. Predict how many states each model has before you run it. Then the harder question: TLC checked three participants, and your cluster has five. What do you know?
 
-This chapter opens TLC up: breadth-first search, fingerprints, and why liveness costs more than safety. You learn the tools that make an infinite or enormous model checkable (constraints, views, symmetry, simulation), the price each one charges in behaviors you no longer check, and how to word a claim so that a sceptical teammate can check it. Then it goes past model checking: inductive invariants, and what Apalache and TLAPS buy that TLC cannot.
+This chapter opens TLC up, teaches the tools that make an enormous or infinite model checkable and the price each one charges, and shows how to word a claim a sceptical teammate can check. Then it goes past model checking: inductive invariants, Apalache and TLAPS.
 
 ## Before you start
 
@@ -19,8 +20,6 @@ This chapter opens TLC up: breadth-first search, fingerprints, and why liveness 
 - Time: the chapter page shows the estimate, generated from the lessons.
 
 ## Lessons
-
-All six lessons are on the core track.
 
 | ID | Lesson | What you do |
 |---|---|---|
@@ -35,10 +34,10 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`. 12-05 adds a Stre
 
 ## What else is here
 
-- `specs/`: `TwoPhaseCommit`, `AuditedCommit`, `TaskBoard` and its symmetric checks, `Relay`, `RecantingCommit`, `PetersonInductive`, `proofs/HourClockProof.tla` and `apalache/BankTransferTyped.tla`. Apalache and TLAPS are optional tools: the course shows their inputs and never their output.
+- `specs/`: the models the lessons run, with inputs for the optional tools in `proofs/` (TLAPS) and `apalache/`. The course shows those inputs and never their output.
 - `review/` (`12-review`): a teammate's commit timer, and a bound that was not free.
 - `ai/1-faster-and-wrong/` (`12-ai1`): an assistant's speed-up that makes a known bug disappear.
-- `gate/` (`12-gate`): a lock service too slow to check; `gate/twin/` (`12-gate-twin`): a primary handoff. Each asks for sound reductions, a claim, and an inductive invariant.
+- `gate/` (`12-gate`): a lock service TLC cannot finish; `gate/twin/` (`12-gate-twin`): a primary handoff. Each asks for sound reductions, a claim, and an inductive invariant.
 
 ## Run it
 
@@ -59,4 +58,4 @@ From the repository root:
 - Web version: https://indicogni.com/learn/tla-plus/12-state-space-and-evidence/
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/12-state-space-and-evidence/`, including the gate references and their mutants.
-- Further reading: an hour clock is the first example in Leslie Lamport's *Specifying Systems*, and `HourClock` follows its name; two-phase commit is from Jim Gray's *Notes on Data Base Operating Systems* (1978); Peterson's algorithm is from Gary L. Peterson, "Myths About the Mutual Exclusion Problem", *Information Processing Letters* 12(3), 1981. These versions, their other names and their constants are the course's own.
+- Further reading and sources (Lamport's hour clock, Jim Gray's two-phase commit, Peterson's algorithm): `CONCEPTS.md`. These versions, their names and their constants are the course's own.

@@ -5,7 +5,7 @@ minutes: 5
 lesson: 15-02
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
-# 15-02-ex1 · No such operator
+# 15-02-ex1 · The wrong kind of value
 
 **Tier:** warm-up. **Time:** about 5 minutes.
 

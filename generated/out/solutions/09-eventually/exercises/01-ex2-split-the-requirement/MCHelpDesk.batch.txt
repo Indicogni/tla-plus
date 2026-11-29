@@ -1,0 +1,8 @@
+solutions/09-eventually/exercises/01-ex2-split-the-requirement/MCHelpDesk.batch  MCHelpDesk.batch.cfg  (Max=2)
+parse ok
+model check: temporal property EveryQuestionAnswered violated; trace of 2 states, then stuttering forever; 6 distinct states
+expected outcome met: property EveryQuestionAnswered
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init  asked = 0, answered = 0
+  2  Ask   asked: 0 -> 1
+     (stutter)  nothing changes from here on, forever

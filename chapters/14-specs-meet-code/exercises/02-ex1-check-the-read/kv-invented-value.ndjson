@@ -1,0 +1,3 @@
+{"#":"Hand-written for exercise 14-02-ex1: a read returns a value larger than any written to its key. SPDX-License-Identifier: MIT"}
+{"op":"put","k":"b","v":1}
+{"op":"get","k":"b","v":2}

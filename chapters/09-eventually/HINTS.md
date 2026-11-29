@@ -15,7 +15,7 @@ The loop goes back to the all-red state with the turn still at north-south. Whic
 
 ### 09-01-ex1 hint 3
 
-Replace the placeholder with a line that gives `turn` its new value: the direction that is not `d`. The module already defines an operator for that.
+The placeholder line is about `turn'`. Which direction should be allowed to go green next, and is there an operator in the module that names it?
 
 ### 09-01-ex2 hint 1
 
@@ -27,7 +27,7 @@ The safety half compares `answered` with `asked`. The liveness half is about eac
 
 ### 09-01-ex2 hint 3
 
-Safety: one comparison between the two variables, the right way round. Liveness: a quantifier over the question numbers, and one operator from 09-02's table between a fact about `asked` and a fact about `answered`. If the lazy desk passes, check that your liveness half says "whenever", not "if, in the first state". If the one-answer desk passes, it covers only the first question; if the quiet desk fails, it demands that every question be asked.
+Safety: one comparison between the two variables, the right way round. Liveness: a quantifier over the question numbers, and one operator from 09-02's table between a fact about `asked` and a fact about `answered`. If the lazy desk passes, check that your liveness half says "whenever", not "if, in the first state". If the one-answer desk passes, it covers only the first question; if the batch desk passes, only the last; if the quiet desk fails, it demands that every question be asked.
 
 ### 09-02-ex1 hint 1
 
@@ -63,7 +63,7 @@ An invariant is evaluated in one state at a time. A leads-to is about what comes
 
 ### 09-03-ex1 hint 3
 
-Delete the placeholder line in gap g1. The safety cfg should name only state predicates.
+`Toaster.live.cfg` already checks `ToastPops` with the keyword that judges whole behaviors. What is left for the safety cfg to do with it?
 
 ### 09-03-ex2 hint 1
 
@@ -87,7 +87,7 @@ In the trace's last state the kettle is on and not yet boiling. Which action is 
 
 ### 09-04-ex1 hint 3
 
-Conjoin the weak-fairness condition on `Next`, with the same subscript as the box, to `Spec`.
+`FairSpec` in `BoundedBuffer.tla` has the conjunct you need. Which part of it names the variables, and does that part match the subscript of your box?
 
 ### 09-04-ex2 hint 1
 
@@ -111,7 +111,7 @@ Read the last state of `PrintJob.cfg`'s trace. Is the job done there? Then read 
 
 ### 09-05-ex1 hint 3
 
-The module already defines `JobDone`. Use it as the guard, before `UNCHANGED vars`.
+The guard has to be true only when the whole job is out, and the module already defines a predicate that says so. A guard of "nothing else can happen" is `CHECK_DEADLOCK FALSE` again: it lets any stuck printer rest.
 
 ### 09-05-ex2 hint 1
 
@@ -139,7 +139,7 @@ Start with `TypeOK`, `Init` and `Tick`, and a cfg with `SPECIFICATION Spec`, the
 
 ### 09-mx hint 1
 
-Read the trace in order. Both clerks read before either writes. What does each write back?
+Read the trace in order. Both clerks read before either writes. What does each write back? The default trace shows only the variables that change; `./tla trace --full` shows the tally and both notes in every state.
 
 ### 09-mx hint 2
 
@@ -159,7 +159,7 @@ Look at `Finished`. In which states is it a `Next` step? What does TLC's deadloc
 
 ### 09-review hint 3
 
-There are two problems, one hiding the other. One is the order in which each job takes the disk and the network. The other is the missing guard on `Finished`. If `MCBackup.jam.cfg` says the flaw is still there, you fixed only the first.
+There are two problems, one hiding the other. One is the order in which each job takes the disk and the network. The other is the missing guard on `Finished`. If `MCBackup.jam.cfg` says the flaw is still there, you fixed only the first. TLA+ needs an operator defined before it is used: if your guard uses `BothDone`, move its definition above `Finished`, or write the condition inline.
 
 ### 09-ai1 hint 1
 
@@ -201,7 +201,7 @@ Write `TypeOK`, `Init`, `TakeTicket` and `ShutWindow` first, with the cfg, and r
 
 **A good answer:** "`NoAnswerUnasked` says answers never outnumber questions; it is safety, because a desk that breaks it does so in one visible state, and the eager desk shows that in one step. `EveryQuestionAnswered` says that once k questions are asked, k answers follow; it is liveness, because no finite stretch can show an answer will never come. The liveness half depends on the fairness conjunct in `Spec`: the lazy desk, without it, fails. TLC checked a desk with `Max = 2`; it says nothing about how long anyone waits."
 
-**A weak answer:** "I wrote the two properties and all four cfgs passed." It does not say which half is which kind, why, or what the liveness half assumes.
+**A weak answer:** "I wrote the two properties and all seven cfgs met their goals." It does not say which half is which kind, why, or what the liveness half assumes.
 
 ### 09-02 check your explanation
 

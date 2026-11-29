@@ -39,8 +39,8 @@ Init ==
     /\ l = 0
 
 \* The log in this folder comes from an older build of kv.py, which logged
-\* the key of a put but not its value. The matcher below was written for the
-\* current format, which logs both.
+\* the key of a put but not its value. A put matcher here cannot read a value
+\* from the record.
 \* >>> GAP g1 (warm-up): match a put whose value was not logged.
 MatchPut ==
     /\ Is("put")

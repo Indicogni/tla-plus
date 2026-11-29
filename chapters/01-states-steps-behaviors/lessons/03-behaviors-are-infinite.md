@@ -31,13 +31,13 @@ A *behavior* is a sequence of states: a first state, a second, a third, and so o
 id: a
 kind: choice
 prompt: The job starts queued. How many different behaviors does it have?
-choice: w | One for each state in the table. | misc=graph-is-behaviors
+choice: w | Finitely many: one for each route through the table that never repeats a state. | misc=behaviors-finite
 choice: x | Two: either it finishes, or it jams. | misc=graph-is-behaviors
 choice: y | A large but finite number: every route through the table that ends at done. | misc=behaviors-finite
 choice: z | Infinitely many. | correct
-feedback: w | A state is one snapshot; a behavior is a whole sequence of them. The same four states can be strung together in many different orders and lengths.
+feedback: w | Nothing stops a behavior from repeating a state. Jam, Clear and Start bring the job back to queued, and it can go round as often as it likes.
 feedback: x | Those are the two things that can happen after printing starts. But a jam sends the job back to the queue, and then the choice comes round again. Jam once and finish, jam twice and finish: different histories.
-feedback: y | You are right that every route to done is a behavior. Now ask whether the job must ever reach done. Jam, clear, start, jam, clear, start: nothing in the table stops it.
+feedback: y | Every route to done does give a behavior, once the job stays at done. But those routes are already infinitely many: jam once, twice, three times, then finish. And nothing makes the job reach done at all: jam, clear, start, jam, clear, start.
 feedback: z | Right. The job can jam any number of times before it finishes, or jam forever.
 ```
 
@@ -63,7 +63,7 @@ feedback: y | Right. A system that stops is a system whose state stops changing.
 3. Look at done. No arrow leaves it. Before you read on, say what you think the job's history does after it gets there.
 
 :::reveal a
-Infinitely many, from a graph of only {{fact 01-states-steps-behaviors/specs/PrintJob distinct}} states. The job can finish without a jam, or after one jam, or after two, and each of those is a different behavior. It can also jam, be cleared, start, and jam again, round and round the loop, without ever finishing. Nothing in the table forbids that. A finite graph, infinitely many histories, and the second reveal adds more: even a job that never jams has infinitely many.
+Infinitely many, from a graph of only {{fact 01-states-steps-behaviors/specs/PrintJob distinct}} states. The job can finish without a jam, or after one jam, or after two, and each of those is a different behavior. It can also jam, be cleared, start, and jam again, round and round the loop, without ever finishing. Nothing in the table forbids that. A finite graph, infinitely many histories.
 :::
 
 :::reveal b
@@ -72,7 +72,7 @@ Done, then done, then done, forever. Every behavior is an infinite sequence of s
 
 ## REASON
 
-If you picked "the behavior ends at done", you described a run the way a log file shows it: the log stops when the program stops. That is a fine way to look at programs. It is not how the course looks at systems, and the reason is worth understanding, because chapters 09 and 10 are built on it.
+If you picked "the behavior ends at done", you described a run the way a log file shows it: the log stops when the program stops. That is a fine way to look at programs. It is not how the course looks at systems, and chapters 09 and 10 are built on the difference.
 
 **A behavior is an infinite sequence of states.** Each consecutive pair is a step. A spec picks out the behaviors of its system: the ones that start right and take only steps it allows. So what do we do with a system that finishes? We say that after its last real change, it stays where it is, forever.
 
@@ -86,7 +86,7 @@ Because then every idea would need two versions. Some systems never stop: a traf
 In TLA+, a behavior is an infinite sequence of states, and every spec of the shape this course uses allows *stuttering steps*: steps that leave all of its variables unchanged. A terminating system is modelled by a behavior that reaches its final state and then stutters forever.
 :::
 
-There is a consequence you may not expect. Nothing about this is special to done: the course's specs allow a step that changes nothing from every state. So queued, queued, printing, done, done, … is also a behavior of the print job: the snapshot was taken twice before anything changed. That looks like a waste now. It is what lets a detailed spec *implement* a simpler one, matching it step for step once you allow for steps that change nothing. Chapter 04 starts that idea and chapter 11 finishes it; it is one of the best ideas in TLA+.
+There is a consequence you may not expect. Nothing about this is special to done: the course's specs allow a step that changes nothing from every state. So queued, queued, printing, done, done, … is also a behavior of the print job: the snapshot was taken twice before anything changed. That looks like a waste now. It is what lets a detailed spec *implement* a simpler one, matching it step for step once you allow for steps that change nothing. Chapter 04 starts that idea and chapter 11 finishes it.
 
 Now go back to the first question. The graph has {{fact 01-states-steps-behaviors/specs/PrintJob distinct}} states and a handful of arrows. The behaviors are infinitely many: stuttering alone gives that (wait in the queue for one step, or two, or a thousand, before printing), and the jam loop adds histories that never finish. **The state graph is not the set of behaviors.** The graph is a map. A behavior is one journey across it that never stops: at each step it follows an arrow or stays where it is.
 
@@ -130,7 +130,7 @@ The block for `PrintJob.cfg` reads:
 
 {{output 01-states-steps-behaviors/specs/PrintJob}}
 
-The deadlock block is the one quoted above. Notice that the deadlock report's trace has its states numbered from one, ending at done. It shows how TLC got there. It is not the whole behavior: that goes on, at done, forever.
+The deadlock block is the one quoted above. The block for `CancellablePrintJob` contains the Core's answers, so do the Core first. Notice that the deadlock report's trace has its states numbered from one, ending at done. It shows how TLC got there. It is not the whole behavior: that goes on, at done, forever.
 
 ## PRACTICE
 
@@ -144,8 +144,8 @@ The stem is empty: the job starts in the loop. The loop is queued, printing, jam
 
 **Core.** Give the printer a Cancel button. In the builder, add `"cancelled"` to the values of `status`, and add an action Cancel that is allowed when the job is queued or jammed (`status = "queued" \/ status = "jammed"`, where `\/` is read "or") and sets the status to `"cancelled"`. Before you look, answer four questions. How many states? How many arrows? Which states have no arrow out? Can a job still jam forever? Then open the fold to compare.
 
-:::fold Write something before opening: your three answers.
-TLC's copy of the changed job reached {{fact 01-states-steps-behaviors/specs/CancellablePrintJob distinct}} distinct states, with {{fact 01-states-steps-behaviors/specs/CancellablePrintJob generated}} generated. As 01-02 showed, "generated" is the start plus one for each arrow TLC followed, so the graph has one arrow fewer than that number. Count yours: Start out of queued, Finish and Jam out of printing, Clear out of jammed, and Cancel out of both queued and jammed. The count of states alone cannot tell you whether you got Cancel's condition right; the arrows can. The one new state is cancelled. Done and cancelled now have no arrow out, and every behavior that reaches either one stutters there forever. And yes, a job can still jam forever. Cancel is allowed while the job is jammed; nothing makes anyone press it. A table of allowed steps says what *may* happen, never what *must*.
+:::fold Write something before opening: your four answers.
+TLC's copy of the changed job reached {{fact 01-states-steps-behaviors/specs/CancellablePrintJob distinct}} distinct states, with {{fact 01-states-steps-behaviors/specs/CancellablePrintJob generated}} generated. As 01-02 showed, "generated" is the start plus one for each arrow TLC followed, so the graph has one arrow fewer than that number. Count yours: Start out of queued, Finish and Jam out of printing, Clear out of jammed, and Cancel out of both queued and jammed. Neither number tells you whether Cancel's condition is right: a Cancel allowed from queued or printing gives the same two. Check which arrows Cancel adds: one out of queued, one out of jammed. The one new state is cancelled. Done and cancelled now have no arrow out, and every behavior that reaches either one stutters there forever. And yes, a job can still jam forever. Cancel is allowed while the job is jammed; nothing makes anyone press it. A table of allowed steps says what *may* happen, never what *must*.
 :::
 
 ## EXPLAIN IT

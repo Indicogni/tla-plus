@@ -1,7 +1,7 @@
 solutions/06-concurrency-is-interleaving/exercises/04-ex1-never-both-inside/MCNaiveMutex  MCNaiveMutex.cfg  (Procs={p1, p2})
 parse ok
-model check: no violation found in 24 distinct states (48 generated, depth 6)
+model check: no violation found in 24 distinct states (56 generated, depth 6)
 expected outcome met: pass
-coverage: all 6 actions fired
+coverage: all 7 actions fired
 witness InsideWhileOtherWaits reached (trace of 5 states)
 witness InsideWhileOtherAtSet reached (trace of 6 states)

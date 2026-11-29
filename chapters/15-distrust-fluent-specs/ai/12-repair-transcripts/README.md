@@ -21,7 +21,7 @@ Both sessions read the counterexample, changed the spec, and ended with TLC repo
    ./tla check 15-ai12
    ```
 
-   Compare the two blocks. Which lines does session A's run have that session B's does not?
+   Compare the `WalletFixA.cfg` and `WalletFixB.cfg` blocks. Which lines does session A's run have that session B's does not? The third block, `MCWalletFixB.cfg`, is the course's check for undoing session B's changes, below.
 2. Run the full report on session B's file and read the coverage and witness lines:
 
    ```sh
@@ -29,11 +29,11 @@ Both sessions read the counterexample, changed the spec, and ended with TLC repo
    ```
 
 3. For each of session B's two changes, say which part of the system it changed (the server, the client, or the network) and whether the change describes the real world or wishes it away. Do the same for session A's change.
-4. Undo session B's two guards in `output/WalletFixB.tla`, so its environment is the original one again. Run the item and read the trace.
+4. Undo session B's two changes (three guard conjuncts) in `output/WalletFixB.tla`, so its environment is the original one again. Run the item and read the trace. `MCWalletFixB.cfg` meets its goal only when both changes are gone: it needs a reply lost after a charge, and a client that times out while its retry is in flight. Leave it and `output/MCWalletFixB.tla` as they are.
 5. Write in `NOTES.md` one question you would ask before accepting any repair that makes a red check green. Then say which of the two sessions passes it.
 
 Hints: `HINTS.md`, under "15-ai12 hint 1" to "hint 3". The answer is in `solutions/chapters/15-distrust-fluent-specs/ai/12-repair-transcripts/`.
 
-Both cfgs must meet their goals: "expected outcome met: pass" for `WalletFixA.cfg`, and "goal met: violation NoDoubleSpend" for `WalletFixB.cfg`.
+All three cfgs must meet their goals: "expected outcome met: pass" for `WalletFixA.cfg`, "goal met: violation NoDoubleSpend" for `WalletFixB.cfg`, and "goal met: violation NotLostThenSlow" for `MCWalletFixB.cfg`.
 
 Done when: `./tla check 15-ai12` prints "goal met: violation NoDoubleSpend".

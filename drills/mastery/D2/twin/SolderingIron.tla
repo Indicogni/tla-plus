@@ -12,8 +12,8 @@ CONSTANT
     N           \* benches round the hall, numbered 0 to N - 1. Your cfg uses 3:
                 \* the iron can pass a bench that does not need it on its way
                 \* to a waiting one and still have a bench behind it to come
-                \* back round to. The grader uses 4, so that the wrap is not
-                \* a special case.
+                \* back round to. The grader uses 4, so that a wrap written
+                \* for three benches fails.
 
 VARIABLES
     fixer,      \* fixer[b]: "tinkering", "waiting" or "soldering"

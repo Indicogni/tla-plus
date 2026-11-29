@@ -9,7 +9,7 @@ EXTENDS Naturals, FiniteSets
 
 CONSTANTS
     Docs,      \* the documents to print; the grader uses {d1, d2, d3}, one
-               \* more than Slots, so the spooler must wait for a free slot
+               \* more than Slots, so some runs fill the tray with one to go
     Printers,  \* the printers; the grader uses {p1, p2}, so two printers can
                \* reach for the same document
     Slots,     \* how many documents the tray holds at once; the grader uses 2

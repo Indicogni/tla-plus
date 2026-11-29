@@ -18,7 +18,7 @@ A sports app's server sends numbered score updates to a phone over a set network
 
 You are not fixing the phone. You are making the model allow what the network allows, and the counterexample is the review comment.
 
-The two `MCScoreFeed` cfgs are the course's check of your `Show`. Each names an arrival order a set network allows, as a claim that it never happens: `NeverMiddleFirst` and `NeverOldestLast`. A phone that takes whichever update arrives can break both, so yours must. Leave those files as they are.
+The two `MCScoreFeed` cfgs are the course's check of your `Show`. Each claims that a state is never reached, and only an out-of-order arrival, which a set network allows, reaches it: `NeverMiddleFirst` and `NeverOldestLast`. A phone that takes whichever update arrives can break both, so yours must. Leave those files as they are.
 
 Hints: `HINTS.md`, under "08-mx hint 1" to "hint 3". The solution is in `solutions/chapters/08-messages/exercises/mx-score-feed/`; open it after you have a passing answer of your own.
 

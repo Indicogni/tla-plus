@@ -1,7 +1,7 @@
 capstones/essentials/example/ResetLinksProps.nofair.live  ResetLinksProps.nofair.live.cfg  (MaxLinks=2, Tabs={a, b})
 parse ok
 model check: temporal property LinksDie violated; trace of 5 states, then stuttering forever; 783 distinct states
-TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 126, col 1 to line 126, col 29 of module ResetLinks. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
+TLC warning: The stuttering counterexample above may be caused by the absence of a fairness constraint in the behavior specification Spec defined at line 129, col 1 to line 129, col 29 of module ResetLinks. To rule out such counterexamples, conjoin a suitable fairness constraint to Spec (compare Chapter 8, page 87ff of Specifying Systems at https://lamport.azurewebsites.net/tla/book.html).
 expected outcome met: property LinksDie
 trace (changed variables only; ./tla trace --full shows all):
   1  Init     changes = <<0, 0>>, link = <<"unissued", "unissued">>, pick = (a :> 0 @@ b :> 0), raced = {}, tab = (a :> "idle" @@ b :> "idle"), issued = 0, inbox = {}

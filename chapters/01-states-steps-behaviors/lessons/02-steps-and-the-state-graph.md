@@ -36,7 +36,7 @@ band: exact | Right. You followed the rules from the start instead of listing ev
 band: close | Close. Compare your list with the builder's box by box: a state you counted twice, or one you could not reach, shows up at once.
 band: low | Under by more than half. You may have counted only "open" and "closed". The wheels are part of every state, so each setting of them is a different state. | misc=state-is-one-variable
 band: high | More than double. You may have counted arrows, or routes from the start, instead of states. A state the lock can reach by two routes is still one state. | misc=counts-paths-not-states
-band: other | If you said 8, you multiplied: 2 × 2 × 2 combinations. Every one of them is a good snapshot, but some can never happen. Try to open the lock with the wheels at 0-0. If you said 4, you left out the one open state the lock can reach. | misc=product-is-reachable
+band: other | If you said 8, you multiplied: 2 × 2 × 2 combinations. Every one of them is a good snapshot, but some can never happen. Try to open the lock with the wheels at 0-0. If you said 4, you left out the one open state the lock can reach. If you said 10, you counted arrows, not states. | misc=product-is-reachable
 ```
 
 ```commit
@@ -83,7 +83,7 @@ Start with the arrows. **A step is a pair of states: the one before and the one 
 An *action* is something different: a rule that says which steps are allowed. TurnA says "when the shackle is closed, a step may flip wheel `a` and leave everything else alone". That rule allows a step out of each closed state. One action, many steps. Chapter 02 writes actions as formulas that are true or false of a pair of states, and the pair is exactly this: before and after.
 
 :::math src=chapters/01-states-steps-behaviors/specs/TinyLock.tla
-A step is an ordered pair of states. An action is a statement about a step, true of some pairs and false of others, so an action picks out a set of steps. TurnA is true of every pair in which the shackle is closed in both states and only `a` differs.
+A step is an ordered pair of states. An action is a statement about a step, true of some pairs and false of others, so an action picks out a set of steps. TurnA is true of exactly the pairs in which the shackle is closed in the first state, the second state's `a` is `(a + 1) % 2` worked out from the first state's `a`, and `b` and `shackle` are the same in both.
 :::
 
 Now the boxes. The graph you drew contains only the states you could *reach*: start at an initial state and follow arrows. That is a much stronger condition than "is a sensible snapshot".
@@ -104,7 +104,7 @@ TLC also reports a *depth*: the number of rows in your drawing, counting the sta
 The closed state at `1-0` has three: TurnA, TurnB and Open are all allowed there. The other closed states have two. The open state has only Close, because the wheels jam. The number of arrows out of a box is the number of different changes that can happen next, and that is where a system's choices live.
 :::
 
-That last point is worth slowing down for. A box with two arrows out means the lock does not decide what happens next. Either wheel might turn. Neither rule is preferred; both are possible. In 00-02 the two transfers took turns in every possible order, and that was the same thing: many arrows out of one state. Chapter 02 calls it *nondeterminism* and shows how a spec says "either of these may happen".
+A box with two arrows out means the lock does not decide what happens next: either wheel might turn. In 00-02 the two transfers took turns in every possible order, and that was the same thing: many arrows out of one state. Chapter 02 calls it *nondeterminism* and shows how a spec says "either of these may happen".
 
 :::did-not-show
 TLC and the builder covered every reachable state of one tiny lock with two binary wheels and a fixed code. They said nothing about locks with more wheels, about a person who forces the shackle, or about the order in which a real person tries combinations. The jammed wheels are a design choice written into the rules; a real lock might jam differently, or not at all.

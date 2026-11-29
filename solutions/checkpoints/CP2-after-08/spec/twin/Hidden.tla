@@ -23,9 +23,15 @@ ReportedHadResult ==
     \A s \in Samples : chart[s] = "reported" =>
         \E t \in Techs : [type |-> "result", sample |-> s, by |-> t] \in wire
 
+\* A step that changes nothing is no way out of a dead end, so only steps
+\* that change some variable count.
 \* @lesson 06-05
 StuckOnlyWhenDone ==
-    ~(ENABLED Next) => \A s \in Samples : chart[s] = "reported"
+    ~(ENABLED <<Next>>_vars) => \A s \in Samples : chart[s] = "reported"
+
+\* A message, once sent, stays on the network.
+\* @lesson 08-01
+NetNeverShrinks == [][wire \subseteq wire']_wire
 
 \* Once a sample has a technician, a repeated request never gives it another.
 \* @lesson 08-05

@@ -11,7 +11,7 @@ skills: [evidence, abstraction]
 
 ## RECALL
 
-One card from 12-01 on why liveness needs the whole graph, one from 03-04 on states versus steps, and one from 03-03 on what a pass with too few states means. The last one returns in a new costume: a cap that makes a check finish by checking less.
+One card from 12-01 on why liveness needs the whole graph, one from 03-04 on what depth measures, and one from 03-03 on what a pass with too few states means. The last one returns in a new costume: a cap that makes a check finish by checking less.
 
 ## COMMIT
 
@@ -55,7 +55,7 @@ feedback: z | There are only finitely many logs of length three or less over a f
 :::expected 12-state-space-and-evidence/specs/AuditedCommit.capped
 
 :::reveal a
-TLC reports {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n4 distinct}} distinct states for four participants, with a depth of {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n4 depth}}. The three points are {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n2 distinct}}, {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n3 distinct}} and {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n4 distinct}}: each participant multiplies the count by a little more than three.
+TLC reports {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n4 distinct}} distinct states for four participants, with a depth of {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n4 depth}}. The three points are {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n2 distinct}}, {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n3 distinct}} and {{fact 12-state-space-and-evidence/specs/TwoPhaseCommit.n4 distinct}}: each participant multiplies the count by about three and a half.
 :::
 
 :::reveal b
@@ -90,10 +90,10 @@ A **state constraint** (`CONSTRAINT P` in the cfg) tells TLC not to explore from
 ```
 
 :::fold Write something before opening: how can a state outside the constraint appear in a trace?
-TLC computes every successor of every state it explores and checks the invariants in each one, including a successor that breaks the constraint. The constraint decides only whether that successor is explored further. So TLC looks one step past the cap, never two. The trace has {{fact 12-state-space-and-evidence/specs/AuditedCommit.peek trace_states}} states, and the run explored the same {{fact 12-state-space-and-evidence/specs/AuditedCommit.peek distinct}} distinct states as the capped run. Nothing is wrong with TLC; "stop at three" was never what a constraint means.
+TLC computes every successor of every state it explores and checks the invariants in each one, including a successor that breaks the constraint. The constraint decides only whether that successor is explored further. So TLC looks one step past the cap, never two. The trace has {{fact 12-state-space-and-evidence/specs/AuditedCommit.peek trace_states}} states, and the run had found the same {{fact 12-state-space-and-evidence/specs/AuditedCommit.peek distinct}} distinct states as the capped run, though it stopped before exploring them all. Nothing is wrong with TLC; "stop at three" was never what a constraint means.
 :::
 
-A **view** (`VIEW E` in the cfg) changes what TLC fingerprints: the value of the expression `E` instead of the whole state. Two states with the same view count as one. `AuditedCommit` defines `Protocol == << part, coord, sent >>`, everything except the log. Nothing in the protocol reads the log, and neither invariant mentions it, so two states that differ only in their logs have exactly the same futures. Dropping the log loses no behavior of the protocol.
+A **view** (`VIEW E` in the cfg) changes what TLC fingerprints: the value of the expression `E` instead of the whole state. Two states with the same view count as one. `AuditedCommit` defines `Protocol == << part, coord, sent >>`, everything except the log. Nothing in the protocol reads the log, and the only property that mentions it, `TypeOK`'s conjunct `audit \in Seq(Events)`, is true in every reachable state. So two states that differ only in their logs have exactly the same futures, and no checked property can tell them apart. Dropping the log loses no behavior of the protocol.
 
 :::tlc src=chapters/12-state-space-and-evidence/specs/AuditedCommit.view.cfg
 With `VIEW Protocol`, TLC treats two states as the same when `Protocol` has the same value in both, and explores only the first one it meets. A view is safe when the variables it drops cannot affect any enabled action, any later value of the variables it keeps, or any property being checked.
@@ -102,7 +102,7 @@ With `VIEW Protocol`, TLC treats two states as the same when `Protocol` has the 
 `AuditedCommit.view.cfg` finds no violation in {{fact 12-state-space-and-evidence/specs/AuditedCommit.view distinct}} distinct states, with every action firing and the witness reached. That is the same count as `TwoPhaseCommit.n3`, which is no coincidence: with the log out of the picture, a run of transactions is one transaction, restarted.
 
 :::fold Write something before opening: a third tool filters steps instead of states. `AuditedCommit.happy.cfg` adds `ACTION_CONSTRAINT NobodyGivesUp` to the view. What does TLC still look at?
-TLC explores through no `GiveUp` step, so the model is the happy path, {{fact 12-state-space-and-evidence/specs/AuditedCommit.happy distinct}} distinct states, and it answers a smaller question: is the protocol consistent when nobody gives up? But as with `CONSTRAINT`, TLC still checks the invariants in the state a rejected step leads to. `AuditedCommit.offpath.cfg`, with the same action constraint, fails in a trace of {{fact 12-state-space-and-evidence/specs/AuditedCommit.offpath trace_states}} states on an invariant that only `GiveUp` can break. Run both cfgs.
+TLC explores through no `GiveUp` step, so the model is every behavior in which no participant gives up (the coordinator may still abort), {{fact 12-state-space-and-evidence/specs/AuditedCommit.happy distinct}} distinct states, and it answers a smaller question: is the protocol consistent when nobody gives up? But as with `CONSTRAINT`, TLC still checks the invariants in the state a rejected step leads to. `AuditedCommit.offpath.cfg`, with the same action constraint, fails in a trace of {{fact 12-state-space-and-evidence/specs/AuditedCommit.offpath trace_states}} states on an invariant that only `GiveUp` can break. Run both cfgs.
 :::
 
 :::fold Write something before opening: you raise the cap in `LogCap` until the coverage gap disappears. Is the capped check now as good as the view?
@@ -110,7 +110,7 @@ No. A clean coverage line says that every action fired at least once somewhere i
 :::
 
 :::did-not-show
-Each count belongs to one model: one choice of participants, constraints and view. A growth curve through three points is an observation, not a law. The capped run explored no further than three events; it also checked the invariants in the states one step past the cap, and in nothing beyond them. The view is sound only because nothing reads the log; add a rule that does, and the same view would hide behaviors. The happy-path run says nothing about participants who give up, beyond the one step off the happy path where it still checked the invariants.
+Each count belongs to one model: one choice of participants, constraints and view. A growth curve through three points is an observation, not a law. The capped run explored no further than three events; it also checked the invariants in the states one step past the cap, and in nothing beyond them. The view is sound only because nothing reads the log; add a rule that does, and the same view would hide behaviors. The `happy` run says nothing about participants who give up, beyond the one step past a give-up where it still checked the invariants.
 :::
 
 ## IN YOUR EDITOR

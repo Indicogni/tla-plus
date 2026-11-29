@@ -17,6 +17,8 @@ lesson: 13-04
 
 Then try two wrong versions, one at a time: tick only the server's counter, then only the clients'. For each one, predict what `./tla` will report, and which line tells you.
 
+The lesson's `specs/LeaseLock.tla` has a `Tick` of its own; write yours before you open it.
+
 Hints: `HINTS.md`, under "13-04-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/13-distributed-systems/exercises/04-ex1-make-time-pass/`; open it after you have a passing answer of your own.
 
 If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.

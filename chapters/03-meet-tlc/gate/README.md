@@ -7,7 +7,7 @@
 
 A snack machine sells one kind of item at a fixed price of `Price` coins. It starts with `Stock` items and an empty coin box.
 
-A customer inserts coins one at a time. The machine holds them as credit until the credit reaches `Price`; it accepts no more coins than that. A customer may ask for a refund at any time while there is credit, and gets every coin of the credit back. Coins are accepted even when the machine has sold out, so that a customer who did not notice can always get their money back.
+A customer inserts coins one at a time. The machine holds them as credit until the credit reaches `Price`; it accepts no more coins than that. A customer may ask for a refund at any time while there is credit, and gets every coin of the credit back. Coins are accepted even when the machine has sold out; a customer who did not notice gets them back with a refund.
 
 When the credit equals `Price` and an item is in stock, the machine drops one item and moves the credit into the coin box. Nothing else ever moves coins into or out of the box.
 
@@ -35,7 +35,11 @@ The skeleton gives you the variables, `TypeOK`, `Init`, the witness `CompletedSa
 5. Hidden witnesses are reached: a sale, a sold-out machine, and a partial payment that could be refunded.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
 
-The grader does not check that a refund returns every coin of the credit, rather than some of it. Read your `Refund` against the requirement yourself.
+The grader does not check three things; read your answer against the requirement for each yourself:
+
+- that a refund returns every coin of the credit, rather than some of it;
+- that `Dispense` empties the credit (a `Dispense` that leaves it in place reaches the same states as the reference, so no state invariant can tell them apart);
+- that `Safety` uses `Price` rather than the number the grader gives it.
 
 Run it from the repository root:
 

@@ -24,7 +24,7 @@ Steps:
 1. Run `./tla check 08-03-ex3`. Read the starter error.
 2. Fill gaps g1 to g8 in `LossyFifo.tla`, then gap g1 in `LossyFifo.cfg`: the spec, the constants, and every invariant worth checking.
 3. Run the check until it passes with full coverage and both witnesses: `SawDuplicate` and `SawGap`.
-4. Break `OrderKept` on purpose: let the receiver take any message, not only the front one, and confirm TLC catches it. Put it back. Then, from the repository root, run `./tla mutate chapters/08-messages/exercises/03-ex3-lossy-fifo-channel/LossyFifo.tla` and decide, for each survivor, whether it is a gap in your properties or a change that does not matter.
+4. Break `OrderKept` on purpose: let the receiver take any message, not only the front one, and confirm TLC catches it. Put it back. Then, from the repository root, run `./tla mutate chapters/08-messages/exercises/03-ex3-lossy-fifo-channel/LossyFifo.tla` and decide, for each survivor, whether it is a gap in your properties or a change that does not matter. A survivor that drops a disjunct of `Next` removes behaviors and adds none, so no invariant can kill it; your coverage check does.
 
 The check also runs two cfgs the course wrote, `MCLossyFifoAnyOrder.cfg` and `MCLossyFifoInvent.cfg`, which test your two requirements on broken channels: one whose receiver may take a message out of order after the first, and one whose receiver records a message before it is sent. Your `OrderKept` must fail on the first and your `OnlySent` on the second. A requirement that passes there says less than the sentence above it. Leave those four files as they are.
 

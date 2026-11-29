@@ -40,7 +40,6 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 - x) Both.
 - y) Progress only.
 - z) Neither.
-- w) NoStarvation only.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -50,7 +49,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) No violation of either.
 - y) A violation of NoStarvation: the waiting process's Acquire is still disabled whenever the other holds the lock.
-- z) An error: TLC cannot check strong fairness.
+- z) A violation of NoStarvation, with a longer lasso: the scheduler still wins, it just has to let the waiting process see a free lock now and then.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -76,7 +75,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) A violation: nothing in the spec forces anyone to get hungry.
 - y) No violation: the spec now says every philosopher gets hungry again and again.
-- z) An error: a property about the environment cannot be checked against a spec.
+- z) A violation: TLC gives no fairness to GetHungry, because getting hungry is the environment's choice.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 

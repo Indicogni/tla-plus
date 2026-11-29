@@ -63,11 +63,11 @@ Start from the labels. A worker can be interrupted before `pop_head()` and befor
 
 ### 06-02-ex3 hint 3
 
-`NoJobTwice` says every job's run count is at most one. `NoJobLost` is an implication: if every worker is at `"done"`, then every job's count is exactly one. `TypeOK` can say the queue is in `Seq(1..NumJobs)` and the counts are in `[1..NumJobs -> Nat]`.
+`NoJobTwice` says every job's run count is at most one. `NoJobLost` is an implication: if every worker is at `"done"`, then every job's count is exactly one. `TypeOK` gives each variable its set; `Seq(S)` is the set of sequences of elements of `S`.
 
 ### 06-03-ex1 hint 1
 
-The starter's deadlock is in the initial state: both transfers are at `"debit"`, and `Debit` can never happen. Look at `Credit` just below.
+The starter's deadlock is in the initial state: both transfers are at `"debit"`, and `Debit` can never happen. Look at `Credit` right below it.
 
 ### 06-03-ex1 hint 2
 
@@ -111,7 +111,7 @@ Read the starter trace from the bottom. The second process to walk in did so bec
 
 ### 06-04-ex2 hint 3
 
-Swap what the two steps write, and nothing else. `Announce` should raise this process's flag and leave `turn` alone; `Settle` should give `turn` to `Other(p)` and leave `flag` alone.
+Swap what the two steps write, and nothing else: each step still writes one shared variable, and only the order changes.
 
 ### 06-05-ex1 hint 1
 
@@ -135,7 +135,7 @@ What must a transfer that waits for its first lock already hold? Find an order o
 
 ### 06-05-ex2 hint 3
 
-Make `First(t)` the same account for every transfer, and `Second(t)` the other one, whichever way the money goes. With two accounts, each definition can be a single string.
+Neither definition needs to look at `From[t]` or `To[t]`.
 
 ### 06-mx hint 1
 
@@ -199,7 +199,7 @@ For `Safety`, think about what the manager can see: the variable `picked` and th
 
 ### 06-01 check your explanation
 
-**A good answer.** "I modelled the teammate's second check as its own step, `Recheck`, which sends a client to `"book"` or `"late"`. It is not correct as a fix: TLC still finds overbooking, with both clients passing both checks before either books. It would be correct only if the second check and the booking were one indivisible step, which is what the course's `MCSeatReserve` check models by letting nobody step in between. TLC did not check more clients or seats, or whether `sold = sold + 1` is itself indivisible."
+**A good answer.** "I modelled the teammate's second check as its own step, `Recheck`, which sends a client to `"book"` or `"late"`. It is not correct as a fix: TLC still finds overbooking, with both clients passing both checks before either books. It would be correct only if nothing that writes `sold` could come between the second check and the booking, which is what the exercise's `MCSeatReserve.cfg` models: no other client may recheck or book in between. TLC did not check more clients or seats, or whether `sold = sold + 1` is itself indivisible."
 
 **A weak answer.** "I added the recheck and TLC found a violation, so the fix doesn't work. It breaks if there are more clients."
 

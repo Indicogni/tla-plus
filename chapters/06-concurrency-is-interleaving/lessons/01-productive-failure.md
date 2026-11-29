@@ -12,7 +12,9 @@ skills: [hostile-env, counterexamples]
 
 ## RECALL
 
-One card from chapter 00 on what has to happen for a transfer's balance to go wrong, one on the difference between a state and an interleaving, and one from chapter 03 on why an invariant's trace stops at the bad state. You will use all three in the next ten minutes.
+One card from chapter 00 on what has to happen for a transfer's balance to go wrong, one on the difference between a state and an interleaving, and one from chapter 03 on why an invariant's trace stops at the bad state.
+
+On the essentials track? This chapter's specs use model values, `Cardinality`, function sets and `|->` from chapter 05, which that track skips. Read the recaps of 05-01, 05-02 and 05-05 in `chapters/05-just-enough-set-theory/CONCEPTS.md` before you go on.
 
 ## COMMIT
 
@@ -112,13 +114,13 @@ Next ==
 `Finished` is the step that says every client is done and nothing changes. Lesson 06-05 is about why it is there.
 
 :::fold Write something before opening: a stress test runs reserve() from two threads a million times. Does it find this bug?
-Sometimes. The bad orders need the second check to land between the first check and the first booking, a window of a few instructions. On a quiet machine the first thread usually runs both lines before the scheduler switches. A million runs may hit it, or none may, and a pass tells you only that this machine, today, did not hit it. TLC does not sample orders. It visits every state reachable by any interleaving, which is enough to check an invariant on all of them.
+Sometimes. The bad orders need the second check to land between the first check and the first booking, a window of a few instructions. On one core, the scheduler rarely switches between two adjacent lines; on many cores, the two threads must reach those lines within nanoseconds of each other. A million runs may hit it, or none may, and a pass tells you only that this machine, today, did not hit it. TLC does not sample orders. It visits every state reachable by any interleaving, which is enough to check an invariant on all of them.
 :::
 
 Now put that fold next to the lab. If you counted the tree's leaves, the marked ones were not a rare few. So how can a stress test miss a bug that many branches of the tree reach?
 
 :::fold Write something before opening: the tree says bad orders are common, the stress test says they are rare. Which one is wrong?
-Neither. The tree counts orders. It gives every branch the same weight, because it asks only whether an order is possible. A real scheduler is not fair to orders: it lets a thread run for thousands of instructions before it switches, so "check, then book, with nothing in between" is what you get almost every time. TLC answers "can this happen?", never "how often?". For a booking system the first question is the one that matters: a bug that happens once a month still sells a seat twice.
+Neither. The tree counts orders. It gives every branch the same weight, because it asks only whether an order is possible. A real machine is not fair to orders. In a two-thread stress test, "check, then book, with nothing in between" is what you get almost every time: one core rarely switches threads between two adjacent lines, and many cores rarely line two threads up that closely. Under real load, with many requests overlapping, the window is hit more often. TLC answers "can this happen?", never "how often?". For a booking system the first question is the one that matters: a bug that happens once a month still sells a seat twice.
 :::
 
 :::tlc src=chapters/06-concurrency-is-interleaving/specs/SeatReserve.cfg

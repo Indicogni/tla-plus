@@ -42,6 +42,8 @@ Take ==
     /\ UNCHANGED made
 
 \* The one change: an item fails inspection and goes back into the buffer.
+\* Nothing guards it with ~Done, so an item can come back after the whole
+\* batch has been taken, and reopen it.
 Return ==
     /\ taken > 0
     /\ buf < Cap

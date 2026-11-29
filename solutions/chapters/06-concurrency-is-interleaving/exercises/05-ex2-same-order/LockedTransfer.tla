@@ -91,6 +91,12 @@ Spec == Init /\ [][Next]_vars
 \* The bank's rule: money is neither created nor destroyed.
 Conserved == acct["a"] + acct["b"] = 2 * Start
 
+\* The claim Move rests on: a transfer at "move" or "unlock" holds both locks.
+\* Conserved cannot catch a broken lock, because Move is one step.
+LocksHeld ==
+    \A t \in Transfers :
+        pc[t] \in {"move", "unlock"} => lock[From[t]] = t /\ lock[To[t]] = t
+
 \* Witness: both transfers have finished.
 AllDone == \A t \in Transfers : pc[t] = "done"
 

@@ -59,4 +59,4 @@ From the repository root:
 - Web version: https://indicogni.com/learn/tla-plus/04-stuttering/
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/04-stuttering/`, including the gate references and their mutants.
-- Further reading: an hour clock is the first example in Leslie Lamport's *Specifying Systems*. The clocks in this chapter, their names and their failure modes are the course's own.
+- Further reading and credit: the hour clock, with its spec `HourClock` and its variable `hr`, is the first example in Leslie Lamport's *Specifying Systems*. The chapter's argument for stuttering, that an hour-minute clock should still count as an hour clock, and its picture of a behavior as a film in which a faster camera adds frames that change nothing, are also Lamport's, from his page ["Stuttering Steps"](https://lamport.azurewebsites.net/tla/stuttering.html). The other clocks in this chapter (the glued, travel and radio clocks among them), their failure modes and the exercises are the course's own.

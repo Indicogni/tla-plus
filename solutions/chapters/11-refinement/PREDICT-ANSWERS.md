@@ -12,12 +12,12 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 Answer: **9**
 
 - exact: Right. Each key holds one of three things, NoVal, v1 or v2, and the two keys choose independently.
-- close: For an answer this small, within 10 % is the exact count, so this band only repeats the reveal: three choices per key, multiplied.
+- close: Right. Each key holds one of three things, NoVal, v1 or v2, and the two keys choose independently.
 - low: Under by more than half. You probably counted only the values a write can store and forgot the value each key starts with, NoVal.
 - high: More than double. You may have counted orders of writes, or behaviors. TLC counts each assignment of values to the variables once, however many paths reach it.
 - other: If you said six, you added the two keys' choices instead of multiplying them: each choice for k1 can sit next to each choice for k2. Otherwise, write every state out; there are few enough.
 
-**11-01 b.** Question - can the client be told "done" while the backup holds nothing? Which of the three models can even state that question?
+**11-01 b.** Can the client be told "done" while the backup is behind the primary? Which of the three models can even state that question?
 
 - x) All three: they model the same store.
   - A model can only answer questions about things it contains. AtomicKV has no client, no backup and no ack, so "the client was told done" is not a sentence about any of its states.
@@ -50,7 +50,7 @@ Answer: **9**
 - x) q <- << >>: the protocol keeps no queue, so the abstract queue is empty.
   - Then the sender takes a message, sent grows, and the abstract queue stays empty. ReliableChannel's Send grows sent and q together, so that step has no abstract explanation.
 - y) q <- the messages in the data channel: that is what is in transit.
-  - The data channel holds copies, and copies come and go: the sender adds one before any is lost, resends, and the network drops them. The abstract queue holds each message once from hand-over to delivery. specs/InFlightABP.cfg runs this mapping.
+  - Follow the first step, Accept. sent grows, but nothing has been sent on the data channel yet, so the shadow q stays empty, and ReliableChannel's Send grows sent and q together. specs/InFlightABP.cfg runs this mapping.
 - z) q <- the sender's current message while the sender waits and the receiver still expects its bit; otherwise << >>. **(correct)**
 - w) None: ReliableChannel has a variable the protocol lacks, so no refinement check is possible.
   - A mapping is any expression over the protocol's variables, not a variable with the same name. The protocol has no variable called q, but its state still determines which message is in transit.
@@ -88,12 +88,12 @@ Answer: **9**
 **11-05 a.** MCLazyKV's mapping fails. Could a cleverer expression over primary, replica and got serve as seen, so that the check passes?
 
 - x) Yes: add the replica's old values to the set as well.
-  - The replica holds one value per key, its current one. Once the primary is overwritten twice without a sync, the value in between was never copied anywhere.
+  - The replica holds one value per key, its current one. Once a key is written twice with no sync and no read between, the first value was never copied anywhere.
 - y) Yes: map seen to every value, so any read is allowed.
   - Then LooseKV's Init fails: before any write, seen must hold NoVal alone. And a write must add exactly the written value, so seen cannot jump.
-- z) No: after two writes to one key with no sync between them, the first value is in no variable at all. **(correct)**
-- w) No: LooseKV has a variable that LazyKV lacks, so no check is possible.
-  - 11-03 settled that: a mapping may be any expression. The trouble here is different, and sharper: the information is not in the state at all.
+- z) No: after two writes to one key with no sync and no read between them, the first value is in no variable at all. **(correct)**
+- w) Yes: add got to every key's set, so a value that was read is kept.
+  - got holds one value, from the last read, and only a read sets it. Write v1 and then v2 to one key with nobody reading, and v1 was never in got. A read records what it saw, not what was written.
 
 **11-05 b.** The protocol refines ReliableChannel's safety part. What does TLC report for Chan!Liveness on the protocol's Spec, which has no fairness?
 
@@ -101,4 +101,4 @@ Answer: **9**
   - WF_vars(Deliver) is part of ReliableChannel's FairSpec, a separate conjunct. The protocol's Spec says what steps may happen, never that any must. Nothing makes the receiver act.
 - y) A violation: the protocol may stop after taking a message and never deliver it. **(correct)**
 - z) An error: fairness cannot be checked through a mapping.
-  - Chan!Liveness is an ordinary temporal formula over the protocol's variables, with Pending substituted for q, and TLC checks it like any other PROPERTY. Inside WF, ENABLED is computed over the protocol's variables after the substitution; for Deliver that is simply Pending # << >>.
+  - Chan!Liveness is an ordinary temporal formula over the protocol's variables, with Pending substituted for q, and TLC checks it like any other PROPERTY. Inside WF, ENABLED is computed over the protocol's variables after the substitution; for Deliver it comes to Pending # << >>.

@@ -103,7 +103,6 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 - y) A and C.
 - z) Only A.
 - v) A and B.
-- w) None: three versions in forty seconds cannot all be right.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -111,6 +110,6 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) Rejected at the same record as the owner's TraceSpec: a log is a log.
 - y) Trace accepted.
-- z) An error: it was written for a different contract.
+- z) Rejected at the late renewal: the agent's matchers check the record's tick against the spec's clock.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %

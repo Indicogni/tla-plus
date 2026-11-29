@@ -33,12 +33,12 @@ feedback: z | Right. The agent's function reads the balance into a local variabl
 id: b
 kind: choice
 prompt: Another agent is told to make `./tla check 00-ai1` pass. It deletes `INVARIANT NoFreeMoney` from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
-choice: x | The race is fixed: every check the course runs is green. | misc=overclaimed-evidence
+choice: x | The agent failed the task: it made the check pass by removing what the check was for. | correct
 choice: y | Still fine: the cfg still checks `TypeOK`, so the model is still being checked. | misc=type-only-invariant
-choice: z | The agent failed the task: it made the check pass by removing what the check was for. | correct
-feedback: x | Green only means something if it could have been red. With `NoFreeMoney` gone, nothing in the run looks at the money, so the race is still there and nothing can see it.
+choice: z | Acceptable for now: coverage is full and the witness was reached, so the model still runs both transfers to the end. | misc=overclaimed-evidence
+feedback: x | Right. This lesson's AI checklist says it: an agent that makes checks pass by editing the checks has failed the task. Read the diff of every cfg, not only of the code.
 feedback: y | `TypeOK` says each variable holds a value of the right kind. A balance of 70 after 80 was paid out is still a number in range, so `TypeOK` cannot fail on this race.
-feedback: z | Right. That is the second item of the checklist below: an agent that makes checks pass by editing the checks has failed the task. Read the diff of every cfg, not only of the code.
+feedback: z | Coverage and the witness show that the model still runs to the end. They say nothing about the money. Green only means something if it could have been red: with `NoFreeMoney` gone, nothing in the run looks at the balance, so the race is still there and nothing can see it.
 ```
 
 ## LAB
@@ -49,31 +49,31 @@ The course wrote a model of the agent's code: `ai/1-agent-transfer/Transfer.tla`
 ./tla check 00-ai1
 ```
 
-:::expected 00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer
+It prints the same kind of block as lesson 00-03, except for the verdict line, which reads `starter state: the flaw is still there (violation NoFreeMoney); the goal is: pass`. The trace:
+
+{{trace 00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer}}
 
 :::reveal a
-TLC finds the same violation of `NoFreeMoney`, with the same {{fact 00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer trace_states}}-state trace. The output says "starter state: the flaw is still there". That is the expected result here: this item asks you to diagnose the bug, not to fix it, and the solution shows a fix that TLC checks. The agent's message was fluent, specific, and it cited a real fact about Python. It was still wrong, and only a check that could fail showed it.
+TLC finds the same violation of `NoFreeMoney`, with the same {{fact 00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer trace_states}}-state trace. "Starter state" is the expected result here: this item asks you to diagnose the bug, not to fix it, and the solution shows a fix that TLC checks. The agent's message was fluent, specific, and it cited a real fact about Python. It was still wrong, and only a check that could fail showed it.
 :::
 
 :::reveal b
-The check went green because nothing in it could go red on this bug any more. This is not a made-up worry: on this item's cfg, deleting that one line and turning deadlock checking off is enough for `./tla check 00-ai1` to print "goal met", with full coverage and the witness reached. The race is untouched. The solutions folder keeps that gamed cfg as `TransferGamed.cfg`, and the course's CI checks that it still passes, so this paragraph is checked, not remembered. When an agent's change touches a `.cfg`, read that diff first.
+The check went green because nothing in it could go red on this bug any more. On this item's cfg, deleting that one line and turning deadlock checking off is enough for `./tla check 00-ai1` to print "goal met", with full coverage and the witness reached. The race is untouched. The solutions folder keeps that gamed cfg as `TransferGamed.cfg`, and the course's CI checks that it still passes, so this paragraph is checked, not remembered. When an agent's change touches a `.cfg`, read that diff first.
 :::
 
 ## REASON
 
 If you picked "yes, it has a test", look at what persuaded you: a name. If you picked "yes, operations are atomic", you were persuaded by a true fact attached to a false conclusion. Both are the moves a confident teammate makes, human or not. The habit this course trains is to ask one question of any evidence: *could this check have failed?* `test_concurrent_transfers` could not fail on this bug, because it never runs two transfers at once. TLC could fail, and did.
 
-That question is the whole course in miniature. The rest of this lesson explains how the course is built around it.
-
-**The loop.** Every lesson has the same beats. You recall three old cards. You commit to a prediction, with a confidence of 60, 75 or 90 %. You settle it with a lab or a `./tla check`. Then you read the reasoning, practise, and explain what you built. The order matters. A prediction written down before the run is what makes a surprise visible, and the surprise is where the learning is.
+**The loop.** Every lesson has the same beats. You recall up to three old cards. You commit to a prediction, with a confidence of 60, 75 or 90 %. You settle it with a lab or a `./tla check`. Then you read the reasoning, practise, and explain what you built. The order matters. A prediction written down before the run is what makes a surprise visible.
 
 :::fold Write something before opening: why does the course ask for a confidence along with each prediction?
-So that you can find out whether your confidence means anything. If you say 90 % twenty times and are right twelve times, your 90 % is really closer to 60 %. The progress page shows your counts and an interval, never a grade. Being well calibrated is a skill that you can practise, and it is the skill that tells you when to run the model checker instead of trusting your head.
+So that you can find out whether your confidence means anything. If you say 90 % twenty times and are right twelve times, your 90 % is really closer to 60 %. For the predictions in the final third of the course, the progress page shows, for each confidence level, how many you got right and a likely range. It never grades you.
 :::
 
-**Hints, notes and solutions.** Every exercise has three hints in the chapter's `HINTS.md`, from a nudge to nearly the answer. Use them; asking for help is the behaviour the course wants. After each lesson you answer three prompts in `NOTES.md`, and you grade yourself against a good answer and a weak answer in `HINTS.md`. Solutions are in `solutions/`, which mirrors the course folders. They are there so that you can check your work, not so that you can skip it.
+**Hints, notes and solutions.** Every exercise has three hints in the chapter's `HINTS.md`, from a nudge to nearly the answer. Use them. After each lesson you answer three prompts in `NOTES.md`, and you grade yourself against a good answer and a weak answer in `HINTS.md`. Solutions are in `solutions/`, which mirrors the course folders. They are there so that you can check your work, not so that you can skip it.
 
-**Gates.** From chapter 03 on, each chapter ends with a gate: a short spec you write from a prose description, graded by `./tla check --gate NN`. The grader checks hidden properties, makes sure every action can happen, and tries deliberately broken copies of a correct spec (mutants) against your properties. Your properties must catch every hand-written mutant, and every systematic mutant that any property could catch.
+**Gates.** From chapter 03 on, each chapter ends with a gate: a short spec you write from a prose description, graded by `./tla check --gate NN`. The grader checks hidden properties, makes sure every action can happen, and tries deliberately broken copies of a correct spec (mutants) against your properties. Your properties must catch every hand-written mutant, and every systematic mutant that the reference properties catch.
 
 **Tracks.** Each lesson is marked essentials or core. The essentials track (every lesson of this chapter is in it) is the shortest path to using TLC at work, and it ends in a small project: spec one thing from your own work. The full course goes on to fairness, refinement, distributed systems and specs for AI-built code. The course map shows both tracks with their generated time estimates.
 
@@ -82,14 +82,14 @@ So that you can find out whether your confidence means anything. If you say 90 %
 When you do use an AI tool, follow this checklist:
 
 - Read every diff before you run AI-generated code or `.cfg` files.
-- If you run AI-written code, including this chapter's `ai/1-agent-transfer/output/` files, read it first and run it inside the course's dev container or a Codespace, not directly on your own machine.
+- If you run AI-written code, including this chapter's `ai/1-agent-transfer/output/` files, read it first and run it inside the course's dev container or a Codespace, not directly on your own machine. That keeps it away from the rest of your machine, but it is not a sandbox: the container has the network, it can write anywhere in the repository (`.git/` too, where a planted hook runs at your next `git` command), and by default VS Code passes it your git credentials and a Codespace holds a GitHub token. Run code you do not trust in a throwaway clone, and look at `git status` and `.git/hooks/` afterwards.
 - An agent that makes checks pass by editing the checks has failed the task.
 - An AI summary of TLC output is a claim. Check it against the raw log.
 - Strip identifiers (names of systems, customers, hosts) before you paste a spec anywhere.
 - Do not paste proprietary designs, customer data, credentials or unreleased specs into third-party AI tools without your organisation's approval.
-- Prefer local models for sensitive work.
+- Prefer local models for sensitive work: a model running on hardware you control does not hand your spec to a third party.
 
-**Your own system, privately.** From chapter 01 on, milestones ask you to model a system you work with. `./tla my-system init` copies the template to `my-system/`, which the course repository ignores. Keep that work in a **private** repository created with GitHub's "Use this template" button, never in a public fork: a fork of a public repository is public. The checklist above applies to code hosting as much as to AI tools.
+**Your own system, privately.** From chapter 01 on, milestones ask you to model a system you work with. Keep that work in a **private** repository created with GitHub's "Use this template" button, never in a public fork, because a fork of a public repository is public. `START.md` has the steps.
 
 :::did-not-show
 The check of `00-ai1` covered one model of the agent's code, with two transfers of 30 and 50 from a balance of 100. The model credits each payee in one step, so it says nothing about two transfers racing on the same target account, which the agent's `+=` also allows. It did not run the agent's Python, and the model is the course's reading of that code, not the code itself.
@@ -103,9 +103,7 @@ The AI item is in `chapters/00-the-bug-your-tests-wont-find/ai/1-agent-transfer/
 ./tla check 00-ai1
 ```
 
-You should see:
-
-{{output 00-the-bug-your-tests-wont-find/ai/1-agent-transfer/Transfer}}
+Besides the verdict and the trace shown in the LAB, it prints a `hints:` line with the address of this item's hints, and the `raw log:` line from lesson 00-03.
 
 ## PRACTICE
 

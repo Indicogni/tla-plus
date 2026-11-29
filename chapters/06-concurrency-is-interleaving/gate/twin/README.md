@@ -5,7 +5,7 @@
 
 ## The requirement
 
-A warehouse keeps one product in a single bin, which starts with `Units` units. Two pickers fill orders from that bin. The bin has a lock, a single flag that one picker at a time can hold.
+A warehouse keeps one product in a single bin on a shelf, which starts with `Units` units. Two pickers fill orders from that bin. The bin has a lock, a single flag that one picker at a time can hold.
 
 Each picker repeats the same routine for every order, one line at a time:
 
@@ -35,7 +35,7 @@ The skeleton gives you the variables, `vars`, `Next`, `Spec`, the witness `Shelf
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `WarehousePickers.cfg` passes, with every action firing and `ShelfEmptied` reached. Deadlock checking stays on.
+2. Your own `WarehousePickers.cfg` passes, with every action firing and `ShelfEmptied` reached. Leave deadlock checking on: the hidden checks run with it on, so a deadlock fails them even if your cfg hides it.
 3. Hidden invariants about units, the lock and the program counter hold on your spec.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: an empty bin, a picker looking again after it emptied, and one picker waiting while the other picks.

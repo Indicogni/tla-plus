@@ -37,8 +37,8 @@ import orch_b  # noqa: E402
 IMPLS = {"orch_a": orch_a, "orch_b": orch_b}
 
 # The agent's planner in agent-handoff/ is evidence to read, and is never
-# imported from there. Running it is optional and belongs inside the dev
-# container with networking off: copy agent-handoff/orch_agent.py next to
+# imported from there. Running it is optional; read it first, and run it inside
+# the dev container: copy agent-handoff/orch_agent.py next to
 # this file, and it is available as --impl orch_agent.
 try:
     import orch_agent  # noqa: E402

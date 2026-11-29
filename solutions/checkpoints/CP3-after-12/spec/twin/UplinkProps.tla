@@ -9,6 +9,9 @@
 EXTENDS Uplink
 
 \* >>> GAP g1 (checkpoint): the craft never acts on a command nobody issued, and the station never reports a command done that the craft did not carry out. State it over the variables.
+\* The first and third conjuncts are the operator's two sentences. The
+\* second, about the reply in flight, is a strengthening they do not ask
+\* for; a Safety without it also passes the grader.
 Safety ==
     /\ craft = "done" => station # "idle"
     /\ "reply" \in link => craft = "done"

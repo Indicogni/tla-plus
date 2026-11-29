@@ -2,8 +2,8 @@
 \* Copyright (c) 2026 Indicogni LLC
 ------------------------------ MODULE FrontDoor ------------------------------
 (* A front door with a deadbolt. The bolt can be thrown only while the door
-   is shut, and an open door cannot be bolted. It abstracts away keys, who
-   is at the door, and the frame the bolt slides into. *)
+   is shut, and the door opens only with the bolt drawn. It abstracts away
+   keys, who is at the door, and the frame the bolt slides into. *)
 
 VARIABLES
     door,   \* "open" or "shut"

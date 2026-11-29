@@ -1,0 +1,16 @@
+solutions/13-distributed-systems/exercises/01-ex2-bring-the-coordinator-back/MCRecoverVariants.reset  MCRecoverVariants.reset.cfg  (Participants={flight, hotel})
+parse ok
+model check: invariant Consistent violated; trace has 11 states (10 steps); 207 distinct states
+expected outcome met: violation Consistent
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init      up = TRUE, coord = "collecting", part = (flight :> "working" @@ hotel :> "working"), yes = {}, crashed = FALSE, net = {}
+   2  NextWith  part: (flight :> "working" @@ hotel :> "working") -> (flight :> "prepared" @@ hotel :> "working"), net: {} -> {[kind |-> "yes", from |-> flight]}
+   3  NextWith  part: (flight :> "prepared" @@ hotel :> "working") -> (flight :> "prepared" @@ hotel :> "prepared"), net: {[kind |-> "yes", from |-> flight]} -> {[kind |-> "yes", from |-> flight], [kind |-> "yes", from |-> hotel]}
+   4  NextWith  yes: {} -> {flight}
+   5  NextWith  yes: {flight} -> {flight, hotel}
+   6  NextWith  coord: "collecting" -> "committed", net: {[kind |-> "yes", from |-> flight], [kind |-> "yes", from |-> hotel]} -> { [kind |-> "commit"], [kind |-> "yes", from |-> flight], [kind |-> "yes", from |-> hotel] }
+   7  NextWith  part: (flight :> "prepared" @@ hotel :> "prepared") -> (flight :> "committed" @@ hotel :> "prepared")
+   8  NextWith  up: TRUE -> FALSE, yes: {flight, hotel} -> {}, crashed: FALSE -> TRUE
+   9  NextWith  up: FALSE -> TRUE, coord: "committed" -> "collecting"
+  10  NextWith  coord: "collecting" -> "aborted", net: { [kind |-> "commit"], [kind |-> "yes", from |-> flight], [kind |-> "yes", from |-> hotel] } -> { [kind |-> "commit"], [kind |-> "abort"], [kind |-> "yes", from |-> flight], [kind |-> "yes", from |-> hotel] }
+  11  NextWith  part: (flight :> "committed" @@ hotel :> "prepared") -> (flight :> "committed" @@ hotel :> "aborted")

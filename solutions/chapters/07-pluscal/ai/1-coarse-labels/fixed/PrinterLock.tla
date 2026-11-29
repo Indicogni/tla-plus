@@ -5,8 +5,9 @@
    test-and-set, so one shared flag cannot work: two workers can both read
    it as FALSE before either writes it. This version uses Peterson's
    algorithm instead: one flag per worker and a shared turn, with every
-   read and write of shared memory in its own label, as the platform
-   requires. It needs exactly two workers.
+   write of shared memory in its own label. The wait at Check reads want
+   and turn in one step, which the model treats as atomic. It needs
+   exactly two workers.
 
    TLC found no violation in a model where each shared read and write is
    atomic and seen in program order. Real processors and compilers reorder

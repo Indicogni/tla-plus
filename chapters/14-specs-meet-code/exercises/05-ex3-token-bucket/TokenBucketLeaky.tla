@@ -8,8 +8,9 @@
    A token-bucket rate limiter for one API key. The bucket starts full with
    Burst tokens. Each admitted request spends one token. Each tick adds one
    token back, up to Burst. A request that finds the bucket empty is turned
-   away, which changes nothing, so it is not a step of this spec. It
-   abstracts away clocks, request contents and several keys. *)
+   away, which changes nothing, so it is not a Next step: in this spec it is
+   a stuttering step. It abstracts away clocks, request contents and several
+   keys. *)
 EXTENDS Naturals
 
 CONSTANTS
@@ -51,6 +52,7 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* Witness: the bucket was emptied, and a tick has refilled part of it.
+\* Witness: more requests admitted than the bucket holds, so at least one
+\* token came from a refill.
 Recovering == admitted > Burst
 =============================================================================

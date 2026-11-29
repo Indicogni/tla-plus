@@ -3,8 +3,8 @@
 ------------------------------ MODULE ConfigPush ------------------------------
 (* A config service pushes numbered versions of one setting to a replica over
    a network. The network is a set of messages in flight: nothing in it says
-   which message leaves first. The replica applies whatever version arrives.
-   It abstracts away the setting's contents, timing, and every other replica. *)
+   which message leaves first. As delivered, the replica applies whatever
+   version arrives; gap g1 is where that changes. It abstracts away the setting's contents, timing, and every other replica. *)
 EXTENDS Naturals, FiniteSets
 
 CONSTANT N  \* versions pushed, 1..N; the cfg uses 2, the fewest that can

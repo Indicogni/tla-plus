@@ -129,22 +129,45 @@ const gha = !!process.env.GITHUB_ACTIONS;
 for (const theme of THEMES) {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] }, sessionId);
   for (const path of pages) {
-    const loaded = once('Page.loadEventFired', sessionId);
-    await send('Page.navigate', { url: `http://127.0.0.1:${PORT}${path}` }, sessionId);
-    await loaded;
+    // One retry on a load timeout: a slow first navigation is an infrastructure hiccup, not a result.
+    for (let attempt = 1; ; attempt++) {
+      const loaded = once('Page.loadEventFired', sessionId);
+      loaded.catch(() => {}); // handled below; never an unhandled rejection
+      await send('Page.navigate', { url: `http://127.0.0.1:${PORT}${path}` }, sessionId);
+      try { await loaded; break; } catch (e) {
+        if (attempt >= 2) { console.log(`a11y: infrastructure failure, not a verdict: ${path}: ${e.message}`); shutdown(); process.exit(2); }
+      }
+    }
     // Pin the theme explicitly too, as the theme toggle would.
     await send('Runtime.evaluate', { expression: `document.documentElement.setAttribute('data-theme', ${JSON.stringify(theme)})` }, sessionId);
     await send('Runtime.evaluate', { expression: axeSource }, sessionId);
     const expr = `axe.run(document, { runOnly: { type: 'tag', values: ${JSON.stringify(TAGS)} }, resultTypes: ['violations'] })
       .then((r) => JSON.stringify(r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, n: v.nodes.length, target: (v.nodes[0] && v.nodes[0].target || []).join(' ') }))))`;
-    const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }, sessionId);
-    if (r.exceptionDetails) { failures++; console.log(`error    ${path} [${theme}]  axe did not run: ${r.exceptionDetails.text}`); continue; }
-    const violations = JSON.parse(r.result.value);
-    for (const v of violations) {
-      failures++;
-      const line = `${path} [${theme}]  ${v.id} (${v.impact}, ${v.n} node${v.n === 1 ? '' : 's'}): ${v.help}; first: ${v.target}`;
-      console.log(`error    ${line}`);
-      if (gha && failures <= 50) console.log(`::error title=axe ${v.id}::${line}`);
+    // Two views are gated: the page as loaded (labs still static), and, on pages with labs, the page
+    // after every lab has been scrolled into view, which is what makes the runtime mount it.
+    const views = [['', null]];
+    const hasLabs = await send('Runtime.evaluate', { expression: `document.querySelectorAll('[data-lab]').length`, returnByValue: true }, sessionId);
+    if (hasLabs.result && hasLabs.result.value > 0) views.push([' (labs mounted)', `new Promise((done) => {
+        document.querySelectorAll('[data-lab]').forEach((f) => f.scrollIntoView());
+        const t0 = Date.now();
+        const tick = () => (!document.querySelector('[data-lab] .lab-static') || Date.now() - t0 > 5000)
+          ? done(document.querySelectorAll('[data-lab] .lab-static').length) : setTimeout(tick, 100);
+        tick();
+      })`]);
+    for (const [label, prepare] of views) {
+      if (prepare) {
+        const p = await send('Runtime.evaluate', { expression: prepare, awaitPromise: true, returnByValue: true }, sessionId);
+        if (p.result && p.result.value > 0) console.log(`warn     ${path} [${theme}]  ${p.result.value} lab(s) still static after 5 s`);
+      }
+      const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }, sessionId);
+      if (r.exceptionDetails) { failures++; console.log(`error    ${path} [${theme}]${label}  axe did not run: ${r.exceptionDetails.text}`); continue; }
+      const violations = JSON.parse(r.result.value);
+      for (const v of violations) {
+        failures++;
+        const line = `${path} [${theme}]${label}  ${v.id} (${v.impact}, ${v.n} node${v.n === 1 ? '' : 's'}): ${v.help}; first: ${v.target}`;
+        console.log(`error    ${line}`);
+        if (gha && failures <= 50) console.log(`::error title=axe ${v.id}::${line}`);
+      }
     }
   }
 }

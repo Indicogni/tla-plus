@@ -7,7 +7,12 @@
    SweepsNorth must fail there. The dark one has a dead bulb: the lens
    turns round the compass for ever, but the lamp never comes on, so no
    ship ever sees the beam. Your SweepsNorth must fail there too, which it
-   does only if it still says the lamp is on. Leave this file as it is. *)
+   does only if it still says the lamp is on. The blinking one has a
+   faulty timer that switches the lamp off whenever the beam faces north:
+   the lamp is on again and again, and the beam faces north again and
+   again, but never both at once. Your SweepsNorth must fail there too,
+   which it does only if On and North stay in one predicate. Leave this
+   file as it is. *)
 EXTENDS Lighthouse
 
 \* The beam turns only while it is still pointing north.
@@ -29,4 +34,11 @@ DarkTurn ==
     /\ UNCHANGED lamp
 
 DarkSpec == Init /\ [][DarkTurn]_vars /\ WF_vars(DarkTurn)
+
+\* The lens turns, and the lamp is off exactly when the beam faces north.
+BlinkTurn ==
+    /\ beam' = (beam % 4) + 1
+    /\ lamp' = IF Compass[beam'] = "N" THEN "off" ELSE "on"
+
+BlinkSpec == Init /\ [][BlinkTurn]_vars /\ WF_vars(BlinkTurn)
 =============================================================================

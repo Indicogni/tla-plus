@@ -13,7 +13,7 @@ lesson: 03-01
 
 1. Run `./tla check 03-01-ex1` and read the error. Which program reported it: SANY or TLC? How can you tell?
 2. Fill gap g1 in `KitchenMeasures.cfg`: a 3-cup small jug and a 7-cup big jug. Delete the `\* GAP` line.
-3. Run the check again. Look at the two lines `./tla` adds after the verdict.
+3. Run the check again. Look at the two lines `./tla` adds after the verdict. Some other jug sizes would pass too, so check the constants named on the first line.
 
 The module declares `Small` and `Big` and never says how big they are. That is on purpose: the same module describes every pair of jugs, and the cfg chooses one.
 

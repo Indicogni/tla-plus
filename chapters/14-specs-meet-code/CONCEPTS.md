@@ -5,9 +5,9 @@ A recap of each lesson in plain words, for when you come back later. It is not a
 
 ## 14-01 · What to log
 
-**The idea.** Trace validation asks one question about one run: can the spec explain this run's log, record by record, in order? A model check never touches your code; a replay touches nothing else. So the first design decision is not TLA+ at all. It is the logging plan: which events the code writes down, with which fields, at which moment.
+**The idea.** Trace validation asks one question about one run: can the spec explain this run's log, record by record, in order? A model check never touches your code; a replay checks your code, one logged run at a time. So the first design decision is not TLA+ at all. It is the logging plan: which events the code writes down, with which fields, at which moment.
 
-Three rules produce a good plan. **Log every step the spec has a name for**, including the environment's: a crash is not something the code decides, but the spec has a `Crash` action, so the log needs a crash record (written by whatever notices it, such as the supervisor that restarts the process). **Log at the moment the effect becomes visible** to someone else: for a put, when the client is told "ok", after the value is durable. That record sits inside the operation's interval, from call to reply, and its place in the log orders it against the other records. Herlihy and Wing call the instant an operation appears to take effect its linearization point; for a single-threaded store like `kv.py`, the "ok" is a safe stand-in for it. Log earlier, and a crash in between makes the log claim a put that never happened; later, and it hides one that did. **Log what the step needs and the outputs you want checked**: a put's key and value, a read's returned value. A field no matcher reads is free to log and does nothing.
+Three rules produce a good plan. **Log every step the spec has a name for**, including the environment's: a crash is not something the code decides, but the spec has a `Crash` action, so the log needs a crash record (written by whatever notices it, such as the supervisor that restarts the process). **Log at the moment the effect becomes visible** to someone else: for a put, when the client is told "ok", after the value is durable. That record sits inside the operation's interval, from call to reply, and its place in the log orders it against the other records. Herlihy and Wing's linearizability asks each operation to appear to take effect at one instant between call and reply, usually called its linearization point; for a single-threaded store like `kv.py`, the "ok" is a safe stand-in for it. Log earlier, and a crash in between makes the log claim a put that never happened; later, and it hides one that did. **Log what the step needs and the outputs you want checked**: a put's key and value, a read's returned value. A field no matcher reads is free to log and does nothing.
 
 Some records have no action in the spec: a buffer flush, a cache eviction. The TraceSpec still has to match them, with a step that changes none of the spec's variables, a stuttering step of the contract. A record with no matcher ends the replay.
 
@@ -20,7 +20,7 @@ Some records have no action in the spec: a buffer flush, a cache eviction. The T
 - *Logging a read without its value.* The read is the only moment the code shows its state. Without the value, a lost write stays invisible.
 
 <!-- lint-allow: number reason=publication years in citations, not counts -->
-**Read more.** The moment an operation appears to take effect is defined in Herlihy and Wing, [*Linearizability: A Correctness Condition for Concurrent Objects*](https://doi.org/10.1145/78969.78972) (1990). Cirstea, Kuppe, Merz and Loillier, [*Validating Traces of Distributed Programs Against TLA+ Specifications*](https://arxiv.org/abs/2404.16075) (2024), describes trace validation with TLC on real systems.
+**Read more.** The moment an operation appears to take effect is defined in Herlihy and Wing, [*Linearizability: A Correctness Condition for Concurrent Objects*](https://doi.org/10.1145/78969.78972) (1990). Cirstea, Kuppe, Loillier and Merz, [*Validating Traces of Distributed Programs Against TLA+ Specifications*](https://arxiv.org/abs/2404.16075) (2024), describes trace validation with TLC on real systems.
 
 ## 14-02 · TraceSpec
 
@@ -38,7 +38,7 @@ Deadlock checking is off in every trace cfg: every path TLC explores reaches a s
 
 - *No acceptance check, deadlock checking on.* `specs/KVTrace.deadlock.cfg` reports a deadlock, with a trace exactly as long as the accepted replay's: the same states as the accepted run, in the wrong words.
 - *Reading `Entry` before checking `l < Len(Trace)`.* TLC evaluates conjuncts in order, and `Trace[Len(Trace) + 1]` does not exist.
-- *Starting `l` at 1 and keeping `l < Len(Trace)`.* Acceptance then fires one record early, and the last record is never checked. That is this chapter's review.
+- *Reading the next record as `Trace[l]`, with `l` starting at 1, and keeping `l < Len(Trace)`.* Acceptance then fires one record early, and the last record is never checked. That is this chapter's review.
 
 **Read more.** Sequences and records are introduced in the first part of [*Specifying Systems*](https://lamport.azurewebsites.net/tla/book.html), and how TLC evaluates actions conjunct by conjunct is in its chapter 14, "The TLC Model Checker".
 
@@ -58,7 +58,7 @@ A divergence is a disagreement between the log and the TraceSpec, not a verdict 
 - *Blaming the code for a matcher's mistake.* Exercise 14-03-ex1.
 - *Weakening the contract to make a replay pass.* Exercise 14-03-ex2 does it on purpose, as the owner, and keeps a log that the weaker contract still rejects.
 
-**Read more.** Davis, Hirschhorn and Schvimer, [*eXtreme Modelling in Practice*](https://arxiv.org/abs/2006.00915) (2020), reports a database team's experience checking traces from their server against TLA+ specs, and why it was harder than it looked.
+**Read more.** Davis, Hirschhorn and Schvimer, [*eXtreme Modelling in Practice*](https://arxiv.org/abs/2006.00915) (2020), reports a database team's attempt to check traces from their server against a TLA+ spec. They found it impractical against a highly abstract spec, and explain why.
 
 ## 14-04 · What traces cannot see
 
@@ -74,7 +74,7 @@ The honest sentence after an acceptance names the run, the TraceSpec and the cov
 - *Reading a field the record does not have.* With values unlogged, the starter of 14-04-ex1 stops: "TLC threw an unexpected exception", and the raw log says "Attempted to select nonexistent field "v" from the record".
 - *Calling an acceptance a property of the code.* The seed 1 run lost an acknowledged put and was accepted, because no later record could tell.
 
-**Read more.** The trace validation paper by Cirstea, Kuppe, Merz and Loillier ([arXiv 2404.16075](https://arxiv.org/abs/2404.16075)) discusses logs that record only part of the state, and how a TraceSpec fills in the rest with nondeterminism.
+**Read more.** The trace validation paper by Cirstea, Kuppe, Loillier and Merz ([arXiv 2404.16075](https://arxiv.org/abs/2404.16075)) discusses logs that record only part of the state, and how a TraceSpec fills in the rest with nondeterminism.
 
 ## 14-05 · What a contract contains
 
@@ -100,7 +100,7 @@ Where a comment in the spec and a formula disagree, the formula is the contract.
 
 **Same-source failure** is an implementation and the check that accepts it, both derived from the same understanding, so that a misunderstanding passes through both. The agent's own TraceSpec accepts B, because it restates the same reading of "renew". It is not special to agents; a developer who writes code and its tests in one sitting does the same. The defence is a check from somewhere else: the owner's spec and properties, a TraceSpec whose matchers use the spec's own actions and guards, the owner's properties running during every replay as a net, and a rule that implementations never edit any of these.
 
-A refusal matcher that checks only "nothing changed" accepts a server that refuses everything. None of `LeaseKVProps` catches that: a refusal leaves the spec's variables unchanged, and every property in that file allows such steps. Catching it needs a step-level rule that the spec could not have granted the request, which is what the owner's refusal matchers say.
+A refusal matcher that checks only "nothing changed" accepts a server that refuses everything, and no property over the variables can object to a step that changes nothing. Only the owner's refusal matchers, which require that the spec could not have granted the request, catch it.
 
 In a team: the owner writes the contract and checks the properties with witnesses and coverage; implementers run the acceptance test as often as they like; CI runs `./tla validate` over a list of seeds and every fixture with networking disabled; changes to the contract go to the owner in their own pull request.
 

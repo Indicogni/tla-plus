@@ -11,8 +11,14 @@
 #   - no import of socket, subprocess, urllib, http, ftplib, ssl, ctypes, multiprocessing
 #     (nor asyncio, importlib, or the network/process helpers they wrap);
 #   - no os.system, os.exec*, os.spawn*, os.popen, os.fork*; no eval, exec, compile, __import__;
-#   - no open() unless its first argument is a string literal under .tla-out/;
-#   - no threads (threading, _thread, concurrent) in chapter 14 or in the capstones' impl/.
+#   - no import of modules that read or write files (pathlib, shutil, tempfile, io, ...) or that run
+#     or rewire code (builtins, runpy, code, codeop);
+#   - no open() unless its first argument is a string literal under .tla-out/, and no x.open() at all;
+#   - in chapter 14 and the capstones' impl/: no threads (threading, _thread, concurrent), no os
+#     beyond os.path, and no run-time name lookups (getattr, setattr, delattr, globals, locals,
+#     vars, __builtins__ and friends).
+# Like the engine's lint, this catches honest mistakes. It is not a sandbox: code written to get past
+# a lint can. Untrusted code also needs isolation from the operating system.
 # scripts/selftest/scratch/validate-lint/ holds code the engine's own lint must refuse; this lint
 # must refuse it too, so a clean result there is reported as an error.
 # Uses the AST rather than regular expressions, so it complements the engine's line lint.
@@ -25,7 +31,11 @@ import sys
 ROOT = os.environ.get("CI_LINT_ROOT") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BANNED_MODULES = {"socket", "subprocess", "urllib", "http", "ftplib", "ssl", "ctypes", "multiprocessing",
                   "asyncio", "importlib", "smtplib", "telnetlib", "poplib", "imaplib", "xmlrpc", "webbrowser",
-                  "socketserver", "pty", "signal"}
+                  "socketserver", "pty", "signal",
+                  "pathlib", "shutil", "tempfile", "io", "fileinput", "glob", "sqlite3", "shelve", "dbm", "zipfile",
+                  "tarfile", "gzip", "bz2", "lzma", "mmap", "builtins", "runpy", "code", "codeop"}
+REFLECTIVE_CALLS = {"getattr", "setattr", "delattr", "globals", "locals", "vars"}
+DUNDERS = {"__builtins__", "__dict__", "__globals__", "__subclasses__", "__code__", "__loader__", "__spec__"}
 THREAD_MODULES = {"threading", "_thread", "concurrent"}
 BANNED_OS = ("system", "popen", "exec", "spawn", "fork", "kill", "startfile")
 BANNED_CALLS = {"eval", "exec", "compile", "__import__"}
@@ -73,7 +83,7 @@ def lint(path):
     def check_module(name, line, node=None):
         top = name.split(".")[0]
         if top in BANNED_MODULES:
-            problems.append((line, f"imports {name}: network, process or dynamic-import access is not allowed"))
+            problems.append((line, f"imports {name}: network, process, file or dynamic-code access is not allowed"))
         elif top in THREAD_MODULES and no_threads:
             problems.append((line, f"imports {name}: threads are not allowed here (the scheduler is single-threaded)"))
         elif stdlib and top not in stdlib and top not in here and id(node) not in optional:
@@ -90,10 +100,21 @@ def lint(path):
                 for a in node.names:
                     if a.name.startswith(BANNED_OS):
                         problems.append((node.lineno, f"imports os.{a.name}: starts or signals processes"))
+                    elif no_threads and a.name != "path":
+                        problems.append((node.lineno, f"imports os.{a.name}: only os.path is allowed here"))
+        elif isinstance(node, ast.Attribute) and no_threads and isinstance(node.value, ast.Name) and node.value.id == "os" \
+                and node.attr != "path" and not node.attr.startswith(BANNED_OS):
+            problems.append((node.lineno, f"uses os.{node.attr}: only os.path is allowed here"))
+        elif isinstance(node, (ast.Name, ast.Attribute)) and no_threads and (getattr(node, "id", None) in DUNDERS or getattr(node, "attr", None) in DUNDERS):
+            problems.append((node.lineno, "reaches into the interpreter's internals"))
         elif isinstance(node, ast.Call):
             fn = node.func
             if isinstance(fn, ast.Name) and fn.id in BANNED_CALLS:
                 problems.append((node.lineno, f"calls {fn.id}(): runs code built at run time"))
+            if isinstance(fn, ast.Name) and fn.id in REFLECTIVE_CALLS and no_threads:
+                problems.append((node.lineno, f"calls {fn.id}(): looks names up at run time"))
+            if isinstance(fn, ast.Attribute) and fn.attr == "open":
+                problems.append((node.lineno, f"calls .open(): file access is not allowed"))
             if isinstance(fn, ast.Name) and fn.id == "open":
                 arg = node.args[0] if node.args else None
                 literal = isinstance(arg, ast.Constant) and isinstance(arg.value, str)
@@ -117,6 +138,10 @@ def main():
         if p.startswith(MUST_FAIL):
             must_fail_seen += 1
             must_fail_flagged += bool(probs)
+            # Every deliberately bad file must be refused on its own; sim.py there is a harmless stub.
+            if not probs and os.path.basename(p) != "sim.py":
+                errors += 1
+                print(f"error    {p}  this deliberately bad fixture passed the lint; the lint is broken")
             continue
         for line, msg in probs:
             errors += 1

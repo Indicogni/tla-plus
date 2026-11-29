@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 review · The parcel locker
 
-**Tier:** review. **Time:** about 25 minutes. No AI for this one.
+**Tier:** review. **Time:** about 25 minutes.
 
 A teammate opened the pull request in `PR.md`. It reads well: a type invariant, a property about steps, no deadlock, full coverage and a witness. Review it the way chapter 03 taught you: TLC first, close reading second.
 
@@ -24,4 +24,4 @@ If TLC finds no violation but an action never fires or the witness is not reache
 
 The answer is in `solutions/checkpoints/CP1-after-04/review/`: the fixed spec, the reviewed cfg, and a three-point rubric for your comment.
 
-Done when: `./tla check checkpoints/CP1-after-04/review` prints "goal met: pass", your `ParcelLocker.cfg` has the line that the solution's `ParcelLocker.cfg` adds, and your comment scores at least two of three on the rubric. `./tla` cannot check the cfg line for you: once the spec is fixed, the cfg passes with or without it. Compare the two files yourself.
+Done when: `./tla check checkpoints/CP1-after-04/review` prints "goal met: pass", your `ParcelLocker.cfg` has the line that the solution's `ParcelLocker.cfg` adds, and your comment scores at least two of three on the rubric. `./tla` cannot check the cfg line for you: once the spec is fixed, the cfg passes with or without it. Compare the `PROPERTY` lines of the two files yourself; their headers and comments differ.

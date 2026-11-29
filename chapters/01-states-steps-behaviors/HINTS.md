@@ -2,7 +2,7 @@
 <!-- lint-allow: number reason=the chapter number in the title, not a count -->
 # Hints: 01 · States, steps, behaviors
 
-This chapter has no exercise folders: its practice is the builder tasks inside each lesson, and their answers sit in folds right after them. The two longer builds in 01-04 get three hints each here; the lesson repeats them as folds, for readers on the web. Open one at a time, and try again after each. Hint 3 is nearly the answer.
+This chapter has no exercise folders: its practice is the builder tasks inside each lesson, and their answers sit in folds right after them. The two longer builds in 01-04 get three hints each here; the lesson repeats the builder hints as folds, for readers on the web, and sends you here for the stretch hints. Open one at a time, and try again after each. Hint 3 is nearly the answer.
 
 Each lesson also has "check your explanation": a good answer and a weak answer to its EXPLAIN IT prompts, with a line on why the weak one is weak. You grade your own notes; nobody else does.
 
@@ -12,7 +12,7 @@ Build one action at a time, and look at the graph after each. With Stop added, t
 
 ### 01-04 builder hint 2
 
-Every action needs a value or "unchanged" for both variables. Stop, Go and Slow leave `walk` unchanged; Walk and EndWalk leave `light` unchanged. In the builder, a variable left blank can become any value in its list (in TLA+ itself, any value whatsoever), and the builder warns you that TLC would refuse to run such a model.
+Every action needs a value or "unchanged" for both variables: Stop, Go and Slow leave `walk` unchanged, and Walk and EndWalk leave `light` unchanged. In the builder, a variable an action does not mention can become any value in its list, and the builder warns you, because TLC would stop with an error on such a model.
 
 ### 01-04 builder hint 3
 
@@ -28,11 +28,11 @@ There are three turn actions, one per wheel, and each turns its own wheel and le
 
 ### 01-04 stretch hint 3
 
-A turn sets its wheel to the wheel plus one, remainder 3, with no condition. Open's condition is the shackle closed and the wheels at the code; Close's is the shackle open. Each of those two changes only the shackle.
+A turn has no condition: it moves its own wheel one digit forward, from 2 back to 0. Open's condition is the shackle closed and the wheels at the code; Close's is the shackle open. Each of those two changes only the shackle.
 
 ### 01-01 check your explanation
 
-**A good answer:** "Once the code can change, it is part of the state, so the Core lock has a state for every setting of the wheels, every code and both shackle positions. Every combination can happen: open the lock, set the wheels to any code and press the button, turn the wheels to anything, and close it. That relies on the wheels turning while the shackle is open and on SetCode copying any setting of the wheels; a lock whose wheels jam while open, or whose button works only while closed, would reach fewer. TLC counted states of a model with forward-clicking wheels. It checked nothing about a real lock, and nothing about whether the code button is a good idea."
+**A good answer:** "Once the code can change, it is part of the state, so the Core lock has a state for every setting of the wheels, every code and both shackle positions. Every combination can happen: open the lock, set the wheels to any code and press the button, turn the wheels to anything, and close it. That relies on the wheels turning while the shackle is open and on SetCode copying any setting of the wheels; a lock whose wheels jam while open would reach far fewer. TLC counted states of a model with forward-clicking wheels. The count does not show that SetCode's condition is right: a button that worked only while the shackle is closed would reach the same states. It checked nothing about a real lock, and nothing about whether the code button is a good idea."
 
 **A weak answer:** "Three wheels, three code digits and a shackle, so multiply." It multiplies without asking whether every combination can be reached, which is the question 01-02 is about.
 
@@ -44,7 +44,7 @@ A turn sets its wheel to the wheel plus one, remainder 3, with no condition. Ope
 
 ### 01-03 check your explanation
 
-**A good answer:** "The print job has only a few states, but a behavior is an infinite sequence of them, and the jam loop can be taken any number of times before the job finishes, or forever. So there are infinitely many behaviors. A finished job's behavior repeats done forever with stuttering steps. This depends on Clear sending the job back to the queue; if a jam ended the job, there would be no loop. Nothing here says a jammed job is ever cleared: the table only allows it."
+**A good answer:** "The print job has only a few states, but a behavior is an infinite sequence of them, and a step may change nothing. Stuttering alone gives infinitely many behaviors: the job can wait in the queue for one step, or two, or a thousand, before printing. The jam loop adds histories that jam any number of times, or forever. A finished job's behavior repeats done forever with stuttering steps. The jam loop depends on Clear sending the job back to the queue; if a jam ended the job, no history could jam more than once, though stuttering would still give infinitely many behaviors. Nothing here says a jammed job is ever cleared: the table only allows it."
 
 **A weak answer:** "Behaviors are infinite because the job can jam forever." That is one infinite behavior. It misses the point that every behavior is infinite, including the ones that finish.
 

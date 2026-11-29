@@ -19,7 +19,7 @@ Write the owner's sentences first, before any TLA+. Fill in the rest as the spec
 
 ## Witnesses
 
-A witness names a state only the real work can reach, never one true at the start. A state cannot remember its past: if what you need is something that happened (a race, a duplicate), name a state that only that history can produce, or add a history variable that no action reads (the example's `PROPERTIES.md`, "Why a history variable").
+A witness names a state only the real work can reach, never one true at the start. A state cannot remember its past: if what you need is something that happened (a race, a duplicate), name a state that only that history can produce, or add a history variable that no guard reads and no other variable depends on (the example's `PROPERTIES.md`, "Why a history variable").
 
 | Witness | The state it names | Why only the real work can reach it |
 |---|---|---|
@@ -35,7 +35,7 @@ For at least one property, show that the others miss its mutant: committed cfgs 
 
 ## What `./tla mutate` left alive (stretch)
 
-Optional for the essentials track; lesson 15-03 goes further. Run `./tla mutate my-system/essentials/<System>.tla --cfg my-system/essentials/<System>Props.cfg`. It judges mutants by the cfg's invariants and properties only. For each survivor, decide: a gap in your properties (then write the property), a change that only removes behaviors (every state it reaches, your spec reached too, so safety cannot object; coverage and witnesses can), or a change that does not matter (say why).
+Optional for the essentials track; lesson 15-03 goes further. Run `./tla mutate my-system/essentials/<System>.tla --cfg my-system/essentials/<System>Props.cfg`. It judges mutants by the cfg's invariants and properties only. For each survivor, decide: a gap in your properties (then write the property), a change that only removes behaviors (`BRIEF.md`, "Break it on purpose"), or a change that does not matter (say why).
 
 | Survivor | Action | Verdict and reason |
 |---|---|---|

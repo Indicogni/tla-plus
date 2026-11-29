@@ -7,7 +7,7 @@
 
 A pay-and-display parking meter sells one kind of ticket at a fixed fee of `Fee` coins. Its roll can print `Paper` tickets, and its cash box starts empty.
 
-A driver feeds coins one at a time. The meter holds them as a payment until the payment reaches `Fee`; it accepts no more coins than that. A driver may cancel at any time while there is a payment, and gets every coin of it back. Coins are accepted even when the roll is empty, so that a driver who did not notice can always get their money back.
+A driver feeds coins one at a time. The meter holds them as a payment until the payment reaches `Fee`; it accepts no more coins than that. A driver may cancel at any time while there is a payment, and gets every coin of it back. Coins are accepted even when the roll is empty; a driver who did not notice gets them back by cancelling.
 
 When the payment equals `Fee` and paper is left, the meter prints one ticket and moves the payment into the cash box. Nothing else ever moves coins into or out of the cash box.
 
@@ -35,7 +35,11 @@ The skeleton gives you the variables, `TypeOK`, `Init`, the witness `TicketIssue
 5. Hidden witnesses are reached: a ticket, an empty roll, and a partial payment that could be cancelled.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
 
-The grader does not check that a cancel returns every coin of the payment, rather than some of it. Read your `Cancel` against the requirement yourself.
+The grader does not check three things; read your answer against the requirement for each yourself:
+
+- that a cancel returns every coin of the payment, rather than some of it;
+- that `PrintTicket` empties the payment (a `PrintTicket` that leaves it in place reaches the same states as the reference, so no state invariant can tell them apart);
+- that `Safety` uses `Fee` rather than the number the grader gives it.
 
 Run it from the repository root:
 

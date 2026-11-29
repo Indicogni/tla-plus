@@ -35,13 +35,11 @@ The message is confident, and every fact in it is true: TLC finds no violation, 
 
 2. Put the description next to the algorithm. For each numbered step, find the label that models it. Which steps share a label? What does sharing a label claim about the platform?
 3. Make the model say what the description says: one label per step, named as the description names them (`Check`, `Take`, `Print`, `Release`). Edit only the algorithm in `output/PrinterLock.tla`.
-4. Run the check again and read the trace. The run also checks `output/PrinterLockProps.cfg`: a worker may move into `Take` only in a step where it read `busy` as `FALSE`, and every label is either the assistant's `Acquire` or one of the description's four names. A change that deletes the wait breaks mutual exclusion too, but it is not the described protocol, and this check fails on it. Leave the two `PrinterLockProps` files as they are.
+4. Run the check again and read the trace. The run also checks `output/PrinterLockProps.cfg`: a worker may move into `Take` only in a step where it read `busy` as `FALSE`, its `Take` step must set `busy` to `TRUE`, and every label is either the assistant's `Acquire` or one of the description's four names. A change that deletes the wait breaks mutual exclusion too, but it is not the described protocol, and this check fails on it. Leave the two `PrinterLockProps` files as they are.
 5. Write two sentences in `NOTES.md`: what the message got wrong, and what revealed it. The flaw is a modelling choice that the message reports in passing and never examines, which is why every fact in it can be true.
 
 The goal is the counterexample, not a working lock. If you want to go further, the solutions folder has a repaired protocol for this model; read the answer's caveat before you use it in code.
 
 Hints: `HINTS.md`, under "07-ai1 hint 1" to "hint 3". The answer is in `solutions/chapters/07-pluscal/ai/1-coarse-labels/`.
 
-Both cfgs must meet their goals: "goal met: violation MutualExclusion" for `PrinterLock.cfg`, and "goal met: pass" for `PrinterLockProps.cfg`.
-
-Done when: `./tla check 07-ai1` prints "goal met: violation MutualExclusion".
+Done when: `./tla check 07-ai1` prints "2 of 2 checks met their expected outcome".

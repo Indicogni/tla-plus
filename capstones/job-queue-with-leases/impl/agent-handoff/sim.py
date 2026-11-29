@@ -6,8 +6,9 @@
     ./tla validate capstones/job-queue-with-leases/impl/agent-handoff/jobqueue_agent.py --seed 13
 
 Given that path, ./tla lints this folder before it runs anything, and the
-agent's code runs only when you ask for it. Run delegated or AI-written code
-inside the dev container. The logs in fixtures/ are this program's output
+agent's code runs only when you ask for it. The lint catches mistakes; it is
+not a sandbox. Read delegated or AI-written code before you run it, and run
+it inside the dev container. The logs in fixtures/ are this program's output
 for the seeds in their names.
 """
 

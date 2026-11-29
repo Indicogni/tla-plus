@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/04-ex3-car-park/CarParkCountGuard",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "OneCarAtATime"},
+  "vars": ["cars", "barrier", "sign"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "barrier": "down", "sign": "free"},
+      "text": {"cars": "0", "barrier": "\"down\"", "sign": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "Enter",
+      "v": {"cars": 1, "barrier": "down", "sign": "free"},
+      "text": {"cars": "1", "barrier": "\"down\"", "sign": "\"free\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

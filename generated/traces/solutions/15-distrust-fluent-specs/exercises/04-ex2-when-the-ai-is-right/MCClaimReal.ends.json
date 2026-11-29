@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/exercises/04-ex2-when-the-ai-is-right/MCClaimReal.ends",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "EndsAsReviewed"},
+  "vars": ["step", "inside", "count"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "step": 1,
+        "inside": {"set": []},
+        "count": 0
+      },
+      "text": {"step": "1", "inside": "{}", "count": "0"}
+    },
+    {
+      "n": 2,
+      "action": "ScriptStep",
+      "v": {
+        "step": 2,
+        "inside": {
+          "set": [
+            {"mv": "c1"}
+          ]
+        },
+        "count": 1
+      },
+      "text": {"step": "2", "inside": "{c1}", "count": "1"}
+    },
+    {
+      "n": 3,
+      "action": "ScriptStep",
+      "v": {
+        "step": 3,
+        "inside": {"set": []},
+        "count": 0
+      },
+      "text": {"step": "3", "inside": "{}", "count": "0"}
+    },
+    {
+      "n": 4,
+      "action": "ScriptStep",
+      "v": {
+        "step": 4,
+        "inside": {"set": []},
+        "count": -1
+      },
+      "text": {"step": "4", "inside": "{}", "count": "-1"}
+    },
+    {
+      "n": 5,
+      "action": "ScriptStep",
+      "v": {
+        "step": 5,
+        "inside": {
+          "set": [
+            {"mv": "c2"}
+          ]
+        },
+        "count": 0
+      },
+      "text": {"step": "5", "inside": "{c2}", "count": "0"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

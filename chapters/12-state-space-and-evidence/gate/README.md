@@ -7,7 +7,7 @@
 
 `LockService.tla` is complete: a lock server and three client nodes. A node asks for the lock; when the lock is free, the server grants it to a waiting node by message; the node acquires it when the grant arrives, works, and releases it by message; the server frees the lock when the release arrives. A counter, `events`, records every protocol event for the operations dashboard. The owner's requirement is `OneHolder`: **at most one node holds the lock.**
 
-The spec is too slow to check: the counter never repeats, so TLC never finishes. A teammate made the check finish with `CONSTRAINT QuickCap`, which stops after two events. `./tla` reports a coverage gap: in the whole check, no node ever releases the lock.
+TLC cannot finish: the counter never repeats, so the state space is infinite. A teammate made the check finish with `CONSTRAINT QuickCap`, which stops after two events. `./tla` reports a coverage gap: in the whole check, no node ever releases the lock.
 
 Your three jobs:
 
@@ -31,13 +31,13 @@ Do not change the actions, `OneHolder`, the witnesses, `WithinBudget`, the cfg l
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `LockService.cfg` passes, with every action firing, both witnesses reached and `WithinBudget` holding. This is where job 1 is graded. If it fails here, revisit 12-02 (constraints and views) and 12-03 (symmetry); `./tla` prints a lesson to revisit only for steps 3 to 6.
+2. Your own `LockService.cfg` passes, with every action firing, both witnesses reached and `WithinBudget` holding. This is where job 1 is graded. If it fails here, revisit 12-02 (constraints and views) and 12-03 (symmetry); `./tla` prints a lesson to revisit only for steps 3 to 6. <!-- lint-allow: number reason=grader step numbers (AUTHORING 7.8), not counts -->
 3. Hidden checks hold on your spec, starting from every typed state where your `Safety` holds and taking a step or two: `Safety` still holds, and `OneHolder` holds. The grader uses its own copies of `GradeInit`, `GradeSpec` and `GradeBound` here, and fails if yours no longer say the same thing.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: your `Safety` allows the initial state, a grant on its way, a lock held while others wait, and a release on its way.
 6. Your `Safety`, checked the same way, holds on the reference spec and is violated by every hand mutant and every systematic mutant that the reference invariant catches. A hand mutant that survives is named, with the lesson to revisit.
 
-The grader cannot prove your reductions sound. It checks what cutting or unsound reductions usually break. `WithinBudget` is exactly the number of distinct states the protocol has once the counter and the node names stop mattering, so a cap, which keeps the counter, or a check without a symmetry set does not fit in it. A constraint that cuts the search, or a view that merges states with different messages in flight, misses `ReleaseWhileAllWait`. A cap set beyond the deepest state cuts nothing and passes; leave it out anyway, because your claim would have to name it. The argument that your reductions are sound goes in `CLAIM.md`.
+The grader cannot prove your reductions sound. It checks what cutting or unsound reductions usually break. `WithinBudget` is exactly the number of distinct states the protocol has once the counter and the node names stop mattering, so a check without a symmetry set, which keeps the names, does not fit in it. A cap keeps the counter, so one protocol state can count more than once; the teammate's cap fits only because it stops before any node releases the lock. A constraint that cuts the search, or a view that merges states with different messages in flight, misses `ReleaseWhileAllWait` or leaves an action unfired. A cap set beyond the deepest state cuts nothing and passes; leave it out anyway, because your claim would have to name it. The argument that your reductions are sound goes in `CLAIM.md`.
 
 Run it from the repository root:
 

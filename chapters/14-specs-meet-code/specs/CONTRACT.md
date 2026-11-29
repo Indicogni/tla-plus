@@ -64,6 +64,8 @@ A build is accepted when all of these pass, run by CI with networking disabled:
 
 An acceptance covers the seeds that ran. It does not cover runs that were not logged.
 
+This is the procedure a team's CI would run. The course's own CI runs the first step and replays the committed logs that its cfgs name.
+
 ## Out of scope
 
 The network, retries, client caches, how the register is stored, clock skew between machines, and more than two clients in the model. A change to any of these is a change to the contract.

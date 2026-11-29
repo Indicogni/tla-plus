@@ -41,7 +41,7 @@ Answer: **8**
 - close: Within 10 %. Recount: a move is one fill, one empty, or one pour, and the starting state is not a move.
 - low: Under by more than half. You probably poured "about two cups" at some point. Unmarked jugs only let you pour until one jug is empty or the other is full.
 - high: More than double. You found a recipe, but a long one. TLC prints a shortest one, and a recipe is a single path, not a tour of every state.
-- other: If your answer was one more than the number of moves in TLC's trace, you counted states, not steps: the first state is where you start, before any move. Otherwise, compare your recipe with the trace move by move. If yours is longer, find where the trace takes a shortcut; if shorter, find the move the rules do not allow.
+- other: A move is one fill, one empty, or one pour. If your answer was one more than the number of moves in TLC's trace, you counted states, not steps: the first state is where you start, before any move. Otherwise, compare your recipe with the trace move by move. If yours is longer, find where the trace takes a shortcut; if shorter, find the move the rules do not allow.
 
 ## 03-03 · Break it on purpose
 
@@ -57,9 +57,9 @@ Answer: **8**
 
 - x) That the spec is broken: it reaches a state it should not.
   - A violation means only that the claim is false somewhere. Whether that is a bug depends on whether you wanted the claim to be true. Here you wrote the claim so that it would fail.
-- y) That a state with 5 cups is reachable, and how to reach it. **(correct)**
-- z) That every behavior of the spec reaches 5 cups sooner or later.
+- y) That every behavior of the spec reaches 5 cups sooner or later.
   - One path to the state is enough to refute "never". It says nothing about the other behaviors: a behavior that only fills and empties the small jug never gets near 5 cups. Reachable is not the same as inevitable.
+- z) That a state with 5 cups is reachable, and how to reach it. **(correct)**
 
 ## 03-04 · Reading the numbers
 
@@ -89,11 +89,11 @@ Answer: **10**
 
 - x) A violation of Comfortable.
   - TLC checks the invariants the cfg names, and only those. Comfortable is defined in the module, but defining a formula does not ask TLC to check it.
-- y) No violation. **(correct)**
+- y) No violation, so TLC has shown that this thermostat keeps the room comfortable.
+  - The verdict is right and the conclusion is not. TLC never looked at Comfortable here.
 - z) A violation of TypeOK, since the room is too warm.
   - TypeOK here says only that temp is a natural number and heater is "on" or "off". A room one degree too warm is still a natural number. TypeOK describes the kind of value, not the requirement.
-- w) No violation, so TLC has shown that this thermostat keeps the room comfortable.
-  - The verdict is right and the conclusion is not. TLC never looked at Comfortable here. Even a cfg that names it would give you "no violation found in this model", which is a fact about one finite model, not a statement about every thermostat.
+- w) No violation. **(correct)**
 
 **03-05 b.** With CHECK_DEADLOCK FALSE added, what does the run of StuckThermostat say?
 

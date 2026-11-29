@@ -36,7 +36,7 @@ feedback: x | In the logic you are right, and this lesson will show why. But TLC
 feedback: z | Nothing in the coarse model waits for anything: every step that is not done can always go. Look for a state where no transfer has a step left at all.
 ```
 
-`specs/LockedTransfer.tla` fixes 06-03's lost updates with a lock per account. A transfer locks the account it pays from, then the one it pays to, moves the money, and unlocks both, one lock per step. It keeps `Finished`.
+`specs/LockedTransfer.tla` fixes 06-03's lost updates with a lock per account. A transfer takes its two locks one per step, payer first, moves the money in one step while it holds both, and releases both locks in one step. Its cfg also checks `LocksHeld`: a transfer that moves money holds both locks. It keeps `Finished`.
 
 ```commit
 id: b
@@ -99,10 +99,10 @@ Read a deadlock trace from the last state up. For each process, write where its 
 The transfer paying from `"a"` waits for `"b"`, which the other transfer holds; that one waits for `"a"`. A circle of waiting is a real deadlock. A state where every process is finished is an ending.
 
 :::fold Write something before opening: the circle needs each transfer to hold one lock while it waits for another. Name two ways to break that.
-Take both locks in one step, so that nobody ever holds one while waiting for the other. That is a coarser step, and 06-03 says what it costs: you must name the mechanism that really takes two locks at once. Or keep one lock per step and make every transfer take them in the same order, so the second lock anyone waits for is never held by someone waiting for their first. The second is what real systems usually do, and it is the Core exercise.
+Take both locks in one step, so that nobody ever holds one while waiting for the other. That is a coarser step, and 06-03 says what it costs: you must name the mechanism that really takes two locks at once. Or keep one lock per step and make every transfer take them in the same order. Then a transfer only ever waits for a lock later in the order than every lock it holds. Follow a chain of waiting: each lock in it comes later than the one before, so the chain can never come back to where it started. Lock ordering is the standard discipline.
 :::
 
-Why does TLC check for deadlock at all, if the logic has no such idea? Because in practice a stuck state is usually a bug. Much concurrent code is never meant to stop: servers, workers and schedulers are meant to keep going. A check that costs nothing and catches lock circles, missing branches and forgotten wake-ups is worth having on by default, even though it asks you a question every time a model is meant to end.
+Why have a deadlock check at all, if the logic has no such idea? Many of the systems you will model, such as servers and workers, are not meant to stop, so a stuck state in them is a bug. A check that costs nothing and catches lock circles, missing branches and forgotten wake-ups is worth having on by default, even though it asks you a question every time a model is meant to end.
 
 You have three ways to answer the report, and they are not equal:
 
@@ -124,13 +124,13 @@ Here is how bad the switch can look. A teammate saw commit a's report on an earl
 
 {{output 06-concurrency-is-interleaving/specs/LockedTransfer.masked}}
 
-No violation, every action fired, the witness `AllDone` was reached, in {{fact 06-concurrency-is-interleaving/specs/LockedTransfer.masked distinct}} distinct states. Every green light chapter 03 taught you to ask for is on, and the model still freezes whenever each transfer takes its first lock before either takes its second. There is no "same moment" in the model: the default cfg's trace above has {{fact 06-concurrency-is-interleaving/specs/LockedTransfer trace_states}} states, one first lock per transfer, and nothing else. The witness was reached by the runs that did not jam. The same move is easy to accept from a coding agent: one that "fixes" a deadlock report by adding `CHECK_DEADLOCK FALSE` has made a check pass by editing the check.
+No violation, every action fired, the witness `AllDone` was reached, in {{fact 06-concurrency-is-interleaving/specs/LockedTransfer.masked distinct}} distinct states. Every green light chapter 03 taught you to ask for is on, and the model still freezes whenever each transfer takes its first lock before either takes its second. The default cfg's trace above shows how little that takes: {{fact 06-concurrency-is-interleaving/specs/LockedTransfer trace_states}} states, one first lock per transfer, and nothing else. The witness was reached by the runs that did not jam. The same move is easy to accept from a coding agent: one that "fixes" a deadlock report by adding `CHECK_DEADLOCK FALSE` has made a check pass by editing the check.
 
 :::fold Write something before opening: which of chapter 03's three questions about a pass would have caught this?
 The third: if deadlock checking is off, does the comment give a reason about the system? "TLC reports a deadlock when the transfers are finished" was true once. With `Finished` in the spec, the finished state is no longer a deadlock, so the switch can only hide something else.
 :::
 
-The fix for the circle is to make it impossible: every transfer takes its locks in one agreed order. That is your Core exercise. And when you meet PlusCal next chapter, look at its translation for a step it adds on its own. Its job is the job `Finished` does here.
+When you meet PlusCal next chapter, look at its translation for a step it adds on its own. Its job is the job `Finished` does here.
 
 :::did-not-show
 Two transfers, two accounts, these amounts. Deadlock checking finds states with no `Next` step; it does not find livelock, where processes keep stepping without progress, or starvation of one process. Lock timeouts and retries are abstracted away, and neither is a fix TLC checked.
@@ -144,7 +144,7 @@ The models are in `chapters/06-concurrency-is-interleaving/specs/`. Check this l
 ./tla check 06-05
 ```
 
-The rule this course follows, from here to the last chapter: deadlock checking stays on. When a spec's processes are meant to stop, it says so with a guarded `Finished` step. A cfg that turns the check off needs a comment naming the system's reason, and the real deadlock that the switch would also hide.
+The rule this course follows, from here to the last chapter: deadlock checking stays on. When a spec's processes are meant to stop, it says so with a guarded `Finished` step. A cfg that turns the check off needs a comment naming the system's reason, and the real deadlock that the switch would also hide. The one exception is a deliberate safety-only run, like 06-04's `FlagMutex.safety.cfg`, whose reason is about TLC: its comment names the deadlock it hides and the cfg that still reports it.
 
 When your own model reports a deadlock, answer TLC's question in writing before you change anything. Either "this is the intended end", and a guarded `Finished` step now says so in the spec, or the name of the real bug you are about to fix. If you cannot write either sentence, you do not understand the stuck state yet. Read its trace from the last state up until you can.
 

@@ -9,7 +9,8 @@ EXTENDS Integers, Sequences
 Bins == {"A", "B"}
 
 \* The two shifts' logs, from logs/north.ndjson and logs/south.ndjson, written
-\* out by `./tla validate --log <file> --emit`. Line k of a file is entry k.
+\* out by `./tla validate --log <file> --emit`. Entry k is the file's k-th
+\* record; the comment on the file's first line is not a record.
 TraceNorth == <<
     [ev |-> "restock", bin |-> "A", qty |-> 3],
     [ev |-> "pick", bin |-> "A", qty |-> 1, left |-> 2],

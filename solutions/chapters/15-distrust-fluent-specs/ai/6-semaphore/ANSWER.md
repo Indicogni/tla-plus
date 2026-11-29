@@ -15,7 +15,7 @@
 - Each dropped disjunct of `Next` removes behaviors, and no invariant can catch that. The item's own cfg catches it another way: mutation runs turn deadlock checking off, but `Semaphore.cfg` keeps it on, and with `Request`, `Enter` or `Leave` removed the processes get stuck. `output/MCSemaphore.norequest.cfg`, `.noenter.cfg` and `.noleave.cfg` in this folder each report a deadlock.
 - "`Enter`, literal 0 -> 1" lets a process in only while two permits are free. It is a semaphore that never uses its last permit: safe, and wasteful. `output/MCSemaphore.needstwo.cfg` checks `~FullHouse` on it and finds no violation, so the item's witness check would fail on this mutant.
 
-So every survivor is caught by a check the item already runs, or explained.
+Here the report is the whole list, not a sample (nine mutants ran, the other eight candidates were discarded), so every survivor is caught by a check the item already runs, or explained.
 
 **A reading note.** The comment above the witnesses says `FullHouse` is "the pool full again after a process has left and another has entered". The formula says only that every permit is in use, which two entries reach without anyone leaving. The message describes it correctly ("every permit in use"). The comment overstates the witness, not the result.
 

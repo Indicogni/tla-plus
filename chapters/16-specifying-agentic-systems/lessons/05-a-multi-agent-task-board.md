@@ -11,7 +11,7 @@ skills: [hostile-env, abstraction, evidence]
 
 ## RECALL
 
-One card from 16-03 on what an at-most-once pass covers, one from 13-04 on leases without clocks, and one from 11-03 on refinement as substitution plus implication. The `TaskBoard` you met in chapters 06, 08, 10, 11 and 12 is back for the last time, with agents for workers.
+One card from 16-03 on what an at-most-once pass covers, one from 13-04 on leases without clocks, and one from 11-03 on refinement as substitution plus implication. The `TaskBoard` from chapters 06, 08, 10 and 12 (and 11's Stretch) is back for the last time, with agents for workers.
 
 ## COMMIT
 
@@ -27,10 +27,10 @@ A teammate's copy, `specs/ZombieBoard.tla`, has leases and nothing else: the sto
 id: a
 kind: choice
 prompt: ZombieBoard.cfg checks OneWriter. What does TLC report?
-choice: x | No violation: a worker writes only while it holds a lease, and a lease is held by one worker. | misc=lease-is-exclusive
-choice: y | A violation. | correct
+choice: x | A violation, with only two workers and one takeover. | correct
+choice: y | No violation: a worker writes only while it holds a lease, and a lease is held by one worker. | misc=lease-is-exclusive
 choice: z | No violation in this model, but there would be one with three workers. | misc=blames-small-model
-feedback: x | A lease is held by one worker as far as the board knows. The worker whose lease expired still believes it holds it, and nothing stops it from writing.
+feedback: y | A lease is held by one worker as far as the board knows. The worker whose lease expired still believes it holds it, and nothing stops it from writing.
 feedback: z | Two workers are enough: one whose lease expires, and one that takes the task over. Ask what each of them does next.
 ```
 
@@ -42,7 +42,7 @@ kind: number
 prompt: With SYMMETRY over two workers, how many distinct states will TLC report?
 answer: {{fact 16-specifying-agentic-systems/specs/TaskBoard.symmetry distinct}}
 band: exact | Right. Two workers have two orderings, and almost every state has a twin under a swap of their names.
-band: close | Within 10 %. Most states have exactly one twin under a swap; a few are their own twin.
+band: close | Within 10 %. Every state but one has exactly one twin under the swap; only the initial state, with both workers idle and nothing written, is its own twin.
 band: low | Under by more than half. Two workers have only two orderings, so symmetry can at best halve the count. | misc=counts-orderings
 band: high | More than double. Symmetry never adds states: it only merges states that differ by a swap of worker names. | misc=symmetry-changes-behavior
 band: other | Close to the full count? Then you ignored the symmetry. Think in pairs: a state where `w1` holds `t1` and `w2` is idle has a twin where `w2` holds `t1` and `w1` is idle, and TLC keeps one of each pair. States that look the same after a swap have no twin to drop, so the answer is a little over half. | misc=symmetry-ignored
@@ -99,7 +99,7 @@ The mapping sends `pending` to every task whose status is not `"done"`. A leased
 :::
 
 :::tlc src=chapters/16-specifying-agentic-systems/specs/TaskBoard.symmetry.cfg
-`SYMMETRY` tells TLC that permuting the named model values never changes a verdict, and TLC believes you without checking. If the workers were not interchangeable, say `w1` had priority over `w2`, a symmetric run could skip the very state that breaks an invariant. Symmetry is also unsound for liveness checking, which is why this cfg checks only invariants (chapter 12).
+`SYMMETRY` tells TLC that permuting the named model values never changes a verdict, and TLC believes you without checking. If the workers were not interchangeable, say `w1` had priority over `w2`, a symmetric run could skip the very state that breaks an invariant. This cfg checks only the two invariants; `Refines` is checked once, without symmetry, in `TaskBoard.cfg`. Symmetry is also unsound for liveness checking (chapter 12).
 :::
 
 :::did-not-show

@@ -12,7 +12,8 @@ Levels == {1, 2}
 Cap == 3
 
 \* The two entrances' logs, from logs/east.ndjson and logs/west.ndjson,
-\* written out by `./tla validate --log <file> --emit`. Line k is entry k.
+\* written out by `./tla validate --log <file> --emit`. Entry k is the
+\* file's k-th record; the comment on its first line is not a record.
 TraceEast == <<
     [kind |-> "arrive", level |-> 1, free |-> 2],
     [kind |-> "arrive", level |-> 1, free |-> 1],

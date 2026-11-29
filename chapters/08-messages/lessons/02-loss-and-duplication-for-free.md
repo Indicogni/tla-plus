@@ -31,10 +31,10 @@ id: a
 kind: choice
 prompt: TLC checks NoDoubleCredit on DepositLink with one top-up (N = 1). What will it report?
 choice: x | No violation: nothing in the spec duplicates a message. | misc=faults-need-actions
-choice: y | A violation: the same top-up is credited twice. | correct
-choice: z | Nothing: credits can grow forever, so TLC never finishes. | misc=unbounded-model
+choice: y | Nothing: credits can grow forever, so TLC never finishes. | misc=unbounded-model
+choice: z | A violation: the same top-up is credited twice. | correct
 feedback: x | Look at what Credit leaves behind. The top-up is still in msgs after it is credited, so the next step may take it again. No duplicate action is needed; the missing removal is the duplicate.
-feedback: z | The model is infinite, but TLC stops at the first violation, and breadth-first search reaches it after a few steps. An infinite model that passes is a different story: there TLC would never run out of states to visit.
+feedback: y | The model is infinite, but TLC stops at the first violation, and breadth-first search reaches it after a few steps. An infinite model that passes is a different story: there TLC would never run out of states to visit.
 ```
 
 ```commit
@@ -45,7 +45,7 @@ choice: x | Duplication only: that is the one thing leaving the message in the s
 choice: y | Duplication, reordering and loss. | correct
 choice: z | Duplication and reordering, but losing a message needs a Lose action. | misc=loss-needs-action
 feedback: x | Reordering comes from the set itself (08-01): with two top-ups in flight, either may be credited first. Loss comes from the ledger never taking a message, which every spec allows.
-feedback: z | A message that stays in the set and is never taken is, to the app and to the ledger, a lost message. For invariants that is all loss can ever do. The reason, and the one place it stops being true, are in REASON.
+feedback: z | A message that stays in the set and is never taken is, to the app and to the ledger, a lost message. REASON says when that is enough.
 ```
 
 ## LAB
@@ -86,15 +86,15 @@ Yes. Delete the `Lose` step and leave the message in the set. Every later step i
 :::
 
 :::math src=chapters/08-messages/specs/DepositLink.tla
-Provided no action of the sender or the receiver tests that a message is absent, an invariant that mentions only the endpoints' variables has the same truth value in matching states. So if it fails in a behavior with loss, it fails at the same point in the matching behavior without loss. For invariants, and for every safety property, a lost message is a message that is never taken. A spec with a set network already contains all of them.
+Provided no action of the sender or the receiver tests that a message is absent, an invariant that mentions only the endpoints' variables has the same truth value in matching states. So if it fails in a behavior with loss, it fails at the same point in the matching behavior without loss. For every safety property that mentions only the endpoints' variables, a lost message is a message that is never taken. A spec with a set network already contains all of them.
 :::
 
-That is what "loss for free" means: adding `Lose` cannot make any invariant about the endpoints fail that passed without it. It can only add states in which `msgs` is smaller.
+Adding `Lose` only adds states in which `msgs` is smaller. That matters for a requirement that mentions `msgs`. `FinalIsLatest` in 08-01 speaks only once every version is pushed and nothing is in flight. With an explicit `Lose`, the fixed replica can apply version 1, lose version 2, and end on version 1 with the network empty. Without `Lose`, version 2 stays in the set and the requirement never speaks. A requirement guarded by "nothing in flight" needs an explicit `Lose` to be tested against loss.
 
-There is one place where this stops being true, and chapter 10 lives there. The question "must the message *eventually* arrive?" is not an invariant. Without any assumption, the answer is no, because the message may sit in the set forever. Chapter 10 adds *fairness*. Its simplest form, weak fairness, assumes that an action which stays enabled from some point on eventually takes a step. Under weak fairness on delivering *each* message (`\A m : WF_vars(Deliver(m))`), a message that stays in the set must eventually be taken, and loss is no longer free. Fairness on "some delivery" is not enough: it lets one message wait forever while others are taken.
+There is one place where this stops being true, and chapter 10 lives there. The question "must the message *eventually* arrive?" is not an invariant. Without any assumption, the answer is no, because the message may sit in the set forever. Chapter 10 adds *fairness*. Its simplest form, weak fairness, assumes that an action which stays enabled from some point on eventually takes a step. Under weak fairness on delivering *each* message (`\A m : WF_vars(Deliver(m))`), a message that stays in the set must eventually be taken, and loss is no longer free. Fairness on "some delivery" is not enough when delivered messages stay in the set or new ones keep arriving: some delivery is then always possible, so one message can wait forever while others are taken.
 
 :::math src=chapters/08-messages/specs/LossyFairLink.tla
-Three runs of one message over a set network, each checking `Arrives` ("the message eventually arrives"); a verdict of "property" means TLC found a behavior that breaks it. Without fairness, the verdict is {{fact 08-messages/specs/FairLink.unfair.live verdict}}: the message may sit in the set forever, which is free loss. With weak fairness on delivering it (there is only one message, so that is fairness per message), it is {{fact 08-messages/specs/FairLink.live verdict}}: a message that stays deliverable must be delivered. With fairness and an explicit `Lose` action, it is {{fact 08-messages/specs/LossyFairLink.live verdict}} again. Once fairness forbids free loss, a lossy network needs an explicit `Lose`.
+Three runs of one message over a set network, each checking `Arrives` ("the message eventually arrives"); a verdict of "property" means TLC found a behavior that breaks it. Without fairness, the verdict is {{fact 08-messages/specs/FairLink.unfair.live verdict}}: the message may sit in the set forever, which is free loss. With weak fairness on sending it and on delivering it (there is only one message, so that is fairness per message), it is {{fact 08-messages/specs/FairLink.live verdict}}: a message that stays deliverable must be delivered. With fairness and an explicit `Lose` action, it is {{fact 08-messages/specs/LossyFairLink.live verdict}} again. Once fairness forbids free loss, a lossy network needs an explicit `Lose`.
 :::
 
 You do not need fairness yet. You need the warning: when you add fairness in chapter 10, check that you have not quietly made your network reliable.
@@ -109,10 +109,10 @@ The ledger's. The network did nothing a real network does not do, and the app di
 
 When should a receive step take its message out of the set, then? When something in the real system makes a second delivery impossible, and you can name it. "We use TCP" is not enough on its own: TCP stops duplicate packets inside one connection, but a client that reconnects and resends, or a server that crashes after receiving and before acting, produces a second delivery that TCP never sees.
 
-So the set network gives you three faults for the price of one variable. Removal on receive is the one switch you control: take the message out, and you have said "this channel never duplicates". Say that only when you can name the mechanism that makes it true.
+So the set network gives you three faults for the price of one variable. Removal on receive is the one switch you control: take the message out, and you have said "this channel never duplicates".
 
 :::did-not-show
-One top-up (`N = 1`), so nothing here shows reordering between two top-ups. No acknowledgements, retries or ledger crashes: each would add behaviors, and none can remove the double credit. Loss is free only for invariants. Whether a top-up is eventually credited is a liveness question this lesson does not check, and without fairness its answer is no.
+One top-up (`N = 1`), so nothing here shows reordering between two top-ups. No acknowledgements, retries or ledger crashes: each would add behaviors, and none can remove the double credit. Loss is free only for invariants about the endpoints. Whether a top-up is eventually credited is a liveness question this lesson does not check, and without fairness its answer is no.
 :::
 
 ## IN YOUR EDITOR
@@ -158,5 +158,5 @@ a: Leave the message in the set when it is received. Nothing then forbids receiv
 ```card
 id: 08-02-b
 q: Why does adding an explicit Lose action never make an invariant about the sender and receiver fail?
-a: Any behavior with a lost message matches one where the message stays in the set and is never taken, with the same endpoint states. Loss only matters once fairness says messages must arrive.
+a: Any behavior with a lost message matches one where the message stays in the set and is never taken, with the same endpoint states. Loss matters for a property that mentions the network, and once fairness says messages must arrive.
 ```

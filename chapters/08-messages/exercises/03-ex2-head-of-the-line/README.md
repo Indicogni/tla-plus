@@ -13,7 +13,7 @@ A teammate replaced 08-01's set with a sequence and wrote in the pull request: "
 
 1. Run `./tla check 08-03-ex2`. Read the trace: from which position of `chan` does each `Apply` take its version?
 2. Change gap g1 so that `Apply` takes only the version at the front of the sequence.
-3. Run the check until it passes with both witnesses, `LatestApplied` and `AllDelivered`.
+3. Run the check until it passes with both witnesses, `LatestApplied` and `AllDelivered`. If `./tla` says TLC threw an unexpected exception, read the raw log it names: TLC's own explanation is there.
 
 Then write two sentences for the pull request: what made the teammate's sequence reorder, and what your version assumes about the real network.
 

@@ -42,6 +42,8 @@ Call(f) ==
 Distance(f) == IF f > floor THEN f - floor ELSE floor - f
 
 \* The call the car is heading for: the nearest one. The one changed place.
+\* With three floors the only tie is at floor 2, between floors 1 and 3.
+\* CHOOSE settles it the same way every time; TLC picks floor 1.
 Target == CHOOSE f \in Range(queue) : \A g \in Range(queue) : Distance(f) <= Distance(g)
 
 \* The car moves one floor toward its target.
@@ -63,7 +65,9 @@ Next ==
     \/ Move
     \/ Arrive
 
-\* The last conjunct: the car does not stop while it can still move.
+\* The last conjunct: the system does not stop while a real step is possible.
+\* Call is part of Next, so when no floor is waiting it also makes someone
+\* press a button.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 
 \* Safety: a floor waits at most once, so the queue never outgrows the building.

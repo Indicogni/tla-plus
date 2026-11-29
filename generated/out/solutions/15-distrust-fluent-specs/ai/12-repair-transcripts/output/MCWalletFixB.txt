@@ -1,0 +1,12 @@
+solutions/15-distrust-fluent-specs/ai/12-repair-transcripts/output/MCWalletFixB  MCWalletFixB.cfg  (MaxAttempts=2)
+parse ok
+model check: invariant NotLostThenSlow violated; trace has 7 states (6 steps); 25 distinct states
+expected outcome met: violation NotLostThenSlow
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       client = "idle", reqs = 0, reps = 0, charges = 0, attempts = 0
+  2  Send       client: "idle" -> "waiting", reqs: 0 -> 1, attempts: 0 -> 1
+  3  Charge     reqs: 1 -> 0, reps: 0 -> 1, charges: 0 -> 1
+  4  LoseReply  reps: 1 -> 0
+  5  Timeout    client: "waiting" -> "timedout"
+  6  Retry      client: "timedout" -> "waiting", reqs: 0 -> 1, attempts: 1 -> 2
+  7  Timeout    client: "waiting" -> "timedout"

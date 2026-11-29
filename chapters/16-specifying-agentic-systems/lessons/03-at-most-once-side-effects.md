@@ -26,10 +26,10 @@ The naive loop, `ToolEffects.naive.cfg`, makes a new key for every send. The ser
 id: a
 kind: choice
 prompt: The naive loop retries after a timeout with a new key. Can TLC find a run that charges twice?
-choice: x | No: a timeout means the first request failed, so only the retry charges. | misc=timeout-means-failed
-choice: y | Yes. | correct
+choice: x | Yes: the first request can still be charged after the agent has given up on it. | correct
+choice: y | No: a timeout means the first request failed, so only the retry charges. | misc=timeout-means-failed
 choice: z | No: the agent waits for the first reply before it sends again. | misc=assumes-atomic-steps
-feedback: x | A timeout is the agent's opinion about time. It says the reply has not arrived yet, not that the request did nothing. In this model the first request is still on its way when the agent gives up on it.
+feedback: y | A timeout is the agent's opinion about time. It says the reply has not arrived yet, not that the request did nothing. In this model the first request is still on its way when the agent gives up on it.
 feedback: z | That is what the agent would like. Timeout exists so that it does not wait forever, and after a timeout it sends again while the first request may still be in flight.
 ```
 
@@ -40,10 +40,10 @@ id: b
 kind: choice
 prompt: The key lives in memory, the service deduplicates, and now the agent can crash. What does TLC report?
 choice: x | No violation: the agent reuses its key, so the service drops the repeat. | misc=memory-survives-crash
-choice: y | A violation of AtMostOnce. | correct
-choice: z | No violation: two attempts are too few for a crash to matter. | misc=blames-small-model
+choice: y | No violation: two attempts are too few for a crash to matter. | misc=blames-small-model
+choice: z | A violation of AtMostOnce, with one crash between the two sends. | correct
 feedback: x | It reuses the key it remembers. After a crash it remembers nothing, so the next send carries a key the service has never seen.
-feedback: z | One crash between the two sends is enough. Count the steps: send, the service charges, crash, send with a new key, the service charges again.
+feedback: y | One crash between the two sends is enough. Count the steps: send, the service charges, crash, send with a new key, the service charges again.
 ```
 
 ## LAB
@@ -53,7 +53,7 @@ feedback: z | One crash between the two sends is enough. Count the steps: send, 
 
 The variants are cfgs of the same module. `base` is the fixed design: the key is written to a durable log before the first send, the agent can crash, the service deduplicates, and the agent may send twice. `naive-crash` and `memory-crash` change only where the key lives, `no-dedupe` only the service, and `no-retry` only the number of sends (`MaxAttempts = 1`). `naive` and `memory` are the commits' worlds, which also turn crashes off. Before you switch, predict whether a state with `charges = 2` will appear.
 
-Or in the terminal, where `./tla check 16-03` runs every `ToolEffects` cfg and then the exercises:
+Or in the terminal. `./tla check 16-03` runs the exercises, then each `ToolEffects` cfg whose result this page quotes; these two are the commits' worlds:
 
 ```sh
 ./tla check chapters/16-specifying-agentic-systems/specs/ToolEffects.naive.cfg
@@ -72,7 +72,7 @@ A violation, again with a trace of {{fact 16-specifying-agentic-systems/specs/To
 
 ## REASON
 
-If you picked "a timeout means it failed", you are in good company: many retry loops are written on that belief. Look at what the agent knows when its timer fires. Its request may have been lost (this model has no loss; see below). It may have been processed, with the reply still travelling back. It may still be in a queue somewhere, not yet processed. The agent cannot tell these apart, and two of the three end in a charge. A retry after a timeout is a second request, and only something the service can recognise makes it the *same* request.
+If you picked "a timeout means it failed", look at what the agent knows when its timer fires. Its request may have been lost (this model has no loss; see below). It may have been processed, with the reply still travelling back. It may still be in a queue somewhere, not yet processed. The agent cannot tell these apart, and two of the three end in a charge. A retry after a timeout is a second request, and only something the service can recognise makes it the *same* request.
 
 That something is the idempotency key. It turns "charge this card" into "charge this card for intent 7". The service keeps a table of keys it has processed, and a request with a known key changes nothing. Now the property depends on two parties keeping a contract: the agent sends the same key for the same intent, every time; the service honours it.
 
@@ -99,7 +99,7 @@ One send cannot charge twice: there is only one request. Two sends can, and ever
 Not on its own. Between the answer "not yet" and the retry, the first request can still arrive and be charged: a check followed by an act, with the world free to move in between. A status query helps the agent decide whether a retry is needed. Only help from the side that performs the effect, such as deduplication by key, makes a retry harmless.
 :::
 
-The last constant is the one people forget. `ServiceDedupes` is not the agent's decision; it belongs to whoever runs the payment service. Writing it as a constant forces the question into the open, and `ToolEffects.nodedupe.cfg` gives the answer: with the fixed design and a service that does not deduplicate, `AtMostOnce` is violated in a trace of {{fact 16-specifying-agentic-systems/specs/ToolEffects.nodedupe trace_states}} states. The key is sent faithfully, and nobody reads it.
+`ServiceDedupes` is not the agent's decision; it belongs to whoever runs the payment service. Writing it as a constant forces the question into the open, and `ToolEffects.nodedupe.cfg` gives the answer: with the fixed design and a service that does not deduplicate, `AtMostOnce` is violated in a trace of {{fact 16-specifying-agentic-systems/specs/ToolEffects.nodedupe trace_states}} states. The key is sent faithfully, and nobody reads it.
 
 :::math src=chapters/16-specifying-agentic-systems/specs/ToolEffects.tla
 `AtMostOnce` is a property of the agent *and* the service. A constant such as `ServiceDedupes` is how a spec names an assumption about a part it does not control: each cfg fixes one world, and the verdict holds only in that world. A design whose correctness changes with an environment constant has a dependency, and the constant is where the dependency is written down.
@@ -110,7 +110,7 @@ The models had one intent, `MaxAttempts = 2`, at most one key per attempt, and n
 :::
 
 :::doesnt-buy
-Retrying until a reply arrives, over a network that eventually delivers, gives at-least-once. Never retrying gives at-most-once: `ToolEffects.noretry.cfg` (the `no-retry` variant) passes, and its witness `GaveUpButCharged` is a run in which the agent gives up and tells its user the charge failed while the card was charged. A bounded retry that can give up, like this model's, promises neither. No liveness property was checked here. There is no exactly-once effect without help from the side that performs it: a service that deduplicates by key, or a transaction you can commit together with your record of the intent. `ToolEffects.nodedupe.cfg` shows the agent alone cannot close the gap. The checks also do not show that your payment provider really deduplicates, or for how long. That is a fact about their system, to be read in their contract and tested, not assumed.
+Retrying until a reply arrives, over a network that eventually delivers, gives at-least-once. Never retrying gives at-most-once, with or without deduplication: one send is one request, and the service charges a request once. `ToolEffects.noretry.cfg` (the `no-retry` variant) finds no violation in {{fact 16-specifying-agentic-systems/specs/ToolEffects.noretry distinct}} distinct states, and its witness `GaveUpButCharged` is a run in which the agent gives up and tells its user the charge failed while the card was charged. A bounded retry that can give up, like this model's, promises neither. No liveness property was checked here. There is no exactly-once effect without help from the side that performs it: a service that deduplicates by key, or a transaction you can commit together with your record of the intent. `ToolEffects.nodedupe.cfg` shows the agent alone cannot close the gap. The checks also do not show that your payment provider really deduplicates, or for how long. That is a fact about their system, to be read in their contract and tested, not assumed.
 :::
 
 ## IN YOUR EDITOR
@@ -125,7 +125,7 @@ The fixed design, with crashes on, the service deduplicating, every action firin
 
 {{output 16-specifying-agentic-systems/specs/ToolEffects}}
 
-For your own agent, list every tool with a side effect outside your system: payments, emails, tickets, deployments. For each, write down where its key lives, whether that place survives every failure your process survives, and what the other side promises to do with it. A tool with no answer to the last question can be at-least-once (retry until a reply) or at-most-once (never retry), and you should choose which on purpose. Do this in `my-system/` (a private repository). Don't paste your harness, prompts or tool list into third-party AI tools without your organisation's approval (see 00-04).
+For your own agent, list every tool with a side effect outside your system: payments, emails, tickets, deployments, and answer the four questions of the optional Practice item below for each. A tool whose other side promises nothing about a repeated key can be at-least-once (retry until a reply) or at-most-once (never retry), and you should choose which on purpose. Do this in `my-system/` (a private repository; see 00-04 before you share any of it).
 
 ## PRACTICE
 
@@ -135,7 +135,7 @@ For your own agent, list every tool with a side effect outside your system: paym
 
 **Mixed.** A lookup tool behind a network that loses messages, and an agent that waits for a reply that never comes.
 
-**Your own agent (optional, self-graded).** For each tool with a side effect in an agent you run or are building, write four lines in `NOTES.md`: where its key lives, what survives a crash of your process, what the other party promises to do with a repeated key, and who could still be acting on a stale lease or approval when the effect lands. Compare with "16-03 your own agent" in `HINTS.md`.
+**Your own agent (optional, self-graded).** For each tool with a side effect in an agent you run or are building, write four lines in `NOTES.md`: where its key lives, what survives a crash of your process, what the other party promises to do with a repeated key, and who could still be acting on a stale approval when the effect lands. Compare with "16-03 your own agent" in `HINTS.md`.
 
 :::exercises
 

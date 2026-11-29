@@ -1,0 +1,12 @@
+solutions/16-specifying-agentic-systems/exercises/05-ex3-shared-budget/MCSharedBudget.overpromise  MCSharedBudget.overpromise.cfg  (Workers={w1, w2}, Budget=3)
+parse ok
+model check: invariant NeverOverspent violated; trace has 7 states (6 steps); 22 distinct states
+expected outcome met: violation NeverOverspent
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init             spent = 0, holding = (w1 :> FALSE @@ w2 :> FALSE), used = (w1 :> 0 @@ w2 :> 0)
+  2  OverReserve      holding: (w1 :> FALSE @@ w2 :> FALSE) -> (w1 :> TRUE @@ w2 :> FALSE)
+  3  OverReserve      holding: (w1 :> TRUE @@ w2 :> FALSE) -> (w1 :> TRUE @@ w2 :> TRUE)
+  4  OverpromiseNext  spent: 0 -> 1, holding: (w1 :> TRUE @@ w2 :> TRUE) -> (w1 :> FALSE @@ w2 :> TRUE), used: (w1 :> 0 @@ w2 :> 0) -> (w1 :> 1 @@ w2 :> 0)
+  5  OverReserve      holding: (w1 :> FALSE @@ w2 :> TRUE) -> (w1 :> TRUE @@ w2 :> TRUE)
+  6  OverpromiseNext  spent: 1 -> 2, holding: (w1 :> TRUE @@ w2 :> TRUE) -> (w1 :> FALSE @@ w2 :> TRUE), used: (w1 :> 1 @@ w2 :> 0) -> (w1 :> 2 @@ w2 :> 0)
+  7  OverReserve      holding: (w1 :> FALSE @@ w2 :> TRUE) -> (w1 :> TRUE @@ w2 :> TRUE)

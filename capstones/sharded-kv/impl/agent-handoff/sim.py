@@ -6,8 +6,9 @@
     ./tla validate capstones/sharded-kv/impl/agent-handoff/shardkv_agent.py --seed 9
 
 Given that path, ./tla lints this folder before it runs anything, and the
-agent's code runs only when you ask for it. Run delegated or AI-written code
-inside the dev container.
+agent's code runs only when you ask for it. The lint catches mistakes; it is
+not a sandbox. Read delegated or AI-written code before you run it, and run
+it inside the dev container.
 """
 
 import os

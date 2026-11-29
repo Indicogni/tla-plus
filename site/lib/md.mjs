@@ -517,7 +517,7 @@ function renderBlocks(lines, ctx) {
         const src = info.kv.src ? `<span class="code-src">${escapeHtml(info.kv.src)}</span>` : '';
         out += `<div class="code" data-lang="${escapeHtml(lang)}"><div class="codebar"><span class="code-lang">${label}</span>${src}` +
           `<button type="button" class="copy" hidden>Copy</button></div>` +
-          `<pre data-ascii="${escapeHtml(text)}"><code>${html}</code></pre></div>`;
+          `<pre tabindex="0" data-ascii="${escapeHtml(text)}"><code>${html}</code></pre></div>`;
       }
       continue;
     }

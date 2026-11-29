@@ -49,7 +49,7 @@ Name two trains, `a` and `b`. What has to be true of them if both are on the tra
 
 ### rep-04 hint 3
 
-For every pair, if `pos[a]` and `pos[b]` are both `"track"`, then the two names are the same train. Write it as an implication whose conclusion is an equality.
+Use an implication over every pair. Its hypothesis is that both trains are on the track. What must its conclusion say about `a` and `b`?
 
 ### rep-05 hint 1
 
@@ -69,7 +69,7 @@ The caller who has waited longest went on hold first, so they are at the front o
 
 ### rep-06 hint 2
 
-`Head(s)` is the first element, `Tail(s)` is everything after it, and `Append(s, e)` adds `e` at the end. None of them may be applied to an empty sequence, so the action needs a guard.
+`Head(s)` is the first element, `Tail(s)` is everything after it, and `Append(s, e)` adds `e` at the end. `Head` and `Tail` are undefined on an empty sequence, so the action needs a guard; `Append` works on any sequence.
 
 ### rep-06 hint 3
 
@@ -109,11 +109,11 @@ There is a stronger form of fairness for an action that is enabled again and aga
 
 ### rep-09 hint 3
 
-Which kind of fairness still makes a promise about an action that is enabled, then not, then enabled again, for ever? Name it, and let it be the only thing you change in the gap.
+The README names two fairness prefixes. The gap uses the weak one; hint 2 describes the other. Keep the same action and the same `vars`.
 
 ### rep-10 hint 1
 
-A cfg has one keyword per line: `SPECIFICATION`, `CONSTANTS`, `INVARIANT`, `SYMMETRY`. The module's `CONSTANTS` line tells you which three names need values.
+A cfg is a list of sections, each opened by a keyword: `SPECIFICATION`, `CONSTANTS`, `INVARIANT`, `SYMMETRY`. The module's `CONSTANTS` line tells you which three names need values.
 
 ### rep-10 hint 2
 
@@ -145,4 +145,4 @@ A label marks where a step begins. Everything from one label to the next happens
 
 ### rep-12 hint 3
 
-Add one new label, on its own line, immediately before the assignment to `balance`, inside the `if`. The test and the write then become two steps, as the read and the write are in the code.
+The test uses the value the first call returned, so it belongs to the first step. The second step is the debit alone.

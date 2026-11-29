@@ -1,0 +1,6 @@
+solutions/capstones/your-system/example/RelayRestart.live  RelayRestart.live.cfg  (Events={e1, e2, e3}, DurableSeen=TRUE)
+parse ok
+model check: no violation found in 1992 distinct states (16347 generated, depth 17)
+expected outcome met: pass
+coverage: all 7 actions fired
+witness RecoveredAfterRestart reached (trace of 11 states)

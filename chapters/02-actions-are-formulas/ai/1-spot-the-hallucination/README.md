@@ -23,10 +23,10 @@ Some of the eight are fine. Some contain a line that reads like TLA+ and is not.
    ```
 
    For each block, compare the verdict with your note. A `starter state: the flaw is still there` line means the snippet is flawed and its error is the expected one. `expected outcome met: pass`, with coverage and a witness, is the evidence that TLC found no flaw in this snippet's model: no violation, every action fired, the witness reached. It does not show that the spec models the right system.
-3. Fix each flawed snippet with the smallest edit that makes it mean what the message says it means. Do not change any cfg, and do not delete actions or invariants to make an error go away: a check you weakened has stopped telling you anything. If an assistant helps you here, read its diff before running it. It must not touch any cfg (see `AGENTS.md`). Check anything it says about `./tla` output against the raw log. The full checklist is in 00-04.
+3. Fix each flawed snippet with the smallest edit that makes it mean what the message says it means. Do not change any cfg, and do not delete actions or invariants to make an error go away: a check you weakened has stopped telling you anything. A fix that narrows what a spec means can still meet its goal, so compare each fix with what the message says the spec means. If an assistant helps you here, read its diff before running it. It must not touch any cfg (see `AGENTS.md`). Check anything it says about `./tla` output against the raw log. The full checklist is in 00-04.
 4. In `NOTES.md`, write one sentence on the message: which of its claims did the tools refute, and which did they confirm?
 
-The two correct snippets each contain something that looks wrong at first sight. Flagging them as flawed is the opposite mistake, and just as costly in a review.
+The two correct snippets each contain something that looks wrong at first sight. Flagging them as flawed is the opposite mistake: in a review, it costs a teammate time spent defending correct code.
 
 If the site's Spot the Plausible Lie lab is available on the chapter page, it walks the same eight snippets: flag the suspect lines, pick a taxonomy tag, then reveal TLC's verdict.
 

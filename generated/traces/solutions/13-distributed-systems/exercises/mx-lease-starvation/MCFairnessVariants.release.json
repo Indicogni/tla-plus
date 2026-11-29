@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/mx-lease-starvation/MCFairnessVariants.release",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "EveryClientGetsATurn"},
+  "vars": ["holder", "left"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"holder": "none", "left": 0},
+      "text": {"holder": "\"none\"", "left": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Acquire",
+      "v": {
+        "holder": {"mv": "c2"},
+        "left": 2
+      },
+      "text": {"holder": "c2", "left": "2"}
+    },
+    {
+      "n": 3,
+      "action": "Tick",
+      "v": {
+        "holder": {"mv": "c2"},
+        "left": 1
+      },
+      "text": {"holder": "c2", "left": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": true
+}

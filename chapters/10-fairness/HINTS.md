@@ -15,7 +15,7 @@ The requirement has the shape "whenever this, later that", for each process. Cha
 
 ### 10-01-ex1 hint 3
 
-For all `p` in `Procs`, `pc[p] = "waiting"` leads to `pc[p] = "cs"`. If the grader cfg fails, your formula asks something of idle processes; if `FairLock.cfg` passes, your formula is satisfied when only one process gets in, so check the quantifier.
+For all `p` in `Procs`, `pc[p] = "waiting"` leads to `pc[p] = "cs"`. If the grader cfg fails, your formula asks something of idle processes; if `FairLock.cfg` or one of the two `MCFairLock` cfgs passes, your formula speaks for only one process, so check the quantifier.
 
 ### 10-01-ex2 hint 1
 
@@ -35,11 +35,11 @@ In the last state of the trace there are calls and the car does nothing. Which o
 
 ### 10-02-ex1 hint 2
 
-One weak fairness conjunct per car action: `Move`, `Turn`, `Open` and `Close`. None on `Call`, because nobody can make people press buttons.
+Sort the five actions: which are the car's own, and which belong to the people in the building? A fairness conjunct is a promise about whoever performs the action, and the lift's controller can only keep promises about the car.
 
 ### 10-02-ex1 hint 3
 
-Add four conjuncts of the form `WF_vars(...)`, one for each of the car's actions. If `MCElevator.cfg` fails, you wrote fairness on `Call`, or something stronger than the ceiling allows.
+One weak fairness conjunct for each of the car's four actions, and none on `Call`. If `MCElevator.cfg` fails, you wrote fairness on `Call`, or something stronger than the ceiling allows.
 
 ### 10-02-ex2 hint 1
 
@@ -47,11 +47,11 @@ Say weak fairness in words first: if an `act` step that changes `vars` is possib
 
 ### 10-02-ex2 hint 2
 
-"Possible" is `ENABLED`, applied to the angle-bracket action. "At every moment from some point on" is `<>[]`. "Again and again" is `[]<>`. The two halves are joined by an implication.
+The formula is an implication: "possible, continuously" on the left, "happens, again and again" on the right. Which temporal operator says "from some point on, always", and which says "infinitely often"?
 
 ### 10-02-ex2 hint 3
 
-The left side is `<>[]` of `ENABLED <<act>>_vars`; the right side is `[]<>` of `<<act>>_vars`. TLC accepts an action inside a temporal formula only under `[]<>` or `<>[]`, so a bare `<>` in front of the action is an error. If the converse cfg fails, you wrote `[]<>` on the left, which is strong fairness.
+"Possible" is `ENABLED` applied to the angle-bracket action, and both sides talk about the angle-bracket action, not the bare one; if `MCFairLock.next.cfg` fails, check the brackets. In a temporal property TLC accepts an action only in the forms `[]<>A`, `<>[]A` and `[][A]_v`, so a bare `<>` in front of the action is an error. If a converse cfg fails, your operator assumes too much, as the strong fairness hypothesis does.
 
 ### 10-03-ex1 hint 1
 
@@ -63,7 +63,7 @@ In the loop, the waiting speaker's `TakeMic` is enabled whenever the microphone 
 
 ### 10-03-ex1 hint 3
 
-Only the conjunct on taking the microphone changes. Its hypothesis has to cover an action that is enabled once per round and never for good: lesson 10-03 named the kind of fairness with that hypothesis. In the real panel, a moderator who keeps a list of raised hands is what keeps that promise.
+The new hypothesis has to cover an action that is disabled once per round and so never enabled for good: lesson 10-03 named the kind of fairness with that hypothesis. In the real panel, a moderator who keeps a list of raised hands is what keeps that promise.
 
 ### 10-03-ex2 hint 1
 
@@ -71,11 +71,11 @@ Never put fairness on `GetHungry`: the ceiling forbids it, and it would make eve
 
 ### 10-03-ex2 hint 2
 
-Under weak fairness the starving philosopher's next pick-up is enabled whenever the fork lies on the table, and disabled whenever the neighbour holds it. Strengthen that action, run again, and read the next lasso the same way: it may point at the other pick-up.
+In the lasso under weak fairness, find the philosopher who holds one fork and waits for the other. Its pick-up is enabled whenever that fork lies on the table and disabled whenever the neighbour holds it. Strengthen that action, run again, and read the next lasso the same way: it may point at the other pick-up.
 
 ### 10-03-ex2 hint 3
 
-Both pick-ups, `TakeFirst(p)` and `TakeSecond(p)`, need strong fairness on this table; `PutDown(p)` stays weak, because an eating philosopher can always put the forks down. Write all three with the quantifier outside.
+The two pick-ups need the same change. `PutDown(p)` does not, because an eating philosopher can always put the forks down, and only its own `PutDown` stops it. Keep the quantifier outside every conjunct.
 
 ### 10-04-ex1 hint 1
 
@@ -95,7 +95,7 @@ Replace the placeholder with a condition that the second fork, `Second(p)`, lies
 
 ### 10-04-ex2 hint 2
 
-Ask, for each of the three actions, whose decision it is: the process's own, or the lock's and the scheduler's. Fairness goes only on the second kind, and of the kind the README says the scheduler is designed to give. If `PoliteLock.progress.cfg` or `PoliteLock.floor.cfg` fails, you left something out.
+Ask, for each of the three actions, whose decision it is: the process's own, or the lock's and the scheduler's. Fairness goes only on the second kind, and only as much as the README's scheduler promises. If `PoliteLock.progress.cfg` or `MCPoliteLock.floor.cfg` fails, you left something out.
 
 ### 10-04-ex2 hint 3
 
@@ -135,7 +135,7 @@ Write `TypeOK`, `Init` and the cfg first, with `INVARIANT TypeOK` only, and run 
 
 ### 10-05-ex3 hint 3
 
-`LiveSpec` needs weak fairness on `Enter(p)` and `Leave(p)` for every process, and none on `TakeTicket`. A waiting process whose number is being served stays able to enter until it does, because nothing else changes `serving` while nobody is inside. The cfg names `LiveSpec`, the constants, `TypeOK`, `Mutex` and `NoStarvation`.
+Which action is a process deciding to ask, and which are the lock's job? Only the lock's actions get fairness, and the ticket lock's point is that the weaker kind is enough: a waiting process whose number is being served stays able to enter until it does, because nothing else changes `serving` while nobody is inside. The cfg names `LiveSpec`, the constants, `TypeOK`, `Mutex` and `NoStarvation`.
 
 ### 10-mx hint 1
 
@@ -147,7 +147,7 @@ The point of `turn` is politeness: when both want in, the last one to write `tur
 
 ### 10-mx hint 3
 
-The value `SetTurn(p)` writes is the one thing to change: a polite process hands the turn away rather than taking it. Once both processes have written `turn`, the waiting process's `Enter` stays enabled until it happens, which is why weak fairness is enough.
+The value `SetTurn(p)` writes is the one thing to change: a polite process hands the turn away rather than taking it. When the other process next writes `turn`, it hands the turn to the waiter, and from then on the waiter's `Enter` stays enabled until it happens, which is why weak fairness is enough.
 
 ### 10-review hint 1
 
@@ -167,7 +167,7 @@ The assistant's own cfg is the one to run. Read its lasso: in which states of th
 
 ### 10-ai1 hint 2
 
-The waiting train's `Enter` is enabled once per round and disabled while the other train is on the section. Weak fairness asks for continuous enabling. Lesson 10-03 is the fix.
+The waiting train's `Enter` is disabled once per round, while the other train is on the section, and enabled in between. Weak fairness asks for continuous enabling. Lesson 10-03 is the fix.
 
 ### 10-ai1 hint 3
 
@@ -179,7 +179,7 @@ For each fairness conjunct in `Spec`, write who would have to keep the promise. 
 
 ### 10-ai2 hint 2
 
-The brief describes a preemptive scheduler, which is designed to give weak fairness to what it does: running a ready job, and finishing a running one. That is an assumption to write down, not a law of nature, but it is the one this system makes. It gives nothing to the clients. Write exactly that, and nothing on the two `Submit` actions.
+The brief describes a preemptive scheduler. Which of the five actions does it perform, and which kind of fairness does the scheduler's promise in lesson 10-05's table give them? It promises nothing about the clients.
 
 ### 10-ai2 hint 3
 
@@ -229,19 +229,19 @@ Run `Liveness` with no fairness and read the lasso. Then work one lasso at a tim
 
 ### 10-02 check your explanation
 
-**A good answer:** "`HandWF(act)` says: if `<<act>>_vars` is enabled at every moment from some point on, it happens infinitely often. The two cfgs show `HandSpec` and `WFSpec` allow the same behaviors of `FairLock`, so my operator means `WF_vars` there. The angle brackets matter in general: without them a stuttering step could count as taking the action; in `FairLock` every `Acquire` and `Release` changes `pc`, so TLC could not tell the difference here. TLC compared the two only on this two-process lock, not on every spec."
+**A good answer:** "`HandWF(act)` says: if `<<act>>_vars` is enabled at every moment from some point on, it happens infinitely often. The cfgs show that `HandSpec` and `WFSpec` allow the same behaviors of `FairLock`, and so do `HandNextSpec` and `WFNextSpec`. The angle brackets matter: without them a stuttering step counts as taking `Next \/ UNCHANGED vars`, and `MCFairLock.next.cfg` fails. On `Acquire` and `Release` alone TLC could not tell, because every one of those steps changes `pc`. TLC compared the operators only on this two-process lock, not on every spec."
 
-**A weak answer:** "I wrote the definition from the lesson and both cfgs passed." It does not explain the definition, or say what the two cfgs show together that neither shows alone.
+**A weak answer:** "I wrote the definition from the lesson and all the cfgs passed." It does not explain the definition, or say what each pair of cfgs shows that one direction alone does not.
 
 ### 10-03 check your explanation
 
-**A good answer:** "Weak fairness failed because a hungry philosopher's pick-up is enabled whenever its fork is on the table and disabled whenever a neighbour holds it: infinitely often, never continuously. Strong fairness on `TakeFirst` and `TakeSecond` forces those pick-ups; `PutDown` stays weak because an eating philosopher can always put down. Nothing forces anyone to get hungry, and the ceiling cfg checks that. The pass assumes something like a waiter who remembers who has been waiting; no ordinary scheduler gives strong fairness."
+**A good answer:** "Weak fairness failed because a waiting philosopher's next pick-up is enabled whenever its fork is on the table and disabled whenever a neighbour holds it: infinitely often, never continuously. Strong fairness on `TakeFirst` and `TakeSecond` forces those pick-ups; `PutDown` stays weak because an eating philosopher can always put down. Nothing forces anyone to get hungry, and the ceiling cfg checks that. The pass assumes something like a waiter who remembers who has been waiting; no ordinary scheduler gives strong fairness."
 
 **A weak answer:** "WF wasn't enough so I used SF." It does not say why weak fairness failed, which actions needed the change, or what the strong fairness assumes about the table.
 
 ### 10-04 check your explanation
 
-**A good answer:** "Under weak fairness on `Acquire` and `Release`, which is what a preemptive time-slicing scheduler is designed to give and still an assumption, `B` starves: `A` keeps asking again, and `B`'s polite `Acquire` is enabled only in the moments when `A` is idle. `SFSpec` hid that by assuming a scheduler that eventually runs `B`, and keeps doing so, if `B` is runnable infinitely often, and by forcing everyone to keep asking. `Progress` still holds, so the lock is used; the bug is who uses it. TLC checked one foreground process and one background job; the fix is a design change, not a conjunct."
+**A good answer:** "Under weak fairness on `Acquire` and `Release`, the scheduler's promise and still an assumption, `B` starves: `A` keeps asking again, and `B`'s polite `Acquire` is enabled only in the moments when `A` is idle. `SFSpec` hid that by assuming strong fairness on `B`'s `Acquire`: a scheduler that eventually runs `B`, and keeps doing so, if `B` is runnable infinitely often. Its strong fairness on `Request` forces everyone to keep asking, an assumption of its own that this pass did not need. `Progress` still holds, so the lock is used; the bug is who uses it. TLC checked one foreground process and one background job; the fix is a design change, not a conjunct."
 
 **A weak answer:** "With WF it fails and with SF it passes, so SF is needed." It reads the stronger assumption as the answer instead of as the thing that hid the bug.
 

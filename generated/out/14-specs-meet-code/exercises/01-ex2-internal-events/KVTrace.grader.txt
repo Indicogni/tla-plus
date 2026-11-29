@@ -1,5 +1,9 @@
 14-01-ex2  KVTrace.grader.cfg  (Keys={"a", "b"}, Vals={1, 2})
 parse ok
-model check: no violation found in 3 distinct states (3 generated, depth 3)
-trace validation: the spec followed entries 1 to 2; entry 3 of 4 is the first it cannot match (trace-rejected at=3)
-expected outcome met: trace-rejected at=3
+model check: deadlock reached; trace has 3 states (2 steps); 3 distinct states
+trace validation: the spec stopped after matching 2 entries of 4, and with deadlock checking on, TLC reports that dead end as a deadlock
+expected outcome met: deadlock
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      store = [a |-> 0, b |-> 0], up = TRUE, l = 0
+  2  MatchPut  store: [a |-> 0, b |-> 0] -> [a |-> 1, b |-> 0], l: 0 -> 1
+  3  MatchPut  store: [a |-> 1, b |-> 0] -> [a |-> 2, b |-> 0], l: 1 -> 2

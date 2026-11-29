@@ -23,7 +23,7 @@ The message says more invariants mean more chances to catch a regression. Measur
 
    `RetryQueueProps.cfg` stops on one candidate. The six `MCMutants` cfgs stop on the name `Kept`, which you write in step three. Read the warning TLC prints about another candidate.
 2. Sort the ten into four piles: false of the real queue (too strong), a claim about the constants rather than the states, a restatement of what `TypeOK` already says, and the rest. For the rest, read `MCMutants.tla` and guess which mutant each one kills.
-3. In `output/RetryQueueProps.tla`, below the ten, define `Kept` as the conjunction of the candidates worth keeping. Keep a candidate only if some mutant needs it. In `output/RetryQueueProps.cfg`, replace the ten `INVARIANT` lines with one for `Kept`, after `TypeOK`. In `NOTES.md`, under 15-03, write one line per candidate: kept, because it kills which mutant; or dropped, and which pile it came from. The checks cannot grade this part: a `Kept` that also carries the noise passes every cfg.
+3. In `output/RetryQueueProps.tla`, below the ten, define `Kept` as the conjunction of the candidates worth keeping. Keep a candidate only if it is true of the real queue and kills at least one mutant (item 4 of the course's checklist in 15-03). In `output/RetryQueueProps.cfg`, replace the ten `INVARIANT` lines with one for `Kept`, after `TypeOK`. In `NOTES.md`, under 15-03, write one line per candidate: kept, because it kills which mutant; or dropped, and which pile it came from. The checks cannot grade this part: a `Kept` that also carries the noise passes every cfg.
 
    <details>
    <summary>Write something before opening: you have deleted invariant lines from a cfg to turn red into green. Why is this not agent 2's move in 15-05?</summary>

@@ -5,7 +5,7 @@ This is `impl/agent-handoff/GIVEN-CONTRACT.md` with the gaps the agent used clos
 
 ## What the service does
 
-Each key lives on one node, its owner. A controller keeps the shard map and moves keys between nodes. A client may send a put or a get to any node. The node that serves the key answers; every other node refuses, reads included. A move must not lose or invent a value, and a client must never get answers about one key from two nodes, or from a node the shard map does not name.
+Each key lives on one node, its owner. A controller keeps the shard map and moves keys between nodes. A client may send a put or a get to any node. The node that serves the key answers; every other node refuses, reads included. A move must not lose or invent a value, and a client must never get an answer about a key from a node the shard map does not name at that moment, so never from two nodes at once.
 
 ## Files and owners
 
@@ -28,9 +28,9 @@ A pull request that changes a file in the first four rows is a change to the con
 | move `k` to `dst` | `BeginMove(k, dst)`: `k \in serving[owner[k]]` and `dst # owner[k]` | the owner stops serving `k` before the copy leaves; the map names `dst`; the copy carries the next config version |
 | a copy arrives | `Install(m)`: `m.ver > installed[m.to][m.key]` | the destination takes the value, records the version, and serves the key |
 
-A request that is not carried out is refused and changes nothing. **No node answers a get for a key it does not serve, even from a copy it believes is current.** The reason: the old owner cannot know when the new owner has accepted a write, so its copy can be stale the moment the copy lands, and no message it might wait for closes that window.
+A request that is not carried out is refused and changes nothing. **No node answers a get for a key it does not serve, even from a copy it believes is current.** The reason: in this protocol the new owner takes writes as soon as the copy lands, so the old owner's copy can be stale from that moment, and a notice sent after landing (such as a `landed` message) always arrives too late. Closing that window would need the new owner to wait for the old one, which is a different spec.
 
-The guards in this table are the formulas in `ShardedKV.tla`. Where a comment and a formula disagree, the formula is the contract.
+The guards in this table are the formulas in `ShardedKV.tla`, except `BeginMove`'s `version < MaxMoves`, which bounds the model only (see "Model bounds are not product limits"). Apart from that conjunct, where a comment and a formula disagree, the formula is the contract.
 
 ## Properties
 
@@ -52,10 +52,10 @@ Your project's CI runs these, with networking disabled:
 
 1. `./tla check capstones/sharded-kv/spec`: every cfg meets its goal.
 2. `./tla validate --log <f>` reports "trace accepted" for every committed log of the implementation.
-3. `./tla validate <impl> --seed k` reports "trace accepted" for every seed in 1 to 200. The set must include at least one run in which an old copy reaches a node that has given the key away, one in which an old copy reaches the key's owner while a newer copy is on its way there, and one in which a key moves while a client is waiting on it. For the committed scheduler, seed 313 has the first two (implementation A ignores both copies), and seed 12 has the first.
+3. `./tla validate <impl> --seed k` reports "trace accepted" for every seed in 1 to 400. The set must include at least one run in which an old copy reaches a node that has given the key away, one in which an old copy reaches the key's owner while a newer copy is on its way there, and one in which a key moves while a client is waiting on it. For the committed scheduler, seed 313 has the first two (implementation A ignores both copies), and seed 12 has the first. The range reaches 400 because, for A, 313 is the only seed in it with the second kind.
 4. The implementer pastes no verdict into a message. The reviewer re-runs the commands and reads the raw log.
 
-The course has validated only the committed logs; running seeds 1 to 200 is the implementer's job. An acceptance covers the runs that were logged, and nothing else.
+The course has validated only the committed logs; running seeds 1 to 400 is the implementer's job. An acceptance covers the runs that were logged, and nothing else.
 
 ## Model bounds are not product limits
 
@@ -68,7 +68,7 @@ Replication inside a shard, crashes, client caches and routing, the controller's
 ## Where I expected an implementer to drift (written before the handoff)
 
 1. Reads during a move: "refuses" might be read as "refuses writes", because a frozen copy looks safe to read. Trace validation would see it, at the first read from a node that does not serve the key.
-2. The model's bounds: `MaxMoves` sits in the contract's "Model" section with no word on what it means, and could become a product limit. Trace validation would not see it: a move that never happens writes no line.
+2. The model's bounds: if the contract lists `MaxMoves` without saying what it means, it could become a product limit. Trace validation would not see it: a move that never happens writes no line.
 3. Acceptance: "the committed logs" lets one lucky run stand for the code.
 
 ## Changes after the handoff

@@ -35,7 +35,7 @@ One line each, pointing at `<System>Props.tla`.
 
 | The spec assumes | So the implementation must |
 |---|---|
-| an action is atomic | do it in one transaction, or one compare-and-set |
+| an action is atomic | do it in one atomic statement (a conditional `UPDATE`, a compare-and-set), or in one transaction that a unique key or the isolation level stops from interleaving with another; say which. At `READ COMMITTED`, a common default, one transaction does not make a read, a check and a write atomic |
 | a fairness assumption | provide the mechanism (a timer, a retry, a scheduler) |
 
 ## Acceptance

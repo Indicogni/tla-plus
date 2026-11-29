@@ -15,8 +15,10 @@ Safety ==
 
 \* >>> GAP g2 (checkpoint): laptops move one at a time. This one is a rule about steps, not states.
 \* No count goes up or down by more than one in a step. Together with the
-\* first line of Safety, which keeps the total at Laptops, that leaves one
-\* laptop moving from one place to another, or none.
+\* first line of Safety, which keeps the total at Laptops, the counts then
+\* change as if one laptop moved from one place to another, or none. The
+\* model keeps only counts, so it cannot tell such a step from two moves with
+\* the same net effect, such as a borrow and a fix in one step.
 OneAtATime ==
     [][ /\ stored' <= stored + 1 /\ stored <= stored' + 1
         /\ lent' <= lent + 1 /\ lent <= lent' + 1

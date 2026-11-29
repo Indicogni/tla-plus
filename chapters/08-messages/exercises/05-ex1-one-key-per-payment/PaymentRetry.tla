@@ -4,8 +4,8 @@
 (* A checkout pays for orders through a payment API. Requests and replies
    travel over a set network, so either can arrive twice or never. A client
    that has no reply sends the request again. The server charges once per
-   idempotency key and answers every copy. In this version the client makes a
-   new key for every try. It abstracts away amounts, card details, declines
+   idempotency key and answers every copy. As delivered, the client makes a
+   new key for every try; gap g1 is where that changes. It abstracts away amounts, card details, declines
    and timeouts: a try can be made at any moment before a reply arrives. *)
 EXTENDS Naturals
 

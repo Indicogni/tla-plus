@@ -10,7 +10,7 @@ EXTENDS ResetLinks, FiniteSets
 \* A link changes the password at most once.
 AtMostOnce == \A n \in Links : changes[n] <= 1
 
-\* At most one link works at any moment: asking for a new one kills the old.
+\* At most one link works at any moment.
 OneLiveLink == Cardinality({n \in Links : link[n] = "live"}) <= 1
 
 \* A step that changes the password uses a link that is live at that moment.
@@ -20,7 +20,7 @@ OnlyLiveLinksWork == [][LiveLinkStep]_vars
 
 \* Every live link eventually stops working, by use or by age. A link that
 \* leaks (a forwarded email, a shared screen) is not usable forever. Under
-\* LiveSpec this is close to the fairness assumption itself; PROPERTIES.md
+\* LiveSpec this follows from the fairness assumption itself; PROPERTIES.md
 \* says what checking it still buys.
 LinksDie ==
     \A n \in Links : (link[n] = "live") ~> (link[n] \in {"used", "dead"})

@@ -7,7 +7,7 @@ A recap of each lesson in plain words, for when you come back later. It is not a
 
 **The idea.** A language model does not fit in a spec, but the set of things it might say does. Write a model call as a nondeterministic choice, `\E r \in Replies : …`, and TLC explores every reply in every state. That is not randomness: TLC has no dice, and the spec allows the run in which the model gives the least helpful reply every time. An API that makes no promise about its next reply is exactly an oracle.
 
-Fairness does not rescue a loop from that. Weak fairness on `Next` says only that steps keep happening, and calling the model and running a tool are steps. Weak fairness on the answer action does not help either, because the answer is disabled while the tool runs, so it is never continuously enabled. Termination comes from one of two places. A **budget**, a counter the harness owns, stops the loop whatever the model does, and needs nothing assumed about the model. Or an **assumption**, strong fairness on the answer action: a model asked infinitely often eventually answers. That one is a claim about the world. Write it down, and write down why you believe it; for a deterministic model that sees the same context every time it is false.
+Fairness does not rescue a loop from that. Weak fairness on `Next` says only that steps keep happening, and calling the model and running a tool are steps. Weak fairness on the answer action does not help either, because the answer is disabled while the tool runs, so it is never continuously enabled. Termination comes from one of two places. A **budget**, a counter the harness owns, stops the loop whatever the model says; weak fairness on `Next` still assumes that each call returns, as a call with a timeout does. Or an **assumption**, strong fairness on the answer action: a model asked infinitely often eventually answers. That one is a claim about the world. Write it down, and write down why you believe it; for a deterministic model that sees the same context every time it is false.
 
 TLC also accepts a conjunct such as `<>(phase = "done")` in the spec, and then every check of the same property passes. That is assuming the conclusion, not assuming something about the model.
 
@@ -32,10 +32,10 @@ Constants are the size of the world. Choose them by naming the bug you fear and 
 **Real mistakes.**
 
 - *A model too small for the bug.* The sticky design passes with `Budget = 1`, in {{fact 16-specifying-agentic-systems/specs/StickyApproval distinct}} distinct states. With `Budget = 2`: `invariant ApprovedEffects violated`.
-- *An invariant left as `TRUE`.* TLC warns: "The invariant ApprovedEffects is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE."
+- *An invariant left as `TRUE`.* The starter of 16-02-ex2 does this, and TLC warns: "The invariant PaidAsApproved is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE."
 - *Gating only the tools you listed.* `Risky` is a constant you chose. A dangerous tool left out of it never meets the gate.
 
-**Read more.** History variables are one of the auxiliary variables in Leslie Lamport and Stephan Merz, "Auxiliary Variables in TLA+" (2017), listed on [Lamport's TLA+ site](https://lamport.azurewebsites.net/tla/tla.html).
+**Read more.** History variables are one of the auxiliary variables in Leslie Lamport and Stephan Merz, "Auxiliary Variables in TLA+" (2017), listed on [Lamport's publications page](https://lamport.azurewebsites.net/pubs/pubs.html#auxiliary).
 
 ## 16-03 · At-most-once side effects
 
@@ -43,13 +43,13 @@ Constants are the size of the world. Choose them by naming the bug you fear and 
 
 Without such a service, an agent can choose at-most-once (never retry) or at-least-once (retry until a reply arrives, over a network that eventually delivers), not both. A bounded retry that can give up, like `ToolEffects`, promises neither. Which one is right depends on the tool: a lookup can be retried freely, a payment cannot.
 
-**A worked example.** An agent that opens pull requests can use the branch name as its key: the code host refuses a second pull request from the same branch. If the agent generates a random branch name after every restart, the key is gone with the memory that held it.
+**A worked example.** An agent that opens pull requests can use the branch name as its key: the code host refuses a second open pull request from the same branch into the same base. If the agent generates a random branch name after every restart, the key is gone with the memory that held it.
 
 **Real mistakes.**
 
 - *Reading a timeout as a failure.* The naive loop: `invariant AtMostOnce violated`, after a send, a timeout and a second send.
 - *Keeping the key in memory.* Passes without crashes; violated with them.
-- *Forgetting the other party.* With the key in a log and a service that does not deduplicate, `AtMostOnce` is violated again. An unassigned environment constant stops TLC first: "The constant parameter MaxAttempts is not assigned a value by the configuration file."
+- *Forgetting the other party.* With the key in a log and a service that does not deduplicate, `AtMostOnce` is violated again. In the starter of 16-03-ex2, a cfg without constants stops TLC at the first one it meets: "The constant parameter MaxAttempts is not assigned a value by the configuration file."
 
 **Read more.** How TLC treats constants, and how a cfg fixes one model, is in [*Specifying Systems*, chapter 14, "The TLC Model Checker"](https://lamport.azurewebsites.net/tla/book.html).
 
@@ -67,9 +67,9 @@ What the check leaves out matters as much. It does not know whether a tool's out
 
 - *Trusting the agent's own notes.* `LaunderingRouter`: `invariant NoUntrustedExec violated` through a note.
 - *Writing the requirement over labels.* It restates the guard of `Exec` and holds for every router, the laundering one included.
-- *Labelling everything untrusted.* Safe, but every command waits for a click, and reviewers who click all day stop reading. `MCCautiousRouter.cfg` passes with `EveryRunApproved`: not even the user's own request runs without approval.
+- *Labelling everything untrusted.* Safe, but every command waits for a click. `MCCautiousRouter.cfg` passes with `EveryRunApproved`: not even the user's own request runs without approval.
 
-**Read more.** The general method, a requirement stated over variables the implementation does not have, is the subject of Leslie Lamport and Stephan Merz, "Auxiliary Variables in TLA+" (2017), listed on [Lamport's TLA+ site](https://lamport.azurewebsites.net/tla/tla.html).
+**Read more.** The general method, a requirement stated over variables the implementation does not have, is the subject of Leslie Lamport and Stephan Merz, "Auxiliary Variables in TLA+" (2017), listed on [Lamport's publications page](https://lamport.azurewebsites.net/pubs/pubs.html#auxiliary).
 
 ## 16-05 · A multi-agent task board
 
@@ -82,7 +82,7 @@ From outside, the board is a queue: tasks pending, and for each finished task on
 **Real mistakes.**
 
 - *Trusting the lease holder.* `ZombieBoard`: `invariant OneWriter violated`.
-- *Fencing with the wrong comparison.* Accepting only the first token stops overwrites and stops takeovers too; a witness catches it.
+- *Fencing with the wrong comparison.* Accepting only the first token keeps a zombie's write over its replacement's, and `KeptIsLatest` catches it. Accepting only later tokens refuses the write of a lease that was never replaced, and the witness `FinishedOnFirstLease` catches it.
 - *A mapping that never moves.* It refines the queue, and passes; a witness on the mapped queue, one that needs the queue to empty, catches it.
 
-**Read more.** Refinement as implication, with a worked memory example, is in [*Specifying Systems*, chapter 5, "A Caching Memory"](https://lamport.azurewebsites.net/tla/book.html). Leases come from Cary Gray and David Cheriton, "Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency" (SOSP 1989).
+**Read more.** Refinement as implication, with a worked memory example, is in [*Specifying Systems*, chapter 5, "A Caching Memory"](https://lamport.azurewebsites.net/tla/book.html). Leases come from Cary Gray and David Cheriton, ["Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency"](https://doi.org/10.1145/74850.74870) (SOSP 1989).

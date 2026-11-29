@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Contract: the webhook relay
 
-The worked example's `CONTRACT.md`, filled in from `templates/CONTRACT.md`. This is the contract exactly as it was handed to the coding agent, and the handoff practice in `../BRIEF.md` starts from it. It is a careful contract, and it still has gaps; finding them is the practice. The version tightened after the handoff is `solutions/capstones/your-system/example/CONTRACT.md`. It sits in `solutions/` only so that it does not give the practice away: in your own `my-system/`, the tightened contract replaces this one.
+The worked example's `CONTRACT.md`, filled in from `templates/CONTRACT.md`. This is the contract exactly as it was handed to the coding agent, and the handoff practice in `../BRIEF.md` starts from it. It is a careful contract, and it still has gaps; finding them is the practice. The version tightened after the handoff is `solutions/capstones/your-system/example/CONTRACT.md`.
 
 ## What the service does
 
@@ -19,14 +19,14 @@ A shop sends each order event to a warehouse. The warehouse books stock for the 
 | `CONTRACT.md` | this file | the owner of the relay |
 | the shop sender, the warehouse receiver, their logger | the implementation | the implementer |
 
-An implementer's change touches the last row only. A change that also touches a row above it is a change to the contract, and it needs the owner's review on its own. Every owner's file is in `capstones/your-system/example/`, and the implementation lives outside it. The commit handed over is tagged `relay-handoff`.
+An implementer's change touches the last row only. A change that also touches a row above it is a change to the contract, and it needs the owner's review on its own. Every owner's file is in `capstones/your-system/example/`, and the implementation lives outside it. The owner tags the commit handed over `relay-handoff`. That tag belongs to the scenario: the course repository has none, because this handoff is canned. In your own repository, make the tag when you hand over.
 
 ## Interface
 
 | Operation | Allowed when (in `Relay.tla`) | Effect |
 |---|---|---|
 | shop sends event `e` | `Send(e)`: `e` is not shown as delivered | a copy of `e` is on its way |
-| warehouse receives `e`, not booked before | `Apply(e)`: `e` is not in the dedup table | book stock, record `e` in the dedup table, send an ack, all in one database transaction |
+| warehouse receives `e`, not booked before | `Apply(e)`: `e` is not in the dedup table | book stock and record `e` in the dedup table in one database transaction; then send an ack |
 | warehouse receives `e`, booked before | `Reack(e)`: `e` is in the dedup table | send an ack; book nothing |
 | shop receives an ack for `e` | `Confirm(e)` | show `e` as delivered |
 
@@ -45,7 +45,7 @@ Where a comment in `Relay.tla` and a formula disagree, the formula is the contra
 ## Assumptions about the environment
 
 - The network may lose, repeat and reorder any message. The implementation may not rely on order or on single delivery.
-- The shop resends every event it does not yet show as delivered, again and again with no limit, until it sees the ack. In the code this is the retry timer, and it never gives up. A resend of a copy already in flight is harmless. (`WF_vars(Send(e))` in `Relay.tla`. In the model, sending a copy that is already in the set is a stutter, so the formula only constrains states where no copy is in flight; the code needs no such knowledge.)
+- The shop resends every event it does not yet show as delivered, again and again with no limit, until it sees the ack. In the code this is the retry timer, and it never gives up. A resend of a copy already in flight is harmless. (`WF_vars(Send(e))` in `Relay.tla`; the comment above `Fairness` says why the code need not know what is in flight.)
 - A message sent again and again eventually gets through, and the receiver serves every request that reaches it. (`SF_vars` on `Apply`, `Reack` and `Confirm`.) If the network can drop every copy forever, nothing in this contract can deliver it.
 
 ## Logging plan
@@ -70,8 +70,8 @@ A build is accepted when all of these pass, in order:
 
 1. The owner's precondition, met before the handoff: `./tla check capstones/your-system/example`, then `./tla check` on each of `hand-mutants/M1-no-dedup`, `M2-confirm-on-send`, `M3-shop-forgets` and `M4-ignore-duplicates`, meets every `@expect`, with every witness reached and full coverage. This shows the checks pass on the spec. It says nothing about the build.
 2. The owner's files are unchanged: `git diff --exit-code relay-handoff -- capstones/your-system/example` prints nothing, on the implementer's branch as committed.
-3. The test harness logs every run. Every log from the harness runs counts, including the runs with faults; the implementer does not choose which logs to show. Each one is checked with `./tla validate --log <file> --spec capstones/your-system/example/RelayTrace.cfg` and reports "trace accepted". The trace cfgs also check `AtMostOnce`, `NoConfirmWithoutBooking` and `ConfirmedStays` during every replay. Because every matcher is an action of `Relay`, a log that breaks a property is rejected as a non-matching entry. The property checks during replay are a guard against someone later editing the TraceSpec, not a second line of evidence.
-4. The logs include runs with lost and repeated messages.
+3. The test harness logs every run. Every log from the harness runs counts, including the runs with faults; the implementer does not choose which logs to show. Each one is checked with `./tla validate --log <file> --spec capstones/your-system/example/RelayTrace.cfg` and reports "trace accepted". The trace cfgs also check `AtMostOnce`, `NoConfirmWithoutBooking` and `ConfirmedStays` during every replay. Every matcher is an action of `Relay`, and `RelayProps.cfg` found no behavior of `Relay` that breaks those properties, so a log that breaks one is rejected first as a non-matching entry (the comment at the top of `RelayTrace.tla`). The property checks during replay are a guard against someone later editing the TraceSpec, not a second line of evidence.
+4. The runs include lost and repeated messages. The harness's fault-injection settings show this, not the log: the code cannot see a loss.
 
 An acceptance covers the runs that were logged, and nothing else.
 

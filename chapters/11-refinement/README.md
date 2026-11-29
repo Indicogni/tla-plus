@@ -10,7 +10,7 @@ gate: true
 
 Your key-value store takes three messages to do a write: a put to the primary, a sync to the backup, an ack to the client. Your product manager describes it in one line: "a write replaces a key's value". Is the three-message protocol the same thing as that line? Not similar, not inspired by: the same thing, in every behavior the model allows, including the ones with crashes in awkward places. And in one direction: every behavior of the design is a behavior of the intent, not the other way round.
 
-This chapter turns "the same thing" into a check TLC can run. You write the one-line intent as a spec, read the abstract state off the design with a mapping, and check that the design's spec implies the intent's. You break mappings on purpose and read the traces, see why stuttering, the odd subscript from chapter 04, is what makes any of this possible, and meet the case where no mapping exists until you add a variable that remembers. Chapter 08's alternating bit protocol finally gets the intent it was built for.
+This chapter turns "the same thing" into a check TLC can run. You write the one-line intent as a spec, read the abstract state off the design with a mapping, and check that the design's spec implies the intent's. Chapter 08's alternating bit protocol finally gets the intent it was built for.
 
 ## Before you start
 
@@ -36,8 +36,7 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`. 11-03 adds a Stre
 
 - `specs/`: `AtomicKV`, `ReplicatedKV`, `ReliableChannel`, `AlternatingBit`, `TaskBoard`, and the refinement checks the lessons run, broken ones included.
 - `review/` (`11-review`): a teammate adds primary failover and checks everything except the refinement.
-- `ai/1-wrong-variable/` (`11-ai1`): an AI-written mapping for a replicated counter that parses and reads the wrong variable.
-- `ai/2-all-stutter/` (`11-ai2`): an AI-written mapping to a constant, with a passing check and a witness on the wrong side.
+- `ai/1-wrong-variable/` (`11-ai1`) and `ai/2-all-stutter/` (`11-ai2`): two AI-written mappings to judge.
 - `gate/` (`11-gate`): a write-back cache that must implement an atomic register, graded through your mapping. `gate/twin/` (`11-gate-twin`): a two-phase file save that must implement an atomic file.
 
 ## Run it
@@ -59,4 +58,4 @@ From the repository root:
 - Web version: https://indicogni.com/learn/tla-plus/11-refinement/
 - Recaps: `CONCEPTS.md`. Hints and explanation checks: `HINTS.md`. Predictions without answers: `PREDICT.md`.
 - Solutions: `solutions/chapters/11-refinement/`, including the gate references and their mutants.
-- Further reading: Martín Abadi and Leslie Lamport, "The Existence of Refinement Mappings" (1991), and Leslie Lamport and Stephan Merz, "Auxiliary Variables in TLA+" (2017). The specs and examples here are the course's own.
+- Further reading: the "Read more" lines in `CONCEPTS.md`.

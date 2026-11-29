@@ -1,0 +1,4 @@
+13-05-ex2  RaftLite.five.cfg  (Servers={s1, s2, s3, s4, s5}, MaxTerm=2, MaxLog=2)
+parse ok
+model check: no violation found in 39201 distinct states (182541 generated, depth 15)
+expected outcome met: coverage-gap Commit

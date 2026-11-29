@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "key": "solutions/02-actions-are-formulas/exercises/04-ex3-car-park/CarParkLastCarStays",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "CanLeave"},
+  "vars": ["cars", "barrier", "sign"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"cars": 0, "barrier": "down", "sign": "free"},
+      "text": {"cars": "0", "barrier": "\"down\"", "sign": "\"free\""}
+    },
+    {
+      "n": 2,
+      "action": "Arrive",
+      "v": {"cars": 0, "barrier": "up", "sign": "free"},
+      "text": {"cars": "0", "barrier": "\"up\"", "sign": "\"free\""}
+    },
+    {
+      "n": 3,
+      "action": "Enter",
+      "v": {"cars": 1, "barrier": "down", "sign": "free"},
+      "text": {"cars": "1", "barrier": "\"down\"", "sign": "\"free\""}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -10,8 +10,9 @@
 EXTENDS Naturals, FiniteSets
 
 CONSTANTS
-    Servers,    \* the cfgs use {s1, s2, s3}: the smallest cluster where a
-                \* majority survives one silent server
+    Servers,    \* LeaderElection.cfg uses {s1, s2, s3}, the smallest cluster
+                \* where a majority survives one silent server; the grader
+                \* uses four, where "at least half" is not a majority
     MaxTerm     \* the cfgs use 2: two terms are enough for a leader of an
                 \* old term to meet a leader of a new one
 

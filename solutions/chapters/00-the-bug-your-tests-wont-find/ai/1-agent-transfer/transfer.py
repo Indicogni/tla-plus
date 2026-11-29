@@ -6,9 +6,11 @@ The agent's version read the source balance, then wrote back a value computed
 from that read. Another transfer could slip in between and its debit was lost.
 Here one lock per ledger covers the read, the check, the debit and the credit,
 so no other transfer on the same ledger can run between them. Transfer.tla in
-this folder models exactly this design, and TLC finds no NoFreeMoney violation
-in it for the model's constants (two transfers, Start = 100, Amt1 = 30,
-Amt2 = 50).
+this folder models the lock around the read and the debit, and TLC finds no
+NoFreeMoney violation in it for the model's constants (two transfers,
+Start = 100, Amt1 = 30, Amt2 = 50). The model credits in one step and leaves
+out the target's balance, so it does not check that the credit is under the
+lock too (see ANSWER.md).
 
 The lock only helps while every writer goes through transfer() in this one
 process. Several processes or machines need the database to serialize the

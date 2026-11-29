@@ -27,7 +27,7 @@ You asked an AI assistant to make the nightly checks faster. It returned `output
 4. Fix the symmetry set in `output/MCTaskBoardDeps.tla` so that the known bug is visible again, and keep as much of the reduction as is sound. The goal line cannot judge soundness for you: a set that still permutes `First` or `Second` with another task can bring the bug back and still be unsound. Check each set you keep against the definition, not against the verdict.
 5. Write two sentences in `NOTES.md`: what the message got wrong, and which check revealed it.
 
-Be most suspicious of suggestions that make checks faster. A reduction is a claim about the spec, and TLC believes it.
+Treat any suggestion that makes a check faster as a claim to check: a reduction is a claim about the spec, and TLC believes it.
 
 Hints: `HINTS.md`, under "12-ai1 hint 1" to "hint 3". The answer is in `solutions/chapters/12-state-space-and-evidence/ai/1-faster-and-wrong/`.
 

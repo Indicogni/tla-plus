@@ -31,9 +31,9 @@ kind: choice
 prompt: TLC checks Conserved on BankTransfer, with both transfers running at once. What does it report?
 choice: x | No violation: each transfer is correct on its own, and the money only moves. | misc=assumes-atomic-steps
 choice: y | A violation: one transfer writes back a stale copy of a balance and erases the other's change. | correct
-choice: z | No violation: the transfers go in opposite directions, so their effects cancel. | misc=assumes-impossible
-feedback: x | Each transfer is correct when it runs alone, which is what your unit tests check. Together, a read in one transfer and a write in the other can land between another transfer's read and write.
-feedback: z | The amounts differ, so nothing cancels exactly; and even if they matched, the problem is not arithmetic. A write made from an old copy throws away whatever happened since the copy was taken.
+choice: z | A violation, but only if both transfers touch the same account at the same instant. | misc=race-needs-simultaneity
+feedback: x | Each transfer is correct when it runs alone, which is what your unit tests check. Together, the other transfer's write can land between one transfer's read and its write, and the late write erases it.
+feedback: z | Every step is one transfer's step; nothing happens at the same instant. What matters is what lands between a read and the write that uses it, however far apart they are.
 ```
 
 A teammate writes `specs/CoarseBankTransfer.tla`: the same two transfers, but each debit and each credit is one step, read and write together. It passes, with full coverage and both witnesses, including one in which both transfers are in flight at once.
@@ -46,7 +46,7 @@ choice: x | That it is correct: TLC checked every interleaving of the transfers.
 choice: y | Nothing: it checked a different program, one whose balance updates are indivisible. | correct
 choice: z | That it is correct as long as transfers are rare enough not to overlap. | misc=race-needs-simultaneity
 feedback: x | Every interleaving of the coarse steps, yes. Not every interleaving of the code's calls: the coarse model never lets anything happen between a read and its write, and the code does.
-feedback: z | The coarse model includes overlapping transfers; its witness shows both in flight at once. What it leaves out is overlap inside one balance update, and real code gets that whenever the scheduler switches between two calls.
+feedback: z | The coarse model includes overlapping transfers; its witness shows both in flight at once. What it leaves out is overlap inside one balance update, and real code gets that whenever another transfer's call lands between a `get` and its `put`, which a network round trip leaves time for.
 ```
 
 ## LAB
@@ -58,7 +58,7 @@ Run both models:
 ./tla check chapters/06-concurrency-is-interleaving/specs/CoarseBankTransfer.cfg
 ```
 
-Read the failing trace with the `tmp` column next to `acct`. Find the write that uses a `tmp` value which no longer matches the balance it was copied from. That write is the lost update. Then ask which step, by the other transfer, made the copy stale.
+Read the failing trace, watching `tmp` and `acct`. It prints only the values that changed, so a read that copies the number already in `tmp` shows no `tmp` at all; `./tla trace --full` shows every value. Find the write that uses a `tmp` value which no longer matches the balance it was copied from. That write is the lost update. Then ask which step, by the other transfer, made the copy stale.
 
 :::expected 06-concurrency-is-interleaving/specs/BankTransfer
 
@@ -154,11 +154,7 @@ The coarse model's run, as `./tla` prints it:
 
 {{output 06-concurrency-is-interleaving/specs/CoarseBankTransfer}}
 
-Before you trust any concurrent model, go through its actions one at a time and ask, for each: does the real system do all of this indivisibly? Name the mechanism that makes it so: a lock, a transaction, a hardware instruction, a promise in a library's documentation. If you cannot name one, split the action.
-
-A quick way to run that audit: next to each action, write the shared variables it reads and the shared variables it writes. An action that reads shared data and then writes shared data claims that nothing can come between the two. Put the mechanism that backs the claim in the action's comment, so the next reader can check it.
-
-Try it once today: pick one get-modify-put in your codebase, or in a diff an assistant gave you, and write the read/write audit next to it. Name the mechanism that keeps anything out of the gap, or say that nothing does.
+Before you trust any concurrent model, write next to each action the shared variables it reads and the ones it writes. An action that does both claims that nothing can come between them; put the mechanism that backs the claim in the action's comment, or split the action. Try the same audit on one get-modify-put in your own code, or in a diff an assistant gave you.
 
 ## PRACTICE
 
@@ -191,5 +187,5 @@ a: Nothing. The model makes each update indivisible, which the code does not. Th
 ```card
 id: 06-03-b
 q: How big should each step of a concurrency model be?
-a: As big as the implementation's real indivisible operation: one atomic hardware instruction (such as compare-and-swap), one SQL statement or transaction at an isolation level that makes it atomic, one thread-safe call. Bigger hides interleavings; smaller reports races the system rules out.
+a: As big as the implementation's real indivisible operation: one atomic hardware instruction (such as compare-and-swap), one single-row SQL update or a transaction run at SERIALIZABLE isolation, one thread-safe call. Bigger hides interleavings; smaller reports races the system rules out.
 ```

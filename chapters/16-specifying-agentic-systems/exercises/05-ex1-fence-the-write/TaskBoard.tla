@@ -104,8 +104,10 @@ KeptIsLatest == \A t \in Tasks : writes[t] > 0 => keptToken[t] = token[t]
 
 \* Witnesses: a task finished while the holder of its first, expired lease
 \* still believes it holds it, so the kept write came from the newer lease;
-\* and every task finished.
+\* a task finished on its first lease, never replaced; and every task
+\* finished.
 FinishedPastZombie ==
     \E t \in Tasks, w \in Workers : status[t] = "done" /\ lease[w] = << t, 1 >>
+FinishedOnFirstLease == \E t \in Tasks : status[t] = "done" /\ keptToken[t] = 1
 AllDone == \A t \in Tasks : status[t] = "done"
 =============================================================================

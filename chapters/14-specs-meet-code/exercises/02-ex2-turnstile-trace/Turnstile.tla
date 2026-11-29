@@ -4,8 +4,8 @@
 (* A coin-operated turnstile at a ferry pier. A coin unlocks the arm; one
    person pushes through and the arm locks again. A coin dropped while the
    arm is already unlocked is kept and changes nothing. A push against a
-   locked arm moves nothing, so it is not a step of this spec at all. It
-   abstracts away coin values, refunds and the motor. *)
+   locked arm moves nothing, so it is not a Next step: in this spec it is a
+   stuttering step. It abstracts away coin values, refunds and the motor. *)
 EXTENDS Naturals
 
 VARIABLES

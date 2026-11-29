@@ -1,0 +1,6 @@
+solutions/checkpoints/CP4-after-14/review/VersionFill  VersionFill.cfg  (Readers={r1, r2}, Prices={1, 2}, MaxWrites=3, Tombstone=TRUE)
+parse ok
+model check: no violation found in 192 distinct states (409 generated, depth 11)
+expected outcome met: pass
+coverage: all 4 actions fired
+witness NewPriceCached reached (trace of 5 states)

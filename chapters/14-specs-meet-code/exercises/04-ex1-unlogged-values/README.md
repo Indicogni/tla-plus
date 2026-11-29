@@ -28,6 +28,6 @@ Leave the four cfgs and their logs as they are.
 
 Hints: `HINTS.md`, under "14-04-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/14-specs-meet-code/exercises/04-ex1-unlogged-values/`; open it after you have a passing answer of your own.
 
-All five cfgs must meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=3" for `KVTrace.grader.cfg`, and "goal met: trace-rejected at=2" for the other three. The line below is the one to look for first; you are done when every one of them appears.
+You are done when all five cfgs meet their goals: "goal met: trace-accepted" for `KVTrace.cfg`, "goal met: trace-rejected at=3" for `KVTrace.grader.cfg`, and "goal met: trace-rejected at=2" for the other three.
 
 Done when: `./tla check 14-04-ex1` prints "goal met: trace-accepted".

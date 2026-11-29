@@ -1,0 +1,464 @@
+{
+  "v": 1,
+  "key": "solutions/13-distributed-systems/exercises/01-ex2-bring-the-coordinator-back/MCRecoverVariants.reset",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "Consistent"},
+  "vars": ["up", "coord", "part", "yes", "crashed", "net"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "working"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": false,
+        "net": {"set": []}
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"working\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "FALSE", "net": "{}"}
+    },
+    {
+      "n": 2,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "working"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"prepared\" @@ hotel :> \"working\")", "yes": "{}", "crashed": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight]}"}
+    },
+    {
+      "n": 3,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"prepared\" @@ hotel :> \"prepared\")", "yes": "{}", "crashed": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel]}"}
+    },
+    {
+      "n": 4,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {
+          "set": [
+            {"mv": "flight"}
+          ]
+        },
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"prepared\" @@ hotel :> \"prepared\")", "yes": "{flight}", "crashed": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel]}"}
+    },
+    {
+      "n": 5,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {
+          "set": [
+            {"mv": "flight"},
+            {"mv": "hotel"}
+          ]
+        },
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"prepared\" @@ hotel :> \"prepared\")", "yes": "{flight, hotel}", "crashed": "FALSE", "net": "{[kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel]}"}
+    },
+    {
+      "n": 6,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "committed",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "prepared"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {
+          "set": [
+            {"mv": "flight"},
+            {"mv": "hotel"}
+          ]
+        },
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"committed\"", "part": "(flight :> \"prepared\" @@ hotel :> \"prepared\")", "yes": "{flight, hotel}", "crashed": "FALSE", "net": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel] }"}
+    },
+    {
+      "n": 7,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "committed",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "committed"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {
+          "set": [
+            {"mv": "flight"},
+            {"mv": "hotel"}
+          ]
+        },
+        "crashed": false,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"committed\"", "part": "(flight :> \"committed\" @@ hotel :> \"prepared\")", "yes": "{flight, hotel}", "crashed": "FALSE", "net": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel] }"}
+    },
+    {
+      "n": 8,
+      "action": "NextWith",
+      "v": {
+        "up": false,
+        "coord": "committed",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "committed"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "FALSE", "coord": "\"committed\"", "part": "(flight :> \"committed\" @@ hotel :> \"prepared\")", "yes": "{}", "crashed": "TRUE", "net": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel] }"}
+    },
+    {
+      "n": 9,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "collecting",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "committed"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"collecting\"", "part": "(flight :> \"committed\" @@ hotel :> \"prepared\")", "yes": "{}", "crashed": "TRUE", "net": "{ [kind |-> \"commit\"], [kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel] }"}
+    },
+    {
+      "n": 10,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "committed"
+            ],
+            [
+              {"mv": "hotel"},
+              "prepared"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {"kind": "abort"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"aborted\"", "part": "(flight :> \"committed\" @@ hotel :> \"prepared\")", "yes": "{}", "crashed": "TRUE", "net": "{ [kind |-> \"commit\"], [kind |-> \"abort\"], [kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel] }"}
+    },
+    {
+      "n": 11,
+      "action": "NextWith",
+      "v": {
+        "up": true,
+        "coord": "aborted",
+        "part": {
+          "fn": [
+            [
+              {"mv": "flight"},
+              "committed"
+            ],
+            [
+              {"mv": "hotel"},
+              "aborted"
+            ]
+          ]
+        },
+        "yes": {"set": []},
+        "crashed": true,
+        "net": {
+          "set": [
+            {
+              "rec": {"kind": "commit"}
+            },
+            {
+              "rec": {"kind": "abort"}
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "flight"}
+              }
+            },
+            {
+              "rec": {
+                "kind": "yes",
+                "from": {"mv": "hotel"}
+              }
+            }
+          ]
+        }
+      },
+      "text": {"up": "TRUE", "coord": "\"aborted\"", "part": "(flight :> \"committed\" @@ hotel :> \"aborted\")", "yes": "{}", "crashed": "TRUE", "net": "{ [kind |-> \"commit\"], [kind |-> \"abort\"], [kind |-> \"yes\", from |-> flight], [kind |-> \"yes\", from |-> hotel] }"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

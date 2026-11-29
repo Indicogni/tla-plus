@@ -1,0 +1,8 @@
+solutions/02-actions-are-formulas/exercises/04-ex3-car-park/CarParkLastCarStays  CarParkLastCarStays.cfg
+parse ok
+model check: invariant CanLeave violated; trace has 3 states (2 steps); 3 distinct states
+expected outcome met: violation CanLeave
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init    cars = 0, barrier = "down", sign = "free"
+  2  Arrive  barrier: "down" -> "up"
+  3  Enter   cars: 0 -> 1, barrier: "up" -> "down"

@@ -12,4 +12,8 @@ Safety == TRUE                               \* GAP
 \* >>> GAP g2 (drill): every boat gets up.
 Liveness == TRUE                             \* GAP
 \* <<< GAP g2
+
+\* For your own runs of CanalLockProps.live.cfg: a witness written over the
+\* variables, so that the check needs your spec to get every boat up.
+MorningDone == \A b \in Boats : pos[b] = "above"
 =============================================================================

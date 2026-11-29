@@ -101,8 +101,9 @@ Spec == Init /\ [][Next]_vars
 NoUntrustedExec ==
     \A c \in executed : c.origin = "web" => c.approved
 
-\* Witnesses: web content really reaches a command, through a note, and runs
-\* after approval; and the user's own request runs without one.
+\* Witnesses: web content really runs after approval; a note of web content
+\* really exists; the user's own request runs without approval; and a note
+\* of the user's request is trusted.
 ApprovedWebCommand == \E c \in executed : c.origin = "web" /\ c.approved
 WebNoteSeen == \E m \in context : m.kind = "note" /\ m.origin = "web"
 UserCommandRan == \E c \in executed : c.origin = "user" /\ ~c.approved

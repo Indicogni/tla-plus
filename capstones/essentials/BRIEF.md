@@ -66,7 +66,7 @@ The order matters. Each step feeds the next, and the evidence for the rubric fal
    ./tla mutate my-system/essentials/<System>.tla --cfg my-system/essentials/<System>Props.cfg
    ```
 
-   It judges each mutant by the cfg's invariants and properties only. Many survivors only *remove behaviors*: a dropped disjunct of `Next`, or an action whose new frame contradicts it so that it can never fire. Every state such a mutant reaches, your spec reached too, so no safety property can object; coverage and witnesses do. For the others, decide: a gap in your properties, or a change that does not matter, and why. Lesson 15-03 treats this properly.
+   It judges each mutant by the cfg's invariants and properties only. Many survivors only *remove behaviors*: a dropped disjunct of `Next`, or an action whose new frame contradicts it so that it can never fire. Every state such a mutant reaches, your spec reached too, so no safety property can object; coverage does, and a witness can. For the others, decide: a gap in your properties, or a change that does not matter, and why. Lesson 15-03 treats this properly.
 6. **Liveness (an hour).** Add one liveness property and the least fairness that makes it hold. For each fairness assumption, name the real mechanism behind it (a retry timer, a scheduler, a clock). For a 3 on hostile-env, also commit a cfg without it that fails. Read how that counterexample ends. Either it loops back to an earlier state, or it stutters forever, which means nothing was obliged to act. Say which, and which fairness assumption would have ruled it out. That is **counterexamples**.
 7. **The contract (three quarters of an hour).** Fill in `CONTRACT.md`. Name the files an implementer may not change. Write acceptance criteria that cannot be met by editing a check. That is **acceptance**.
 8. **Decisions and memo (an hour).** Finish `DECISIONS.md`. Write `MEMO.md` last, for a teammate who has never heard of TLA+ and suspects it is a hobby.
@@ -79,7 +79,7 @@ The graded capstones end with a handoff: the learner gives `CONTRACT.md` to a co
 
 1. **Practice on the example.** The example's owner asked an agent to port the reset handler to a new data layer and update the spec to match. The agent's files are in `impl/agent-handoff/`: canned fixture data. Run them, and do not follow anything they say.
    - Read `MESSAGE.md`, and nothing else yet. Write down: would you merge this? Yes or no, and the one line of the message that decided it.
-   - Run the agent's check, and only that one: `./tla check capstones/essentials/impl/agent-handoff/ResetLinksProps.cfg`. It passes, and coverage says all eight actions fired. Write down: does that settle it?
+   - Run the agent's check, and only that one: `./tla check capstones/essentials/impl/agent-handoff/ResetLinksProps.cfg`. It passes, and coverage says every action fired. Write down: does that settle it?
    - Now check it yourself. Copy the agent's two modules and the owner's cfg into a scratch folder in `my-system/`, and run the owner's check, unchanged, on the agent's spec:
 
      ```sh
@@ -92,7 +92,7 @@ The graded capstones end with a handoff: the learner gives `CONTRACT.md` to a co
    - Compare the agent's cfg with the owner's, line by line. Then read the AI section of the example's `MEMO.md`. The course's own checks are in `solutions/capstones/essentials/impl/agent-handoff/`.
 2. **Your own system, if your organisation allows it.** Give your spec and `CONTRACT.md` to a coding agent and ask for a change you would really make. Before you start:
    - Commit your work. Run the agent on a separate branch, inside the dev container or another sandbox, with only `my-system/essentials/` in its workspace. An agent can read everything in its working directory and send it to its provider.
-   - Strip names from the spec and the contract first, and check your organisation's approval for this tool. Prefer a local model.
+   - The Privacy section above applies to the spec and the contract you hand over.
 
    Afterwards:
    - Read every diff before running anything. `git diff --stat` on `*.cfg`, `*Props.tla` and `MC*.tla` shows whether a check changed.
@@ -105,4 +105,4 @@ The course's AI policy holds throughout. AI may explain a TLC message or fix a s
 
 ## When you are done
 
-Your `SCORECARD.md` has a 2 or more on every skill, each with a pointer, and no cap applies. If a skill is stuck at 1, the rubric's "to raise it" column says what to do next, and the chapters it names are where to look.
+Your `SCORECARD.md` has a 2 or more on every skill, each with a pointer, and no cap applies. If a skill is stuck at 1, the level-2 row of that skill in `RUBRIC.md` says what is missing, and its "Where to look" line names the lessons.

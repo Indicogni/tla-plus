@@ -5,11 +5,11 @@ Three things live here: idiom reps, the two mastery drills, and the review cards
 
 ## Idiom reps (`reps/`)
 
-A rep is one idiom, one gap, one `./tla check`, about ten minutes. Fluency is the point: when writing `EXCEPT` or a leads-to costs you nothing, your attention is free for the system you are modelling. Do a rep once you have finished the lesson in its "Do it after" column, then again a week later, faster. The lessons do not point here yet, so put the second date in your calendar.
+A rep is one idiom, one gap, one `./tla check`, about ten minutes. Fluency is the point: when writing `EXCEPT` or a leads-to costs you nothing, your attention is free for the system you are modelling. Do a rep once you have finished the lesson in its "Do it after" column, then again a week later, faster. The lessons do not link here yet: when you finish a lesson in that column, start its rep, and put the repeat in your calendar.
 
 To do a rep again, get its starter back. If your answer is not committed, `git checkout -- drills/reps/<folder>` throws it away and `git stash` puts it aside. If it is, `git log -- drills/reps/<folder>` finds the commit before it, and `git checkout <that commit> -- drills/reps/<folder>` restores the starter.
 
-AI is allowed for reps, as for Warm-up and Core practice; it will not make you faster at the thing a rep trains. If an assistant helps, read its diff: a rep made green by editing a cfg, or its `@expect` or `@witness` lines, is not done. And check its account of TLC's output against the raw log (the safe-AI checklist in lesson 00-04).
+AI is allowed for reps, as for Warm-up and Core practice. If an assistant helps, read its diff: a rep made green by editing a file the rep did not ask you to change (a cfg, except in rep-10, or any `@expect`, `@goal` or `@witness` line) is not done. And check its account of TLC's output against the raw log (the safe-AI checklist in lesson 00-04).
 
 The rows are in course order. The rep numbers are only names.
 
@@ -32,18 +32,18 @@ Each rep's README says what "done" means. Hints are in `HINTS.md`, three per rep
 
 ## Mastery drills (`mastery/`)
 
-Two timed drills, two hours each, in domains the course has not shown you. Each starts from a skeleton: the names, `Next` and the cfg headers are given, nothing else. They are meant to be graded like a gate: your spec must pass the hidden checks with every action firing and every hidden witness reached, and your properties must catch every hand mutant and every mutant the reference properties catch.
+Two timed drills, two hours each, in domains the course has not shown you. Each starts from a skeleton: the names, `Next` and the cfg headers are given, nothing else. They are graded like a gate: your spec must pass the hidden checks with every action firing and every hidden witness reached, and your properties must catch every hand mutant and every mutant the reference properties catch.
 
-**Grading is not wired yet.** `./tla` has no `--drill` option, so the grade commands below do not run, and a drill cannot yet be recorded as a mastery item on the progress page. Until they do, `./tla check drills/mastery/D1` (or `D2`, or a `twin/` folder) runs only your own cfgs, nothing hidden.
+Grade a drill with the command in the table. A pass is recorded in `./tla progress`, so the progress page can count it as one of the two mastery drills. `./tla check drills/mastery/D1` (or `D2`, or a `twin/` folder) runs only your own cfgs, nothing hidden: useful while you write, but not a grade.
 
-| Drill | Domain | Take it after | Grade (not yet available) |
+| Drill | Domain | Take it after | Grade |
 |---|---|---|---|
 | D1 | A canal lock: safety, liveness, fairness | chapter 10 | `./tla check --drill 1` |
 | D1 twin | A space station airlock | a day after D1 | `./tla check --drill 1 --twin` |
 | D2 | One hosepipe round an allotment: fairness from the mechanism, refinement | chapter 11 | `./tla check --drill 2` |
 | D2 twin | One soldering iron round a repair café | a day after D2 | `./tla check --drill 2 --twin` |
 
-No AI and no hints for the mastery drills. "If an LLM writes your invariants, the only thing you've learned is reading TLC output." The reference solutions, their fairness arguments, the hidden checks and the mutants are in `solutions/drills/mastery/`; open them only after your attempt.
+No AI and no hints for the mastery drills: if an assistant writes your invariants, the drill measures how well you read TLC's output, not how well you write properties. The reference solutions, their fairness arguments, the hidden checks and the mutants are in `solutions/drills/mastery/`; open them only after your attempt.
 
 ## Review cards (`CARDS.md`)
 

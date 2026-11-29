@@ -11,9 +11,9 @@
 EXTENDS Naturals, Sequences, FiniteSets
 
 CONSTANTS
-    Servers,    \* the cfgs use {s1, s2, s3}: a majority can lose a member
-    MaxTerm,    \* the cfgs use 2: a second leader can meet the first one's log
-    MaxLog      \* the cfgs use 2: two entries, so one can conflict and one agree
+    Servers,    \* RaftLite.cfg uses {s1, s2, s3}: a majority can lose a member
+    MaxTerm,    \* RaftLite.cfg uses 2: a second leader can meet the first one's log
+    MaxLog      \* RaftLite.cfg uses 2: two entries, so one can conflict and one agree
 
 Quorums == {Q \in SUBSET Servers : 2 * Cardinality(Q) > Cardinality(Servers)}
 
@@ -120,9 +120,9 @@ LogMatching ==
 StateMachineSafety ==
     \A x, y \in committed : x[1] = y[1] => x[2] = y[2]
 
-\* Witness: an entry of the second term committed on top of the first
-\* term's history. It needs two elections, replication across the change
-\* of leader, and a commit in each term's spirit.
+\* Witness: an entry of the first term and an entry of the second term are
+\* both committed. It needs two elections, and an entry of the second term
+\* replicated to a majority.
 CommittedAcrossTerms ==
     /\ << 1, 1 >> \in committed
     /\ \E i \in 1..MaxLog : << i, 2 >> \in committed

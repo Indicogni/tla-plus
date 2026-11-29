@@ -33,7 +33,7 @@ feedback: z | TLC does skip proof steps in a module it can read, and HourClock.c
 ```commit
 id: b
 kind: choice
-prompt: Which evidence can support that claim as worded?
+prompt: Which evidence can support the claim "MoneyConserved holds for every opening balance and every transfer limit" as worded?
 choice: x | TLC breadth-first search of the model with an opening balance of two and a limit of two, every action firing and the witness reached. | misc=tlc-proved-it
 choice: y | Apalache, checking every behavior of up to ten steps, with the opening balance and the limit left open instead of fixed. | misc=bounded-is-unbounded
 choice: z | A TLAPS proof, checked by the prover, of `Spec => []MoneyConserved` through an inductive invariant, with the constants left open. | correct
@@ -60,7 +60,7 @@ A parse error: SANY cannot find the module `TLAPS`. That is what the cfg expects
 :::
 
 :::reveal b
-Only the proof can carry "every opening balance and every limit", and only a proof of the shape 12-05 taught: `Init => Inv`, `Inv /\ [Next]_vars => Inv'` and `Inv => MoneyConserved`, every step accepted by the prover, for every value of the constants that the module's `ASSUME` allows. A proof of the last implication alone says nothing about the behaviors. Each of the other options can carry a narrower claim, and the evidence table below says which.
+Of these four options, only the proof can carry "every opening balance and every limit", and only a proof of the shape 12-05 taught: `Init => Inv`, `Inv /\ [Next]_vars => Inv'` and `Inv => MoneyConserved`, every step accepted by the prover, for every value of the constants that the module's `ASSUME` allows. A proof of the last implication alone says nothing about the behaviors. Each of the other options can carry a narrower claim, and the evidence table below says which.
 :::
 
 ## REASON
@@ -75,7 +75,7 @@ If you picked the TLC run, you are in the habit this chapter has been building, 
 The message says nothing about the proof. It says the TLA+ parser bundled with TLC cannot find a module that ships with TLAPS. Install TLAPS and the module is there; whether the proof steps then go through is the prover's verdict. A tool that cannot read your evidence has not refuted it. It has not checked it either.
 :::
 
-Here is the evidence table. It is the course's one canonical copy, and every `:::did-not-show` box draws on it.
+Here is the evidence table. Every `:::did-not-show` box draws on it.
 
 | Method | What it covers | Bound it leaves |
 |---|---|---|
@@ -85,7 +85,7 @@ Here is the evidence table. It is the course's one canonical copy, and every `::
 | TLAPS | unbounded proof of what is stated | none in the claim, but high effort and the spec may still be wrong |
 | Trace validation | observed runs conform to the spec | only the runs and logged variables observed |
 
-Read each row as a sentence: "this method covers X, and leaves Y unchecked". Every claim you write should be able to name its row. The Apalache row is its bounded run. Its one-step induction check of 12-05 (`--init=IndInv --length=1`) depends on no length, and leaves only the constants it was given.
+Read each row as a sentence: "this method covers X, and leaves Y unchecked". Every claim you write should be able to name its row. A TLC claim also names any view whose soundness you argued, and the fingerprint estimate of 12-01. The Apalache row is its bounded run: it considers only behaviors up to its length, and only values of the types its `@type` annotations declare. Its one-step induction check of 12-05 (`--init=IndInv --length=1`) depends on no length, and leaves only the constants it was given.
 
 Start with the proof. It has the shape 12-05 taught you.
 
@@ -118,7 +118,7 @@ None of them. The initial hour is still in range, and a step that leaves it alon
 :::
 
 :::fold Write something before opening: the Warm-up asks you to run the induction step for MoneyConserved with TLC before anyone writes a proof. Why do that first?
-Because the induction step `P /\ Next => P'` is false for a non-inductive `P`, so no prover can prove it, and a prover's failure is far harder to read than TLC's. (It can still be proved through a stronger inductive invariant; the Warm-up finds one.) TLC prints a two-state counterexample to induction in a second, and it tells you which conjunct the proof is missing.
+If `MoneyConserved` is not inductive, its induction step is false and the prover will fail, with a message far harder to read than TLC's. `MoneyConserved` can still be proved, through a stronger invariant; the Warm-up finds it. TLC prints a two-state counterexample to induction in a second, and it tells you which conjunct the proof is missing.
 :::
 
 Apalache sits between TLC and TLAPS. It translates the spec and a bounded number of steps into constraints for an SMT solver, so it can reason about whole sets of values at once instead of enumerating them. It needs the type of every variable and constant: the `@type` comments in `BankTransferTyped.tla`, which TLC reads as comments.
@@ -145,7 +145,7 @@ The last row, trace validation, is chapter 14: it checks logs of real runs again
 
 Try the table on three sentences about the bank. "No transfer overdraws an account", from a cfg with an opening balance of two: TLC BFS, bounded by those constants. "No overdraft in ten thousand random transfers": simulation, bounded by coverage nobody can measure. "No overdraft for any balance, proved": TLAPS, bounded by what the theorem states, and honest only if the proof was checked, which in this course it is not.
 
-None of these rows is "the best". A good review packet often has three: an exhaustive TLC run of small models, a simulation or bounded run of larger ones, and, for the one invariant everything depends on, an induction check, then perhaps a proof.
+None of these rows is "the best". A strong review packet can combine three: an exhaustive TLC run of small models, a simulation or bounded run of larger ones, and, for the one invariant everything depends on, an induction check, then perhaps a proof.
 
 :::did-not-show
 TLC checked the hour clock's {{fact 12-state-space-and-evidence/specs/proofs/HourClock distinct}} states and one money model with an opening balance of two and a transfer limit of two. The TLAPS proof and the Apalache commands are inputs only: the course has not run them, and makes no claim about their output. No row of the table checks that a spec describes the system you meant.

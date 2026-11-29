@@ -81,7 +81,7 @@ a { color: inherit; text-underline-offset: .18em; }
 /* Shared mono label voice */
 .lbl, .label, .kicker, .lid, .nav a, .tier, thead th, .stats dt, .feedback dt, .commit-form legend, .callout-h, .fold-k, .lab-text summary, .card-a summary, .hint summary, .ts, .toc a, .seg button, .sym, .btn, .copy, .strip-toggle, .codebar, .out figcaption { font: 600 .72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
 .lbl, thead th, .stats dt, .feedback dt, .commit-form legend, .lab-text summary, .card-a summary, .hint summary, .ts, .toc a, .seg button, .sym, .codebar, .out figcaption { color: var(--muted); }
-.lid { font-size: .8em; color: var(--accent); letter-spacing: .04em; margin-right: .5em; text-transform: none; }
+.lid { font-size: .8em; color: var(--accent); letter-spacing: .04em; margin-right: .5em; text-transform: none; white-space: nowrap; }
 /* Shared hairlines and list resets */
 :not(pre) > code, .code, .out, .commit, .lab, .ex, .card, .pn a, .resume, .opt, .seg, .sym, .toc a, .btn, .copy, .strip-toggle, .tier, .ck, .num-in, textarea { border: 1px solid var(--rule); }
 .code, .out, .commit, .card, .pn a, .resume, .opt, .num-in, textarea { border-radius: 8px; }
@@ -103,6 +103,7 @@ code, pre { font-family: var(--mono); font-size: .9em; }
 .course:hover, .brand:hover, .nav a:hover, .kicker a:hover, .cp a:hover { color: var(--accent); }
 .nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; }
 .nav a { font-weight: 400; text-decoration: none; padding: .7rem 0; }
+.nav a[aria-current] { color: var(--ink); text-decoration: underline 2px var(--accent); }
 .prefs { display: flex; gap: .5rem; align-items: center; }
 .prefs[hidden], .data-tools[hidden] { display: none; }
 .seg { display: inline-flex; border-radius: 999px; padding: 2px; }
@@ -193,6 +194,7 @@ caption { text-align: left; font: .78rem var(--mono); padding-bottom: .5rem; }
 .strip-in, .strip-row, .strip .cmd, .strip .exp { display: flex; align-items: center; gap: .5rem 1rem; }
 .strip-in { min-height: 3.25rem; font-size: .82rem; }
 .strip-row { flex: 1; overflow-x: auto; white-space: nowrap; }
+.strip:not(.collapsed) .strip-row { flex-wrap: wrap; white-space: normal; }
 .strip .cmd, .strip .exp { gap: .5rem; }
 .strip .cmd code { color: var(--ink); font-weight: 600; }
 .strip-toggle { margin-left: auto; }
@@ -211,7 +213,7 @@ caption { text-align: left; font: .78rem var(--mono); padding-bottom: .5rem; }
 .codebar, .out figcaption { display: flex; align-items: center; gap: .75rem; padding-left: 1rem; border-bottom: 1px solid var(--rule); }
 .codebar .copy, .out .copy { margin-left: auto; border: 0; border-left: 1px solid var(--rule); border-radius: 0; background: none; }
 .code-src, .out figcaption code { text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-pre { margin: 0; padding: .9rem 1rem 1rem; overflow-x: auto; font-size: .84rem; line-height: 1.6; tab-size: 4; }
+pre { position: relative; margin: 0; padding: .9rem 1rem 1rem; overflow-x: auto; font-size: .84rem; line-height: 1.6; tab-size: 4; }
 pre code { font-size: inherit; }
 pre .k { color: var(--hl-k); font-weight: 600; } pre .s { color: var(--hl-s); } pre .n { color: var(--hl-n); }
 pre .c, pre .r { color: var(--hl-c); } pre .c { font-style: italic; } pre .d { color: var(--hl-d); font-weight: 700; }
@@ -311,7 +313,7 @@ pre .vh { user-select: none; }
 
 /* Practice */
 .exercises { display: grid; gap: 1.25rem; }
-.ex { border-radius: 10px; padding: 1.1rem 1.25rem; }
+.ex { border-radius: 10px; padding: 1.1rem 1.25rem; min-width: 0; }
 .ex-k { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font: .75rem var(--mono); margin: 0 0 .4rem; }
 .tier { font-size: .7rem; color: var(--ink); border-radius: 999px; padding: 0 .55rem; }
 .ex-h { font-size: 1.3rem; margin: 0 0 .6rem; }

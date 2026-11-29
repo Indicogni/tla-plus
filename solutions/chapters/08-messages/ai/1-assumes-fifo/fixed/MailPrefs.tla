@@ -81,7 +81,8 @@ Spec == Init /\ [][Next]_vars
 ServiceAgrees == link = << >> => subscribed = wanted
 
 \* Witnesses: the service records a subscription; a user who changed their
-\* mind ends up unsubscribed; and a request was overtaken and then ignored.
+\* mind ends up unsubscribed; and a request is still in flight after a newer
+\* one was applied.
 Subscribed == subscribed
 ChangedMind == clicks = 2 /\ link = << >> /\ ~subscribed
 Overtaken == \E i \in 1..Len(link) : link[i].n < applied

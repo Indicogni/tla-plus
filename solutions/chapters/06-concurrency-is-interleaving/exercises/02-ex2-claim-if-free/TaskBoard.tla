@@ -100,10 +100,15 @@ ClaimsHold ==
     \A w \in Workers : pc[w] = "work" => owner[mine[w]] = w
 
 \* The database reports "no row changed" only when someone's name was already
-\* there: a worker goes back from "claim" to "pick" only if its task was taken.
+\* there. A worker leaves "claim" either for "work" or, only if its task was
+\* taken, for "pick", with the task forgotten.
 BackOffOnlyWhenTaken ==
     [][\A w \in Workers :
-          (pc[w] = "claim" /\ pc'[w] = "pick") => owner[mine[w]] # None]_vars
+          (pc[w] = "claim" /\ pc'[w] # "claim") =>
+              \/ pc'[w] = "work"
+              \/ /\ owner[mine[w]] # None
+                 /\ pc'[w] = "pick"
+                 /\ mine'[w] = None]_vars
 
 \* Witness: the board is emptied, every task carrying a name.
 BoardCleared == \A t \in Tasks : owner[t] # None

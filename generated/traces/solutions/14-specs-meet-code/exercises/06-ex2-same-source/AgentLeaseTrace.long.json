@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "key": "solutions/14-specs-meet-code/exercises/06-ex2-same-source/AgentLeaseTrace.long",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "ContractLeaseNeverTooLong"},
+  "vars": ["now", "holder", "expires", "granted", "val", "l"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"now": 0, "holder": "nobody", "expires": 0, "granted": 0, "val": 0, "l": 0},
+      "text": {"now": "0", "holder": "\"nobody\"", "expires": "0", "granted": "0", "val": "0", "l": "0"}
+    },
+    {
+      "n": 2,
+      "action": "MatchAcquire",
+      "v": {"now": 0, "holder": "c1", "expires": 5, "granted": 0, "val": 0, "l": 1},
+      "text": {"now": "0", "holder": "\"c1\"", "expires": "5", "granted": "0", "val": "0", "l": "1"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

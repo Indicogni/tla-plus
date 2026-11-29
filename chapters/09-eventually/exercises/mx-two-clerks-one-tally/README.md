@@ -13,7 +13,7 @@ Two clerks each record one sale on a shared tally. Recording takes two steps: re
 
 `Tally.tla` declares a variable `lock` that nothing uses yet.
 
-1. Run `./tla check 09-mx`. The safety cfg passes. The liveness cfg fails. Read how the trace ends, and what the tally says there.
+1. Run `./tla check 09-mx`. The safety cfg passes. The liveness cfg fails. Read how the trace ends, and what the tally says there. The trace shows only the variables that change; `./tla trace --full` shows every variable in every state.
 2. Before you change anything, write down in one sentence what went wrong between the two clerks, in the order the trace shows.
 3. Fill gaps g1 and g2 so that the two clerks cannot interleave the way the trace shows.
 4. Run the check. Both cfgs must pass, with every action firing and the witness reached.

@@ -101,7 +101,9 @@ Next ==
     \/ TurnAround
 
 \* >>> GAP g9 (gate): the behaviors, plus the assumption your Liveness needs. Say in a comment what it assumes.
-\* The assumption: the clerk does not stop while it can still take a step.
+\* The assumption: the counter does not stop while a real step is possible.
+\* TakeTicket is in Next, so it also says that, when no station is waiting,
+\* a customer takes a ticket: customers keep coming.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 \* <<< GAP g9
 

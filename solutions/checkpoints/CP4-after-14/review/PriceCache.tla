@@ -21,7 +21,8 @@ VARIABLES
     job,        \* the pricing job: "idle", or "written" between its two steps
     reader,     \* each reader: "idle", or "fetched" between fetch and fill
     fetched,    \* the price each reader fetched from the database
-    valid       \* each reader's fill token: TRUE from its fetch until the next invalidation
+    valid       \* each reader's fill token: TRUE from its fetch until its fill or
+                \* the next invalidation, whichever comes first
 
 vars == << db, cache, job, reader, fetched, valid >>
 

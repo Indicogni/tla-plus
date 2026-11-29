@@ -16,7 +16,7 @@ The owner of the store reads the seed 3 divergence from the lesson and decides: 
 3. Fill gap g5 in `BufferedKVTrace.cfg`: the invariants to check, and deadlock checking off, with the reason in a comment.
 4. Run the check until the seed 3 log is accepted.
 
-A weaker contract must still forbid something. Four short hand-written logs check that yours does, each from a store that breaks the owner's promise in one way, and each replay must be rejected at the record that shows it:
+A weaker contract must still forbid something. Six short hand-written logs check that yours does, each from a store that breaks the owner's promise in one way, and each replay must be rejected at the record that shows it:
 
 | cfg | log | the store |
 |---|---|---|
@@ -24,13 +24,15 @@ A weaker contract must still forbid something. Four short hand-written logs chec
 | `BufferedKVTrace.put.cfg` | `kv-put-loses-flushed.ndjson` | loses a flushed value when another key is written |
 | `BufferedKVTrace.flush.cfg` | `kv-flush-changes-reads.ndjson` | changes what a read returns when it flushes |
 | `BufferedKVTrace.down.cfg` | `kv-put-while-down.ndjson` | acknowledges a put while it is down |
+| `BufferedKVTrace.flushdown.cfg` | `kv-flush-while-down.ndjson` | logs a flush while it is down |
+| `BufferedKVTrace.recover.cfg` | `../01-ex1-explain-the-recovery/kv-unlogged-crash.ndjson` | recovers while it is up, after a crash it never logged |
 
-A sentence above says what each action changes. The rest of the frame, and the guards, are what these four logs test: an action that may change a variable its sentence does not mention lets one of these stores through. Leave the four cfgs and their logs as they are.
+A sentence above says what each action changes. The rest of the frame, and the guards, are what these logs test: an action that may change a variable its sentence does not mention, or may happen when the server is in the wrong state, lets one of these stores through. Leave the six cfgs and their logs as they are.
 
 Changing a contract is the owner's decision, made in its own pull request, never a way to turn a red replay green. Lesson 14-06 comes back to this.
 
 Hints: `HINTS.md`, under "14-03-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/14-specs-meet-code/exercises/03-ex2-weaken-the-contract/`; open it after you have a passing answer of your own.
 
-All five cfgs must meet their goals: "goal met: trace-accepted" for `BufferedKVTrace.cfg`, and "goal met: trace-rejected at=7", "at=6", "at=3" and "at=2" for the grader, put, flush and down cfgs. The line below is the one to look for first; you are done when every one of them appears.
+You are done when all seven cfgs meet their goals: "goal met: trace-accepted" for `BufferedKVTrace.cfg`, and "goal met: trace-rejected at=7", "at=6", "at=3", "at=2", "at=2" and "at=3" for the grader, put, flush, down, flushdown and recover cfgs.
 
 Done when: `./tla check 14-03-ex2` prints "goal met: trace-accepted".

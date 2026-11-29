@@ -19,7 +19,8 @@ Liveness == TRUE                             \* GAP
 Ref == INSTANCE GateRef WITH wants <- {}, turn <- {} \* GAP
 \* <<< GAP g3
 
-\* For your own runs of HosepipeProps.live.cfg: the cfg names these two.
+\* For your own runs of HosepipeProps.live.cfg: the cfg names these three.
 FollowsRota == Ref!Spec
 RotaLiveness == Ref!Liveness
+RotaTurnTaken == Ref!TurnTaken
 =============================================================================

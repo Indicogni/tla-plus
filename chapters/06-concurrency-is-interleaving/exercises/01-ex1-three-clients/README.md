@@ -19,6 +19,6 @@ The check also runs `SeatReserve.grader.cfg`, the course's own test of your `Boo
 
 Hints: `HINTS.md`, under "06-01-ex1 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/01-ex1-three-clients/`; open it after you have an answer of your own.
 
-Both cfgs must meet their goals: "goal met: violation NoOverbooking" for `SeatReserve.cfg`, and "goal met: pass" for `SeatReserve.grader.cfg`. If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
+Both cfgs must meet their goals: "goal met: violation NoOverbooking" for `SeatReserve.cfg`, and "goal met: pass" for `SeatReserve.grader.cfg`.
 
 Done when: `./tla check 06-01-ex1` prints "goal met: violation NoOverbooking".

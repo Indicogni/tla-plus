@@ -73,7 +73,7 @@ Answer: **34**
   - That delivery would overflow, if it could happen. But CHOOSE does not pick a fresh size each time. It denotes one value, the same on every delivery. Which one? The verdict tells you.
 - y) No violation, with every action firing and the witness reached. **(correct)**
 - z) An error: CHOOSE needs exactly one k that satisfies its condition, and TRUE has two.
-  - CHOOSE is happy with many candidates. It denotes one of them, always the same one. When no candidate satisfies the condition, its value in the math is unspecified; TLC reports an error only in that case.
+  - CHOOSE is happy with many candidates. It denotes one of them, always the same one. When no candidate satisfies the condition, its value in the math is unspecified, and TLC reports an error. Having several candidates is never an error.
 
 ## 05-05 · Constants and model values
 

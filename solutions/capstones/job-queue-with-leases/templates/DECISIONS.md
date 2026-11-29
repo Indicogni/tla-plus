@@ -10,8 +10,8 @@ The course's filled-in version of `capstones/job-queue-with-leases/templates/DEC
 | Time: a lease may run out at any moment | Every requirement is about what happens when a lease runs out, never about when. "Any moment" covers every timeout setting at once, including a timeout shorter than every handler. | A lease that is always too short: correct but useless, every job dead-lettered. The model cannot say the timeout is sensible. |
 | Job payloads | No requirement mentions them. | A handler whose effect depends on the payload, run twice. |
 | Producers: every job is in the queue at the start | Jobs do not interact except through workers; a late arrival is a job whose first receive happens later. | Anything about enqueue: duplicate enqueues, a job enqueued after it was dead-lettered. |
-| The dead-letter queue's consumers | `"dead"` is final in every requirement. | A redrive tool that puts dead jobs back with their receive count intact. |
-| The handler's result | `runs` counts finished runs; success or failure is the choice between `Ack` and `Nack`. | A handler that succeeds but returns a wrong result. |
+| The dead-letter queue's consumers | `"dead"` is final in `GateRef` (an ended job stays ended), and no owner requirement says what happens after it. | A redrive tool that puts dead jobs back with their receive count intact. |
+| The handler's result | `runs` counts successful runs only (`Ack`, `LateAck`); a failed run is a `Nack` or `LateNack` and is not counted. No requirement looks at a result. | A handler that succeeds with a wrong result, or fails after a partial side effect: neither shows in `runs`. |
 | One atomic step per queue decision | The implementations are single-threaded, so each decision is one step there too. | A queue that checks the lease and changes the status in two steps, with a timer firing between them. |
 
 ## The environment
@@ -22,14 +22,14 @@ The course's filled-in version of `capstones/job-queue-with-leases/templates/DEC
 | A handler finishes after its lease ran out | yes, `LateAck` and `LateNack` | |
 | A handler fails on a healthy job | yes, `Nack` is allowed for every job | |
 | The queue itself crashes | no | Its state is assumed durable. A queue that forgets receive counts on restart re-runs poison jobs forever. |
-| An ack is lost or repeated on the network | no | A lost ack is a late handler from the queue's point of view; a repeated ack is refused by the receipt check. Neither changes the queue's state differently, but the model does not show it. |
+| An ack is lost or repeated on the network | no | A lost ack looks to the queue like a crash after the run: the lease runs out and `runs` is unchanged, although the handler's side effect happened. The model has no step in which a run succeeds inside a current lease without settling, so `runs` undercounts side effects there. A repeated ack is refused because the job is no longer leased (after a redelivery, because its receipt is old); a repeat from a worker that is already idle is no action of the model, and `Holds` rejects it in a trace. |
 
 ## Bounds
 
 | Constant | Value in the grader's cfgs | Value in the implementations | Why the small value is big enough |
 |---|---|---|---|
-| `Jobs` | `{j1, j2}` | the same two names | One healthy, one poison. Jobs share nothing but workers, so a third job adds interleavings of independent histories. |
-| `Workers` | `{w1, w2}` | the same two names | The fewest that can race: a worker whose lease ran out and the worker that got the job next. The witness `ZombieStillWorking` and the latest-receipt clause both need two. |
+| `Jobs` | `{j1, j2}` | the same two names | One healthy, one poison. A third job adds more competition for the same two workers, not a new kind of race. |
+| `Workers` | `{w1, w2}` | the same two names | The fewest that can race: a worker whose lease ran out and the worker that got the job next. The grader's hidden witness of a worker still running a job another worker finished, and the latest-receipt clause, both need two. |
 | `Poison` | `{j2}` | `{"j2"}` | One poison job exercises the dead-letter path; a healthy job keeps the done path alive. |
 | `MaxReceives` | 2 | 3 | The fewest that lets a job be handed out again at all. The trace cfgs use `MaxReceives = 3`, the implementations' value, so the same spec is checked at both. |
 
@@ -45,7 +45,7 @@ This is a small-scope claim: the bugs that matter here (a missing receive count,
 
 Each conjunct promises that something happens, never which outcome: not a success, not an answer in time. Nothing is fair about `Crash`: the model allows crashes and never needs one.
 
-Weak fairness is enough, and strong fairness would add nothing. Only `Receive` makes a job leased again, and it uses up a delivery, which is bounded; every other step moves a worker to idle or a job one way. So the state graph has no cycles except stuttering, every behavior ends by stuttering in one state, and in that state an enabled action stays enabled. For the same reason the receive conjunct could be written per worker and job, per worker, or once for all workers, and `Liveness` would get the same verdict: each only forbids stopping while a receive is possible. I chose per worker because it is what polling promises. Per worker and job claims that a worker gets that particular job, which a queue that hands out the oldest job first does not promise; in a model with cycles the difference would matter.
+Weak fairness is enough, and strong fairness would add nothing. Only `Receive` makes a job leased again, and it uses up a delivery, which is bounded; every other step moves a worker to idle or a job one way. So the state graph has no cycles except stuttering, every behavior ends by stuttering in one state, and in that state an enabled action stays enabled. For the same reason the receive conjunct could be written per worker and job, per worker, or once for all workers, and `Liveness` would get the same verdict: each only forbids stopping while a receive is possible. I chose per worker because it is what polling promises. Per worker and job would be weaker, not stronger: a worker that receives any job is no longer idle, which disables `Receive(w, j)`, so per worker implies per pair. In a model with cycles, per pair would also allow a worker that idles forever while jobs take turns being queued. Strong fairness per pair would be the overclaim.
 
 ## Symmetry
 
@@ -63,7 +63,7 @@ Weak fairness is enough, and strong fairness would add nothing. Only `Receive` m
 - Whether the visibility timeout is long enough for the handlers. Time is abstracted.
 - The queue's own crashes and storage.
 - That the handlers are idempotent. The queue promises at least once, and the model counts the duplicates without judging them.
-- That the fairness can be met at all. A fairness condition that no behavior satisfies would make `Liveness` and `Ref!Liveness` pass vacuously, and no check here would notice; the argument above, that each conjunct is a real mechanism, is the only evidence.
+- That each fairness conjunct is true of the real system: the timer, the handler timeout, the polling loop. (That some behavior meets the fairness is not in doubt: each conjunct is weak fairness of an action that implies `Next`, so `Spec` is machine closed.)
 - `AckRule` against the hand mutants. The grader holds mutants to `Safety` and `Liveness` only, so it sees the latest-receipt rule only through the fifth clause of `Safety`, the weaker state version. `JobQueueProps.cfg` checks `AckRule` on my spec, and the grader's hidden checks hold my spec to the same rule; nothing holds the mutants to it.
 
 ## The claim

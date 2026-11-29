@@ -1,9 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 · Checkpoint after chapter 04
 
-One trace in this checkpoint ends in a state that is perfectly fine, and the property is still violated. By the end you should be able to say why in one sentence.
-
-Part I is behind you: behaviors, actions as formulas, TLC, and stuttering. The items here are mixed on purpose, and nothing says which chapter a question comes from. Working out which idea a problem needs is half the skill, and a chapter's own exercises never ask you to do it.
+Part I is behind you: behaviors, actions as formulas, TLC, and stuttering. The items here are mixed on purpose, and nothing says which chapter a question comes from. A chapter's exercises sit inside that chapter, so you know which idea they need. Here you have to work it out.
 
 ## Before you start
 

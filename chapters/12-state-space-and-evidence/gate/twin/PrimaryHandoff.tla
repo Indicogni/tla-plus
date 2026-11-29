@@ -100,8 +100,9 @@ HandoffToWithdrawn ==
 
 \* The grader's state budget, checked by your cfg as an invariant. It is the
 \* number of distinct states of the protocol once the counter and the names
-\* of the replicas stop mattering. A cap keeps the counter, and a check
-\* without a symmetry set keeps the names, so neither fits in it.
+\* of the replicas stop mattering. A check without a symmetry set keeps the
+\* names and does not fit. A cap keeps the counter; the witnesses and the
+\* coverage check, not this budget, catch a cap that cuts the search.
 \* @lesson 12-03
 WithinBudget == TLCGet("distinct") <= 9
 

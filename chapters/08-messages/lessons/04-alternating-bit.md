@@ -25,10 +25,10 @@ id: a
 kind: choice
 prompt: TLC checks InOrder on AlternatingBitOverSet with N = 2: same sender, same receiver, set networks. What will it report?
 choice: x | No violation: the bit already handles lost and duplicated messages. | misc=assumes-fifo
-choice: y | A violation: the receiver delivers an old message a second time. | correct
-choice: z | No violation, because N = 2 is too small for the bit to come back to 0. | misc=model-too-small
+choice: y | No violation, because N = 2 is too small for the bit to come back to 0. | misc=model-too-small
+choice: z | A violation: the receiver delivers an old message a second time. | correct
 feedback: x | Over a queue, the only copies that can arrive are of the current message or the one before it, and the bit tells those two apart. Over a set, a copy of any earlier message can arrive at any time. A bit cannot tell message 3 from message 1, or a stale copy of message 1 from new data.
-feedback: z | The receiver's expected bit goes 0, 1, 0 as it delivers messages 1 and 2. After message 2, it expects 0 again, and a copy of message 1, with bit 0, is still in the set.
+feedback: y | The receiver's expected bit goes 0, 1, 0 as it delivers messages 1 and 2. After message 2, it expects 0 again, and a copy of message 1, with bit 0, is still in the set.
 ```
 
 ```commit
@@ -100,13 +100,13 @@ Numbers work over sets, and they cost a counter instead of a bit, which on a rea
 It is a bound, and every bound is a choice you must defend. With `Cap = 2`, a resend or a duplicate can sit behind the original, which is the situation the bit exists for. A larger `Cap` would let more copies pile up. In a queue they are all copies of the current or the previous message, so the argument above says nothing new can go wrong; TLC checked only `Cap = 2`. If a real network can delay a packet arbitrarily, that is reordering, and the right model is the set.
 :::
 
-:::fold Write something before opening: in the Warm-up's broken sender, message 2 goes out with the old bit, and the sender moves on without it being delivered. Which invariant notices, InOrder or NoSkip, and why not the other?
-`NoSkip`. The receiver takes message 2 for a copy of message 1 and drops it, so `delivered` stays `<<1>>`, which is still in order: `InOrder` is happy. What went wrong is on the other side: the sender believes message 2 got through and moves to message 3. Only an invariant that relates the sender's progress to the receiver's notices. A protocol needs a property for each side's beliefs, not only for the output.
+:::fold Write something before opening: in the Warm-up's trace, the sender that forgets to flip its bit reaches message 3 while `delivered` is still `<<1>>`. Which invariant notices, InOrder or NoSkip, and why not the other?
+`NoSkip`. The sender moves to message 2 still holding bit 0, so a duplicate of the ack for message 1 reads as the ack for message 2, and it moves to message 3. Message 2 was never sent. `delivered` stays `<<1>>`, which is still in order: `InOrder` is happy. Only an invariant that relates the sender's progress to the receiver's notices. A protocol needs a property for each side's beliefs, not only for the output.
 :::
 
-The alternating bit was designed for links where order was physical: a wire, a radio channel, a serial line. On such links it is correct and cheap. Over IP with retries across connections, assume it is not.
+The 1969 paper that introduced the alternating bit addressed a single half-duplex data link, where messages cannot overtake each other. On a link that cannot reorder, it is correct and cheap. Over IP with retries across connections, assume it is not.
 
-The numbered version is the ancestor of what you use every day. TCP numbers every byte, and its receiver hands bytes to the application only in order, holding back early arrivals until the gap is filled, so it survives reordering inside the network. It also sends many segments before waiting for acknowledgements, which is why its numbers are large. The idea is the one you write in the Core exercise: when copies can arrive late, a tag must be able to tell any old message from new data, and one bit can only tell two apart.
+The same idea is in TCP. TCP numbers every byte, and its receiver hands bytes to the application only in order, holding back early arrivals until the gap is filled, so it survives reordering inside the network. Its numbers must not wrap while an old segment can still arrive. The idea is the one you write in the Core exercise: when copies can arrive late, a tag must be able to tell any old message from new data, and one bit can only tell two apart.
 
 :::did-not-show
 `N = 3` and `Cap = 2` for the queue version, `N = 2` for the set version. Safety only: nothing here checks that every message is eventually delivered, which needs fairness on resending and is chapter 10's business. No timers: resending may happen at any moment. No corruption: a damaged message is assumed to be detected and dropped, which is loss.

@@ -38,7 +38,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 Answer: **10**
 
 - exact: Right. Each label a server executes is one step, and leaving the loop takes one more.
-- close: Within 10 %. If you were one over, you counted states, not steps: the initial state comes before any step. If you were one or two under, count the loop's exit.
+- close: Within 10 %. If you were one over, you counted states, not steps: the initial state comes before any step. If you were one under, you forgot one server's loop exit.
 - low: Under by more than half. You probably counted one step per request, as if the read and the write were one step. Each label executed is one step.
 - high: More than double. You probably counted orderings of the steps, the way chapter 00 warned against counting orderings as states. Every run, whatever its order, takes the same number of steps; the orderings only change which states it passes through.
 - other: If you were two under, you forgot that leaving a while loop is a step: the label in front of the loop runs once more, finds the condition false, and moves on. Otherwise count per server: steps per request, times requests, plus the exit.
@@ -48,7 +48,7 @@ Answer: **10**
 **07-03 a.** Process 0 is at Wait and its await condition is false. What can process 0 do in the next step?
 
 - x) It takes a Wait step that changes nothing and tries again: it spins.
-  - That is how the code might do it, with a loop. The model has no such step. The translator turns the await into a conjunct of the Wait action, so while it is false the action is simply not available.
+  - That is how the code might do it, with a loop. The model has no such step. The translator turns the await into a conjunct of the Wait action, so while it is false the action is not available.
 - y) Nothing. Its Wait step is not enabled, so only process 1 can move. **(correct)**
 - z) Nothing, and TLC reports a deadlock, because a process is blocked.
   - A deadlock is a state where no process at all can move. Here process 1 can: it is the one the turn favours. One blocked process is normal; Peterson relies on it.
@@ -86,13 +86,13 @@ Answer: **10**
 - x) No violation: PlusCal's Terminating step covers the end.
   - Terminating is enabled only when every process is "Done", and this consumer never is. In fact the translator wrote no Terminating here at all: read the end of the translation.
 - y) A deadlock, once every item has been consumed. **(correct)**
-- z) No violation: the consumer is waiting, and a waiting process is not stuck.
-  - Waiting at a false await is not an activity; the consumer's step is simply not enabled. With the producer finished, no process has an enabled step, and that is what TLC calls a deadlock.
+- z) An error: once the buffer is empty, the looping consumer evaluates the head of an empty sequence.
+  - The consumer keeps its await Len(buf) > 0, so on an empty buffer its step is not enabled and Head is never evaluated. With the producer finished, no process has an enabled step, and that is what TLC calls a deadlock.
 
 **07-05 b.** The consumer's await Len(buf) > 0 is deleted. What does TLC report?
 
 - x) A violation of InOrder: the consumer records a garbage item.
-  - There is no garbage value in TLA+ for the head of an empty sequence; there is no value at all. TLC cannot compute the next state, so it stops with an error instead of producing a state to check.
+  - TLA+ does not say what the head of an empty sequence is, and TLC will not pick a value for it. It cannot compute the next state, so it stops with an error instead of producing a state to check.
 - y) An error: TLC cannot compute the head of an empty buffer. **(correct)**
 - z) A deadlock: with nothing in the buffer, the consumer's step cannot happen.
   - Only an await (or an empty with) disables a step. Without it, the step is enabled and asks for Head of an empty sequence. A missing guard does not make a step fail gracefully.

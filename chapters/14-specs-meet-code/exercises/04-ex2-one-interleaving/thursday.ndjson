@@ -1,0 +1,5 @@
+{"#":"Counter service log, Thursday, after a third worker was deployed that the contract does not list. SPDX-License-Identifier: MIT"}
+{"op":"read","w":"w1","x":0}
+{"op":"write","w":"w1","x":1}
+{"op":"read","w":"w3","x":1}
+{"op":"write","w":"w3","x":2}

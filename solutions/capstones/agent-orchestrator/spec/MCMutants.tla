@@ -6,8 +6,11 @@
    the mutant's number. Each MCMutants.*.cfg swaps one of them in with TLC's
    `<-` (or, for M7 and M10, names SpecM7 or SpecM10) and checks the
    properties its header says, so every cell of the table is a committed
-   run. The grader itself runs the full files in mutants/; keep each
-   definition here identical to its mutant's. *)
+   run. The capstone grader, when it ships, will run the full files in
+   mutants/; keep each definition here identical to its mutant's. M11 is the
+   exception: it has no file in mutants/, because no owner's requirement
+   can catch it (MCMutants.M11-rest.cfg), so a grader may not demand that a
+   learner's Safety does. *)
 EXTENDS OrchestratorProps
 
 \* The step part of Refinement, named here so that a failure names it: TLC
@@ -110,4 +113,14 @@ FairnessM10 ==
     /\ \A t \in Tasks, k \in Keys : WF_vars(Execute(t, k))
 
 SpecM10 == Init /\ [][Next]_vars /\ FairnessM10
+
+\* M11: a cancel for no reason, of an approved task with budget left (no
+\* file in mutants/; see the header).
+CancelM11(t) ==
+    /\ status[t] \in {"queued", "working"}
+    /\ key[t] \notin seen
+    /\ \A k \in Keys : << t, k >> \notin wire
+    /\ status' = [status EXCEPT ![t] = "cancelled"]
+    /\ owner' = [owner EXCEPT ![t] = NoWorker]
+    /\ UNCHANGED << approved, key, spent, wire, seen, effects, crashes >>
 =============================================================================

@@ -6,12 +6,12 @@
    approved the task. Deploys go through a tool service that runs each
    idempotency key at most once. Calls cost budget, requests can be lost,
    workers can crash, and the planner can cancel a task that has not
-   deployed and has no deploy pending. It abstracts away what the agents write, how long anything takes,
-   and the content of each deploy. *)
+   deployed and has no deploy pending. The spec abstracts away what the
+   agents write, how long anything takes, and the content of each deploy. *)
 EXTENDS Naturals
 
 CONSTANTS
-    Tasks,      \* the tasks; the grader uses {t1, t2}: two tasks can race for workers and budget
+    Tasks,      \* the tasks; the grader uses {t1, t2}: two tasks compete for the budget
     Workers,    \* the worker agents; the grader uses {w1, w2}: enough to run both tasks at once
     Budget,     \* tool calls the whole run may make; the grader uses 3: one retry beyond one call per task
     MaxCrashes  \* worker crashes allowed; the grader uses 1: one crash already loses a worker's memory

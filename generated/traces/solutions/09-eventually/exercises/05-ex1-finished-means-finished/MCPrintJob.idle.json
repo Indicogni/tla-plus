@@ -23,6 +23,18 @@
       "action": "EndPage",
       "v": {"printed": 1, "head": "idle"},
       "text": {"printed": "1", "head": "\"idle\""}
+    },
+    {
+      "n": 4,
+      "action": "IdleJamStart",
+      "v": {"printed": 1, "head": "printing"},
+      "text": {"printed": "1", "head": "\"printing\""}
+    },
+    {
+      "n": 5,
+      "action": "EndPage",
+      "v": {"printed": 2, "head": "idle"},
+      "text": {"printed": "2", "head": "\"idle\""}
     }
   ],
   "loopTo": null,

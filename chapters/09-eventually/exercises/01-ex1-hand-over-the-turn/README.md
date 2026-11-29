@@ -9,12 +9,12 @@ lesson: 09-01
 
 **Tier:** warm-up. **Time:** about 5 minutes.
 
-This is the teammate's traffic light from lesson 09-01. `TrafficLight.cfg` checks the safety properties and passes. `TrafficLight.live.cfg` checks that each direction gets a green light again and again, and fails.
+This is the teammate's traffic light from lesson 09-01. `TrafficLight.cfg` checks the safety properties, including `GreenOnlyFromAllRed` about steps, and passes. `TrafficLight.live.cfg` checks that each direction gets a green light again and again, and fails.
 
 1. Run `./tla check 09-01-ex1`. Read the liveness trace from its last line backwards: which state does the loop go back to, and which direction never appears green in it?
 2. Read `Stop` in gap g1. The comment says what it should do. What does it do?
 3. Fix the one placeholder line, so that a direction that stops hands the turn to the other one.
-4. Run the check again. Both cfgs should pass, with every action firing and both witnesses reached.
+4. Run the check again. Both cfgs should pass, with every action firing and the witnesses each cfg names reached.
 
 Before you fix it, write down why the safety cfg passed with the bug in. Which kind of property is "never green both ways", and which kind is "east-west gets a green again and again"?
 

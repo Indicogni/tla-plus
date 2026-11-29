@@ -10,7 +10,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 **02-01 a.** In TLA+, what is hour' = hour + 1?
 
 - x) An instruction, run once per step: compute hour + 1 from the current value, then store the result in hour.
-  - Every language you have programmed in taught you to read = with a variable on the left as "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
+  - Most languages you have programmed in taught you to read = with a variable on the left as "store". TLA+ has no store. The formula does not do anything; it describes which steps count as a tick.
 - y) A claim about a pair of states, an old one and a new one: true when the new hour is one more than the old. **(correct)**
 - z) A contradiction, false in every state: no number equals itself plus one, so nothing can ever satisfy it.
   - You read hour' as hour. They are different values: hour is the hour now, hour' is the hour after the step. 3 = 3 + 1 is false, but "the new hour is 4 and the old one was 3" is true.
@@ -46,7 +46,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 **02-03 a.** In the state with the cars on red and the walk signal off, both Go and Walk can happen. What does the spec say happens next?
 
 - x) TLC picks one of the two at random, so each run explores one of them.
-  - A random pick would make TLC a tester, sampling one future per run. TLC is not one. It computes every next state the formula allows, so one run covers both.
+  - A random pick would make TLC a tester, sampling one future per run. In its default mode, the one this course uses until chapter 12, TLC is not one. It computes every next state the formula allows, so one run covers both.
 - y) Go, because it comes first in Next, as in an if/else-if chain.
   - That is how an if/else-if chain reads, and it is a different program. A disjunction has no order: a step is allowed when any disjunct is true of it.
 - z) Either one. Both are allowed steps, and TLC explores both next states. **(correct)**

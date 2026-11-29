@@ -38,6 +38,12 @@ OnlySpooledDocsMove ==
 \* @lesson 07-02
 SealedAfterEveryDoc == sealed => spooled = Docs
 
+\* Nobody stops with documents still queued: once every process is done,
+\* every document is printed.
+\* @lesson 07-05
+FinishedMeansAllPrinted ==
+    (\A p \in ProcSet : pc[p] = "Done") => printed = Docs
+
 \* @lesson 07-05
 TrayFullSeen == Cardinality(tray) = Slots
 

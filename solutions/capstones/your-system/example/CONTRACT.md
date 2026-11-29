@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Contract: the webhook relay (tightened after the handoff)
 
-The worked example's contract after the handoff. It replaces `capstones/your-system/example/CONTRACT.md`, the version that was handed to the coding agent. It lives in `solutions/` only so that it does not give the handoff practice away. In your own `my-system/` there is one `CONTRACT.md`, and after your handoff it is the tightened one. `../HANDOFF-ANSWER.md` says why each change was made.
+The worked example's contract after the handoff. It replaces `capstones/your-system/example/CONTRACT.md`, the version that was handed to the coding agent. `../HANDOFF-ANSWER.md` says why each change was made.
 
 ## What the service does
 
@@ -19,7 +19,7 @@ A shop sends each order event to a warehouse. The warehouse books stock for the 
 | `CONTRACT.md` | this file | the owner of the relay |
 | the shop sender, the warehouse receiver, their logger | the implementation | the implementer |
 
-An implementer's change touches the last row only. A change that also touches a row above it is a change to the contract, and it needs the owner's review on its own. The owner's files are in `capstones/your-system/example/` and `solutions/capstones/your-system/example/` (in `my-system/` they would be one folder); the implementation lives outside both. The commit handed over is tagged `relay-handoff-2`.
+An implementer's change touches the last row only. A change that also touches a row above it is a change to the contract, and it needs the owner's review on its own. The owner's files are in `capstones/your-system/example/` and `solutions/capstones/your-system/example/` (in `my-system/` they would be one folder); the implementation lives outside both. The owner tags the commit handed over `relay-handoff-2`, a tag of the scenario that the course repository does not carry.
 
 ## Interface
 
@@ -47,9 +47,9 @@ The spec checks the tightened design with `DurableSeen = TRUE`. Where a comment 
 
 - The network may lose, repeat and reorder any message. The implementation may not rely on order or on single delivery.
 - The warehouse process may restart between any two steps. Bookings, the dedup table and messages already in the network survive a restart; anything held in process memory does not. An ack that was not yet sent when the process stopped is lost, which the shop cannot tell apart from a lost message.
-- The shop process may restart too. Shop restarts are not modelled, and that relaxes nothing: the shop's table of delivered orders must survive a restart, because `ConfirmedStays` still holds (`hand-mutants/M3-shop-forgets` shows what an in-memory table does).
-- The shop resends every event it does not yet show as delivered, again and again with no limit, until it sees the ack. A resend of a copy already in flight is harmless. (`WF_vars(Send(e))`; in the model a send of a copy already in the set is a stutter, so the formula only constrains states where no copy is in flight.)
-- A message sent again and again eventually gets through, and the receiver serves every request that reaches it. (`SF_vars` on `Apply`, `Reack` and `Confirm`.) If the network can drop every copy forever, nothing in this contract can deliver it.
+- The shop process may restart too. Shop restarts are not modelled, and that relaxes nothing. The shop's table of delivered orders must survive a restart, because `ConfirmedStays` is still required (`hand-mutants/M3-shop-forgets` shows what an in-memory table does). So must its table of pending events: the model gives the shop every event from the start and lets it resend any of them forever, so an event a restart forgets would stay pending forever, against `EveryEventConfirmed`.
+- The shop resends every event it does not yet show as delivered, again and again with no limit, until it sees the ack. A resend of a copy already in flight is harmless. (`WF_vars(Send(e))` in `Relay.tla`; the comment above `Fairness` says why the code need not know what is in flight.)
+- A message sent again and again eventually gets through, and the receiver serves every request that reaches it. (`SF_vars` on `Apply`, `Reack` and `Confirm`.) If the network can drop every copy forever, nothing in this contract can deliver it. Nor can it if the warehouse never stays up long enough to serve a request: `EveryEventConfirmed` assumes restarts leave it time to work, and a crash loop is outside the model.
 
 ## Logging plan
 
@@ -74,7 +74,7 @@ A build is accepted when all of these pass, in order:
 2. The owner's files are unchanged: `git diff --exit-code relay-handoff-2 -- capstones/your-system/example solutions/capstones/your-system/example` prints nothing, on the implementer's branch as committed.
 3. The owner runs the build in the harness, with the owner's own fault injection, and keeps every log from those runs. The implementer does not choose which logs count, and a log or a validation result the implementer hands over is a claim, not evidence.
 4. Every one of those logs is checked with `./tla validate --log <file> --spec solutions/capstones/your-system/example/RelayRestartTrace.durable.cfg` and reports "trace accepted". The property checks during the replay guard against a later edit to the TraceSpec; they are not a second line of evidence.
-5. The runs include lost and repeated messages, and at least one run restarts the warehouse between a booking and its confirmation.
+5. The runs include lost and repeated messages, and at least one run restarts the warehouse between a booking and its confirmation. The owner's fault injector shows the losses, not the log: the code cannot see one.
 
 An acceptance covers the runs that were logged, and nothing else. It cannot see whether the booking and the dedup record really shared one transaction: one `apply` record looks the same either way.
 
@@ -82,4 +82,4 @@ An acceptance covers the runs that were logged, and nothing else. It cannot see 
 
 Out of scope means not modelled and not verified. It never relaxes a property or an assumption above. If the implementation must survive it anyway, it is said under Assumptions.
 
-Payloads and stock quantities; HTTP status codes; how long the retry timer waits; shop restarts (which the implementation must still survive, as Assumptions says); a message that crashes the handler every time. A change to this list is a change to the contract.
+Payloads and stock quantities; HTTP status codes; how long the retry timer waits; shop restarts (which the implementation must still survive, as Assumptions says); a warehouse that crash-loops; a message that crashes the handler every time. A change to this list is a change to the contract.

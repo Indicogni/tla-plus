@@ -42,7 +42,7 @@ prompt: TwoPhaseCommit.safety.cfg runs the same model with deadlock checking off
 choice: x | Yes. Blocked participants are stuck, but none of them disagrees. | correct
 choice: y | No. A blocked participant eventually times out and aborts, while the other one commits. | misc=unlisted-step-allowed
 choice: z | TLC cannot say: with deadlock checking off it does not visit the blocked states. | misc=deadlock-off-skips-states
-feedback: y | Read the actions again: no action lets a participant that voted yes abort on its own. If you added one, TLC would find the disagreement at once. That is the bug in this chapter's review.
+feedback: y | Read the actions again: no action lets a participant that voted yes abort on its own. If you added one, TLC would find the disagreement at once.
 feedback: z | CHECK_DEADLOCK FALSE changes what TLC reports, not where it looks. Every reachable state is still visited and every invariant still checked in it, the blocked ones included.
 ```
 
@@ -79,11 +79,11 @@ If you picked "Consistent is violated", you expected a crash to do damage. It do
 Read the deadlock as a story. Both participants are working. One votes yes, and maybe the other does too. The coordinator crashes before it has written a decision. Now look at a participant that voted yes. It may not commit: it has no idea whether the other participant voted yes. It may not abort either.
 
 :::fold Write something before opening: the flight voted yes and the coordinator is down. Why can't the flight give up after a while and abort?
-Because it cannot tell a dead coordinator from a slow one. A slow coordinator may already have counted every yes, written "committed", and sent the commit message, which the hotel has read. If the flight aborts now, the hotel holds a room for a trip with no seat. The yes vote was a promise to do whatever the coordinator decides, and a promise you can withdraw when it gets inconvenient is not a promise. The review in this chapter is a teammate who withdrew it.
+Because it cannot tell a dead coordinator from a slow one. A slow coordinator may already have counted every yes, written "committed", and sent the commit message, which the hotel has read. If the flight aborts now, the hotel holds a room for a trip with no seat. The yes vote was a promise to do whatever the coordinator decides, and a promise you can withdraw when it gets inconvenient is not a promise.
 :::
 
 :::fold Write something before opening: the spec has an action `Finished` that changes nothing at all. Why does it need one?
-Without it, a booking where everyone has decided would end, sooner or later, in a state with no successor, and TLC would report it as a deadlock, exactly like the blocked state. You could not tell the happy ending from the stuck one. TLC's deadlock check asks one question of each state: does `Next` allow a step out of it? `Finished` gives a decided state such a step, so the check no longer fires there. The behavior still ends by stuttering, as every finished behavior does (chapter 09). Now every deadlock TLC reports is a state where somebody is still waiting.
+Without it, a booking where everyone has decided would end, sooner or later, in a state with no successor, and TLC would report it as a deadlock, as it reports the blocked state. You could not tell the happy ending from the stuck one. TLC's deadlock check asks one question of each state: does `Next` allow a step out of it? `Finished` gives a decided state such a step, so the check no longer fires there. The behavior still ends by stuttering, as every finished behavior does (chapter 09). Now every deadlock TLC reports is a state where somebody is still waiting.
 :::
 
 So the participant waits. This is the sense in which two-phase commit *blocks*: a participant that voted yes can neither finish nor give up until the coordinator answers. Nothing in the protocol is broken. The blocked state is the price of the promise.
@@ -103,7 +103,7 @@ Weak fairness says: if an action stays enabled, it eventually happens. In the bl
 :::
 
 :::tlc src=chapters/13-distributed-systems/specs/TwoPhaseCommit.live.cfg
-A liveness counterexample is a behavior, not a bad state. TLC prints its prefix and then shows how it repeats: here, a final state that stutters for ever. Its length is how TLC chose to show the lasso, not a shortest anything. The cfg turns deadlock checking off on purpose, with the reason in a comment: the blocked state is exactly what this run must judge, and `TwoPhaseCommit.cfg` reports it as a deadlock.
+A liveness counterexample is a behavior, not a bad state. TLC prints its prefix and then shows how it repeats: here, a final state that stutters for ever. Its length is how TLC chose to show the lasso, not a shortest anything. The cfg turns deadlock checking off on purpose, with the reason in a comment: the blocked state is what this run must judge, and `TwoPhaseCommit.cfg` reports it as a deadlock.
 :::
 
 Is the crash really the cause? Run the control experiment, `TwoPhaseCommit.nocrash.cfg`: the same protocol and the same fairness, with no `Crash` in its next-state relation. TLC finds no violation of `Consistent` or `EveryoneDecides` there, in {{fact 13-distributed-systems/specs/TwoPhaseCommit.nocrash distinct}} distinct states.
@@ -117,7 +117,7 @@ So here is the honest sentence about two-phase commit, the one you can defend in
 That is the chapter's habit in one move: check the safety you can check, and name the assumption the liveness rests on. Protocols that avoid this blocking exist. Three-phase commit adds a round and assumes bounded delays; commit built on consensus replaces the single coordinator with a group that agrees, which is the next lesson.
 
 :::did-not-show
-The model has two participants and one coordinator that crashes at most once and never recovers. Participants never crash, and votes are never lost from the message set: a message can be late, but under fairness every message is eventually read by its receiver, as long as the receiver is running. Time is absent: "after a while" is not expressible, so timeouts appear only as the coordinator's `Abort`. TLC checked this model, not a database. The booking data, real disks and real networks are abstracted away. The evidence table on the reference page lists what each kind of check covers.
+The model has two participants and one coordinator that crashes at most once and never recovers. Participants never crash, and votes are never lost from the message set: a message can be late, but under fairness it is eventually read if its receiver stays running and able to use it. A yes vote still in the set when the coordinator aborts is never counted, and nobody needs it to be. Time is absent: "after a while" is not expressible, so timeouts appear only as the coordinator's `Abort`. TLC checked this model, not a database. The booking data, real disks and real networks are abstracted away. The evidence table on the reference page lists what each kind of check covers.
 :::
 
 ## IN YOUR EDITOR
@@ -130,7 +130,7 @@ The models are in `chapters/13-distributed-systems/specs/`. Check this lesson's 
 
 `./tla check 13-01` also runs every model this page quotes. Read the exercise blocks first; the others are the runs above.
 
-When a deadlock trace is long, read it from the end. The last state names who is waiting; walk up until you find the step that made the wait permanent. In two-phase commit it is almost always the coordinator's last step before a crash.
+When a deadlock trace is long, read it from the end. The last state names who is waiting; walk up until you find the step that made the wait permanent. In this model it is the `Crash` that happens while the coordinator is still collecting, or a yes vote cast after it.
 
 ## PRACTICE
 

@@ -27,11 +27,12 @@ In words: the money left in the account plus the money paid out never adds up to
 id: a
 kind: choice
 prompt: TLC checks the invariant NoFreeMoney against Transfer.tla. What will it report?
-choice: x | No violation. TLC runs one transfer, then the other, as the tests do. | misc=assumes-impossible
-choice: y | A violation of NoFreeMoney, with a trace that shows how. | correct
+choice: x | A violation of NoFreeMoney, with a trace that shows how. | correct
+choice: y | No violation. TLC runs one transfer, then the other, as the tests do. | misc=assumes-impossible
 choice: z | An error: two transfers write the same variable, and TLC cannot decide which one wins. | misc=confuses-error-violation
-feedback: x | TLC runs nothing one after the other unless the spec says so. The spec says that either transfer may take its next step at any time, and TLC follows every one of those choices.
-feedback: z | Two steps that write the same variable are not an error. They are two different steps, and TLC tries both orders. In this course, a violation means TLC found a reachable state where your claim is false, and it comes with a trace. An error means TLC could not evaluate, parse or configure something, so the check never got a verdict. (TLC's raw log prints both after the word "Error:"; the distinction is the course's.)
+feedback: x | Right. The spec lets either transfer take its next step at any moment, so TLC reaches the orders where both read before either debits.
+feedback: y | TLC runs nothing one after the other unless the spec says so. The spec says that either transfer may take its next step at any time, and TLC follows every one of those choices.
+feedback: z | Two steps that write the same variable are not an error. They are two different steps, and TLC tries both orders. In this course, a violation means TLC found a reachable state where your claim is false, and it comes with a trace. An error means TLC could not evaluate, parse or configure something, so the check never got a verdict.
 ```
 
 <!-- lint-allow: number reason=choice labels cannot take facts yet (./tla gen does not substitute them in PREDICT.md; see DECISIONS); 6 and 5 are trace_states and trace_steps of specs/Transfer, 7 is the explore depth, 4 is the start plus the three-step window; the reveal below prints the facts -->
@@ -44,7 +45,7 @@ choice: x | 5 | misc=states-vs-steps
 choice: y | 6 | correct
 choice: z | 7 | misc=invariant-timing
 feedback: w | You stopped where the bug happens: the start, then the three steps of the window from lesson 00-02. But NoFreeMoney is a claim about money. When the second transfer has read, or even when one debit has landed, nothing has been paid yet, so the account plus the payments is still no more than 100. The claim becomes false only when a payment and a lost debit have both happened.
-feedback: x | You counted steps, not states. A run of n steps passes through n + 1 states, because the first state comes before any step. The fence in this lesson's REASON makes it concrete.
+feedback: x | You counted steps, not states. A run of n steps passes through n + 1 states, because the first state comes before any step. The fence in lesson 00-03's REASON makes it concrete.
 feedback: y | Right. The starting state, then one more state after each step: two reads, two debits and one credit.
 feedback: z | That is a run that finishes both transfers. TLC checks the invariant in every state it reaches, not only at the end, and stops at the first state where it is false. That comes before the second payee is paid.
 ```
@@ -57,13 +58,13 @@ This is your first run on your own machine. You need Java 21 and the pinned TLA+
 ./tla doctor
 ```
 
-It checks the Java version, the checksum of the pinned TLA+ tools, and runs TLC once on a tiny model. The last line should be "Ready.". If it is not, the line above it says what is missing. Now run the check for this lesson:
+It checks the Java version, the checksum of the pinned TLA+ tools, and runs TLC once on a tiny model. It also checks TLC's telemetry opt-out and prints a note if it is missing; `START.md` explains the note and how to opt out. The last line should be "Ready.". If it is not, the line above it says what is missing. Now run the check for this lesson:
 
 ```sh
-./tla check 00-03
+./tla check chapters/00-the-bug-your-tests-wont-find/specs/Transfer.cfg
 ```
 
-Every course command starts with `./tla`. Here it ran TLC on `specs/Transfer.cfg`, the configuration that asks for `NoFreeMoney`, and on the other configurations this lesson refers to. Read only the block that names `Transfer.cfg` for now. One of the others is the Core practice at the end of this lesson, and reading it first spoils a prediction. The part about `Transfer.cfg` looks like this:
+Every course command starts with `./tla`. Here it ran TLC on `specs/Transfer.cfg`, the configuration that asks for `NoFreeMoney`. The output looks like this:
 
 :::expected 00-the-bug-your-tests-wont-find/specs/Transfer
 
@@ -77,7 +78,7 @@ The trace has {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_states
 
 ## REASON
 
-If you expected no violation, you pictured TLC as a very fast test runner. It is not a test runner. A test runs your code along one path. TLC takes a description of everything the system may do and visits the states that description can reach, one by one, checking the invariant in each. The spec says that at any moment either transfer may take its next step, so TLC takes both options, every time. When it finds a state where the invariant is false, it stops. States it never got to were not checked.
+If you expected no violation, you pictured TLC as a very fast test runner. It is not a test runner. A test runs your code along one path. TLC takes a description of everything the system may do and visits the states that description can reach, one by one, checking the invariant in each. The spec says that at any moment either transfer may take its next step, so TLC takes both options, every time. When it finds a state where the invariant is false, it stops.
 
 Now read the output from the top. Each line answers one question.
 
@@ -104,7 +105,7 @@ Now find the three-step window from lesson 00-02: one transfer reads, the other 
 Because an invariant must hold in every state, not only at the end. In the last state, add the balance to what has been paid: it comes to more than 100. TLC checks the invariant in each new state it finds and stops at the first state where it is false. Nothing after that state can repair it.
 :::
 
-**States and steps.** Counting is where most first readings go wrong. Think of a fence: the posts are states and the rails between them are steps. A fence always has one more post than it has rails, because the first post stands before any rail. TLC numbers the states starting from one, so a trace of {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_states}} states has {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_steps}} steps. When you describe a trace, say both, and say which one you mean.
+**States and steps.** Think of a fence: the posts are states and the rails between them are steps. A fence always has one more post than it has rails, because the first post stands before any rail. TLC numbers the states starting from one, so a trace of {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_states}} states has {{fact 00-the-bug-your-tests-wont-find/specs/Transfer trace_steps}} steps. When you describe a trace, say both, and say which one you mean.
 
 **Why this trace and not another.** Many runs break `NoFreeMoney`. TLC printed one of the shortest.
 
@@ -124,7 +125,7 @@ Debit(t) ==
     /\ UNCHANGED << paid, seen >>
 ```
 
-Read `/\` as "and", and read `balance'` (with the tick, said "balance prime") as "the value of `balance` in the next state". The third line says the new balance is the transfer's own copy, `seen[t]`, minus its amount. It does not say the current balance minus the amount. That is the same choice the Python code makes when it writes `balance - amount` using its local variable. The last two lines move `t`'s `pc` on and keep everything else as it was. Chapter 02 explains exactly what these lines mean. For now, notice that the model says the same thing as the code, and TLC found the same race.
+Read `/\` as "and", and read `balance'` (with the tick, said "balance prime") as "the value of `balance` in the next state". The third line says the new balance is the transfer's own copy, `seen[t]`, minus its amount, which is what the Python code does when it writes `balance - amount` using its local variable. The last two lines move `t`'s `pc` on and keep everything else as it was. Chapter 02 explains exactly what these lines mean. For now, notice that the model says the same thing as the code, and TLC found the same race.
 
 :::did-not-show
 TLC checked one model: two transfers, an opening balance of 100, amounts of 30 and 50, no failing funds check, and each credit as a single step. It did not check `transfer.py`. The claim that the Python code takes the same three steps as `Transfer.tla` is yours, made by reading both. TLC also cannot tell you how often the race happens on a real machine. It says the race is possible, and shows you how.
@@ -132,17 +133,13 @@ TLC checked one model: two transfers, an opening balance of 100, amounts of 30 a
 
 ## IN YOUR EDITOR
 
-The spec and its configurations are in `chapters/00-the-bug-your-tests-wont-find/specs/`. From the repository root:
+The spec and its configurations are in `chapters/00-the-bug-your-tests-wont-find/specs/`. This command runs every configuration the lesson uses, including the Core practice's, so save it for after the Core:
 
 ```sh
-./tla check chapters/00-the-bug-your-tests-wont-find/specs/Transfer.cfg
+./tla check 00-03
 ```
 
-You should see:
-
-{{output 00-the-bug-your-tests-wont-find/specs/Transfer}}
-
-Two more things to try. `./tla trace --full` prints the last trace with every variable in every state, not only the changed ones. And the raw TLC output is always saved: in your terminal, the last line of each block, `raw log: …`, names the file under `.tla-out/`. (The copy on this page leaves that line out.) In that raw log, TLC writes "Error:" in front of both violations and real errors.
+Two more things to try. `./tla trace --full` prints the most recent trace with every variable in every state, not only the changed ones. And the raw TLC output is always saved: in your terminal, the last line of each block, `raw log: …`, names the file under `.tla-out/`. (The copy on this page leaves that line out.) In that log, a violation and a real error carry the same mark: the `@!@!@STARTMSG` line that opens each one ends in `:1`, TLC's severity for an error-class message. The verdict line of `./tla` is what tells them apart.
 
 Open `specs/Transfer.explore.cfg` too. Its last line turns off TLC's deadlock check, with a comment saying why: when both transfers are done, no step is possible, and here that is the end of the run, not a bug. That switch also hides real deadlocks, such as a transfer stuck waiting for a lock, so a cfg that uses it must say why. Chapter 06 returns to deadlock.
 
@@ -189,5 +186,5 @@ a: k - 1. The first state is where the run starts, before any step, like the fir
 ```card
 id: 00-03-b
 q: What is the difference between a TLC error and a violation?
-a: A violation means TLC found a reachable state where your invariant is false (or a deadlock), and it shows a trace to it. An error means TLC could not evaluate, parse or configure something, so there is no verdict. TLC's raw log prints both after "Error:"; the distinction is the course's.
+a: A violation means TLC found a reachable state where your invariant is false, and it shows a trace to it (so does a deadlock, a reachable state where no step is possible). An error means TLC could not evaluate, parse or configure something, so there is no verdict.
 ```

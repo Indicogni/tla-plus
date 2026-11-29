@@ -20,8 +20,9 @@ EveryPaidCredited == TRUE                    \* GAP
 \* Witnesses, supplied. A state cannot remember its past, so each one names a
 \* state that only the real work can produce.
 \* DuplicateAbsorbed: the provider already has an acknowledgement for o and
-\* another one is in flight. Only a second Handle(o) can send it, and only a
-\* retry can bring o back after the first: a duplicate arrived and was handled.
+\* another one is in flight. Only a second Handle(o) can send it, and since
+\* Handle takes the event off the network, only a retry can bring o back
+\* after the first: a duplicate arrived and was handled.
 DuplicateAbsorbed ==
     \E o \in Orders : o \in acked /\ o \in acks /\ credits[o] = 1
 \* BothSettled: both orders acknowledged, and each credited once, no more and

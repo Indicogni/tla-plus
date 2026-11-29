@@ -13,7 +13,9 @@ skills: [acceptance, intent]
 
 One card from 14-04 on fields a TraceSpec ignores, one from chapter 13 on leases without wall clocks, and one from chapter 09 on what makes a property a safety property. Today's spec is a lease, its properties are safety properties, and the question is who gets to change them.
 
-The chapter 13 card said to count down rather than keep a growing `now`. `LeaseKV` keeps a growing `now` anyway, for a reason that belongs to this chapter: the servers log absolute ticks, `"t": 5`, and a TraceSpec can compare a logged tick only with a clock of its own. `MaxTime` stops that clock, so the model stays finite; a run that outlasted `MaxTime` would need a bigger bound or a countdown spec with a mapping from the logged ticks.
+On the essentials track? This lesson and 14-06 build on 14-01 to 14-04: a TraceSpec replays a log, matchers compare fields, and `./tla validate` reports the first divergence. Read their recaps in this chapter's `CONCEPTS.md` first.
+
+The chapter 13 card said to count down rather than keep a growing `now`. `LeaseKV` keeps a growing `now` anyway, for a reason that belongs to this chapter: the servers log absolute ticks, `"t": 5`, and a spec clock that counts the same way lets every matcher compare `Entry.t` with `now` directly. A countdown spec would need the TraceSpec to keep a clock of its own and map the logged ticks onto it. `MaxTime` stops the spec's clock, so the model stays finite; a run that outlasted it would need a bigger bound.
 
 ## COMMIT
 
@@ -149,7 +151,7 @@ When you write a property, test it on a spec that is wrong in the way the proper
 
 **Core.** `NoRenewAfterExpiry`, stated over the variables, and named in the contract's cfg. The course checks it on the contributor's late-renewal spec.
 
-**Stretch.** A token-bucket rate limiter, from a skeleton: the property, the TraceSpec and both cfgs.
+**Stretch.** A token-bucket rate limiter, from a skeleton: the property, the TraceSpec and the cfgs that check them.
 
 :::exercises
 

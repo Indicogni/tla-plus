@@ -1,0 +1,5 @@
+checkpoints/CP2-after-08/spec/PickPackProps  PickPackProps.cfg  (Orders={o1, o2, o3}, Pickers={p1, p2}, NoOne=NoOne)
+parse ok
+model check: TLC error: The value of Spec is equal to FALSE
+TLC warning: The invariant Safety is a constant-level formula (i.e., it contains no variables, primes, or temporal operators) and evaluates to TRUE. To assert constant-level formulas in your spec, use ASSUME ConstInv. If you optionally want to give the assumption a name, write ASSUME YourAssumption == ConstInv instead. See https://explain.tlapl.us/assumptions-and-invariants for additional details.
+expected outcome met: error value of Spec is equal to FALSE

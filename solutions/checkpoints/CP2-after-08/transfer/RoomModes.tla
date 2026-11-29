@@ -7,11 +7,14 @@
    and the reachable states are exactly those functions. Abstracted away:
    temperatures, schedules, people. *)
 
-CONSTANT Rooms   \* model values; the cfg uses four rooms
+CONSTANT Rooms   \* model values; the cfg uses the probe's four rooms, since
+                 \* their count is what the probe asks about
 
 Modes == {"off", "heat", "cool"}
 
 VARIABLE mode    \* the mode of each room
+
+vars == << mode >>
 
 TypeOK == mode \in [Rooms -> Modes]
 
@@ -24,7 +27,7 @@ Set(r, m) ==
 
 Next == \E r \in Rooms, m \in Modes : Set(r, m)
 
-Spec == Init /\ [][Next]_mode
+Spec == Init /\ [][Next]_vars
 
 \* Witness: the hub can heat one room while it cools another.
 Mixed == \E r, s \in Rooms : mode[r] = "heat" /\ mode[s] = "cool"

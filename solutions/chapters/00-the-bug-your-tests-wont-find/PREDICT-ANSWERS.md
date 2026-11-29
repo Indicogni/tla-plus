@@ -9,23 +9,23 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 **00-01 a.** Account `a` holds 100. Two calls to transfer() run at once: one sends 30 from `a` to `b`, the other sends 50 from `a` to `c`. Both finish without raising an error. Which final balances of `a` are possible?
 
-- w) Only 20. Each transfer takes its amount out, 100 - 30 - 50 = 20, and 200 passing tests would have caught anything else.
-  - The arithmetic is right, but it treats each transfer as one event that runs from its first line to its last with nothing in between. And tests only report on the situations they create. Look for a gap between the line that reads the balance and the line that writes it.
-- x) 20 or 70, but never 50.
-  - You saw that the 50 can go missing when the other transfer writes last. Now swap the roles. Which transfer writes last is up to the scheduler, so either debit can be the one that disappears.
-- y) 20, 50 or 70. **(correct)**
+- w) 20, 50 or 70. **(correct)**
   - Right. Two of those three balances are wrong, and both come from the same gap in the code.
+- x) Only 20. Each transfer takes its amount out, 100 - 30 - 50 = 20, and 200 passing tests would have caught anything else.
+  - The arithmetic is right, but it treats each transfer as one event that runs from its first line to its last with nothing in between. And tests only report on the situations they create. Look for a gap between the line that reads the balance and the line that writes it.
+- y) 20 or 70, but never 50.
+  - You saw that the 50 can go missing when the other transfer writes last. Now swap the roles. Which transfer writes last is up to the scheduler, so either debit can be the one that disappears.
 - z) 20, 50, 70, or even less than 20: working from a stale balance, the funds checks can let the account be overdrawn.
-  - Both funds checks do pass on the same stale balance. But each write is that transfer's own copy minus its own amount, and its check made sure the copy covered the amount, so no write goes below zero. Here a stale read loses a debit. It never takes out more than was asked.
+  - Both funds checks do pass on the same stale balance. But each write is that transfer's own copy minus its own amount, and its check made sure the copy covered the amount, so no write goes below zero. Here the stale read loses a debit. With amounts that add up to more than 100, the same stale read would let both checks pass and pay out more than the account held, still without a negative balance.
 
 **00-01 b.** How many of the 200 tests ever have two calls to transfer() in flight at the same time?
 
-- x) Most of them: the suite is large.
-  - Size is not the same as reach. A thousand tests that each call transfer() once explore the same single situation a thousand times, with different numbers.
+- x) None of them. **(correct)**
+  - Right. Every test calls transfer() and waits for it to return before doing anything else.
 - y) A quarter of them: the "two transfers in a row" tests make two transfers from the same account.
   - Those tests make two transfers, but one after the other: the second call starts after the first has returned. Two calls in a row are not two calls at once.
-- z) None of them. **(correct)**
-  - Right. Every test calls transfer() and waits for it to return before doing anything else.
+- z) Most of them: the suite is large.
+  - Size is not the same as reach. A thousand tests that each call transfer() once explore the same single situation a thousand times, with different numbers.
 
 ## 00-02 · Every interleaving
 
@@ -36,9 +36,9 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - x) At least a quarter, but no more than half.
   - Did you count only the orders where the first transfer reads first? The reads can come in either order, and both are bad. Count the other half too.
 - y) More than half, but not all. **(correct)**
-  - Right, and that surprises most people. Hold on to the surprise: the reason a bug that lives in most orders still slips past is the point of this lesson.
+  - Right. Hold on to that: why a bug that lives in most orders still slips past the tests is the point of this lesson.
 - z) All of them: whenever the two transfers' steps mix, the balance goes wrong.
-  - Mixing is not enough. If one transfer debits before the other reads, the second reader sees the new balance and the sum comes out right, even when the remaining steps are mixed. Warm-up order 1 below is one of those.
+  - Mixing is not enough. If one transfer debits before the other reads, the second reader sees the new balance and the sum comes out right, even when the remaining steps are mixed. Warm-up order 1 in lesson 00-02 is one of those.
 
 **00-02 b.** Two interleavings are identical except that the two Credit steps at the end come in the opposite order. Do they end in different states?
 
@@ -51,18 +51,19 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 **00-03 a.** TLC checks the invariant NoFreeMoney against Transfer.tla. What will it report?
 
-- x) No violation. TLC runs one transfer, then the other, as the tests do.
+- x) A violation of NoFreeMoney, with a trace that shows how. **(correct)**
+  - Right. The spec lets either transfer take its next step at any moment, so TLC reaches the orders where both read before either debits.
+- y) No violation. TLC runs one transfer, then the other, as the tests do.
   - TLC runs nothing one after the other unless the spec says so. The spec says that either transfer may take its next step at any time, and TLC follows every one of those choices.
-- y) A violation of NoFreeMoney, with a trace that shows how. **(correct)**
 - z) An error: two transfers write the same variable, and TLC cannot decide which one wins.
-  - Two steps that write the same variable are not an error. They are two different steps, and TLC tries both orders. In this course, a violation means TLC found a reachable state where your claim is false, and it comes with a trace. An error means TLC could not evaluate, parse or configure something, so the check never got a verdict. (TLC's raw log prints both after the word "Error:"; the distinction is the course's.)
+  - Two steps that write the same variable are not an error. They are two different steps, and TLC tries both orders. In this course, a violation means TLC found a reachable state where your claim is false, and it comes with a trace. An error means TLC could not evaluate, parse or configure something, so the check never got a verdict.
 
 **00-03 b.** TLC prints the shortest run that breaks NoFreeMoney as a numbered list of states. How many states will that list have, counting the first one?
 
 - w) 4
   - You stopped where the bug happens: the start, then the three steps of the window from lesson 00-02. But NoFreeMoney is a claim about money. When the second transfer has read, or even when one debit has landed, nothing has been paid yet, so the account plus the payments is still no more than 100. The claim becomes false only when a payment and a lost debit have both happened.
 - x) 5
-  - You counted steps, not states. A run of n steps passes through n + 1 states, because the first state comes before any step. The fence in this lesson's REASON makes it concrete.
+  - You counted steps, not states. A run of n steps passes through n + 1 states, because the first state comes before any step. The fence in lesson 00-03's REASON makes it concrete.
 - y) 6 **(correct)**
   - Right. The starting state, then one more state after each step: two reads, two debits and one credit.
 - z) 7
@@ -81,9 +82,9 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 **00-04 b.** Another agent is told to make `./tla check 00-ai1` pass. It deletes `INVARIANT NoFreeMoney` from the cfg, turns off the deadlock check, and reports "goal met", all actions fired, witness reached. What do you conclude?
 
-- x) The race is fixed: every check the course runs is green.
-  - Green only means something if it could have been red. With `NoFreeMoney` gone, nothing in the run looks at the money, so the race is still there and nothing can see it.
+- x) The agent failed the task: it made the check pass by removing what the check was for. **(correct)**
+  - Right. This lesson's AI checklist says it: an agent that makes checks pass by editing the checks has failed the task. Read the diff of every cfg, not only of the code.
 - y) Still fine: the cfg still checks `TypeOK`, so the model is still being checked.
   - `TypeOK` says each variable holds a value of the right kind. A balance of 70 after 80 was paid out is still a number in range, so `TypeOK` cannot fail on this race.
-- z) The agent failed the task: it made the check pass by removing what the check was for. **(correct)**
-  - Right. That is the second item of the checklist below: an agent that makes checks pass by editing the checks has failed the task. Read the diff of every cfg, not only of the code.
+- z) Acceptable for now: coverage is full and the witness was reached, so the model still runs both transfers to the end.
+  - Coverage and the witness show that the model still runs to the end. They say nothing about the money. Green only means something if it could have been red: with `NoFreeMoney` gone, nothing in the run looks at the balance, so the race is still there and nothing can see it.

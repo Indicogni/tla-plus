@@ -11,7 +11,7 @@ lesson: 08-02
 
 This ledger takes each top-up out of the network when it credits it, so no top-up can arrive twice. It passes. Real networks do not promise that.
 
-1. Run `./tla check 08-02-ex1`. It passes.
+1. Run `./tla check 08-02-ex1`.
 2. Change gap g1 so that the message stays in the set when it is credited.
 3. Run the check and read the trace. The goal is the violation of `NoDoubleCredit`: you are making the model honest, not fixing the ledger.
 

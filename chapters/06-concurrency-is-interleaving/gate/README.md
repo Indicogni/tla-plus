@@ -35,7 +35,7 @@ The skeleton gives you the variables, `vars`, `Next`, `Spec`, the witness `SoldO
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `TicketSellers.cfg` passes, with every action firing and `SoldOut` reached. Deadlock checking stays on.
+2. Your own `TicketSellers.cfg` passes, with every action firing and `SoldOut` reached. Leave deadlock checking on: the hidden checks run with it on, so a deadlock fails them even if your cfg hides it.
 3. Hidden invariants about tickets, the lock and the program counter hold on your spec.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: a sold-out show, a seller checking again after the sell-out, and one seller waiting while the other sells.

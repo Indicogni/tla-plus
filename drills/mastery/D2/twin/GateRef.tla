@@ -53,4 +53,9 @@ Spec == Init /\ [][Next]_<< asking, lent >>
 \* The clipboard's promise: nobody stays on the list for ever. They get the
 \* iron, or they withdraw.
 Liveness == \A b \in Benches : (b \in asking) ~> (b \notin asking)
+
+\* Some bench has the iron on loan. SolderingIronProps.live.cfg checks that
+\* your mapping reaches such a state: a mapping that lends the iron to nobody
+\* makes every step of the cafe a stutter, and satisfies Spec and Liveness.
+IronLent == lent # {}
 =============================================================================

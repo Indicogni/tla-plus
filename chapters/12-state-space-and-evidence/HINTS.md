@@ -1,4 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- lint-allow: number reason=the chapter number in the title, not a count -->
 # Hints: 12 · Taming the state space, choosing your evidence
 
 Three hints per exercise, review, AI item and gate. Open one at a time, and try again after each. Hint 3 is nearly the answer but never the whole formula. A gate passed with hint 3 open counts as "passed with help".
@@ -31,7 +32,7 @@ Write `\A t \in Tasks :` followed by a leads-to between two statements about `st
 
 ### 12-02-ex1 hint 1
 
-Which actions read `ticks`? Which invariant mentions it? If the answer is "none", two states that differ only in `ticks` have the same future.
+Which actions read `ticks`? Can the value of any invariant depend on it? If both answers are "no", two states that differ only in `ticks` have the same future and the same verdicts.
 
 ### 12-02-ex1 hint 2
 
@@ -79,7 +80,7 @@ Read TLC's warning about symmetry and liveness. Then remember 12-03: the reduced
 
 ### 12-04-ex1 hint 1
 
-The bug needs every participant to vote yes before anything ends the transaction. With ten participants, how many lucky choices in a row is that?
+The bug needs every participant to vote yes before anything ends the transaction. With ten participants, how many lucky choices is that?
 
 ### 12-04-ex1 hint 2
 
@@ -87,7 +88,7 @@ Fewer participants means fewer lucky choices needed. You do not need many to hav
 
 ### 12-04-ex1 hint 3
 
-Use the same size as the breadth-first `specs/RecantingCommit.cfg`. Write it as a set of model values, as the starter does.
+Try the smallest size at which the bug can exist at all, and count the lucky choices it needs. Write it as a set of model values, as the starter does.
 
 ### 12-04-ex2 hint 1
 
@@ -135,7 +136,7 @@ Relate each variable to its cause: a decision message to the coordinator's decis
 
 ### 12-05-ex3 hint 3
 
-You need about eight conjuncts besides `Consistent`. Two say a decision message exists exactly when the coordinator has decided; one says a commit needs every yes vote; the rest relate "committed", "ready", a sent yes vote and "aborted" to messages.
+The reference uses seven conjuncts besides `Consistent`. Two say a decision message exists exactly when the coordinator has decided; one says a commit needs every yes vote; the rest relate "committed", "ready", a sent yes vote and "aborted" to messages.
 
 ### 12-06-ex1 hint 1
 
@@ -207,11 +208,11 @@ For `Safety`, run the grader with `Safety == OneHolder` and read the counterexam
 
 ### 12-gate hint 3
 
-For a node `n`, the lock can be in three places: `pc[n] = "holding"`, `GrantMsg(n) \in net`, `ReleaseMsg(n) \in net`. Your `Safety` says something about `server` for each of them, and something about how many of them can be true at once. The reductions use `events` and `Nodes`.
+For a node `n`, the lock can be in three places: `pc[n] = "holding"`, `GrantMsg(n) \in net`, `ReleaseMsg(n) \in net`. Your `Safety` says something about `server` for each of them. The reductions use `events` and `Nodes`.
 
 ### 12-gate check your claim
 
-**A good claim:** "TLC found no violation of `TypeOK` or `OneHolder` in the model with three nodes, with a view that drops `events` and symmetry over `Nodes`, every action firing and `HeldWhileOthersWait` and `ReleaseWhileAllWait` reached; the view is sound because no action or property reads `events`, and the symmetry because no constant, action or property names a node. It does not cover lease expiry, crashes, message loss, more nodes, or any liveness property; `Safety` was checked inductive within the typed states of this model only."
+**A good claim:** "TLC found no violation of `TypeOK` or `OneHolder` in the model with three nodes, with a view that drops `events` and symmetry over `Nodes`, every action firing and `HeldWhileOthersWait` and `ReleaseWhileAllWait` reached; the view is sound because no action reads `events` and the only property that mentions it, `TypeOK`'s `events \in Nat`, holds in every state, and the symmetry because no constant, action or property names a node. It does not cover lease expiry, crashes, message loss, more nodes, or any liveness property; `Safety` was checked inductive within the typed states of this model only."
 
 **A weak claim:** "The lock service is verified for three nodes." It names neither the reductions nor why they lose no violation of `OneHolder`, and "verified" claims more than a finite model check.
 
@@ -225,11 +226,11 @@ For `Safety`, start with `OnePrimary` and read the counterexample to induction. 
 
 ### 12-gate-twin hint 3
 
-For a replica `r`, the primary role can be in two places: `role[r] = "primary"` and `HandoffMsg(r) \in net`. Your `Safety` says something about `directory` for each of them, and something about both being true at once. The reductions use `changes` and `Replicas`.
+For a replica `r`, the primary role can be in two places: `role[r] = "primary"` and `HandoffMsg(r) \in net`. Your `Safety` says something about `directory` for each of them. The reductions use `changes` and `Replicas`.
 
 ### 12-gate-twin check your claim
 
-**A good claim:** "TLC found no violation of `TypeOK` or `OnePrimary` in the model with three replicas, with a view that drops `changes` and symmetry over `Replicas`, every action firing and `HandoffWithRival` and `HandoffToWithdrawn` reached; the view is sound because nothing reads `changes`, and the symmetry because the initial states, actions and property treat replicas alike. It does not cover crashes, elections, message loss or more replicas; `Safety` was checked inductive within this model's typed states only."
+**A good claim:** "TLC found no violation of `TypeOK` or `OnePrimary` in the model with three replicas, with a view that drops `changes` and symmetry over `Replicas`, every action firing and `HandoffWithRival` and `HandoffToWithdrawn` reached; the view is sound because no action reads `changes` and the only property that mentions it, `TypeOK`'s `changes \in Nat`, holds in every state, and the symmetry because the initial states, actions and property treat replicas alike. It does not cover crashes, elections, message loss or more replicas; `Safety` was checked inductive within this model's typed states only."
 
 **A weak claim:** "Handoff is safe; TLC passed with reductions." It does not say which reductions, why they lose no violation of `OnePrimary`, or what the model leaves out.
 
@@ -241,7 +242,7 @@ For a replica `r`, the primary role can be in two places: `role[r] = "primary"` 
 
 ### 12-02 check your explanation
 
-**A good answer:** "`BoardView` keeps `status`, `owner` and `reopens` and drops `clock`, because no guard, update or property reads `clock`, so states that differ only in it have the same futures. It relies on nothing reading `clock`; a timeout rule that did would make the view hide behaviors. TLC checked one board of two workers, two tasks and two reopens per task, and the view says nothing about the dashboard that reads the clock."
+**A good answer:** "`BoardView` keeps `status`, `owner` and `reopens` and drops `clock`, because no guard or update reads `clock` and the only property that mentions it, `TypeOK`'s `clock \in Nat`, holds in every state, so states that differ only in it have the same futures and the same verdicts. It relies on nothing reading `clock`; a timeout rule that did would make the view hide behaviors. TLC checked one board of two workers, two tasks and two reopens per task, and the view says nothing about the dashboard that reads the clock."
 
 **A weak answer:** "I removed the counters from the view, and when that failed I put one back." It does not say why `reopens` matters, so the next view will be a guess too.
 
@@ -261,7 +262,7 @@ For a replica `r`, the primary role can be in two places: `role[r] = "primary"` 
 
 **A good answer:** "`Inv` says the number of holders plus the number of token messages in flight is one, so no step can copy the token. It relies on `Pass` and `Receive` each moving exactly one token; a duplicating network would break it. TLC checked one step from every typed state of a three-node ring, plus the ordinary check from `Init`; it did not check larger rings or a lossy network."
 
-**A weak answer:** "I added conjuncts until the induction check passed." It does not say why the invariant is true, and it never mentions the check from `Init` that rules out an inductive but false `Inv`.
+**A weak answer:** "I added conjuncts until the induction check passed." It does not say why the invariant is true, and it never mentions the check from `Init`, which catches an `Inv` that passes the one-step check but is false in a reachable state.
 
 ### 12-06 check your explanation
 

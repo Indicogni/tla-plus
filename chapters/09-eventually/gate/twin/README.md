@@ -33,7 +33,7 @@ The owner has two requirements, and you write both. `Safety`: **no window is eve
 
 1. Every name in the table exists.
 2. Your own `DeliCounter.cfg` passes, with every action firing and `ServedLastStation` reached.
-3. Hidden invariants about the windows, and a hidden liveness property about tickets, hold on your spec, under your `Spec`.
+3. Hidden checks hold on your spec, under your `Spec`: invariants about the windows and about the start, a property that the clerk turns round only when some station is waiting, and a liveness property about tickets.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: the last station served, the clerk back at station 1 after turning, and every station waiting at once.
 6. Your `Safety` and `Liveness` hold on the reference spec, and are violated by every hand mutant and every systematic mutant that the reference properties catch. A hand mutant that survives is named, with the lesson to revisit.

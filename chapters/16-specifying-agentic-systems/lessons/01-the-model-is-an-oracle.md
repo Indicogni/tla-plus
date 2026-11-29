@@ -15,7 +15,7 @@ One card from 10-02 on weak fairness, one from 10-03 on strong fairness, and one
 
 ## COMMIT
 
-You cannot put a language model in a spec. Its weights do not fit, and nobody could say what they mean. What you can put in is the set of things it might say. Here is the whole model, as `specs/OracleLoop.tla` sees it:
+You cannot put a language model in a spec. Its weights do not fit, and a spec could not use them if they did. What you can put in is the set of things it might say. Here is the whole model, as `specs/OracleLoop.tla` sees it:
 
 ```tla
 CallModel ==
@@ -38,10 +38,10 @@ id: a
 kind: choice
 prompt: OracleLoop.live.cfg checks EventuallyDone under FairSpec, weak fairness on Next. What does TLC report?
 choice: x | No violation: weak fairness keeps the loop moving, so it reaches "done". | misc=busy-means-live
-choice: y | A violation: a lasso in which the model asks for the tool forever. | correct
-choice: z | No violation: "answer" is one of the replies, so sooner or later TLC picks it. | misc=oracle-is-random
+choice: y | No violation: "answer" is one of the replies, so sooner or later TLC picks it. | misc=oracle-is-random
+choice: z | A violation: a lasso in which the model asks for the tool forever, and every step is fair. | correct
 feedback: x | Weak fairness promises that the loop keeps taking steps. Calling the model and running the tool are steps. A loop that does nothing else is moving the whole time.
-feedback: z | TLC does not pick. It explores every reply in every state, and a behavior in which the model never says "answer" is one of the behaviors the spec allows.
+feedback: y | TLC does not pick. It explores every reply in every state, and a behavior in which the model never says "answer" is one of the behaviors the spec allows.
 ```
 
 A teammate suggests a sharper assumption: make the answer itself fair.
@@ -58,10 +58,10 @@ WeakOracleSpec == FairSpec /\ WF_vars(ModelAnswers)
 id: b
 kind: choice
 prompt: OracleLoop.weak.cfg checks EventuallyDone under WeakOracleSpec, which adds weak fairness on ModelAnswers. What does TLC report?
-choice: x | No violation: the answer step is fair now, so it must happen. | misc=enabled-sometimes-is-enough
-choice: y | The same violation as before. | correct
+choice: x | The same violation as before: the lasso still satisfies every fairness condition. | correct
+choice: y | No violation: the answer step is fair now, so it must happen. | misc=enabled-sometimes-is-enough
 choice: z | An error: fairness can only be put on Next. | misc=confuses-error-violation
-feedback: x | Weak fairness on an action forces it only if the action stays enabled from some point on. Ask whether ModelAnswers stays enabled while the loop runs the tool.
+feedback: y | Weak fairness on an action forces it only if the action stays enabled from some point on. Ask whether ModelAnswers stays enabled while the loop runs the tool.
 feedback: z | WF_vars works on any action, including a part of Next. The cfg runs, and the result is a verdict about EventuallyDone, not a complaint about the formula.
 ```
 
@@ -111,7 +111,7 @@ OutOfBudget ==
     /\ UNCHANGED << reply, calls >>
 ```
 
-With `Budget = 3` and nothing but weak fairness on `Next`, `BudgetLoop.live.cfg` passes: termination now follows from the counter plus weak fairness on `Next`; nothing is assumed about the model. The model may ask for tools all it likes; the counter does not care.
+With `Budget = 3` and nothing but weak fairness on `Next`, `BudgetLoop.live.cfg` passes: termination now follows from the counter plus weak fairness on `Next`. Nothing is assumed about what the model says. The model may ask for tools all it likes; the counter does not care. Weak fairness does assume that each call to the model or the tool returns, because each is one step here: true of a harness whose calls time out, false of one that waits forever.
 
 :::fold Write something before opening: the budget made EventuallyDone pass. Name one thing the user wanted that it does not give them.
 An answer. `OutOfBudget` sets the phase to `"done"` without one, and `EventuallyDone` cannot tell the two endings apart: it says the loop stops, not how. That is why `BudgetLoop.live.cfg` names two witnesses. `Answered` shows that some run ends with the model's answer; `BudgetSpent` shows that some run ends with the counter. A loop that gave up on every run would satisfy `EventuallyDone` equally well. If you care which ending happened, and your user does, record it in a variable and write a property about it.
@@ -127,14 +127,14 @@ OracleSpec == FairSpec /\ SF_vars(ModelAnswers)
 `WF_vars(A)` says: if `ENABLED <<A>>_vars` holds at every step from some point on, then infinitely many `<<A>>_vars` steps occur. `SF_vars(A)` weakens the condition to "enabled infinitely often": a weaker hypothesis, so strong fairness is the stronger assumption. `ModelAnswers` is enabled every time the loop returns to the model, which is infinitely often in the lasso, so strong fairness rules the lasso out and weak fairness does not.
 :::
 
-`OracleLoop.strong.cfg` passes, with both witnesses reached. Do not stop there. Strong fairness on `ModelAnswers` is a claim about the world: "a model that is asked again and again cannot avoid answering forever". Is that true of yours? If the harness sends the same context every time and the model is configured to be deterministic, the same question gets the same reply, and the claim is false. It becomes believable only when something changes between calls, such as a tool result appended to the context, and even then it is an assumption, not a fact. Write it down next to the spec, with the reason you believe it. The budget needs no such defence.
+`OracleLoop.strong.cfg` passes, with both witnesses reached. Do not stop there. Strong fairness on `ModelAnswers` is a claim about the world: "a model that is asked again and again cannot avoid answering forever". Is that true of yours? If the harness sends the same context every time and the model is configured to be deterministic, the same question gets the same reply, and the claim is false. It becomes believable only when something changes between calls, such as a tool result appended to the context, and even then it is an assumption, not a fact. Write it down next to the spec, with the reason you believe it. The budget needs a smaller defence: only that every call returns.
 
 :::fold Write something before opening: a teammate writes OracleSpec == FairSpec /\ <>(phase = "done"). What will TLC say?
-It passes. `OracleLoop.assumed.cfg` runs exactly that, under the name `AssumedSpec`, and TLC finds no violation, with both witnesses reached. You have assumed the requirement and then checked it. Fairness conditions on actions say how the world behaves; `<>(phase = "done")` says how the run must end, which is the thing you were supposed to show.
+It passes. `OracleLoop.assumed.cfg` runs exactly that, under the name `AssumedSpec`, and TLC finds no violation in {{fact 16-specifying-agentic-systems/specs/OracleLoop.assumed distinct}} distinct states, with both witnesses reached. You have assumed the requirement and then checked it. Fairness conditions on actions say how the world behaves; `<>(phase = "done")` says how the run must end, which is the thing you were supposed to show.
 :::
 
 :::tlc src=chapters/16-specifying-agentic-systems/specs/OracleLoop.assumed.cfg
-TLC accepts temporal formulas other than `WF` and `SF` as conjuncts of the spec it checks, and then checks properties only against the behaviors that satisfy them. Nothing in TLC warns you that a conjunct restates the property. Keep the fairness part of a spec to `WF` and `SF` on named actions, and justify each one in a comment.
+TLC accepts temporal formulas other than `WF` and `SF` as conjuncts of the spec it checks, and then checks liveness properties only against the behaviors that satisfy them; invariants are still checked in every reachable state. Nothing in TLC warns you that a conjunct restates the property. Keep the fairness part of a spec to `WF` and `SF` on named actions, and justify each one in a comment.
 :::
 
 :::did-not-show
@@ -153,7 +153,7 @@ The specs are in `chapters/16-specifying-agentic-systems/specs/`. Check this les
 ./tla check 16-01
 ```
 
-The budgeted loop, with weak fairness and nothing assumed about the model:
+The budgeted loop, with weak fairness and nothing assumed about what the model says:
 
 {{output 16-specifying-agentic-systems/specs/BudgetLoop.live}}
 
@@ -190,5 +190,5 @@ a: Weak fairness only forces steps to keep happening. Calling the model and runn
 ```card
 id: 16-01-b
 q: TLC passes EventuallyDone under SF_vars(ModelAnswers). An AI summary says "the agent is guaranteed to terminate". What is missing?
-a: The pass depends on an assumption about the model: that it cannot avoid answering forever. The summary must state that assumption and why it holds; a budget gives termination without one.
+a: The pass depends on an assumption about the model: that it cannot avoid answering forever. The summary must state that assumption and why it holds; a budget gives termination without assuming anything about what the model says.
 ```

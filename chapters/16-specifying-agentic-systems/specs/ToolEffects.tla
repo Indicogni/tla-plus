@@ -9,8 +9,9 @@
 EXTENDS Naturals
 
 CONSTANTS
-    MaxAttempts,    \* sends allowed for the one intent; the cfgs use 2, one
-                    \* retry, which is the smallest number that can double-charge
+    MaxAttempts,    \* sends allowed for the one intent; most cfgs use 2, one
+                    \* retry, the smallest number that can double-charge;
+                    \* ToolEffects.noretry.cfg uses 1
     KeyStore,       \* where the agent keeps the idempotency key: "none" (a new
                     \* key on every send), "memory", or "log" (a durable log
                     \* written before the send)

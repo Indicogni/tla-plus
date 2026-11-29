@@ -35,7 +35,7 @@ choice: x | A violation: a delivery of 2 into a bin holding 2 overflows it. | mi
 choice: y | No violation, with every action firing and the witness reached. | correct
 choice: z | An error: CHOOSE needs exactly one k that satisfies its condition, and TRUE has two. | misc=choose-needs-unique
 feedback: x | That delivery would overflow, if it could happen. But CHOOSE does not pick a fresh size each time. It denotes one value, the same on every delivery. Which one? The verdict tells you.
-feedback: z | CHOOSE is happy with many candidates. It denotes one of them, always the same one. When no candidate satisfies the condition, its value in the math is unspecified; TLC reports an error only in that case.
+feedback: z | CHOOSE is happy with many candidates. It denotes one of them, always the same one. When no candidate satisfies the condition, its value in the math is unspecified, and TLC reports an error. Having several candidates is never an error.
 ```
 
 ## LAB

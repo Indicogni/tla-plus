@@ -63,7 +63,7 @@ Build a new function with `[k \in Keys |-> …]`. For each key, the value comes 
 
 ### 11-03-ex1 hint 3
 
-Inside the function, use `IF k \in KeysA THEN … ELSE …`, reading `a[k]` in one branch and `b[k]` in the other. Substitute that whole expression for `store`.
+Inside the function, the value for `k` depends on whether `k` is in `KeysA`. In each case, which shard's map do you read, and at which key? The whole function is what you substitute for `store`.
 
 ### 11-03-ex2 hint 1
 
@@ -75,7 +75,7 @@ The queue's head is the next message to be delivered. Which slot is nearer to th
 
 ### 11-03-ex2 hint 3
 
-`Pending` joins two `Opt(…)` sequences with `\o`, the relay's first and the outbox's second.
+`Opt` turns one slot into a sequence of zero or one messages, and `\o` joins two sequences. `Pending` needs one `Opt` per slot. Which slot holds the older message, and so goes first?
 
 ### 11-03-ex3 hint 1
 
@@ -99,7 +99,7 @@ The clock may only swing on a step that `ClockedKV` can explain as a write. Ever
 
 ### 11-04-ex1 hint 3
 
-Replace the conjunct with `clock' = IF … THEN Swing(clock) ELSE clock`, where the condition compares `primary'` with `primary`.
+The clock's new value is either `Swing(clock)` or `clock`. Which comparison between the old and the new state says that the step was a write the intent can explain?
 
 ### 11-04-ex2 hint 1
 
@@ -135,7 +135,7 @@ Look at `Rollout`'s `Init` and `Publish`. Your history variable must start and g
 
 ### 11-05-ex2 hint 3
 
-`HInit` must give `everPublished` the same value `Rollout`'s `Init` gives `published`. `HPublish(v)` must make the new history the old one plus the value being published, and nothing else. The mapping then substitutes your history variable for `published` and keeps `flag <- server`.
+Put `HInit` next to `Rollout`'s `Init`, and `HPublish(v)` next to `Rollout`'s `Publish`: in both, your history must do what `published` does. The mapping needs an expression for `published` and one for `flag`.
 
 ### 11-mx hint 1
 
@@ -147,7 +147,7 @@ Look at `Rollout`'s `Init` and `Publish`. Your history variable must start and g
 
 ### 11-mx hint 3
 
-`PrintedOnce` is `\A o \in Orders :` followed by a comparison of `copies[o]` with one. A claim that every count is zero fails the course's check: a correct printer still prints.
+`PrintedOnce` quantifies over `Orders`. Which comparison of `copies[o]` with one says "at most one"? A claim that every count is zero fails the course's check: a correct printer still prints.
 
 ### 11-review hint 1
 
@@ -159,7 +159,7 @@ At the failover, compare the backup with the primary. The backup is not empty. I
 
 ### 11-review hint 3
 
-The guard of `Failover` allows any non-empty backup. The fix is one changed guard that allows only a backup holding exactly what the primary holds.
+The guard of `Failover` allows any non-empty backup. The fix is one changed guard. Which comparison between the backup and the primary rules out a backup that is behind?
 
 ### 11-ai1 hint 1
 
@@ -217,7 +217,7 @@ For the mapping, ask: if the user opened the file right now, after a crash and r
 
 ### 11-02 check your explanation
 
-**A good answer:** "`AtomicLock` has one variable, `holder`; a client may take a free lock and only the holder can release it. The lock server implements it under `holder <- owner`, because only `Grant` and `GetRelease` change `owner`, and each is one abstract step; every other server step is a stutter. The mapping assumes the server's view is the truth; a client may still think it holds the lock after sending its release, which the intent does not describe. TLC checked two clients with no message loss and no timeouts."
+**A good answer:** "`AtomicLock` has one variable, `holder`; a client may take a free lock and only the holder can release it. The lock server implements it under `holder <- owner`, because only `Grant` and `GetRelease` change `owner`, and each is one abstract step; every other server step is a stutter. The mapping assumes the server's view is the truth: the server still counts a client as owner after the client has sent its release, and after `Grant` a client owns the lock before it knows; the intent describes neither gap. TLC checked two clients with no message loss and no timeouts."
 
 **A weak answer:** "My intent passes both checks, so it is correct." It does not say what each check rules out, or which assumption about the server the mapping makes.
 

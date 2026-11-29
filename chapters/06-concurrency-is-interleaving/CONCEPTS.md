@@ -25,7 +25,7 @@ Arguments about code are usually written one process at a time, which is exactly
 
 **The idea.** TLA+ has no processes and no "current line". You build them. The recipe: list the shared variables; cut the code into steps, at least before every read or write of shared data; name each cut, which gives you labels; give every process a program counter, a function `pc` from processes to labels; keep every local variable that lives across a cut, as a function from processes to values; write one action per step, guarded by `pc[p]` and moving `pc[p]` on; join the actions with `\E p`.
 
-A state is everything that decides what can happen next. That includes where each process is and what it remembers, not only the shared data. In `TaskBoard`, the state just after two workers pick the same task has an empty board, exactly like the initial state. Only `pc` and `mine` say that two claims are on their way.
+A state is everything that decides what can happen next. That includes where each process is and what it remembers, not only the shared data. In `TaskBoard`, the state right after two workers pick the same task has an empty board, exactly like the initial state. Only `pc` and `mine` say that two claims are on their way.
 
 Where to cut is the one real decision. A cut before every access to shared data is the safe default; two accesses in one step are a claim that the implementation makes them indivisible, which 06-03 examines. Two branches of the same line, such as "found a task" and "found nothing", become two actions with the same label, so coverage can tell you whether both happen.
 
@@ -35,7 +35,7 @@ Where to cut is the one real decision. A cut before every access to shared data 
 
 - *Leaving local variables out of the state.* The spec then cannot express "picked but not yet claimed", and the bug disappears from the model, not from the code.
 - *Reading `pc` as "who is running".* It says where every process is; any process may take the next step.
-- *A label with no step.* A missing action leaves processes stuck at its label, and TLC says so: `deadlock reached; an initial state violates it` when nobody can take even a first step.
+- *A label with no step.* A missing action leaves processes stuck at its label. When no process can move, TLC reports a deadlock; `./tla` prints `deadlock reached; an initial state violates it` when nobody can take even a first step. If other processes can keep moving, the stuck one goes unreported: that is a liveness question, for chapter 09.
 
 **Read more.** Leslie Lamport, ["The PlusCal Algorithm Language"](https://lamport.azurewebsites.net/pubs/pluscal.pdf), whose translation produces exactly this `pc` encoding; chapter 07 reads it.
 
@@ -59,7 +59,7 @@ Choosing the grain means naming the mechanism that makes each step indivisible: 
 
 ## 06-04 · Mutual exclusion
 
-**The idea.** Two processes share a resource; the code that uses it is the critical section; *mutual exclusion* means they are never both inside. With only atomic reads and writes of single words, the obvious designs fail. Attempt 1, look at the other's flag, then raise yours, is check-then-act: both look, both enter. Attempt 2, raise yours, then wait for the other's to drop, is safe but can deadlock with both flags up. Attempt 3, strict turns, is safe but makes each process wait on the other wanting in; when the turn-holder leaves for good, the other is stuck. Its cfg `TurnMutex.safety.cfg` turns deadlock checking off, with a comment naming the jam it hides, and reports `no violation found`: the safety half alone.
+**The idea.** Two processes share a resource; the code that uses it is the critical section; *mutual exclusion* means they are never both inside. With only atomic reads and writes of single words, the obvious designs fail. Attempt 1, look at the other's flag, then raise yours, is check-then-act: both look, both enter. Attempt 2, raise yours, then wait for the other's to drop, is safe but can deadlock with both flags up: its `FlagMutex.safety.cfg`, with deadlock checking off, reports `no violation found` with every action fired and the witness reached, and only the deadlock check sees the jam. Attempt 3, strict turns, is safe but makes each process wait on the other wanting in; when the turn-holder leaves for good, the other is stuck.
 
 Peterson's algorithm combines attempts 2 and 3: raise your flag, give the turn to the other process, then wait until the other's flag is down or the turn is yours. When both want in, the one that gave the turn away last waits. The order matters: the flag must be up before the turn is given away.
 
@@ -82,7 +82,7 @@ Three answers. Fix the cause, if the stop is a bug. Add a `Finished` step, guard
 
 To read a deadlock trace, start at the last state. For each process, write where its `pc` is and what its next step is waiting for. If every process is at its end, the run finished. If the waits form a circle, each process holding what the next one needs, it is a real deadlock. If one process waits for something nobody can ever do, a step is probably missing from `Next`.
 
-**A worked example.** Two database transactions update the same two rows in opposite orders: one updates an order and then its customer, the other the customer and then the order. Each takes a row lock and then waits for the other's. That is the circle. Databases detect it at run time and abort one transaction; a model shows it to you before it happens in production.
+**A worked example.** Two database transactions update the same two rows in opposite orders: one updates an order and then its customer, the other the customer and then the order. Each takes a row lock and then waits for the other's. That is the circle. PostgreSQL and MySQL's InnoDB, for example, detect it at run time and abort one transaction; a model shows it to you before it happens in production.
 
 **Real mistakes.**
 

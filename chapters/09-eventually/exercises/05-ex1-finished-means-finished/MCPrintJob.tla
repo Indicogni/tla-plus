@@ -6,10 +6,11 @@
    your Finished in Next, TLC must still report both.
 
    The first finishes the first page, starts the second, and never
-   finishes it: it jams with the head printing. The second finishes the
-   first page and then never starts another: it jams with the head idle
-   and pages still owed. A Finished that lets the printer rest whenever the
-   head is idle would hide the second jam.
+   finishes it: it jams with the head printing. The second finishes every
+   page but the last and never starts that one: it jams with the head idle
+   and one page still owed. A Finished that lets the printer rest whenever
+   the head is idle, or once all but one page are out, would hide the
+   second jam.
 
    Leave this file as it is. *)
 EXTENDS PrintJob
@@ -25,10 +26,10 @@ JamNext ==
 
 JamSpec == Init /\ [][JamNext]_vars /\ WF_vars(JamNext)
 
-\* Only the first page is ever started.
+\* The last page is never started.
 IdleJamStart ==
     /\ StartPage
-    /\ printed = 0
+    /\ printed < Pages - 1
 
 IdleJamNext ==
     \/ IdleJamStart

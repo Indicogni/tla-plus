@@ -1,0 +1,10 @@
+09-02-ex1  MCLighthouse.blink.cfg
+parse ok
+model check: temporal property SweepsNorth violated; lasso of 4 states, looping back to state 1; 4 distinct states
+expected outcome met: property SweepsNorth
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init       beam = 1, lamp = "off"
+  2  BlinkTurn  beam: 1 -> 2, lamp: "off" -> "on"
+  3  BlinkTurn  beam: 2 -> 3
+  4  BlinkTurn  beam: 3 -> 4
+     BlinkTurn  back to state 1

@@ -50,7 +50,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) No violation: each transfer is correct on its own, and the money only moves.
 - y) A violation: one transfer writes back a stale copy of a balance and erases the other's change.
-- z) No violation: the transfers go in opposite directions, so their effects cancel.
+- z) A violation, but only if both transfers touch the same account at the same instant.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -76,7 +76,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) No violation and no deadlock: raising first closes the window.
 - y) A deadlock: both raise their flags, then each waits for the other's to drop.
-- z) A deadlock, but only in the state where both processes have left for good.
+- z) A violation, as in attempt 1: both can look before either goes in.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 

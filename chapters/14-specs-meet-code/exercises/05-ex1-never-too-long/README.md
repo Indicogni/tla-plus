@@ -11,7 +11,7 @@ lesson: 14-05
 
 The first of the owner's three properties, in words: **a lease never reaches more than `Dur` ticks into the future.** `LeaseKVProps.tla` in this folder holds it as `TRUE`.
 
-1. Run `./tla check 14-05-ex1`. Both cfgs pass. Read the TLC warning about the property: what does TLC think of a claim that is nothing but `TRUE`?
+1. Run `./tla check 14-05-ex1`. All three cfgs pass. Read the TLC warning about the property: what does TLC think of a claim that is nothing but `TRUE`?
 2. Fill gap g1 in `LeaseKVProps.tla`: state the property over the spec's variables, `holder`, `expires` and `now`. Decide whether it should say anything when nobody holds the lease.
 3. Run the check again.
 
@@ -23,6 +23,6 @@ Hints: `HINTS.md`, under "14-05-ex1 hint 1" to "hint 3". The solution is in `sol
 
 If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
 
-All three cfgs must meet their goals: "goal met: pass" for `LeaseKVProps.cfg`, "goal met: violation LongCheck" for `MCLeaseKVLong.cfg`, and "goal met: violation PlusOneCheck" for `MCLeaseKVPlusOne.cfg`. The line below is the one to look for first; you are done when every one of them appears.
+You are done when all three cfgs meet their goals: "goal met: pass" for `LeaseKVProps.cfg`, "goal met: violation LongCheck" for `MCLeaseKVLong.cfg`, and "goal met: violation PlusOneCheck" for `MCLeaseKVPlusOne.cfg`.
 
 Done when: `./tla check 14-05-ex1` prints "goal met: violation PlusOneCheck".

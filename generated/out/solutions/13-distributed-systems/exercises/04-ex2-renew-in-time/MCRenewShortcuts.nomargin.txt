@@ -1,0 +1,12 @@
+solutions/13-distributed-systems/exercises/04-ex2-renew-in-time/MCRenewShortcuts.nomargin  MCRenewShortcuts.nomargin.cfg  (Clients={c1, c2}, Duration=3, MaxDrift=1, Margin=1)
+parse ok
+model check: invariant NoOverlap violated; trace has 7 states (6 steps); 29 distinct states
+expected outcome met: violation NoOverlap
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      clientLeft = (c1 :> 0 @@ c2 :> 0), holder = "none", serverLeft = 0, drift = 0
+  2  NextWith  clientLeft: (c1 :> 0 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0), holder: "none" -> c1, serverLeft: 0 -> 3
+  3  NextWith  clientLeft: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 3 @@ c2 :> 0)
+  4  NextWith  clientLeft: (c1 :> 3 @@ c2 :> 0) -> (c1 :> 2 @@ c2 :> 0), serverLeft: 3 -> 2
+  5  NextWith  clientLeft: (c1 :> 2 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 0), serverLeft: 2 -> 1
+  6  NextWith  serverLeft: 1 -> 0, drift: 0 -> 1
+  7  NextWith  clientLeft: (c1 :> 1 @@ c2 :> 0) -> (c1 :> 1 @@ c2 :> 2), holder: c1 -> c2, serverLeft: 0 -> 3, drift: 1 -> 0

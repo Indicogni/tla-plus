@@ -16,9 +16,9 @@ One card from 14-05 on the three files of a contract, one from 14-03 on the thre
 
 ## COMMIT
 
-An agent read the contract from 14-05 and implemented the lease server three times in about forty seconds: `impl/lease_a.py`, `lease_b.py` and `lease_c.py`. All three are short, tidy and plausible, and their docstrings say they follow `CONTRACT.md`. They carry provenance `curated`: the course wrote them in the style of agent output, to show two failure classes beside a correct version, and makes no claim about how often any model produces them.
+Imagine handing the contract from 14-05 to an agent and getting back three implementations of the lease server: `impl/lease_a.py`, `lease_b.py` and `lease_c.py`. All three are short, tidy and plausible, and their docstrings say they follow `CONTRACT.md`. They carry provenance `curated`: the course wrote them in the style of agent output, to show two failure classes beside a correct version, and makes no claim about how often any model produces them.
 
-`diff` makes the three short to compare. Each differs from A in one line:
+`diff` makes the three short to compare. Each differs from A in one line of code, and in what its docstring claims:
 
 | | The change from A | What it implements |
 |---|---|---|
@@ -36,14 +36,12 @@ choice: x | All three: the agent wrote each one from the same contract. | misc=a
 choice: y | A and C. | correct
 choice: z | Only A. | misc=log-sees-everything
 choice: v | A and B. | misc=ignores-guard
-choice: w | None: three versions in forty seconds cannot all be right. | misc=code-or-spec-certain
 feedback: x | Writing from the contract is not the same as meeting it. B grants the late renewal, and the owner's MatchRenew needs Renew's guard, which is false by then.
 feedback: z | C's change matters only for a write after the lease ran out, and seed 8 has none. A log can only show a bug that the run actually hit.
 feedback: v | B's late renewal makes the right change to expires; what is wrong is that it was allowed at all. The owner's MatchRenew is LeaseKV's Renew, guard included, so no step matches it.
-feedback: w | The speed of writing says nothing either way. A follows the formulas, and the run never asks C the question it gets wrong.
 ```
 
-The same agent, in the same session, also wrote a TraceSpec for the service: `exercises/06-ex2-same-source/AgentLeaseTrace.tla`. Its matchers restate the rules as the agent understood them. Its cfg checks `TypeOK` and acceptance, and none of the owner's properties.
+In the same scenario, the agent also hands you a TraceSpec for the service, `exercises/06-ex2-same-source/AgentLeaseTrace.tla` (curated too). Its matchers restate the rules as the agent understood them. Its cfg checks `TypeOK` and acceptance, and none of the owner's properties.
 
 ```commit
 id: b
@@ -51,9 +49,9 @@ kind: choice
 prompt: The agent's own TraceSpec replays B's seed 8 log. What does it report?
 choice: x | Rejected at the same record as the owner's TraceSpec: a log is a log. | misc=same-source-agreement
 choice: y | Trace accepted. | correct
-choice: z | An error: it was written for a different contract. | misc=confuses-error-violation
+choice: z | Rejected at the late renewal: the agent's matchers check the record's tick against the spec's clock. | misc=shadow-sees-everything
 feedback: x | The verdict depends on the log and on the matchers that read it. The agent's renew matcher encodes the agent's reading of "renew", and B was written from the same reading.
-feedback: z | It uses the same variables, the same log format and the same constants. It parses and runs. It disagrees with the owner about what a renewal needs, quietly.
+feedback: z | They do, and the ticks agree: the record says 4 and the spec's clock is at 4. Matching the clock says when the request came, not whether the lease was still valid then, and the agent's MatchRenew never asks the second question.
 ```
 
 ## LAB
@@ -92,7 +90,7 @@ C is the interesting one. It did what the spec's comment says. The formula says 
 Seed 8 catches B and misses C. Seed 4 catches C and misses B: `specs/LeaseKVTrace.b4.cfg` accepts B's seed 4 log. Run one seed, and you ship one of the two bugs.
 
 :::fold Write something before opening: B's seed 8 log is accepted by the agent's TraceSpec and rejected by the owner's. Who wrote each, and from what?
-The owner wrote `LeaseKVTrace` from `LeaseKV.tla`: its `MatchRenew` is `LK!Renew(Entry.c)`, guard included. The agent wrote `AgentLeaseTrace` and B in one session, from one reading of the contract, in which a renewal needs only the holder. The two artefacts agree because they share a source, not because either is right.
+The owner wrote `LeaseKVTrace` from `LeaseKV.tla`: its `MatchRenew` is `LK!Renew(Entry.c)`, guard included. In the scenario, the agent wrote `AgentLeaseTrace` and B from one reading of the contract, in which a renewal needs only the holder. The two artefacts agree because they share a source, not because either is right.
 :::
 
 That is **same-source failure**: an implementation and the check that accepts it, both derived from the same understanding, so that a misunderstanding passes straight through. It is not special to agents. A developer who writes the code and its tests in one sitting does it too. Agents make it cheap, fast and confident. The defence is not to distrust the agent harder. It is to make sure the check comes from somewhere else:
@@ -114,10 +112,10 @@ Here is the workflow the chapter has been building, as a team would run it:
 4. A pull request that changes the spec, the properties, the TraceSpec or their cfgs goes to the owner, separately. An agent that makes CI pass by editing a check has failed the task, however green the result.
 5. When a rejection turns out to be the contract's fault (14-03-ex2), the owner changes the contract, in its own pull request, and says why.
 
-In a repository, the fourth step is a `CODEOWNERS` entry and a branch rule. The CI step can be as plain as a loop:
+In a repository, the fourth step is a `CODEOWNERS` entry and a branch rule. The CI step can be as plain as a loop, with `impl` set to the implementation under review:
 
 ```sh
-for seed in 1 2 3 4 5 6 7 8; do ./tla validate lease_c --seed "$seed" || exit 1; done
+for seed in 1 2 3 4 5 6 7 8; do ./tla validate "$impl" --seed "$seed" || exit 1; done
 ```
 
 :::did-not-show
@@ -125,7 +123,7 @@ TLC replayed one or two logs per implementation through the owner's TraceSpec, w
 :::
 
 :::doesnt-buy
-Running the owner's TraceSpec in CI buys an acceptance test that the implementer cannot quietly weaken, provided the spec, the properties, the TraceSpec and their cfgs are owner-protected (for example by `CODEOWNERS` and a required review), and that catches both bugs here, B on seed 8 and C on seed 4. It does not buy coverage of the seeds you did not run: C passes seed 8. It does not protect you from an owner's TraceSpec that is itself loose. Coverage of the matchers, many seeds, and the properties running underneath are the three ways to narrow that gap.
+Running the owner's TraceSpec in CI buys an acceptance test that the implementer cannot quietly weaken, as long as the workflow's fourth step holds: implementers' pull requests never change the contract files. Here it catches both bugs, B on seed 8 and C on seed 4. It does not buy coverage of the seeds you did not run: C passes seed 8. It does not protect you from an owner's TraceSpec that is itself loose. Coverage of the matchers, many seeds, and the properties running underneath are three ways to narrow that gap.
 :::
 
 ## IN YOUR EDITOR
@@ -140,7 +138,7 @@ B's seed 8 log through the owner's TraceSpec:
 
 {{output 14-specs-meet-code/specs/LeaseKVTrace.b8}}
 
-With Python 3.10 or newer, run more seeds yourself: `./tla validate lease_c --seed 5`. Before it runs anything, the engine scans `impl/` for obvious imports of networking, process and thread modules, and for `open`, `eval` and `exec`. It is a lint, not a sandbox: renamed imports and other modules get past it. Run delegated or AI-written code only inside the dev container.
+With Python 3.10 or newer, run more seeds yourself: `./tla validate lease_c --seed 5`. Before it runs anything, the engine scans `impl/` for obvious imports of networking, process, thread and file modules, for `os` beyond `os.path`, and for `open`, `eval`, `exec` and run-time name lookups. It is a lint, not a sandbox: code written to get past it can. Read delegated or AI-written code before you run it, and run it inside the dev container (lesson 00-04 says what that does not isolate).
 
 ## PRACTICE
 
@@ -187,5 +185,5 @@ a: An implementation and the check that accepts it, derived from the same unders
 ```card
 id: 14-06-b
 q: An AI summary says "lease_c passed trace validation on seed 8, so it implements the contract." The TLC output shows seed 8 accepted. Is the summary accurate?
-a: No. One seed was accepted. lease_c writes after its lease runs out whenever a run makes it, and seed 4 does: the replay rejects it. Acceptance covers the run that was logged.
+a: No. One seed was accepted. lease_c grants a write after the writer's lease has run out, if a run ever asks for one, and seed 4 does: the replay rejects it. Acceptance covers the run that was logged.
 ```

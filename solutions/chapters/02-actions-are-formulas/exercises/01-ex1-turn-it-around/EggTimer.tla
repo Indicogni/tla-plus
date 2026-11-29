@@ -32,10 +32,10 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* The course's check that the timer only ever counts down by one minute or
-\* winds back to 3. It is a property of steps, not of states; chapter 04
-\* explains the brackets. You do not need to change it.
-OneMinuteAtATime == [][left' = left - 1 \/ left' = 3]_vars
+\* The course's check that the timer only ever counts down by one minute, or
+\* winds back to 3 once it has run out. It is a property of steps, not of
+\* states; chapter 04 explains the brackets. You do not need to change it.
+OneMinuteAtATime == [][left' = left - 1 \/ (left = 0 /\ left' = 3)]_vars
 
 \* Witness: one minute left on the timer.
 OneLeft == left = 1

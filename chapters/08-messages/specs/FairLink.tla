@@ -3,8 +3,8 @@
 ------------------------------- MODULE FairLink -------------------------------
 (* One message over a set network, and the question chapters 09 and 10 make
    precise: must it ever arrive? Spec allows a behavior in which the message
-   sits in the set forever; FairSpec adds weak fairness on Deliver, which rules
-   that behavior out. It abstracts away everything but one send and one
+   sits in the set forever; FairSpec adds weak fairness on Send and on Deliver,
+   which rules that behavior out. It abstracts away everything but one send and one
    delivery. *)
 EXTENDS Naturals
 
@@ -54,7 +54,8 @@ Spec == Init /\ [][Next]_vars
 \* Chapter 10 defines it. With one message, WF on Deliver is fairness on
 \* delivering that message: it cannot sit in the set forever. With several
 \* messages, fairness has to be per message, one WF_vars(Deliver(m)) for each
-\* m; fairness on "some delivery" lets one message wait forever.
+\* m; fairness on "some delivery" lets one message wait forever whenever some
+\* other delivery stays possible.
 FairSpec == Spec /\ WF_vars(Send) /\ WF_vars(Deliver)
 
 \* <> is read "eventually". Chapter 09 defines it.

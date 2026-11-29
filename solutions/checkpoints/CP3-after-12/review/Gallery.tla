@@ -8,8 +8,8 @@
    opening hours, and the database behind the count, except that it offers
    a conditional write: "set the count to n if it is still m".
 
-   Reviewed version: a gate writes the count only if nobody has changed it
-   since the gate read it, and otherwise reads it again. *)
+   Reviewed version: a gate writes the count only if it still holds the
+   value the gate read, and otherwise reads it again. *)
 EXTENDS Naturals
 
 CONSTANT Max \* the fire-code limit for the room
@@ -90,8 +90,9 @@ NeverOverFull == inside <= Max
 BothChecking == \A g \in Gates : gate[g] = "checking"
 
 \* The teammate's state constraint, kept so that the review can point at it.
-\* No cfg names it any more: rare is not impossible, and the behaviors it cut
-\* away were exactly the ones with the bug.
+\* Neither Gallery cfg names it any more (MCGallery.constraint.cfg uses it to
+\* show what a constraint does): rare is not impossible, and the behaviors it
+\* cut away held the overfill.
 OneAtTheDoor == ~BothChecking
 
 \* Witness: the room filled up.

@@ -1,0 +1,14 @@
+solutions/13-distributed-systems/exercises/02-ex1-cast-a-vote/MCNoPromise  MCNoPromise.cfg  (Acceptors={a1, a2, a3}, Values={v1, v2}, MaxBallot=2)
+parse ok
+model check: invariant Agreement violated; trace has 9 states (8 steps); 1417 distinct states
+expected outcome met: violation Agreement
+trace (changed variables only; ./tla trace --full shows all):
+   1  Init             proposal = <<"none", "none">>, votes = {}, promised = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+   2  Promise          promised: (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0) -> (a1 :> 2 @@ a2 :> 0 @@ a3 :> 0)
+   3  Promise          promised: (a1 :> 2 @@ a2 :> 0 @@ a3 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)
+   4  Propose          proposal: <<"none", "none">> -> <<v1, "none">>
+   5  Propose          proposal: <<v1, "none">> -> <<v1, v2>>
+   6  AcceptNoPromise  votes: {} -> {[acc |-> a1, bal |-> 1, val |-> v1]}, promised: (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0) -> (a1 :> 1 @@ a2 :> 2 @@ a3 :> 0)
+   7  AcceptNoPromise  votes: {[acc |-> a1, bal |-> 1, val |-> v1]} -> {[acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a2, bal |-> 1, val |-> v1]}, promised: (a1 :> 1 @@ a2 :> 2 @@ a3 :> 0) -> (a1 :> 1 @@ a2 :> 1 @@ a3 :> 0)
+   8  AcceptNoPromise  votes: {[acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a2, bal |-> 1, val |-> v1]} -> { [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 1, val |-> v1] }, promised: (a1 :> 1 @@ a2 :> 1 @@ a3 :> 0) -> (a1 :> 2 @@ a2 :> 1 @@ a3 :> 0)
+   9  AcceptNoPromise  votes: { [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 1, val |-> v1] } -> { [acc |-> a1, bal |-> 1, val |-> v1], [acc |-> a1, bal |-> 2, val |-> v2], [acc |-> a2, bal |-> 1, val |-> v1], [acc |-> a2, bal |-> 2, val |-> v2] }, promised: (a1 :> 2 @@ a2 :> 1 @@ a3 :> 0) -> (a1 :> 2 @@ a2 :> 2 @@ a3 :> 0)

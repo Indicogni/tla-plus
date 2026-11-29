@@ -24,7 +24,7 @@ The log itself is `fixtures/saturday.ndjson`. Read `Garage.tla` and `GarageTrace
 1. At which entry will the replay stop? Write the number down before you run anything.
 2. Which `Match` action should have explained that entry, and which of its conjuncts is false?
 3. Is that entry where the controller went wrong? If not, where did it, and why could the replay not stop there? Name one change to what the controller logs that would make it stop there.
-4. By the contract's count, how many cars are in the car park after entry 8? The replay never says so. Why not?
+4. Counting the cars the log lets in and out, how many are in the car park after entry 8? The replay never says so. Why not?
 5. A teammate proposes: "after a reboot the count is only approximate; let `MatchRecover` accept any count." With that change the whole log is accepted. What do you say?
 
 Then check the first two answers against `./tla`:

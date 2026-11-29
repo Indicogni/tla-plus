@@ -18,7 +18,7 @@ In the lab you starved `B` by clicking. Now write your strategy down, so that TL
 
 1. Run `./tla check 10-01-ex2`. The starter strategy lets `B` ask and then allows nothing. Read which property fails, and why.
 2. Fill gap g1. Your strategy may only allow `FairLock` actions, such as `Request(A)` or `Acquire(A)`, and it must never leave the system with nothing to do while a `FairLock` step is possible. Think about what you allow while `B` is idle, and what you allow once it waits.
-3. Run the check. It must pass, with every action firing and the witness `Contended` reached.
+3. Run the check. It must pass, with the witness `Contended` reached. Its coverage line counts the top-level disjuncts of your `HostileNext`, not `FairLock`'s actions; `WFNextSpec` is the check that every step you allow is a `FairLock` step.
 
 If `WFNextSpec` fails, read its lasso: in its last state some step was possible, and your strategy allowed none of them. If `BStarves` fails, your strategy let `B` in.
 

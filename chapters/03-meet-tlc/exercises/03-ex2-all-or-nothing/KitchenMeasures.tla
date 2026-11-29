@@ -2,7 +2,8 @@
 \* Copyright (c) 2026 Indicogni LLC
 --------------------------- MODULE KitchenMeasures ---------------------------
 (* A teammate's KitchenMeasures. Both pours go through one helper, Poured,
-   which the teammate wrote. Everything else is as in the lesson. *)
+   which the teammate wrote. Everything else is as in the lesson, plus the
+   witness BothFull. *)
 EXTENDS Naturals
 
 CONSTANTS
@@ -88,6 +89,6 @@ NeverFive == big # 5
 \* The same fact, stated as a state we want to reach (a witness).
 FiveCups == big = 5
 
-\* A state that needs every kind of move except emptying.
+\* Both jugs full: two fills reach it, so it says nothing about pouring.
 BothFull == small = Small /\ big = Big
 =============================================================================

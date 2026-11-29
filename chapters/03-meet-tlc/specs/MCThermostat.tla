@@ -11,9 +11,10 @@ EXTENDS Thermostat, TLC
 \* order is TLC's, not the room's.
 ShowState == PrintT(<<"level", TLCGet("level"), "temp", temp, "heater", heater>>)
 
-\* TLCGet("level") is the number of states on the path from an initial state
-\* to the current one, counting both ends: an initial state is at level 1. As
-\* an invariant, this stops TLC at the first state four levels deep and prints
+\* Evaluated in an invariant, TLCGet("level") is the number of states on the
+\* path from an initial state to the current one, counting both ends: an
+\* initial state is at level 1 (while TLC evaluates Init, it is 0). As an
+\* invariant, this stops TLC at the first state four levels deep and prints
 \* how it got there.
 Shallow == TLCGet("level") < 4
 

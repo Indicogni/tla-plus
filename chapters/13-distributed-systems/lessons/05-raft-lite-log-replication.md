@@ -17,9 +17,9 @@ One card from 13-03 (how terms make an old leader harmless), one from 13-02 (why
 
 A client writes a key, and the store answers OK. A minute later the leader changes, and the write is gone from every replica. The replicas still agree with each other, entry for entry. The store said OK, and the write vanished. This lesson is about the one election rule that prevents it.
 
-Real systems do not agree on one value. They agree on a sequence of them: a *replicated log*, where each entry is a command, and every server applies the same commands in the same order. Raft is one well-known way to keep such a log. `specs/RaftLite.tla` is a cut-down version that TLC can search.
+A replicated store needs more than one value. It agrees on a sequence of them, a *replicated log*, where each entry is a command, and every server applies the same commands in the same order. Raft is one well-known way to keep such a log. `specs/RaftLite.tla` is a cut-down version that TLC can search.
 
-A leader appends entries stamped with its term and copies them to followers, one entry at a time. A follower that disagrees with the leader drops the conflicting entries and takes the leader's. Once a majority holds an entry of the leader's own term, the leader marks it, and every entry before it, *committed*: the system has told a client that this command will happen. An entry is only its term number; the commands themselves are abstracted away. An election is one step, because 13-03 already checked elections, with one rule from Raft: a voter backs a candidate only if the candidate's log is at least as up to date as its own.
+A leader appends entries stamped with its term and copies them to followers, one entry at a time. A follower that disagrees with the leader drops the conflicting entries and takes the leader's. Once a majority holds an entry of the leader's own term, the leader marks it, and every entry before it, *committed*: the system has told a client that this command will happen. An entry is only its term number; the commands themselves are abstracted away. An election is one step; 13-03 looked at elections on their own, and here only the vote rule matters. That rule is Raft's: a voter backs a candidate only if the candidate's log is at least as up to date as its own.
 
 ```tla
 UpToDate(a, b) ==
@@ -102,7 +102,7 @@ Because `LogMatching` is about the logs as they are now, and a promise is about 
 Then the second commit. `EagerCommitRaft` passes, and with the same number of distinct states as `RaftLite`. Is that a coincidence?
 
 :::math src=chapters/13-distributed-systems/specs/EagerCommitRaft.tla
-`EagerCommitRaft`'s `Commit` has one guard fewer than `RaftLite`'s, so every step RaftLite can take, it can take too, and every state RaftLite reaches, it reaches. One set contains the other and they have the same size, so they are the same set. In this model the condition never decides which states exist. It only removes some steps between states that exist anyway, which is why the generated counts differ.
+`EagerCommitRaft`'s `Commit` has one guard fewer than `RaftLite`'s, so every step RaftLite can take, it can take too, and every state RaftLite reaches, it reaches. One set contains the other and they have the same size, so they are the same set. In this model the condition never decides which states exist. RaftLite's extra guard only removes some transitions between states that exist anyway, which is why TLC's "generated" count, the transitions it explored, differs while "distinct" does not.
 :::
 
 So the check of the condition could not have failed. That is not evidence that the condition is unnecessary; it is evidence that two terms are too few to need it. The condition protects against a leader that commits an older entry that a later leader can still overwrite, and setting that up takes more terms than two. The stretch, 13-05-ex3, asks you to find how many. Meanwhile, here is the claim you are entitled to make about `RaftLite`, and no more:
@@ -111,7 +111,7 @@ So the check of the condition could not have failed. That is not evidence that t
 TLC found no violation of `LogMatching` or `StateMachineSafety` in `RaftLite` with three servers, `MaxTerm = 2` and `MaxLog = 2`, in which every action fired and `CommittedAcrossTerms` was reached. Deadlock checking is off, with a reason in the cfg: the bounds end every behavior, and the witness shows the second term still commits.
 :::
 
-**Further reading.** These are experience reports and primary sources, linked and not summarised here:
+**Further reading.** Experience reports and primary sources, each with one line on why it is here:
 
 - Diego Ongaro and John Ousterhout, [*In Search of an Understandable Consensus Algorithm*](https://raft.github.io/raft.pdf), USENIX ATC 2014. Raft itself, with the safety argument RaftLite cuts down. Ongaro's own TLA+ spec is at [github.com/ongardie/raft.tla](https://github.com/ongardie/raft.tla).
 - Chris Newcombe and others, [*Use of Formal Methods at Amazon Web Services*](https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf), 2014. Engineers on several storage and coordination services report what TLA+ found and what it cost.
@@ -136,9 +136,9 @@ Then ask it of your own protocol. What is its smallest bad behavior, and do your
 
 ## PRACTICE
 
-**Warm-up.** State the claim Raft's safety argument rests on, `LeaderCompleteness`, and watch it fail on two broken clusters.
+**Warm-up.** State the claim Raft's safety argument rests on, `LeaderCompleteness`, and watch it fail on broken clusters.
 
-**Core.** `Commit` is a placeholder. Write it, and the model the cfg's checks run on, and survive a grader with more terms than yours.
+**Core.** `Commit` is a placeholder. Write it, and the model the cfg's checks run on, and survive graders with more terms and more servers than yours.
 
 **Stretch.** `EagerCommitRaft` passes with the chapter's bounds. Find the smallest bounds under which it does not, and say what each term in the trace contributes.
 
@@ -167,5 +167,5 @@ a: LogMatching is about the logs as they are now; the new leader overwrote the o
 ```card
 id: 13-05-b
 q: TLC finds no violation in EagerCommitRaft with MaxTerm = 2, with full coverage and the witness reached. An AI summary says "EagerCommitRaft passes with full coverage, so the own-term condition is unnecessary." Accurate?
-a: No. The TLC result is accurate and the conclusion does not follow. With two terms EagerCommitRaft reaches exactly RaftLite's states, so the condition never matters in that model; the bug it prevents needs more terms, as 13-05-ex3 shows.
+a: No. The TLC result is accurate and the conclusion does not follow. With two terms EagerCommitRaft reaches the same states as RaftLite, so the condition never matters in that model; the bug it prevents needs more terms, as 13-05-ex3 shows.
 ```

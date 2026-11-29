@@ -11,7 +11,7 @@ Each sample starts as new. The clinic sends a test request for a new sample and 
 
 The cupboard starts with one kit per sample. Nothing else uses a kit.
 
-The lab manager's requirement, which you write as `Safety`: **every claimed sample took exactly one kit from the cupboard and no kit left for any other reason, a claimed sample is never dropped, and nothing is reported before its result arrives.** Turning that sentence into a formula over the five variables is your job.
+The lab manager's requirement, which you write as `Safety`: **every claimed sample took exactly one kit from the cupboard and no kit left for any other reason, a claimed sample is never dropped, and nothing is reported before its test is finished.** Turning that sentence into a formula over the five variables is your job.
 
 The skeleton gives you the constants, the variables, the set `Messages`, `TypeOK`, the witness `ReportedWhileBusy`, and the four action names with their parameters. You write everything else: `Init`, the four action bodies, `Next`, `Spec`, and `Safety` in `LabSamplesProps.tla`. Do not rename anything.
 
@@ -32,13 +32,15 @@ The skeleton's first run stops with a TLC error, as the primary's does.
 ## What the grader checks
 
 1. Every name in the table exists.
-2. Your own `LabSamples.cfg` passes, with every action firing and `ReportedWhileBusy` reached.
-3. Hidden checks hold on your spec: about the kits, the benches, what the clinic may believe, how the lab's record and the clinic's chart may change from one state to the next, and that the system stops only when every sample is reported.
+2. The supplied `LabSamples.cfg` passes on your spec, with every action firing and `ReportedWhileBusy` reached.
+3. Hidden checks hold on your spec: about the kits, the benches, what the clinic may believe, how the network, the lab's record and the clinic's chart may change from one state to the next, and that the system stops only when every sample is reported.
 4. Every action fires under the hidden checks.
-5. Hidden witnesses are reached: every sample reported; both technicians busy at once; one technician who has claimed both samples, one after the other; and a sample that is reported while its test request is still in the network (on this network that is every reported sample, since nothing is ever removed), at a moment when some bench is empty and the other sample has been requested but not yet claimed.
+5. Hidden witnesses are reached: every sample reported; both technicians busy at once; one technician who has claimed both samples, one after the other; and a reported sample whose test request could still be received again, at a moment when some bench is empty and the other sample has been requested but not yet claimed.
 6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
 
-A pass means TLC found no violation in these models, with two samples and two technicians. It says nothing about larger sizes. One sentence of the requirement is yours alone to check: the clinic knows only what reaches it. A `Record` that reads the lab's variables instead of a message can reach exactly the same states, so no check on states can tell the difference. Read your `Record` once more with that in mind.
+The grader does not run `LabSamplesProps.cfg`. It checks your `Safety` on your own spec with three samples, and `./tla check checkpoints/CP2-after-08/spec/twin` runs it alongside `LabSamples.cfg`.
+
+A pass means TLC found no violation in these models, with two samples and two technicians. It says nothing about larger sizes. One sentence of the requirement is yours alone to check: the clinic knows only what reaches it. A `Record` that reads the lab's variables to learn what the result message says, that the sample was claimed and is no longer on anyone's bench, can reach exactly the same states, so no check on states can tell the difference. Read your `Record` once more with that in mind.
 
 Run it from the repository root:
 

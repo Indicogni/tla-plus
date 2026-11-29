@@ -19,7 +19,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 - x) Yes. Blocked participants are stuck, but none of them disagrees. **(correct)**
 - y) No. A blocked participant eventually times out and aborts, while the other one commits.
-  - Read the actions again: no action lets a participant that voted yes abort on its own. If you added one, TLC would find the disagreement at once. That is the bug in this chapter's review.
+  - Read the actions again: no action lets a participant that voted yes abort on its own. If you added one, TLC would find the disagreement at once.
 - z) TLC cannot say: with deadlock checking off it does not visit the blocked states.
   - CHECK_DEADLOCK FALSE changes what TLC reports, not where it looks. Every reachable state is still visited and every invariant still checked in it, the blocked ones included.
 
@@ -57,7 +57,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - y) Yes. A server that votes in term 1 and again in term 2 can help two leaders of the same term.
   - It helps two leaders, but of different terms: its term 1 vote counts only for term 1. Within one term each server votes once, and two majorities would need a server that voted twice.
 - z) No violation, but only because no server ever times out twice.
-  - Servers time out more than once in this model; MaxTerm only caps how far terms go. The witness LeaderInLastTerm is reached in a term other servers moved into.
+  - Servers time out more than once in this model; MaxTerm only caps how far terms go. With MaxTerm = 2, a server can time out from term 0 to term 1, and again to term 2.
 
 ## 13-04 · Leases without wall clocks
 
@@ -75,7 +75,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 - y) Still a violation. The margin has to be bigger than the drift, not equal to it.
   - Count it out. The client starts one tick short and loses at most one tick, so its count reaches zero no later than the server's. Equal is enough; the derivation is below.
 - z) No violation, but ActingAfterDrift is not reached: with a margin, a client whose clock lost a tick never gets to act.
-  - The margin does not stop the drift. The clock still loses its tick while the client is acting. The margin only makes the client stop early enough anyway, and the witness shows TLC reached exactly that moment.
+  - The margin does not stop the drift. The clock still loses its tick while the client is acting. The margin only makes the client stop early enough anyway, and the witness shows TLC reached that moment.
 
 ## 13-05 · Raft-lite log replication
 

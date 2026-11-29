@@ -33,10 +33,10 @@ The skeleton gives you the constants, the variables, the two process headers, th
 
 1. Every name in the table exists.
 2. Your own `JobPool.cfg` passes, with every action firing and `AllDone` reached, and deadlock checking on.
-3. Hidden invariants about the pool, the jobs and the workers hold on your spec, among them the reference's own type invariant, and a check that your `TypeOK` rejects a value of the wrong kind in each variable, `pc` included.
+3. Hidden invariants about the pool, the jobs and the workers hold on your spec, among them the reference's own type invariant, a check that no run finishes with a job not done, and a check that your `TypeOK` rejects a value of the wrong kind in each variable, `pc` included.
 4. Every label action fires under the hidden checks: `Submit`, `Close`, `Take` and `Report`.
 5. Hidden witnesses are reached: a full pool, both workers busy at once, and a finished batch with every process done.
-6. Your `Safety` holds on the reference spec, and is violated by every hand mutant and every systematic mutant that the reference property catches. A hand mutant that survives is named, with the lesson to revisit.
+6. Your `Safety` holds on the reference spec, and is violated by every hand mutant. For this PlusCal gate the engine finds no killable systematic mutants (it reports 0/0), so the hand mutants are the whole mutant check. A hand mutant that survives is named, with the lesson to revisit.
 
 The grader does not check the order in which jobs are handed in or taken, or that the workers share the work fairly. One worker may run every job.
 

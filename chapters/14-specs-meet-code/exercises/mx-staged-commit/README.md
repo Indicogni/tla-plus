@@ -22,6 +22,6 @@ For the notes: which steps of the replica are stuttering steps of `AtomicKV`, wh
 
 Hints: `HINTS.md`, under "14-mx hint 1" to "hint 3". The solution is in `solutions/chapters/14-specs-meet-code/exercises/mx-staged-commit/`; open it after you have a passing answer of your own.
 
-All three cfgs must meet their goals: "goal met: trace-accepted" for `StagedKVTrace.cfg`, "goal met: trace-rejected at=3" for `StagedKVTrace.dup.cfg`, and "goal met: trace-rejected at=6" for `StagedKVTrace.grader.cfg`. The line below is the one to look for first; you are done when every one of them appears.
+You are done when all three cfgs meet their goals: "goal met: trace-accepted" for `StagedKVTrace.cfg`, "goal met: trace-rejected at=3" for `StagedKVTrace.dup.cfg`, and "goal met: trace-rejected at=6" for `StagedKVTrace.grader.cfg`.
 
 Done when: `./tla check 14-mx` prints "goal met: trace-accepted".

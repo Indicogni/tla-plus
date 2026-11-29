@@ -88,7 +88,7 @@ Three rules produced that table.
 
 **Log every step the spec has a name for, including the environment's.** `Crash` is not something `kv.py` decides to do; the world does it to `kv.py`. It is still an action of `KVStore`, so the log must record it, or the replay will meet a recovery with the server already up. In a real system the crash record is written by whatever notices the crash: the supervisor that restarts the process, or the process itself on its way up. `sim.py`, the course's seeded scheduler, injects crashes and writes the record for you.
 
-**Log at the moment the effect becomes visible to someone else.** For a put, that is the moment the client hears "ok", after the value is durable, because "ok" is the promise the contract is about. Log earlier, and a crash between the log line and the effect makes the log claim a put that never happened. Log later, and a crash in between hides a put the client was told had succeeded. A record written at "ok" sits inside the operation's interval, from the call to the reply, and its position in the log orders it against every other record. Herlihy and Wing call the instant an operation appears to take effect its linearization point. For a single-threaded store like `kv.py`, the "ok" is a safe stand-in for it.
+**Log at the moment the effect becomes visible to someone else.** For a put, that is the moment the client hears "ok", after the value is durable, because "ok" is the promise the contract is about. Log earlier, and a crash between the log line and the effect makes the log claim a put that never happened. Log later, and a crash in between hides a put the client was told had succeeded. A record written at "ok" sits inside the operation's interval, from the call to the reply, and its position in the log orders it against every other record. Herlihy and Wing's linearizability asks each operation to appear to take effect at one instant between its call and its reply; that instant is usually called its linearization point. For a single-threaded store like `kv.py`, the "ok" is a safe stand-in for it.
 
 **Log what the step needs, and the outputs you want checked.** `Put(k, v)` has two parameters, so the record carries `k` and `v`. A get has an output, the value returned, so the record carries `v`, and the matcher compares it with the spec. A thread id or a timestamp adds nothing here, because `KVStore` mentions neither. A field the spec never reads is free to log and does nothing for the check.
 
@@ -118,7 +118,7 @@ TLC checked one run of `kv.py`, the one with seed 1: `KVStore` can explain each 
 :::
 
 :::doesnt-buy
-A logging plan buys you a way to ask "did this run follow the spec?" It does not buy you the answer for runs you never logged, and it does not make the log true. If `put` writes its record before the value reaches memory, the replay checks a story the code told, not what the code did. Review the plan as carefully as the spec.
+A logging plan buys you a way to ask "did this run follow the spec?" It does not buy you the answer for runs you never logged, and it does not make the log true. If `put` writes its record before the value is durable, as `kv.py` does (lesson 14-03), the replay checks a story the code told, not what the code did. Review the plan as carefully as the spec.
 :::
 
 ## IN YOUR EDITOR

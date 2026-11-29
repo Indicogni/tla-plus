@@ -20,7 +20,8 @@ Ref == INSTANCE GateRef WITH asking <- {b \in Benches : fixer[b] = "waiting"},
                              lent <- {b \in Benches : fixer[b] = "soldering"}
 \* <<< GAP g3
 
-\* For your own runs of SolderingIronProps.live.cfg: the cfg names these two.
+\* For your own runs of SolderingIronProps.live.cfg: the cfg names these three.
 FollowsClipboard == Ref!Spec
 ClipboardLiveness == Ref!Liveness
+ClipboardIronLent == Ref!IronLent
 =============================================================================

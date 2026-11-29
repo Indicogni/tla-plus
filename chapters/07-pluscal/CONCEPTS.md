@@ -9,7 +9,7 @@ A recap of each lesson in plain words, for when you come back later. It is not a
 
 - a variable `pc`, a function from processes to label names;
 - one action per label, guarded by `pc[self] = "<label>"`, which moves `pc` on and lists every variable it leaves alone in an `UNCHANGED`;
-- a process-local variable becomes a function from processes to values, one copy each;
+- a local variable of a process set (`process p \in S`) becomes a function from processes to values, one copy each; a single process's local variable stays a plain variable;
 - a process that runs past its last statement has `pc` equal to `"Done"`, a label nobody wrote.
 
 One line is new: `Terminating`, a disjunct of `Next` that is enabled only when every process is `"Done"`, and that changes nothing. It adds no behavior, because `[Next]_vars` already allows steps that change nothing. It changes only what TLC's deadlock check sees: the normal end of the run now has a successor, so TLC does not report it. A process stuck halfway is not `"Done"`, so a real deadlock is still reported. Deadlock is a report about states with no `Next` successor, not part of the logic.
@@ -38,7 +38,7 @@ The translator demands labels in certain places. Among the rules: on the first s
 **Real mistakes.**
 
 - *Counting statements instead of labels, or forgetting the loop's exit step.* The step count of a run is arithmetic on labels.
-- *A loop without a label.* The translator refuses before SANY runs: `PlusCal: -- Missing label at the following location`, followed by the line and column.
+- *A loop without a label.* In an algorithm with processes, or one where you wrote any label, the translator refuses before SANY runs: `PlusCal: -- Missing label at the following location`, followed by the line and column.
 - *Reading the interleavings tree as the state space.* Many runs end in the same state, and TLC stores each state once.
 
 **Read more.** The label rules are in the [PlusCal manual (P-syntax)](https://lamport.azurewebsites.net/tla/p-manual.pdf), in its section on labels.
@@ -54,7 +54,7 @@ The translator demands labels in certain places. Among the rules: on the first s
 
 `./tla`'s coverage line counts actions, which in PlusCal are labels. A branch of an `either`, or a value a `with` never picks, is not an action, so full coverage says every label ran, not every path through it. TLC's raw log also counts each expression, and a dead branch's lines show 0 there, but nothing turns that 0 into a failure. A witness that needs the branch is the check that fails.
 
-**A worked example.** A vending process: `Serve: either await stock > 0; stock := stock - 1; or await stock = 0; refunds := refunds + 1; end either;`. One action, two branches. If a typo made the refund branch's guard `stock < 0`, coverage would still report `Serve` fired, and only a witness such as `refunds > 0` would come back not reached.
+**A worked example.** A vending process: `Serve: either await stock > 0; stock := stock - 1; or await stock = 0; refunds := refunds + 1; end either;`. One action, two branches. If a typo made the refund branch's guard `stock < 0`, coverage would still report `Serve` fired, and a witness such as `refunds > 0` would come back not reached. A deadlock report may catch it too, but only if some customer reaches `Serve` after the stock runs out.
 
 **Real mistakes.**
 
@@ -86,9 +86,9 @@ Too few labels, and the model hides races the code has. Too many, and it claims 
 
 ## 07-05 · Producer and consumer
 
-**The idea.** A bounded buffer is a producer and a consumer sharing a queue with a fixed number of slots. Its whole protocol is two `await`s: the producer waits for a free slot, and the consumer waits for an item. One invariant (never more items than slots) checks the first. The second protects an expression: without it, the consumer evaluates `Head` of an empty sequence. A third check, that items come out in order with none lost or doubled, is one state predicate over the output.
+**The idea.** A bounded buffer is a producer and a consumer sharing a queue with a fixed number of slots. Its whole protocol is two `await`s: the producer waits for a free slot, and the consumer waits for an item. One invariant (never more items than slots) checks the first. The second protects an expression: without it, the consumer evaluates `Head` of an empty sequence. A third check, that items come out in order with none skipped, doubled or reordered, is one state predicate over the output; a lost last item shows up only as a deadlock or a witness not reached.
 
-Two endings go wrong in instructive ways. `Terminating` is one disjunct for the whole algorithm. A consumer that loops `while TRUE` can never become `"Done"`, so the all-`"Done"` state cannot happen and the translator leaves `Terminating` out; when the producer stops, nothing is enabled, and TLC reports a deadlock. That is the model's story ending before the system's. The honest fixes are to make the consumer stop after the last item, to bound the model another way, or to turn deadlock checking off with a comment that names the stuck state you expect and admits what else the switch hides.
+Two endings go wrong in instructive ways. `Terminating` is one disjunct for the whole algorithm. When a process's whole body is a `while TRUE` loop, the translator leaves `Terminating` out, since that process can never be `"Done"`. With such a consumer, when the producer stops, nothing is enabled, and TLC reports a deadlock. That is the model's story ending before the system's. The honest fixes are to make the consumer stop after the last item, to bound the model another way, or to turn deadlock checking off with a comment that names the stuck state you expect and admits what else the switch hides.
 
 A missing guard is not a violation. TLC cannot compute the next state, so it stops with an error and a location.
 

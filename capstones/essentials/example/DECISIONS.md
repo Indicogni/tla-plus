@@ -50,11 +50,11 @@ Not checked: three links, three tabs. I expect nothing new from either, but I ha
 
 Nothing is fair to the user, to the mail system or to the tabs. A user may never click, and that is allowed.
 
-`Expire` is an environment action with fairness on it, and the named mechanism is the server's clock. Because `Expire(n)` is enabled exactly while link `n` is live, `LinksDie` sits close to this assumption; what checking it still buys is in `PROPERTIES.md`, "`LinksDie` is close to its own assumption".
+`Expire` is an environment action with fairness on it, and the named mechanism is the server's clock. Because `Expire(n)` is enabled exactly while link `n` is live, `LinksDie` follows from this assumption; what checking it still buys is in `PROPERTIES.md`, "`LinksDie` follows from its own assumption".
 
 ## Deadlock
 
-Deadlock checking is on in every cfg. The model never stops by design: once every email has arrived, a tab can always submit an old link and be refused, then close and do it again. So a deadlock report would be a real stuck state.
+Deadlock checking is on in every cfg. The model never stops by design: until every link exists and its email has arrived, `Request` or `Deliver` is enabled; after that a tab can always submit a delivered link, get an answer, close and do it again. So a deadlock report would be a real stuck state.
 
 ## Constraints
 

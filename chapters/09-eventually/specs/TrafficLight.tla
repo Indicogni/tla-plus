@@ -50,7 +50,7 @@ Next ==
     \/ \E d \in Dirs : Stop(d)
 
 \* The last conjunct says the light does not freeze while it can still change.
-\* Lesson 09-04 shows what goes wrong without it; chapter 10 derives it.
+\* It is an assumption; lesson 09-04 takes it apart and chapter 10 derives it.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 
 \* Safety: at most one direction shows anything but red.

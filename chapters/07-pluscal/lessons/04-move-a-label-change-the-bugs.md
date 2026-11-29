@@ -76,6 +76,8 @@ Before you open the tree, sketch version A's on paper. It has one step per selle
 
 :::expected 07-pluscal/specs/BoxOfficeSellThenPrint
 
+:::expected 07-pluscal/specs/BoxOfficeSellThenPrint.matched
+
 :::reveal a
 Only B. TLC finds no violation in A ({{fact 07-pluscal/specs/BoxOfficeOneLabel distinct}} distinct states) or in C ({{fact 07-pluscal/specs/BoxOfficeSellThenPrint distinct}}). In B, `NoOversell` fails after a trace of {{fact 07-pluscal/specs/BoxOfficeCheckThenSell trace_states}} states: both sellers pass the check before either records the sale.
 :::
@@ -112,7 +114,7 @@ Only if the real box office checks, sells and prints in one transaction. A has o
 No. `BoxOfficeCheckThenSell.twoseats.cfg` finds no violation in {{fact 07-pluscal/specs/BoxOfficeCheckThenSell.twoseats distinct}} distinct states: two sellers can sell at most two tickets, and there are two seats. The race is still in the algorithm; this model is too small to show it. Before you trust a pass, ask whether the constants leave room for the bug: here, more sellers than seats left.
 :::
 
-The second question is about the other side of the same coin. An invariant is checked in every reachable state, and with labels, the reachable states include the ones in the middle of a process's work. `Matched` describes a seller at rest. In C, a seller between `Check` and `Print` is not at rest, and TLC finds that state at once.
+The second question is about invariants. An invariant is checked in every reachable state, and with labels, the reachable states include the ones in the middle of a process's work. `Matched` describes a seller at rest. In C, a seller between `Check` and `Print` is not at rest, and TLC finds that state at once.
 
 :::math src=chapters/07-pluscal/specs/BoxOfficeSellThenPrint.tla
 An invariant must hold in every reachable state, and every label adds reachable states. A claim that is meant only between operations has to say so. For C, either weaken it (`PrintedWithinSold == printed <= sold`) or guard it (`MatchedAtRest`: when no seller is at `Print`, `sold = printed`). `BoxOfficeSellThenPrint.atrest.cfg` checks both: {{fact 07-pluscal/specs/BoxOfficeSellThenPrint.atrest distinct}} distinct states, no violation.
@@ -122,16 +124,16 @@ An invariant must hold in every reachable state, and every label adds reachable 
 TLC checks every `INVARIANT` in the initial states and after every step, and in PlusCal a step ends at each label. The trace for `Matched` ends at the first state where the claim is false, which here is the state right after one seller's first step.
 :::
 
-So labels do two jobs at once, and moving one changes both. They decide which interleavings exist, and therefore which races TLC can find. And they decide which intermediate states exist, and therefore which invariants hold. Too few labels, and the model hides races the code has. Too many, and you claim the code can be interrupted where it cannot, and chase bugs it does not have. The right place for a label is wherever the real system can be interrupted: a database call, a message, a lock you release.
+So labels do two jobs at once, and moving one changes both. They decide which interleavings exist, and therefore which races TLC can find. And they decide which intermediate states exist, and therefore which invariants hold. Too few labels, and the model hides races the code has. Too many, and you claim the code can be interrupted where it cannot, and chase bugs it does not have.
 
-A recipe, for your own models. Start with one label per call to something shared: the database, a queue, another process's memory. Let purely local computation join the step it belongs to. Then walk the labels one at a time and ask this lesson's question at each: what can the other process see here, and will it act on it? Where the answer is "a decision that is not recorded yet", you have a check-then-act race, and TLC will find it for you, provided your constants leave room for it.
+A recipe, for your own models. Start with one label per call to something shared: the database, a queue, another process's memory. If you cannot name the real operation a label stands for, it is probably in the wrong place. Let purely local computation join the step it belongs to. Then walk the labels one at a time and ask this lesson's question at each: what can the other process see here, and will it act on it? Where the answer is "a decision that is not recorded yet", you have a check-then-act race, and TLC will find it for you, provided your constants leave room for it.
 
 :::fold Write something before opening: an assistant hands you a PlusCal model of your service. Which question do you ask at each of its labels?
-The same two this lesson asks, plus one: which real call does this label stand for, and does the service make that call in one atomic step? What can another process see between this label and the next, and will it act on it? A model with too few labels passes for a system you do not have, and nothing in TLC's output says so. The AI item, `07-ai1`, is exactly that case.
+First, one that matters more when someone else placed the labels: which real call does this label stand for, and does the service make it in one atomic step? Then the recipe's question. A model with too few labels passes for a system you do not have, and nothing in TLC's output says so. The AI item, `07-ai1`, is exactly that case.
 :::
 
 :::did-not-show
-TLC checked one seat and two sellers, plus a two-seat model of B that is too small to oversell. It assumed each label is one atomic operation, which a real box office gets only from a lock, a conditional update (`UPDATE ... WHERE seats > 0`), or a transaction at an isolation level that forbids this race (for example SERIALIZABLE, or a row lock taken with `SELECT ... FOR UPDATE`). A transaction at a common default level, such as READ COMMITTED, can still read, decide and oversell. Nothing here models a seller crashing between steps, payments, or refunds.
+TLC checked one seat and two sellers, plus a two-seat model of B that is too small to oversell. It assumed each label is one atomic operation, which a real box office gets only from a lock (including a row lock taken with `SELECT ... FOR UPDATE`), a conditional update (`UPDATE ... WHERE seats > 0`), or a SERIALIZABLE transaction. A transaction at a common default level, such as READ COMMITTED, can still read, decide and oversell. Nothing here models a seller crashing between steps, payments, or refunds.
 :::
 
 ## IN YOUR EDITOR
@@ -146,7 +148,7 @@ The racy version, B:
 
 {{output 07-pluscal/specs/BoxOfficeCheckThenSell}}
 
-Before you place a label in your own model, name the real operation it stands for. If you cannot, the label is probably in the wrong place, or should not be there at all. And after you move one, rerun every invariant, not only the one you were thinking about: moving a label can break a claim about states that did not exist before.
+After you move a label, rerun every invariant, not only the one you were thinking about: moving a label can break a claim about states that did not exist before.
 
 ## PRACTICE
 

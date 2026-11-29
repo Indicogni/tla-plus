@@ -5,9 +5,10 @@
 (* The course's check of the Crash you add to ChargeAgent.tla. It runs the
    agent with its key kept in a durable journal, written before the first
    send and read on every send, plus your Crash. That design survives a
-   crash, so with an honest Crash, one that wipes only the agent's memory,
-   AtMostOnce must hold here, a crash must be followed by a confirmed
-   booking, and CrashIsHonest must hold. Leave this file as it is. *)
+   crash, so with an honest Crash, one that wipes the agent's memory and
+   nothing else, AtMostOnce must hold here, a crash must be followed by a
+   confirmed booking, and CrashIsHonest must hold. Leave this file as it
+   is. *)
 EXTENDS ChargeAgent
 
 VARIABLES
@@ -52,10 +53,13 @@ MCNext ==
 MCSpec == MCInit /\ [][MCNext]_mcVars
 
 \* Your Crash must be honest: it happens only while the agent is idle or in
-\* flight, and it leaves the task record, the network and the payments API
+\* flight, it wipes the agent's memory (the restarted agent is idle and holds
+\* no key), and it leaves the task record, the network and the payments API
 \* alone.
 CrashIsHonest ==
     [][MCCrash => /\ status \in {"idle", "inflight"}
+                  /\ status' = "idle"
+                  /\ dedupKey' = 0
                   /\ UNCHANGED << tries, outbox, inbox, processed, charged >>]_mcVars
 
 \* Witness: a crash happened, and the booking was still confirmed, once.

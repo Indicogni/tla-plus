@@ -1,0 +1,6 @@
+solutions/checkpoints/CP3-after-12/transfer/ExportB.live  ExportB.live.cfg  (Rows=3)
+parse ok
+model check: no violation found in 4 distinct states (4 generated, depth 4)
+expected outcome met: pass
+coverage: all 1 actions fired
+witness AllCopied reached (trace of 4 states)

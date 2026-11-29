@@ -15,7 +15,7 @@ Answer with a number.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**11-01 b.** Question - can the client be told "done" while the backup holds nothing? Which of the three models can even state that question?
+**11-01 b.** Can the client be told "done" while the backup is behind the primary? Which of the three models can even state that question?
 
 - x) All three: they model the same store.
 - y) TwoCopyKV and ReplicatedKV: both have a backup.
@@ -85,8 +85,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) Yes: add the replica's old values to the set as well.
 - y) Yes: map seen to every value, so any read is allowed.
-- z) No: after two writes to one key with no sync between them, the first value is in no variable at all.
-- w) No: LooseKV has a variable that LazyKV lacks, so no check is possible.
+- z) No: after two writes to one key with no sync and no read between them, the first value is in no variable at all.
+- w) Yes: add got to every key's set, so a value that was read is kept.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 

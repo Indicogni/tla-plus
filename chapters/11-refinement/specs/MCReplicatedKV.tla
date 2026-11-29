@@ -16,7 +16,7 @@ KV == INSTANCE AtomicKV WITH store <- primary
 KVInit == KV!Init
 KVStep == [][KV!Next]_KV!vars
 
-\* Witness on the shadow: the abstract store really fills up, so KVSpec is
+\* Witness on the shadow: the abstract store really fills up, so KV!Spec is
 \* not passing because the shadow never moves.
 ShadowFull == KV!AllWritten
 =============================================================================

@@ -10,8 +10,9 @@ EXTENDS Naturals, Sequences
 CONSTANTS
     Tools,  \* tools the model may ask for; the cfg uses {"search", "pay"}
     Risky,  \* tools that need approval; the cfg uses {"pay"}, a subset of Tools
-    Budget  \* model calls allowed; the cfg uses 2, the smallest budget in
-            \* which one run can ask for the risky tool twice
+    Budget  \* model calls allowed; the teammate's cfg uses 1, and
+            \* StickyApproval.budget2.cfg uses 2, the smallest budget in which
+            \* one run can ask for the risky tool twice
 
 ASSUME Risky \subseteq Tools
 

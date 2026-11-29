@@ -38,14 +38,14 @@ Init ==
     /\ window = [s \in Places |-> "shut"]
 \* <<< GAP g2
 
-\* >>> GAP g3 (gate): someone presses the button at station s.
+\* >>> GAP g3 (gate): a customer takes a ticket at station s.
 TakeTicket(s) ==
     /\ s \notin tickets
     /\ tickets' = tickets \cup {s}
     /\ UNCHANGED << clerk, heading, window >>
 \* <<< GAP g3
 
-\* >>> GAP g4 (gate): the window opens at the clerk's station, which answers the call there.
+\* >>> GAP g4 (gate): the window opens at the clerk's station, which serves the ticket there.
 OpenWindow ==
     /\ window[clerk] = "shut"
     /\ clerk \in tickets
@@ -54,7 +54,7 @@ OpenWindow ==
     /\ UNCHANGED << clerk, heading >>
 \* <<< GAP g4
 
-\* >>> GAP g5 (gate): the open window closes.
+\* >>> GAP g5 (gate): the open window shuts.
 ShutWindow ==
     /\ window[clerk] = "open"
     /\ window' = [window EXCEPT ![clerk] = "shut"]
@@ -81,7 +81,7 @@ StepLeft ==
     /\ UNCHANGED << heading, tickets, window >>
 \* <<< GAP g7
 
-\* >>> GAP g8 (gate): the sweep turns round.
+\* >>> GAP g8 (gate): the clerk turns round.
 TurnAround ==
     /\ tickets # {}
     /\ clerk \notin tickets
@@ -100,7 +100,9 @@ Next ==
     \/ TurnAround
 
 \* >>> GAP g9 (gate): the behaviors, plus the assumption your Liveness needs. Say in a comment what it assumes.
-\* The assumption: the clerk does not stop while it can still take a step.
+\* The assumption: the counter does not stop while a real step is possible.
+\* TakeTicket is in Next, so it also says that, when no station is waiting,
+\* a customer takes a ticket: customers keep coming.
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 \* <<< GAP g9
 

@@ -19,7 +19,7 @@
 | Stuttering step | A step that leaves the variables in the subscript unchanged. Every spec of the form `Init /\ [][Next]_vars` allows them. | 04-02 |
 | Model value | A constant that TLC treats as an uninterpreted value, equal only to itself. | 05-05 |
 | Interleaving | One ordering of the atomic steps of several processes. A concurrent system's behaviors include every interleaving the spec allows. | 06-01 |
-| Deadlock | A reachable state with no successor. TLC reports it unless the `.cfg` turns the check off. | 06-05 |
+| Deadlock | A reachable state in which no `Next` step is possible. TLC reports it unless the `.cfg` turns the check off. | 06-05 |
 | PlusCal | An algorithm language that translates to TLA+. Labels mark the atomic steps. | 07-01 |
 | Safety property | A property that a finite prefix of a behavior can refute: something bad never happens. | 09-01 |
 | Liveness property | A property that no finite prefix can refute: something good eventually happens. | 09-01 |
@@ -29,4 +29,4 @@
 | Symmetry set | A set of model values TLC may permute to skip equivalent states. It can hide bugs, and it can make liveness checking unsound. | 12-03 |
 | Inductive invariant | An invariant that holds initially and is preserved by every step from any state that satisfies it, reachable or not. | 12-05 |
 | Trace validation | Checking that a log of a real run is a behavior the spec allows. | 14-02 |
-| Mutant | A copy of a spec with one deliberate change. A good property set catches it. | 15-03 |
+| Mutant | A copy of a spec with one deliberate change. A good property set catches it. | 00-04 |

@@ -20,8 +20,9 @@ Safety ==
         /\ status[j] = "dead" => receives[j] = MaxReceives
         \* 5. what a state can say about requirement 5: while a worker still
         \*    holds the latest delivery, the job is not done. Weaker than the
-        \*    requirement (it says nothing once that worker has crashed);
-        \*    AckRule below says it in full.
+        \*    requirement: it says nothing once that worker has put the job
+        \*    down, by a crash or any answer. AckRule below says it in full,
+        \*    for a spec that gives each delivery its own number.
         /\ \A w \in Workers : (doing[w] = j /\ ticket[w] = receives[j]) => status[j] # "done"
 \* <<< GAP g1
 

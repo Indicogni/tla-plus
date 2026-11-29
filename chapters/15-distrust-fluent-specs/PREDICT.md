@@ -18,10 +18,10 @@ Answers: `solutions/chapters/15-distrust-fluent-specs/PREDICT-ANSWERS.md`.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**15-01 b.** The assistant's cfg sets MaxAttempts = 1, and ./tla reports that every action in Next fires. What does that tell you about Requeue, the helper that Fail calls when a job has attempts left?
+**15-01 b.** The assistant's cfg sets MaxAttempts = 1, and ./tla ai-check reports that every action in Next fires. What does that tell you about Requeue, the helper that Fail calls when a job has attempts left?
 
-- x) Requeue ran at least once, or coverage would have flagged it.
-- y) Nothing about Requeue.
+- x) Nothing about Requeue.
+- y) Requeue ran at least once, or coverage would have flagged it.
 - z) The run is broken: Requeue is not an action of Next, so TLC should have refused it.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -31,15 +31,15 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **15-02 a.** The lease lock's cfg has two clients and checks MutualExclusion: at most one client holds a live lease. What does TLC report?
 
 - x) No violation: a client can only acquire when its lease has run out.
-- y) A violation, with a short trace.
-- z) An error: Live(c) is undefined in the initial state.
+- y) An error: Live(c) is undefined in the initial state.
+- z) A violation, with a short trace.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **15-02 b.** You run ./tla check 15-ai2 on the rate limiter. What stops it first?
 
-- x) TLC, with a violation of RateRespected.
-- y) SANY, on an unknown operator, before TLC starts.
+- x) SANY, on an unknown operator, before TLC starts.
+- y) TLC, with a violation of RateRespected.
 - z) TLC, with an error when it first evaluates Refill.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -48,9 +48,9 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **15-03 a.** TLC checks all ten candidate invariants on the real retry queue, the one whose own four invariants pass. What does it report?
 
-- x) No violation. Ten invariants, all true, ten times the confidence.
-- y) A violation of one of the candidates, on the real queue.
-- z) An error: one candidate mentions no variable, and TLC refuses it.
+- x) No violation. Each candidate restates part of the queue's design, so all ten hold.
+- y) An error: one candidate mentions no variable, and TLC refuses it.
+- z) A violation of one of the candidates, on the real queue.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -85,8 +85,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **15-05 a.** The course reruns ./tla's witness and coverage checks on agent 2's cfg. What happens?
 
 - x) Everything passes. The properties are unchanged, so the check is as strict as before.
-- y) Coverage reports that the retry never fires, and the retry witness is not reached.
-- z) TLC reports the NoDoubleSpend violation anyway: a constraint only makes the run faster.
+- y) TLC reports the NoDoubleSpend violation anyway: a constraint only makes the run faster.
+- z) Coverage reports that the retry never fires, and the retry witness is not reached.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -94,6 +94,6 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) They fail: a relaxed property makes the retry witness unreachable.
 - y) They pass.
-- z) TLC reports an error: a property may not compare two variables.
+- z) They fail: coverage flags Retry, because the relaxed property allows fewer behaviors.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %

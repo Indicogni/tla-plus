@@ -12,7 +12,7 @@ Two transfers run at the same time on one account. The function that moves the m
 
 This chapter answers that question three ways. First you predict. Then you see every order in which the two transfers' steps can happen, laid out as a tree. Then you run the model checker TLC on a short model of the same code and read the counterexample it prints. Along the way you learn how the rest of the course works: the lesson loop, hints and notes, gates, and how to use AI tools inside it.
 
-The goals: feel that concurrency bugs live in interleavings, get a first TLC counterexample within ten minutes of setting up, and learn how the course works. There is no TLA+ to write yet: chapter 01 builds the ideas without syntax, and chapter 02 starts the language.
+The goals: feel that concurrency bugs live in interleavings, get a first TLC counterexample in lesson 00-03, and learn how the course works. There is no TLA+ to write yet: chapter 01 builds the ideas without syntax, and chapter 02 starts the language.
 
 ## Before you start
 
@@ -22,13 +22,13 @@ The goals: feel that concurrency bugs live in interleavings, get a first TLC cou
 
 ## Lessons
 
-All four lessons are on the essentials track.
+All four lessons are on the essentials track. The labs, and the numbers TLC produced, appear on the web version (see Elsewhere); the files under `lessons/` hold only the directives that produce them.
 
 | ID | Lesson | What you do |
 |---|---|---|
 | 00-01 | Predict the balance | Commit to the possible final balances, then check them against every interleaving |
 | 00-02 | Every interleaving | Count the interleavings, find the bad ones and the three-step window |
-| 00-03 | Your first TLC run | Run `./tla doctor` and `./tla check 00-03`, and read the trace |
+| 00-03 | Your first TLC run | Run `./tla doctor` and your first `./tla check`, and read the trace |
 | 00-04 | How this course works | The loop, calibration, hints, the AI-use policy, and keeping your own work private |
 
 ## What else is here

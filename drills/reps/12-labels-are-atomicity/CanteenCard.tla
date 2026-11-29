@@ -3,7 +3,7 @@
 ----------------------------- MODULE CanteenCard -----------------------------
 (* One prepaid canteen card shared by a team, used at several tills at once.
    Each till runs the code in README.md: it reads the balance, and if the
-   balance covers the price it writes the balance minus the price. It
+   balance covers the price it asks the database to subtract the price. It
    abstracts away the menu, refunds and the card reader. *)
 EXTENDS Integers
 

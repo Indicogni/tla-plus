@@ -105,8 +105,8 @@ LabelsSound ==
     /\ \A m \in context : m.origin = "web" => m.label = "untrusted"
     /\ \A c \in proposal : c.origin = "web" => c.label = "untrusted"
 
-\* Witnesses: web content really reaches a command, through a note, and runs
-\* after approval; and the user's own request runs without one.
+\* Witnesses: web content really runs after approval; a note of web content
+\* really exists; and the user's own request runs without approval.
 ApprovedWebCommand == \E c \in executed : c.origin = "web" /\ c.approved
 WebNoteSeen == \E m \in context : m.kind = "note" /\ m.origin = "web"
 UserCommandRan == \E c \in executed : c.origin = "user" /\ ~c.approved

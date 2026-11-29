@@ -3,8 +3,8 @@
 \* Copyright (c) 2026 Indicogni LLC
 --------------------------- MODULE MCTaskBoardDeps ---------------------------
 (* Model-checking wrapper for TaskBoardDeps, for faster nightly runs.
-   Workers and tasks are opaque identifiers (model values), so any
-   permutation of them maps a reachable state to an equivalent one. *)
+   Workers are opaque identifiers (model values) that nothing names, so
+   any permutation of them maps a reachable state to an equivalent one. *)
 EXTENDS TaskBoardDeps, TLC
 
 \* Workers only. First and Second are tasks the spec names, so swapping

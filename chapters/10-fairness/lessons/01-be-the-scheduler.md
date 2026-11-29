@@ -12,11 +12,9 @@ skills: [hostile-env, counterexamples]
 
 ## RECALL
 
-One card from 09-04 on why doing nothing is a legal behavior, one from 09-02 on reading a lasso, and one from 03-05 on what `CHECK_DEADLOCK FALSE` changes. All three are about the same suspicion: a check that passes, or fails, for a reason other than the one you had in mind.
+One card from 09-04 on why doing nothing is a legal behavior, one from 09-02 on where `[]<>P` and `<>[]P` must hold on a lasso, and one from 03-05 on what `CHECK_DEADLOCK FALSE` changes. The first counterexample below is a behavior that does nothing; the next lesson builds weak fairness out of `<>[]` and `[]<>`; and lesson 10-04 turns deadlock checking off and shows what that hides.
 
 ## COMMIT
-
-This chapter will feel like TLC is lying to you. It isn't. That feeling is the lesson.
 
 Two processes, `A` and `B`, share one lock. A process asks for the lock (`Request`), takes it when it is free (`Acquire`), and gives it back (`Release`). That is `specs/FairLock.tla`. The requirement is that nobody waits for ever:
 
@@ -164,7 +162,7 @@ Compare your answers with "10-01 check your explanation" in `HINTS.md`.
 
 ```card
 id: 10-01-a
-q: FairLock's Spec is Init /\ [][Next]_vars, with no fairness. Why can TLC show a behavior in which a waiting process never gets the lock, even though the lock is free?
+q: FairLock's Spec is Init /\ [][Next]_vars, with no fairness. Why can TLC show a behavior in which a waiting process never gets the lock?
 a: Spec only constrains each step. A behavior that stops and stutters for ever satisfies it, so nothing forces the step the waiting process needs.
 ```
 

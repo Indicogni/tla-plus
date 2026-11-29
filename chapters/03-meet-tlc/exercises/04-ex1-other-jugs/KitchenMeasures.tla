@@ -7,10 +7,10 @@
 EXTENDS Naturals
 
 CONSTANTS
-    Small,  \* capacity of the small jug in cups; the cfg uses 3
-    Big     \* capacity of the big jug in cups; the cfg uses 7
-            \* 3 and 7 share no factor, so the puzzle has an answer,
-            \* and the whole model fits on one page by hand.
+    Small,  \* capacity of the small jug in cups; the lesson's cfg uses 3
+    Big     \* capacity of the big jug in cups; the lesson's cfg uses 7
+            \* This exercise's cfg picks other sizes, still small enough
+            \* for the whole model to fit on one page by hand.
 
 VARIABLES
     small,  \* cups of water in the small jug
@@ -86,6 +86,6 @@ NeverFive == big # 5
 \* The same fact, stated as a state we want to reach (a witness).
 FiveCups == big = 5
 
-\* A state that needs every kind of move except emptying.
+\* Both jugs full: two fills reach it, so it says nothing about pouring.
 BothFull == small = Small /\ big = Big
 =============================================================================

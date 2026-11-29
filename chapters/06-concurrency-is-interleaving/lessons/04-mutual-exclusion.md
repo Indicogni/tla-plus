@@ -44,9 +44,9 @@ kind: choice
 prompt: TLC checks attempt 2, with deadlock checking on. What does it report?
 choice: x | No violation and no deadlock: raising first closes the window. | misc=safe-means-done
 choice: y | A deadlock: both raise their flags, then each waits for the other's to drop. | correct
-choice: z | A deadlock, but only in the state where both processes have left for good. | misc=finished-still-reported
-feedback: x | It does close the window: MutualExclusion holds. But a mutex that keeps people out by never letting anyone in is not finished. Ask what each process can do once both flags are up.
-feedback: z | Ask whether that state has a step in this model. Then ask what each process can do once both flags are up.
+choice: z | A violation, as in attempt 1: both can look before either goes in. | misc=assumes-all-orders-bad
+feedback: x | It does close the window: MutualExclusion holds. But a mutex that can jam with nobody inside is not finished. Ask what each process can do once both flags are up.
+feedback: z | Here the raise comes before the look. Once one flag is up, every later look by the other process sees it. Ask what each process can do once both flags are up.
 ```
 
 ## LAB
@@ -126,10 +126,10 @@ That is an argument on paper. Now let TLC check every reachable state:
 
 {{output 06-concurrency-is-interleaving/specs/PetersonByHand}}
 
-The witness `BothWaiting` has both processes at the door with both flags up, where only `turn` decides who goes in: the tie-break really ran. `Contended` shows the door holding one process back while the other is inside. `AloneInside` shows a process going in after the other has left for good. The strict turn manages that only when the process that left had handed over the turn first; Peterson does not care who held it.
+The witness `BothWaiting` has both processes at the door with both flags up, where only `turn` decides who goes in: the tie-break really ran. `Contended` shows the door holding one process back while the other is inside. `AloneInside` has one process inside, the other gone for good, and the turn still naming the one that left. The strict turn never reaches that state, because it lets a process in only on its own turn; Peterson lets it in because the other's flag is down.
 
 :::tlc src=chapters/06-concurrency-is-interleaving/specs/PetersonByHand.cfg
-Every Peterson step but one reads or writes a single shared variable. `Enter` reads two, `flag[Other(p)]` and `turn`, in one step, while the real busy-wait loop reads them one after the other. That is a coarsening, and 06-03 told you what a coarse pass is worth: this pass is evidence about a wait that reads both at once. This lesson does not check the version with two separate reads.
+Every Peterson step but one reads or writes at most one shared variable. `Enter` reads two, `flag[Other(p)]` and `turn`, in one step, while the real busy-wait loop reads them one after the other. That is a coarsening, and 06-03 told you what a coarse pass is worth: this pass is evidence about a wait that reads both at once. This lesson does not check the version with two separate reads.
 :::
 
 :::did-not-show
@@ -144,9 +144,7 @@ The four models are in `chapters/06-concurrency-is-interleaving/specs/`. Check t
 ./tla check 06-04
 ```
 
-When TLC reports a deadlock, go to the last state and write one line per process: where its `pc` is, and what its next step is waiting for. If the waits form a circle (each waiting for something only the other can do), you have found it. If one process waits for something nobody can ever do, look for a step that is missing.
-
-When you design a mutex in a model, check it in this order. First, `MutualExclusion` with deadlock checking on. Second, a witness in which both processes wait at the door with their flags up, so you know the tie-break ran. Third, a witness in which a process gets in after the other has left for good. Only then ask the questions TLC cannot answer here: memory order on your hardware, and whether a waiting process eventually gets in.
+When you design a mutex in a model, check it in this order. First, `MutualExclusion` with deadlock checking on. Second, a witness in which both processes wait at the door with their flags up, so you know the tie-break ran. Third, a witness in which a process gets in while the other has left for good and the turn is not its own, a state the strict-turn design never reaches. Only then ask the questions TLC cannot answer here: memory order on your hardware, and whether a waiting process eventually gets in.
 
 ## PRACTICE
 

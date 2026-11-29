@@ -1,0 +1,224 @@
+{
+  "v": 1,
+  "key": "solutions/checkpoints/CP4-after-14/spec/crashes/UnboundedCrashes",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "property", "name": "Liveness"},
+  "vars": ["client", "mem", "disk", "net", "up"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "editing"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {"set": []},
+        "up": true
+      },
+      "text": {"client": "(c1 :> \"editing\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{}", "up": "TRUE"}
+    },
+    {
+      "n": 2,
+      "action": "Save",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {
+          "set": [
+            {
+              "seq": [
+                "save",
+                {"mv": "c1"}
+              ]
+            }
+          ]
+        },
+        "up": true
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{<<\"save\", c1>>}", "up": "TRUE"}
+    },
+    {
+      "n": 3,
+      "action": "Crash",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {
+          "set": [
+            {
+              "seq": [
+                "save",
+                {"mv": "c1"}
+              ]
+            }
+          ]
+        },
+        "up": false
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{<<\"save\", c1>>}", "up": "FALSE"}
+    },
+    {
+      "n": 4,
+      "action": "Lose",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {"set": []},
+        "up": false
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{}", "up": "FALSE"}
+    },
+    {
+      "n": 5,
+      "action": "Resend",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {
+          "set": [
+            {
+              "seq": [
+                "save",
+                {"mv": "c1"}
+              ]
+            }
+          ]
+        },
+        "up": false
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{<<\"save\", c1>>}", "up": "FALSE"}
+    },
+    {
+      "n": 6,
+      "action": "Lose",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {"set": []},
+        "up": false
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{}", "up": "FALSE"}
+    },
+    {
+      "n": 7,
+      "action": "Restart",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {"set": []},
+        "up": true
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{}", "up": "TRUE"}
+    },
+    {
+      "n": 8,
+      "action": "Crash",
+      "v": {
+        "client": {
+          "fn": [
+            [
+              {"mv": "c1"},
+              "saving"
+            ],
+            [
+              {"mv": "c2"},
+              "editing"
+            ]
+          ]
+        },
+        "mem": {"set": []},
+        "disk": {"set": []},
+        "net": {"set": []},
+        "up": false
+      },
+      "text": {"client": "(c1 :> \"saving\" @@ c2 :> \"editing\")", "mem": "{}", "disk": "{}", "net": "{}", "up": "FALSE"}
+    }
+  ],
+  "loopTo": 3,
+  "loopAction": "Resend(c1)",
+  "stutter": false
+}

@@ -19,10 +19,8 @@ The skeleton `ReadersWriters.tla` gives you the two global variables, `reading` 
 4. Fill gap g1 of `ReadersWriters.cfg`: the whole cfg. Two readers and two writers, as model values, are enough. Name `TypeOK` and `Exclusive` as invariants.
 5. Run the check. Then break your own spec once on purpose: move one label so that a writer checks in one step and enters in the next, and read TLC's trace. Move it back.
 
-`ReadersWritersProps.tla` is the course's check of your `Exclusive`: it asks your definition about five sample situations (a reader with a writer, two writers, all readers, one writer, nobody) by putting chosen values in place of the variables. An `Exclusive` that is `TRUE` everywhere, or that forbids two readers, fails there. Leave that file and its cfg as they are.
+`ReadersWritersProps.tla` is the course's check of your `Exclusive`: it asks your definition about five sample situations (a reader with a writer, two writers, all readers, one writer, nobody) by putting chosen values in place of the variables. An `Exclusive` that is `TRUE` everywhere, or that forbids two readers, fails there. Its cfg also checks `TypeOK` and your `Exclusive` on your algorithm. Leave that file and its cfg as they are.
 
 Hints: `HINTS.md`, under "07-05-ex3 hint 1" to "hint 3". The solution is in `solutions/chapters/07-pluscal/exercises/05-ex3-readers-and-writers/`; open it after you have a passing answer of your own.
 
-Both cfgs must meet their goals: "goal met: pass" for `ReadersWriters.cfg` and for `ReadersWritersProps.cfg`, with every action firing and both witnesses reached.
-
-Done when: `./tla check 07-05-ex3` prints "goal met: pass".
+Done when: `./tla check 07-05-ex3` prints "2 of 2 checks met their expected outcome".

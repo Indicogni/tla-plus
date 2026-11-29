@@ -45,7 +45,7 @@ choice: x | No violation, and the last term does get a leader. | correct
 choice: y | Yes. A server that votes in term 1 and again in term 2 can help two leaders of the same term. | misc=vote-carries-across-terms
 choice: z | No violation, but only because no server ever times out twice. | misc=imagined-restriction
 feedback: y | It helps two leaders, but of different terms: its term 1 vote counts only for term 1. Within one term each server votes once, and two majorities would need a server that voted twice.
-feedback: z | Servers time out more than once in this model; MaxTerm only caps how far terms go. The witness LeaderInLastTerm is reached in a term other servers moved into.
+feedback: z | Servers time out more than once in this model; MaxTerm only caps how far terms go. With MaxTerm = 2, a server can time out from term 0 to term 1, and again to term 2.
 ```
 
 ## LAB
@@ -74,13 +74,13 @@ No violation of `AtMostOneLeaderPerTerm` in {{fact 13-distributed-systems/specs/
 
 If you picked "no violation", you made the argument the protocol makes, and applied it to a claim the protocol does not make. Inside one term the argument is airtight. Across terms it says nothing.
 
-Read the end of the trace. One server won the older term and is still a leader. Another server, which never heard from it, timed out, started a newer term, and won it with a different majority. Both are leaders. Neither is wrong about its own term.
+Read the end of the trace. One server won the older term and is still a leader. Another server, which had voted for it but never learned that it won, timed out, started a newer term, and won it with a different majority. Both are leaders. Neither is wrong about its own term.
 
 :::fold Write something before opening: what would it take for the leader of the older term to find out it has been replaced?
 A message from someone in the newer term. In this model, the only such contact is being asked for a vote: `GrantVote` moves the voter to the candidate's term and makes it a follower. In a real system it is a heartbeat or a reply carrying a higher term number. Until that message arrives, the old leader has no way to know. A network partition can delay it as long as it likes.
 :::
 
-So without any bound on delay or clock drift, no protocol can promise "at most one leader". What a purely asynchronous protocol can promise is per term, and it is the property Raft-style protocols rely on:
+So without any bound on delay or clock drift, no protocol that can replace a leader it cannot reach can promise "at most one leader". What such a protocol can promise is per term, and it is the property Raft-style protocols rely on:
 
 ```tla
 AtMostOneLeaderPerTerm ==
@@ -103,13 +103,13 @@ A vote counts for one term only. When a server moves to a newer term, nobody in 
 :::
 
 :::fold Write something before opening: no liveness was checked. Can this election go on for ever without a leader?
-In the protocol, yes, even if this bounded model runs out of terms first. Three servers can time out into the same term, each vote for itself, and nobody gets a majority; then all three time out again into the next term. Fairness does not help: in that loop `BecomeLeader` is never enabled, so even strong fairness on it is satisfied. Raft's answer is timing, not logic: each server waits a random time before it starts an election, so one usually starts first and wins. That is a claim about probability, which TLC does not check.
+In the protocol, yes, even if this bounded model runs out of terms first. Three servers can time out into the same term, each vote for itself, and nobody gets a majority; then all three time out again into the next term. Weak fairness does not help, and neither does strong fairness on `BecomeLeader`: in that loop it is never enabled. Strong fairness on granting votes would break the loop, but only by assuming that the split vote resolves. Raft's answer is timing, not logic: each server waits a random time before it starts an election, so one usually starts first and wins. That is a claim about probability, which TLC does not check.
 :::
 
 This is the skill the chapter's goals call *stating intent*. The first claim was what people say. The second is what the system can do. A model that checks the first one fails, and the failure tells you which sentence in the design doc to rewrite.
 
 :::tlc src=chapters/13-distributed-systems/specs/LeaderElection.cfg
-`MaxTerm` cuts the model off: once every server is in the last term, nobody can start another, and TLC would report that end as a deadlock. The cfg turns deadlock checking off and says why, and the witness `LeaderInLastTerm` shows that the last term can still elect a leader. Without the witness, the switch could hide an election that never finishes.
+`MaxTerm` cuts the model off: once every server that is not a leader has reached the last term, nobody can start another, and TLC would report a state with nothing left to do as a deadlock. The cfg turns deadlock checking off and says why, and the witness `LeaderInLastTerm` shows that the last term can still elect a leader. Without the witness, the switch could hide an election that never finishes.
 :::
 
 :::did-not-show
@@ -128,7 +128,7 @@ When you write a property about leaders, first ask "at what time, and according 
 
 When an election trace fails, write each server's term and role in a row per state, and mark every vote with the term it was cast in. Two leaders of different terms are the protocol working. Two leaders of the same term mean some server voted twice in that term; find that vote.
 
-The AI item `13-ai1` is exactly that hunt: an agent's "refactor" of `GrantVote`, and a message that says nothing changed. Run it with `./tla check 13-ai1` after this lesson.
+The AI item `13-ai1` is an agent's refactor of `GrantVote`, and a message that says nothing changed. Run it with `./tla check 13-ai1` after this lesson.
 
 ## PRACTICE
 
@@ -155,7 +155,7 @@ Compare your answers with "13-03 check your explanation" in `HINTS.md`.
 ```card
 id: 13-03-a
 q: Why does a leader election over a real network allow two leaders at the same time?
-a: A leader of an old term keeps acting until a message from the newer term reaches it, and the network can delay that message. Without a bound on delay or clock drift, only "at most one leader per term" can hold.
+a: A leader of an old term keeps acting until a message from the newer term reaches it, and the network can delay that message. Without a bound on delay or clock drift, a protocol that can replace a leader it cannot reach can promise only "at most one leader per term".
 ```
 
 ```card

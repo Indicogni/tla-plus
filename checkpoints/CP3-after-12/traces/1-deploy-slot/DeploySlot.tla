@@ -53,6 +53,6 @@ OneAtATime == \A a \in Agents : pc[a] = "deploying" => slot = a
 \* Liveness: a queued nightly build gets to deploy sooner or later.
 NightlyDeploys == (pc["nightly"] = "queued") ~> (pc["nightly"] = "deploying")
 
-\* Witness for the safety cfg: both agents have work, one is deploying.
+\* Witness for the safety cfg: both agents have work, queued or deploying.
 BothBusy == \A a \in Agents : pc[a] # "idle"
 =============================================================================

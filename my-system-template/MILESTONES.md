@@ -3,6 +3,7 @@
 
 Eight milestones carry your own system through the course. Each one sits at the end of the lesson named here, in the `## YOUR SYSTEM` section. Tick them as you go.
 
+<!-- lint-allow: number reason=milestone numbers, not counts -->
 | Done | Milestone | Lesson | What you add |
 |---|---|---|---|
 | [ ] | 1 | 01-04 | State and steps, in a paragraph (TEMPLATE.md) |

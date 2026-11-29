@@ -13,7 +13,7 @@
 
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
-import { join, resolve, extname, dirname } from 'node:path';
+import { join, resolve, extname, dirname, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,7 +73,9 @@ const server = createServer((req, res) => {
   if (red) { res.writeHead(red.code, { Location: red.to }).end(); return; }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
   let file = resolve(DIR, '.' + path);
-  if (!file.startsWith(DIR)) { res.writeHead(403).end(); return; }
+  // A plain prefix test would let /..%2Fdist-old/x through to a sibling folder named like DIR.
+  const inside = relative(DIR, file);
+  if (inside === '..' || inside.startsWith('..' + sep) || isAbsolute(inside)) { res.writeHead(403).end(); return; }
   if (existsSync(file) && statSync(file).isDirectory()) {
     if (!path.endsWith('/')) { res.writeHead(301, { Location: path + '/' }).end(); return; }
     file = join(file, 'index.html');

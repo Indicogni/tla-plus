@@ -7,7 +7,7 @@ revisit: 05-05
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # rep-10 · Write the cfg
 
-**Tier:** idiom rep. **Time:** about 10 minutes. AI is allowed for reps, as for Warm-up and Core practice; it will not make you faster at the thing a rep trains, and a rep it makes green by editing a cfg is not done.
+**Tier:** idiom rep. **Time:** about 10 minutes. Here the cfg is yours to write; a rep made green by changing `PhoneBooths.tla`, or the cfg's `@expect`, `@goal`, `@witness` or `@coverage` lines, is not done.
 
 The spec is finished. The cfg is not: you write all of it.
 

@@ -33,7 +33,7 @@ The owner has two requirements, and you write both. `Safety`: **no hatch is ever
 
 1. Every name in the table exists.
 2. Your own `Dumbwaiter.cfg` passes, with every action firing and `ServedTop` reached.
-3. Hidden invariants about the hatches, and a hidden liveness property about calls, hold on your spec, under your `Spec`.
+3. Hidden checks hold on your spec, under your `Spec`: invariants about the hatches and about the start, a property that the car turns round only when some floor is waiting, and a liveness property about calls.
 4. Every action fires under the hidden checks.
 5. Hidden witnesses are reached: the top floor served, the car back at floor 1 after turning, and every floor waiting at once.
 6. Your `Safety` and `Liveness` hold on the reference spec, and are violated by every hand mutant and every systematic mutant that the reference properties catch. A hand mutant that survives is named, with the lesson to revisit.

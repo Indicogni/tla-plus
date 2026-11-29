@@ -77,7 +77,7 @@ OneHolder ==
     \A v, w \in Workers : (v # w /\ holding[v] # None) => holding[v] # holding[w]
 
 \* The requirement this chapter adds: a task the board assigned to w is the
-\* one w works on, or w has not heard yet. No task is assigned to nobody's work.
+\* one w works on, or w has not heard yet. No task is assigned and then abandoned.
 NoOrphan ==
     \A t \in Tasks : owner[t] # None => holding[owner[t]] \in {t, None}
 

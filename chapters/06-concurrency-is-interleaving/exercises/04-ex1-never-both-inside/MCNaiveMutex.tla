@@ -1,43 +1,50 @@
 \* SPDX-License-Identifier: MIT
 \* Copyright (c) 2026 Indicogni LLC
 ---------------------------- MODULE MCNaiveMutex ----------------------------
-(* The course's own check of your MutualExclusion. It runs attempt 1 with
-   the second look and the flag-raising glued into one indivisible step at
-   "set", the way a hardware test-and-set instruction would do them. That
-   mutex is safe, and processes really do get in, so a MutualExclusion that
-   states the requirement must pass here. A process can wait at "check" or
-   at "set" while the other is inside, so a claim that also forbids those
-   forbids something a safe mutex does. Leave this file as it is. *)
+(* The course's own check of your MutualExclusion: a safe mutex built from
+   attempt 1's variables and labels. A process raises its flag first, goes in
+   only once the other flag is down, and may lower its flag and start again
+   while it waits at the door. Each step reads or writes one flag. It never
+   lets both in, and a process at the door can always step back, so it never
+   deadlocks. A process can wait at "check" or at "set" while the other is
+   inside, and its flag is already up at "set", so a claim that forbids
+   either forbids something a safe mutex does. Leave this file as it is. *)
 EXTENDS NaiveMutex
 
-\* The first look no longer decides anything: go on to "set" either way.
-LookAhead(p) ==
+\* Raise your flag before you look.
+RaiseFirst(p) ==
     /\ pc[p] = "check"
+    /\ flag' = [flag EXCEPT ![p] = TRUE]
     /\ pc' = [pc EXCEPT ![p] = "set"]
-    /\ UNCHANGED flag
 
-\* Look and raise in one step: no other step can come between them. While
-\* the other flag is up, the process waits at "set".
-TestAndSet(p) ==
+\* The other flag is down: go in. Your own flag is already up.
+GoIn(p) ==
     /\ pc[p] = "set"
     /\ ~flag[Other(p)]
-    /\ flag' = [flag EXCEPT ![p] = TRUE]
     /\ pc' = [pc EXCEPT ![p] = "inside"]
+    /\ UNCHANGED flag
 
-AtomicNext ==
+\* Lower your flag and start again.
+StepBack(p) ==
+    /\ pc[p] = "set"
+    /\ flag' = [flag EXCEPT ![p] = FALSE]
+    /\ pc' = [pc EXCEPT ![p] = "check"]
+
+SafeNext ==
     \/ \E p \in Procs :
         \/ Want(p)
-        \/ LookAhead(p)
-        \/ TestAndSet(p)
+        \/ RaiseFirst(p)
+        \/ GoIn(p)
+        \/ StepBack(p)
         \/ Exit(p)
         \/ Leave(p)
     \/ Finished
 
-AtomicSpec == Init /\ [][AtomicNext]_vars
+SafeSpec == Init /\ [][SafeNext]_vars
 
 \* Witness: one process is inside while the other is at the first look.
 InsideWhileOtherWaits == \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "check"
 
-\* Witness: one process is inside while the other waits at "set".
+\* Witness: one process is inside while the other waits at "set", flag up.
 InsideWhileOtherAtSet == \E p \in Procs : pc[p] = "inside" /\ pc[Other(p)] = "set"
 =============================================================================

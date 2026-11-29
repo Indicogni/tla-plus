@@ -400,7 +400,7 @@ async function initReviewApp() {
     const doneLessons = new Set(Object.entries(st.lessons).filter(([, r]) => r.done).map(([id]) => id));
     const due = cards.filter((c) => (st.review[c.id] ? st.review[c.id].due <= today() : doneLessons.has(c.lesson)));
     if (!due.length) {
-      app.replaceChildren(h('p', { text: 'Nothing is due today.' }), h('p', { class: 'muted', text: 'Cards from lessons you mark done join the queue. Each comes back after 1, 3, 7 and 21 days, depending on how you rate it.' }));
+      app.replaceChildren(h('p', { text: 'Nothing is due today.' }), h('p', { class: 'muted', text: 'Cards from lessons you mark done join the queue.' }));
       return;
     }
     const c = due[0];
@@ -477,9 +477,8 @@ async function initProgress() {
     const passed = (re) => st.imports.flatMap((i) => i.results || []).filter((r) => re.test(r.id) && verdictOk(r.verdict));
     const gates = new Set(passed(/^\d\d-gate(-twin)?$/).map((r) => r.id.slice(0, 2)));
     const noHelp = new Set(passed(/^\d\d-gate(-twin)?$/).filter((r) => !(st.hints[r.id]?.levels || []).includes(3)).map((r) => r.id.slice(0, 2)));
-    const cps = new Set(passed(/^CP\d$/i).map((r) => r.id.toUpperCase()));
-    const drills = new Set(passed(/^D[12]$/).map((r) => r.id));
-    const cap = passed(/^capstone/i).length > 0;
+    const cps = new Set(passed(/^CP\d(-twin)?$/i).map((r) => r.id.slice(0, 3).toUpperCase()));
+    const drills = new Set(passed(/^D[12](-twin)?$/).map((r) => r.id.slice(0, 2)));
     const item = (ok, text) => h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'g', 'aria-hidden': 'true', text: ok ? '✓' : '○' }), h('span', {}, text, h('span', { class: 'vh', text: ok ? ' (met)' : ' (not yet)' })));
     const exIds = course.exercises.map((e) => e.id);
     const imported = exIds.filter((id) => latestImport(st, id) && verdictOk(latestImport(st, id).verdict)).length;
@@ -496,11 +495,11 @@ async function initProgress() {
       meter(done, L.length),
       h('h3', { text: 'Mastery, measurably' }),
       h('ul', { class: 'checklist' },
-        item(gates.size >= 14 && noHelp.size >= 1, `All 14 chapter gates passed (${gates.size} so far), at least one without a level-3 hint (${noHelp.size ? 'yes' : 'not yet'})`),
-        item(cps.size >= 4, `Checkpoints CP1–CP4 passed, including the timed CP4 (${cps.size} of 4)`),
-        item(cap, 'A capstone whose CI-checkable deliverables pass'),
-        item(drills.size >= 2, `Two timed mastery drills passed (${drills.size} of 2)`)),
-      h('p', { class: 'muted small', text: `Gates and drills count only when imported from ./tla progress. Hints are an honour system: ${hintsL3} exercise${hintsL3 === 1 ? '' : 's'} with a level-3 hint opened, recorded as "passed with help".` }),
+        item(gates.size >= 14 && noHelp.size >= 14, `All 14 chapter gates passed (${gates.size} so far), each once, primary or twin, without opening its level-3 hint here (${noHelp.size} of 14)`),
+        item(cps.size >= 4, `Checkpoint specs CP1–CP4 graded, primary or twin, including the timed CP4 (${cps.size} of 4); mark the other parts of each checkpoint yourself`),
+        item(false, 'A capstone whose CI-checkable deliverables pass: not tracked here yet, because ./tla has no capstone grader'),
+        item(drills.size >= 2, `Two timed mastery drills passed, primary or twin (${drills.size} of 2)`)),
+      h('p', { class: 'muted small', text: `Gates, checkpoint specs and drills count only when imported from ./tla progress. Hints are an honour system, and only hints opened on these pages are seen: ${hintsL3} exercise${hintsL3 === 1 ? '' : 's'} or gate${hintsL3 === 1 ? '' : 's'} with a level-3 hint opened; a gate passed after that is "passed with help".` }),
       h('h3', { text: 'Calibration' }),
       calRows.length ? h('ul', { class: 'checklist' }, calRows) : h('p', { class: 'muted', text: 'Calibration appears once you commit predictions in the final third of the course. It is shown, never gated.' }),
       h('h3', { text: 'Imports' }),

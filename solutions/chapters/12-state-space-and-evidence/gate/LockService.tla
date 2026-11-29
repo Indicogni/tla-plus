@@ -108,14 +108,16 @@ ReleaseWhileAllWait ==
 
 \* The grader's state budget, checked by your cfg as an invariant. It is the
 \* number of distinct states of the protocol once the counter and the names
-\* of the nodes stop mattering. A cap keeps the counter, and a check without
-\* a symmetry set keeps the names, so neither fits in it.
+\* of the nodes stop mattering. A check without a symmetry set keeps the
+\* names and does not fit. A cap keeps the counter; the witnesses and the
+\* coverage check, not this budget, catch a cap that cuts the search.
 \* @lesson 12-03
 WithinBudget == TLCGet("distinct") <= 16
 
 \* >>> GAP g1 (gate): define the operators your cfg needs for sound reductions: a view and a symmetry set.
 \* Two states that agree on everything but the counter have the same future,
-\* because no action reads the counter, and OneHolder does not mention it.
+\* because no action reads the counter. The only property that mentions it,
+\* TypeOK's events \in Nat, holds in every state.
 ProtocolView == << pc, server, net >>
 
 \* No action or property names a particular node, so swapping two nodes

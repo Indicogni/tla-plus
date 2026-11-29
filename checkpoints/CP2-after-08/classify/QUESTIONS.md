@@ -3,7 +3,7 @@
 
 **Time:** about 20 minutes. No tools: answer from what you know, then mark yourself against `solutions/checkpoints/CP2-after-08/classify/ANSWERS.md`.
 
-For each item, write your answer and one line of reason. A reason that would convince a teammate counts; a lucky guess does not. The items come from anywhere in chapters 00 to 08, in no particular order, and nothing says which chapter each one belongs to.
+For each item, write your answer and one line of reason. A reason that would convince a teammate counts; a lucky guess does not. The items come from chapters 00 to 08.
 
 Items 1, 3, 5 and 10 share one spec. A depot hands parcels to two couriers, `c1` and `c2`. The variables are `courier` (each parcel's courier, or `None`), `load` (how many undelivered parcels each courier carries) and `done` (the delivered parcels). A courier carries at most `MaxLoad` parcels at once. The cfgs use two parcels, `q1` and `q2`, and `MaxLoad = 2`.
 
@@ -42,7 +42,7 @@ Is this a state predicate, an action, or a temporal formula? Could you put its n
 
 **5.** The depot spec has three constants: `Couriers`, whose members the spec only ever compares with `=`; `None`, which stands for "no courier"; and `MaxLoad`, which the spec compares loads with using `<`. In the cfg, which of them should be model values, or sets of model values? What happens if you make `MaxLoad` a model value?
 
-**6.** Two PlusCal processes each run a few labels and then finish. The cfg leaves deadlock checking on. When both processes have reached `"Done"`, does TLC report a deadlock? Would it, if you had written the same algorithm by hand, with a `pc` and no other change?
+**6.** Two PlusCal processes each run their labels and then finish. The cfg leaves deadlock checking on. When both processes have reached `"Done"`, does TLC report a deadlock? Would it, if you had written the same algorithm by hand, with a `pc` and no other change?
 
 **7.** A spec has
 

@@ -53,4 +53,9 @@ Spec == Init /\ [][Next]_<< wants, turn >>
 \* The rota's promise: nobody stays on the list for ever. They get their
 \* turn, or they cross their name off.
 Liveness == \A p \in Plots : (p \in wants) ~> (p \notin wants)
+
+\* Some plot is having its turn. HosepipeProps.live.cfg checks that your
+\* mapping reaches such a state: a mapping that gives nobody a turn makes
+\* every step of the allotment a stutter, and satisfies Spec and Liveness.
+TurnTaken == turn # {}
 =============================================================================

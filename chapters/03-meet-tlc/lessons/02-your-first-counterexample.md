@@ -44,7 +44,7 @@ band: exact | Right. That is the shortest recipe there is, and the lesson explai
 band: close | Within 10 %. Recount: a move is one fill, one empty, or one pour, and the starting state is not a move.
 band: low | Under by more than half. You probably poured "about two cups" at some point. Unmarked jugs only let you pour until one jug is empty or the other is full. | misc=missing-enabling-condition
 band: high | More than double. You found a recipe, but a long one. TLC prints a shortest one, and a recipe is a single path, not a tour of every state. | misc=counts-paths-not-states
-band: other | If your answer was one more than the number of moves in TLC's trace, you counted states, not steps: the first state is where you start, before any move. Otherwise, compare your recipe with the trace move by move. If yours is longer, find where the trace takes a shortcut; if shorter, find the move the rules do not allow. | misc=states-vs-steps
+band: other | A move is one fill, one empty, or one pour. If your answer was one more than the number of moves in TLC's trace, you counted states, not steps: the first state is where you start, before any move. Otherwise, compare your recipe with the trace move by move. If yours is longer, find where the trace takes a shortcut; if shorter, find the move the rules do not allow. | misc=states-vs-steps
 ```
 
 ## LAB
@@ -72,7 +72,7 @@ The trace has {{fact 03-meet-tlc/specs/KitchenMeasures.neverfive trace_steps}} s
 
 ## REASON
 
-If you picked "no violation", you did what every engineer does in a design review: you ran the numbers in your head, found it hard, and concluded it was impossible. TLC has no head. It enumerates.
+If you picked "no violation", you ran the numbers in your head, found it hard, and concluded it was impossible. TLC has no head. It enumerates.
 
 Here is the trace again, as `./tla` prints it, with only the variables that changed:
 
@@ -101,7 +101,7 @@ TLC stops at the first violation. This run found {{fact 03-meet-tlc/specs/Kitche
 :::
 
 :::math src=chapters/03-meet-tlc/specs/KitchenMeasures.tla
-`NeverFive` is a *state predicate*: a formula that mentions variables but no primes, so it is true or false of one state. An invariant is a state predicate that should be true in every reachable state. A single reachable state where it is false refutes it, and the path to that state is the evidence.
+`NeverFive` is a *state predicate*: a formula with no primes and no temporal operators, so it is true or false of a single state. `NeverFive` mentions the variable `big`. An invariant is a state predicate that should be true in every reachable state. A single reachable state where it is false refutes it, and the path to that state is the evidence.
 :::
 
 Compare the other invariant from 03-01, `EmptyOrFull`:

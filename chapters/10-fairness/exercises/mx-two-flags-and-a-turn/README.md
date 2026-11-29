@@ -9,7 +9,7 @@ lesson: 10-05
 
 **Tier:** mixed. **Time:** about 20 minutes. Off the core clock: this is on the mastery path.
 
-Two processes guard a critical section with no lock at all: two flags and a shared `turn` variable. Each step reads or writes one shared variable. A process that wants in raises its flag, writes `turn`, and then waits until the other process does not want in, or `turn` says it may go.
+Two processes guard a critical section with no lock at all: two flags and a shared `turn` variable. Each step writes at most one shared variable, and the wait reads both `flag` and `turn` in one step, a simplification of the textbook loop, which reads them one at a time. A process that wants in raises its flag, writes `turn`, and then waits until the other process does not want in, or `turn` says it may go.
 
 1. Run `./tla check 10-mx`. Both cfgs fail. `Peterson.cfg` reports `Mutex` violated. `Peterson.live.cfg` reports `NoStarvation` violated.
 2. Read the safety trace first. Write down, in the order the trace shows, the two writes to `turn` and the two entries. Who wrote `turn` last, and who did that write let in?
@@ -23,6 +23,4 @@ Two flags and a turn is Gary L. Peterson's 1981 mutual-exclusion algorithm (*Myt
 
 Hints: `HINTS.md`, under "10-mx hint 1" to "hint 3". The solution is in `solutions/chapters/10-fairness/exercises/mx-two-flags-and-a-turn/`; open it after you have a passing answer of your own.
 
-Both cfgs must print "goal met: pass".
-
-Done when: `./tla check 10-mx` prints "goal met: pass".
+Done when: `./tla check 10-mx` prints "2 of 2 checks met their expected outcome".

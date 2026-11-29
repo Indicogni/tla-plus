@@ -71,19 +71,8 @@ Run the clock with the filter first, then the same two conjuncts in the other or
 :::expected 02-actions-are-formulas/specs/CheckSecondClock
 
 :::reveal a
-The filter-first clock stops at the first tick with a TLC error, and the raw log names the identifier `hour`, as the mirrored clock's did in 02-01. The summary's "unexpected exception" is the same wrapper you met there, not a crash. Swap the two conjuncts and TLC finds no violation in {{fact 02-actions-are-formulas/specs/CheckSecondClock distinct}} states, the same as `HourClock`. One formula, two orders, two verdicts.
+The filter-first clock stops at the first tick with a TLC error, and the raw log names the identifier `hour`, as the mirrored clock's did in 02-01. The summary's "unexpected exception" is the same wrapper you met there. Swap the two conjuncts and TLC finds no violation in {{fact 02-actions-are-formulas/specs/CheckSecondClock distinct}} states, the same as `HourClock`. One formula, two orders, two verdicts.
 :::
-
-The smallest case of the same thing is a switch whose `Set` action is `x' > 0 /\ x' = 1`, in `specs/PositiveFirst.tla`, next to `specs/PositiveSecond.tla` with the conjuncts swapped:
-
-```sh
-./tla check chapters/02-actions-are-formulas/specs/PositiveFirst.cfg
-./tla check chapters/02-actions-are-formulas/specs/PositiveSecond.cfg
-```
-
-:::expected 02-actions-are-formulas/specs/PositiveFirst
-
-:::expected 02-actions-are-formulas/specs/PositiveSecond
 
 Now the clock with a missing case:
 
@@ -94,7 +83,7 @@ Now the clock with a missing case:
 :::expected 02-actions-are-formulas/specs/GappyClock
 
 :::reveal b
-TLC ticks happily from 1 up to 12. Then it stops: "not completely specified", with `hour` shown as `null` in the last state of a trace of {{fact 02-actions-are-formulas/specs/GappyClock trace_states}} states. At 12 the implication allowed every new hour, and TLC refused to pick one, exactly as it refused the forgetful alarm in 02-02.
+TLC ticks from 1 up to 12. Then it stops: "not completely specified", with `hour` shown as `null` in the last state of a trace of {{fact 02-actions-are-formulas/specs/GappyClock trace_states}} states. At 12 the implication allowed every new hour, and TLC refused to pick one, exactly as it refused the forgetful alarm in 02-02.
 :::
 
 ## REASON
@@ -112,7 +101,7 @@ Picture every candidate as a card: a state, when the formula is a claim about st
 | `\E x \in S : P` | "there exists x in S such that P" | P passes it for at least one x in S |
 | `\A x \in S : P` | "for all x in S, P" | P passes it for every x in S |
 
-Two consequences you will use every day. Adding a conjunct can only narrow the sieve; adding a disjunct can only widen it. And `P => Q` is a sieve that only looks inside P: every card that fails P walks straight through.
+Two consequences follow. Adding a conjunct can only narrow the sieve; adding a disjunct can only widen it. And `P => Q` applies Q only to the cards that pass P: every card that fails P walks straight through.
 
 :::fold Write something before opening: GappyClock's Tick, at hour = 12. Which pairs pass it?
 Every pair whose old hour is 12, whatever the new hour is: 12 to 1, 12 to 7, 12 to 99, 12 to a string. The left side `hour # 12` rejects the card, so the implication passes it. A guard would have rejected those cards; an implication waves them through.
@@ -122,7 +111,7 @@ That is why implications are the natural shape for conditional requirements and 
 
 :::fold Write something before opening: DialLock's TypeOK says each wheel shows 0, 1 or 2 and the shackle is open or shut. How many states pass that filter, and how many can the lock reach?
 <!-- lint-allow: number reason=derived from the domains in TypeOK, next to the fact for the reachable count -->
-Three digits on each of three wheels, times two shackle positions: 54 states pass `TypeOK`. The lock reaches only {{fact 02-actions-are-formulas/specs/DialLock distinct}} of them, because the shackle opens only at the code. A filter tells you which states are acceptable, not which ones happen. That is why a passing `TypeOK` says so little, a point chapter 03's AI item makes with a lift.
+Three digits on each of three wheels, times two shackle positions: 54 states pass `TypeOK`. The lock reaches only {{fact 02-actions-are-formulas/specs/DialLock distinct}} of them, because the shackle opens only at the code and no wheel can turn while it is open. A filter tells you which states are acceptable, not which ones happen. That is why a passing `TypeOK` says so little, a point chapter 03's AI item makes with a lift.
 :::
 
 Quantifiers are the same connectives, stretched over a set. For a finite S, `\E x \in S : P` is a long `\/`, one disjunct per element of S, and `\A x \in S : P` is a long `/\`. `DialLock`'s `TypeOK` uses one: `\A w \in {a, b, c} : w \in 0..2`, "every wheel shows a digit". `specs/DialLockExists.tla` writes each turn as `\E click \in {1, 2} : a' = (a + click) % 3` instead of two disjuncts, and TLC finds the same {{fact 02-actions-are-formulas/specs/DialLockExists distinct}} states as `DialLock`.
@@ -135,10 +124,10 @@ Quantifiers are the same connectives, stretched over a set. For a finite S, `\E 
 `/\` is commutative: `P /\ Q` and `Q /\ P` pass exactly the same cards. So `hour' # hour /\ hour' = e` and `hour' = e /\ hour' # hour` are the same action, and in the same way `x' > 0 /\ x' = 1` and `x' = 1 /\ x' > 0` are the same action.
 :::
 
-Now the TLC half, which you have met twice already. TLC does not hold every candidate pair up to the sieve, because there are infinitely many. It reads an action's conjuncts left to right. A conjunct `x' = e`, or `x' \in S`, where `x'` has no value yet, *produces* candidates: one value, or one per element of S. Every other conjunct that mentions `x'` can only *test* a candidate, so it must come after something has produced one.
+Now the TLC half, which you have met twice already. TLC does not hold every candidate pair up to the sieve, because there are infinitely many. It reads an action left to right, looking inside `\/`, `\E`, `IF` and `=>` until it reaches a formula about `x'`. There, `x' = e`, `x' \in S` or `UNCHANGED x`, with `x'` still lacking a value, *produces* candidates: one value, or one per element of S. Anything else that reads `x'`, such as `x' > 0` or `e = x'`, can only *test* a candidate, so it must come after something has produced one. That is why `ImpliedClock` runs: TLC evaluates `hour = 12`, and only where it is true does it reach `hour' = 1`.
 
 :::tlc src=chapters/02-actions-are-formulas/specs/PositiveFirst.cfg
-TLC evaluates the conjuncts of an action from left to right. A conjunct that reads `x'` before any earlier conjunct has given `x'` a value is an error: "the identifier x is either undefined or not an operator". So `x' > 0 /\ x' = 1` stops TLC (`specs/PositiveFirst.tla`), and `x' = 1 /\ x' > 0` does not (`specs/PositiveSecond.tla`). The order matters to TLC and not to the logic.
+TLC evaluates an action from left to right. An expression that reads `x'` before a producer (`x' = e`, `x' \in S` or `UNCHANGED x`) has given `x'` a value is an error: "the identifier x is either undefined or not an operator". So `x' > 0 /\ x' = 1` stops TLC (`specs/PositiveFirst.tla`), and `x' = 1 /\ x' > 0` does not (`specs/PositiveSecond.tla`). The order matters to TLC and not to the logic.
 :::
 
 :::fold Write something before opening: specs/RangeFirstClock.tla puts hour' \in 1..12 before the equation. Will TLC accept it?
@@ -178,7 +167,7 @@ The clock with the filter in the right place prints:
 :::lab state-graph model=02-actions-are-formulas/review/TrafficLight caption="What you're looking at: every state of the teammate's junction spec that TLC reached, nearest to the start at the top. One of them breaks the rule in their pull request."
 :::
 
-**AI item (optional, mastery path).** `02-ai1` gives you eight short specs an assistant wrote, with a confident message that they all run. Six carry this chapter's mistakes or their cousins: `=` read as assignment, a missing frame, an operator nobody defined. Read them first, then let SANY and TLC settle it. The task is in `chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/README.md`.
+**AI item (optional, mastery path).** `02-ai1` gives you eight short specs in the style of an assistant's output (provenance: curated, hand-written), with a confident message that they all run. Six carry this chapter's mistakes or their cousins: `=` read as assignment, a missing frame, an operator nobody defined. Read them first, then let SANY and TLC settle it. The task is in `chapters/02-actions-are-formulas/ai/1-spot-the-hallucination/README.md`.
 
 ## EXPLAIN IT
 

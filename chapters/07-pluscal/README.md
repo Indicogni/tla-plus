@@ -10,7 +10,7 @@ gate: true
 
 The same algorithm, with labels in three places. Two ticket sellers, one seat left. Which version can sell the seat twice?
 
-PlusCal is a small language of processes and assignments that a translator turns into TLA+. It writes the program counter, the frame and `Next` for you, so you can model the code you have without the bookkeeping of chapter 06. It adds no new meaning: every construct translates into formulas you already read. The one thing it asks of you is the one thing that matters in concurrent code: where a process can be interrupted. That is what a label says.
+PlusCal is a small language of processes and assignments that a translator turns into TLA+. It writes the program counter, the frame and `Next` for you, so you can model the code you have without the bookkeeping of chapter 06. The one thing it asks of you is the one thing that matters in concurrent code: where a process can be interrupted. That is what a label says.
 
 The goals: read a translation, and know what each line of it came from; place labels where the real system can be interrupted, and predict what moving one does; use processes, `await`, `either` and `with`; and model a bounded producer and consumer.
 
@@ -21,8 +21,6 @@ The goals: read a translation, and know what each line of it came from; place la
 - Time: the chapter page shows the estimate, generated from the lessons.
 
 ## Lessons
-
-All five lessons are on the core track.
 
 | ID | Lesson | What you do |
 |---|---|---|
@@ -36,8 +34,8 @@ Each lesson has a Warm-up and a Core exercise in `exercises/`; 07-05 adds a Stre
 
 ## What else is here
 
-- `specs/`: `BankTransferPlusCal` and its hand-written twin, `HitCounter`, `PetersonPlusCal`, `Courier`, the three `BoxOffice` placements, `BoundedBuffer`, and the variants the lessons run.
-- `review/` (`07-review`): a teammate reorders a release pipeline's two writes, so that `latest` moves before the upload, and calls them independent.
+- `specs/`: the models the lessons run.
+- `review/` (`07-review`): a teammate reorders a release pipeline's two writes and calls them independent.
 - `ai/1-coarse-labels/` (`07-ai1`): an AI translates an English mutex description into PlusCal, and its labels are too coarse.
 - `gate/` (`07-gate`): a bounded job pool with two workers; `gate/twin/` (`07-gate-twin`): a print spooler. The skeletons supply the interface; you write the algorithm, `TypeOK` and `Safety`.
 

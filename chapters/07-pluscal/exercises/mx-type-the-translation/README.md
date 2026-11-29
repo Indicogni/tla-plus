@@ -22,4 +22,4 @@ Hints: `HINTS.md`, under "07-mx hint 1" to "hint 3". The solution is in `solutio
 
 All five cfgs must meet their goals: "goal met: pass" for `MCKeyCabinet.cfg` (and `KeyCabinet.cfg` stays as it was), and "goal met: violation TypeOK" for `MCKeyCabinet.nonestring.cfg`, `MCKeyCabinet.lowercase.cfg` and `MCKeyCabinet.emptyhand.cfg`.
 
-Done when: `./tla check 07-mx` prints "goal met: pass".
+Done when: `./tla check 07-mx` prints "5 of 5 checks met their expected outcome".

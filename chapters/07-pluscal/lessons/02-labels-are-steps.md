@@ -47,7 +47,7 @@ kind: number
 prompt: Two servers, two requests each. How many steps does one complete run take, from the initial state until both servers are done?
 answer: {{fact 07-pluscal/specs/HitCounter.finish trace_steps}}
 band: exact | Right. Each label a server executes is one step, and leaving the loop takes one more.
-band: close | Within 10 %. If you were one over, you counted states, not steps: the initial state comes before any step. If you were one or two under, count the loop's exit.
+band: close | Within 10 %. If you were one over, you counted states, not steps: the initial state comes before any step. If you were one under, you forgot one server's loop exit.
 band: low | Under by more than half. You probably counted one step per request, as if the read and the write were one step. Each label executed is one step. | misc=labels-are-names
 band: high | More than double. You probably counted orderings of the steps, the way chapter 00 warned against counting orderings as states. Every run, whatever its order, takes the same number of steps; the orderings only change which states it passes through. | misc=counts-orderings
 band: other | If you were two under, you forgot that leaving a while loop is a step: the label in front of the loop runs once more, finds the condition false, and moves on. Otherwise count per server: steps per request, times requests, plus the exit. | misc=loop-exit-free
@@ -102,7 +102,7 @@ Why must the `while` have a label at all? Delete `Read:` and see. `specs/HitCoun
 
 :::expected 07-pluscal/specs/HitCounterUnlabelled
 
-The translator refuses before SANY runs. A loop jumps back to its test, and the translator needs a value of `pc` that means "at the test". The label is that value.
+The translator refuses before SANY runs. This `while` is also the process's first statement, which needs a label under a second rule, but a `while` needs one wherever it stands. A loop jumps back to its test, and the translator needs a value of `pc` that means "at the test". The label is that value.
 
 :::tlc src=chapters/07-pluscal/specs/HitCounterUnlabelled.cfg
 The PlusCal translator rejects an algorithm with "Missing label at the following location", giving the line and column. Among the rules: a label is required on the first statement of a process, on every `while`, on a statement that follows an `if` or `either` containing a label, after a `goto`, after a `call` or `return` (procedures, not used in this chapter), and between two assignments to the same variable.
@@ -127,7 +127,7 @@ No. A leaf is the end of one interleaving, and many interleavings end in the sam
 :::
 
 :::did-not-show
-TLC checked two servers with one or two requests each. It assumed each database call is atomic, which a real database promises only for single statements. Nothing here models retries, connection failures, or a server crashing between its read and its write. A model with more servers has more ways to lose hits; this one shows that losing one is possible.
+TLC checked two servers with one or two requests each. It assumed each database call is atomic. A database makes a single statement atomic, but another server's calls can run between two separate calls unless a transaction with suitable isolation, or a lock, wraps them. Nothing here models retries, connection failures, or a server crashing between its read and its write. A model with more servers has more ways to lose hits; this one shows that losing one is possible.
 :::
 
 ## IN YOUR EDITOR
@@ -142,7 +142,7 @@ The lost update, with two requests per server:
 
 {{output 07-pluscal/specs/HitCounter}}
 
-When you are unsure where the steps of an algorithm are, do not guess from the indentation. Read the translation: count the operators between `ProcSet` and `Next`, one per label, and read each one's `pc` guard and update. The translation is short, and it is what TLC checks.
+When you are unsure where the steps of an algorithm are, do not guess from the indentation. Read the translation: find the operators whose first conjunct is a guard such as `pc[self] = "Read"`, one per label, and read each one's update of `pc`. The translation is short, and it is what TLC checks.
 
 ## PRACTICE
 

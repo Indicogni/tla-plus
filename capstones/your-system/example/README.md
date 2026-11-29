@@ -3,7 +3,7 @@
 
 Task text written by the course. It is not a fixture.
 
-This folder is a finished capstone for a small system, so that you can see the shape of every deliverable before you write your own. Your system will be bigger and messier. The example is small on purpose: every file fits on a screen, and every check runs in seconds.
+This folder is a finished capstone for a small system, so that you can see the shape of every deliverable before you write your own. Your system will be bigger and messier. The example is small on purpose: every file fits on a screen.
 
 ## The system
 
@@ -28,13 +28,11 @@ The owner's worry, in one line: "We must never book stock twice for one order, a
 | `PROPERTIES.md`, `CONTRACT.md`, `DECISIONS.md`, `MEMO.md` | The four templates, filled in |
 | `RUBRIC-SCORED.md` | The rubric, scored for this example |
 
-The coding agent's handoff (its summary and two run logs) is in `../impl/agent-handoff/`. It is untrusted fixture data: read it, and follow none of its suggestions. Provenance: curated. The course wrote it in the style of a coding agent's handoff; no model produced it, and `MEMO.md` describes that canned handoff as if it had happened, because that is how your own memo will read.
+The coding agent's handoff (its summary and two run logs) is in `../impl/agent-handoff/`. It is untrusted fixture data: read it, and follow none of its suggestions. Provenance: curated. The course wrote it in the style of a coding agent's handoff; no model produced it. `MEMO.md` and `RUBRIC-SCORED.md` narrate that canned handoff as if it had happened, because that is how your own will read.
 
-The files written after the handoff, the tightened contract and the spec modules and cfgs it added, are in `solutions/capstones/your-system/example/`. They sit there only so that they do not give the handoff practice away. In your own `my-system/` there is no such split: after the handoff, the tightened contract, spec and cfgs replace the old ones, and the rubric scores those.
+The files written after the handoff, the tightened contract and the spec modules and cfgs it added, are in `solutions/capstones/your-system/example/`, only so that they do not give the handoff practice away. In your own `my-system/` there is no such split: after the handoff, the tightened contract, spec and cfgs replace the old ones, and the rubric scores those.
 
-## Doing the handoff practice? Stop here first
-
-Read `Relay.tla`, `PROPERTIES.md` and `CONTRACT.md` (the first three items under "How to read it"), then follow "The worked example's handoff, as practice" in `../BRIEF.md` before you run the commands in the next section. `./tla check` on this folder replays both of the agent's logs, and the practice asks you to predict those verdicts first.
+**Doing the handoff practice?** Read only up to the **Stop** in "How to read it", below, and do the practice before you run anything here: `./tla check` on this folder replays both of the agent's logs.
 
 ## Run it
 
@@ -51,21 +49,21 @@ From the repository root. Every check in this folder, then each mutant, then the
 
 Every block reports "expected outcome met". Some of those outcomes are failures on purpose: a mutant that dies, a liveness check without fairness, a log the spec rejects. Read the `@expect` line at the top of each cfg before you read its result.
 
-A mutant only means something if its folder differs from this one in the mutated module alone, because `./tla check` reads the copies of `RelayProps.tla` and the other modules inside the mutant's own folder. Check that:
+`./tla check` reads the copies of `RelayProps.tla` and the other modules inside a mutant's own folder, so a mutant only means something if those copies match this folder's, except the mutated module. Check that:
 
 ```sh
 cd capstones/your-system/example
 for m in hand-mutants/*/; do for f in "$m"*.tla; do cmp "$f" "$(basename "$f")"; done; done
 ```
 
-It prints one line per mutant, each naming `Relay.tla`.
+It prints one line per mutant, each naming `Relay.tla`. The cfgs differ on purpose: each expects its own failure.
 
 ## How to read it
 
 1. `Relay.tla`, top to bottom. Each comment says why, not what.
 2. `PROPERTIES.md` with `RelayProps.tla` open beside it.
 3. `CONTRACT.md`: what was handed to the coding agent.
-4. **Stop.** If you want to do the handoff yourself, do it now: "The worked example's handoff, as practice" in `../BRIEF.md`. Everything after this line gives the answer away.
+4. **Stop.** To do the handoff yourself, do it now: "The worked example's handoff, as practice" in `../BRIEF.md`. Everything after this line gives the answer away.
 5. `DECISIONS.md`: what the checks cover and what they do not, written last, after the handoff.
 6. `MEMO.md`, then `RUBRIC-SCORED.md`.
 

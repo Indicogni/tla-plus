@@ -32,11 +32,11 @@ Apply(v) ==
 id: a
 kind: choice
 prompt: TLC checks FinalIsLatest on ConfigPush with N = 2. What will it report?
-choice: x | No violation: the versions go out in order, and nothing in the spec reorders them. | misc=assumes-fifo
-choice: y | A violation: the replica ends up holding version 1. | correct
+choice: x | A violation: the replica ends up holding version 1. | correct
+choice: y | No violation: the versions go out in order, and nothing in the spec reorders them. | misc=assumes-fifo
 choice: z | An error: Apply could take either message, and TLC needs to know which one comes next. | misc=nondeterminism-is-error
-feedback: x | The spec never says the messages stay in order either. A set has no "next": Apply may take any element, and TLC tries every one.
-feedback: z | TLC does not need to know. When a step can go several ways, TLC explores every way. That is the whole point of a model checker.
+feedback: y | The spec never says the messages stay in order either. A set has no "next": Apply may take any element, and TLC tries every one.
+feedback: z | TLC does not need to know. When a step can go several ways, TLC explores every way.
 ```
 
 ```commit
@@ -76,7 +76,7 @@ The trace has {{fact 08-messages/specs/ConfigPush.latest trace_steps}} steps: tw
 
 ## REASON
 
-If you picked "no violation", you read the spec the way most people read a network diagram: an arrow from the service to the replica, and messages travelling along it in single file. The spec has no arrow and no file. It has a set.
+If you picked "no violation", you read the spec as a network diagram: an arrow from the service to the replica, and messages travelling along it in single file. The spec has no arrow and no file. It has a set.
 
 Look at what a set is. `{1, 2}` and `{2, 1}` are the same set. There is no first element, no back of the line. When `Apply(v)` says `v \in msgs`, any element of `msgs` qualifies, and TLC tries each one. So the spec allows version 2 to be taken first. Nobody wrote a reorder action. Nobody needed to.
 
@@ -104,7 +104,7 @@ So what is the model of a network, in this course? A variable holding the *set o
 
 Two consequences follow, and the rest of the chapter needs both.
 
-First, every protocol you specify this way is checked against every arrival order, for free. If your design relies on order, TLC will tell you, as it did here. The replica's design relied on it: "apply whatever arrives" is correct only when what arrives last is newest.
+First, every protocol you specify this way is checked against every arrival order, for free. If a checked property depends on order, TLC finds an order that breaks it, as it did here. The replica's design relied on it: "apply whatever arrives" is correct only when what arrives last is newest.
 
 Second, the fix has to live where the knowledge lives. The network cannot be told to behave, so whatever the fix is, it goes in the replica.
 
@@ -119,7 +119,7 @@ A real system does the same with version numbers, timestamps from one clock, or 
 :::
 
 :::did-not-show
-One replica and `N = 2`: two versions in flight at once, the fewest that can reorder. No duplicates: the receive step takes the message out of the set, so each version arrives once. No loss in any interesting sense, because every message is eventually taken in some behavior. No timing, no clocks, and nothing about how the real transport orders messages. The violation shows that the design depends on order, not how often real reordering happens.
+One replica and `N = 2`: two versions in flight at once, the fewest that can reorder. No duplicates: the receive step takes the message out of the set, so each version arrives once. Loss appears only as a version that stays in flight forever, and `FinalIsLatest` says nothing while anything is in flight; 08-02 comes back to this. No timing, no clocks, and nothing about how the real transport orders messages. The violation shows that the design depends on order, not how often real reordering happens.
 :::
 
 ## IN YOUR EDITOR

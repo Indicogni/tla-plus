@@ -9,11 +9,11 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 
 **08-01 a.** TLC checks FinalIsLatest on ConfigPush with N = 2. What will it report?
 
-- x) No violation: the versions go out in order, and nothing in the spec reorders them.
+- x) A violation: the replica ends up holding version 1. **(correct)**
+- y) No violation: the versions go out in order, and nothing in the spec reorders them.
   - The spec never says the messages stay in order either. A set has no "next": Apply may take any element, and TLC tries every one.
-- y) A violation: the replica ends up holding version 1. **(correct)**
 - z) An error: Apply could take either message, and TLC needs to know which one comes next.
-  - TLC does not need to know. When a step can go several ways, TLC explores every way. That is the whole point of a model checker.
+  - TLC does not need to know. When a step can go several ways, TLC explores every way.
 
 **08-01 b.** If TLC finds a violation, how many steps (not states) does its trace take?
 
@@ -31,9 +31,9 @@ Answer: **4**
 
 - x) No violation: nothing in the spec duplicates a message.
   - Look at what Credit leaves behind. The top-up is still in msgs after it is credited, so the next step may take it again. No duplicate action is needed; the missing removal is the duplicate.
-- y) A violation: the same top-up is credited twice. **(correct)**
-- z) Nothing: credits can grow forever, so TLC never finishes.
+- y) Nothing: credits can grow forever, so TLC never finishes.
   - The model is infinite, but TLC stops at the first violation, and breadth-first search reaches it after a few steps. An infinite model that passes is a different story: there TLC would never run out of states to visit.
+- z) A violation: the same top-up is credited twice. **(correct)**
 
 **08-02 b.** Which faults can the set network in DepositLink produce, with no extra action written?
 
@@ -41,15 +41,15 @@ Answer: **4**
   - Reordering comes from the set itself (08-01): with two top-ups in flight, either may be credited first. Loss comes from the ledger never taking a message, which every spec allows.
 - y) Duplication, reordering and loss. **(correct)**
 - z) Duplication and reordering, but losing a message needs a Lose action.
-  - A message that stays in the set and is never taken is, to the app and to the ledger, a lost message. For invariants that is all loss can ever do. The reason, and the one place it stops being true, are in REASON.
+  - A message that stays in the set and is never taken is, to the app and to the ledger, a lost message. REASON says when that is enough.
 
 ## 08-03 · Queues versus sets
 
 **08-03 a.** TLC checks NoVanishing on specs/PingSet.tla. What will it report?
 
-- x) No violation: each ping is either in flight or counted.
+- x) A violation, right after the second send. **(correct)**
+- y) No violation: each ping is either in flight or counted.
   - Count the elements of msgs after two sends. The second send adds "ping" to a set that already holds "ping", and a set cannot hold it twice.
-- y) A violation, right after the second send. **(correct)**
 - z) A violation, but only after the server has counted a ping.
   - The claim breaks before the server does anything. Look at what the second send does to msgs, and compare sent with Cardinality(msgs).
 
@@ -69,9 +69,9 @@ Answer: **6**
 
 - x) No violation: the bit already handles lost and duplicated messages.
   - Over a queue, the only copies that can arrive are of the current message or the one before it, and the bit tells those two apart. Over a set, a copy of any earlier message can arrive at any time. A bit cannot tell message 3 from message 1, or a stale copy of message 1 from new data.
-- y) A violation: the receiver delivers an old message a second time. **(correct)**
-- z) No violation, because N = 2 is too small for the bit to come back to 0.
+- y) No violation, because N = 2 is too small for the bit to come back to 0.
   - The receiver's expected bit goes 0, 1, 0 as it delivers messages 1 and 2. After message 2, it expects 0 again, and a copy of message 1, with bit 0, is still in the set.
+- z) A violation: the receiver delivers an old message a second time. **(correct)**
 
 **08-04 b.** How many steps (not states) does TLC's trace take?
 
@@ -87,16 +87,16 @@ Answer: **6**
 
 **08-05 a.** TLC checks NoDoubleCharge on NaiveRetry. What will it report?
 
-- x) No violation: the server never charges the same key twice.
-  - True, and beside the point. The server deduplicates keys, and the client gave the retry a new key. To the server, the retry is a different payment.
-- y) A violation: one order, two tries, two keys, two charges. **(correct)**
-- z) A violation, but only when the network duplicates a request.
+- x) A violation: one order, two tries, two keys, two charges. **(correct)**
+- y) A violation, but only when the network duplicates a request.
   - No duplicate is needed. The client's own retry is the second request. A network copy and a retry look the same to the server; here they do not even have the same key.
+- z) No violation: the server never charges the same key twice.
+  - True, and beside the point. The server deduplicates keys, and the client gave the retry a new key. To the server, the retry is a different payment.
 
 **08-05 b.** In PaymentRetry, the client retries order o1. Its new request record is exactly the old one. What does the retry step change?
 
 - x) requests now holds two copies of the record.
   - requests is a set. Adding an element it already holds leaves it as it was (08-03).
-- y) Only tries: the record is already in requests. **(correct)**
-- z) Nothing at all, so TLC treats the retry as a stuttering step.
+- y) Nothing at all, so TLC treats the retry as a stuttering step.
   - tries[o1] goes up by one, so the step changes a variable and is not stuttering. Only the network stays the same.
+- z) Only tries: the record is already in requests. **(correct)**

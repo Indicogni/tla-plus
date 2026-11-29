@@ -14,7 +14,7 @@ A courier loads two parcels from the depot into a van, one at a time, and delive
 1. Run `./tla check 09-04-ex2`. All three cfgs pass, because the property is `TRUE`.
 2. Fill gap g2, `EveryParcelDelivered`: for every parcel, a temporal formula. Run the check: `Courier.live.cfg` should now fail. Read how its trace ends.
 3. Fill gap g1: `Spec`, with the assumption. Write it as fairness, not as the property you are checking: a `Spec` that assumes "every parcel arrives" makes every check of it pass and tells you nothing. Write a comment above it saying, in words the depot manager would accept, what it assumes.
-4. Run the check. `Courier.live.cfg` must pass. `MCCourier.cfg` runs the same courier with no assumption at all, and `MCCourier.careless.cfg` a courier who loads both parcels, delivers one and drives round for ever with the other; your property must fail on both.
+4. Run the check. `Courier.live.cfg` must pass. `MCCourier.cfg` runs the same courier with no assumption at all, and `MCCourier.careless.cfg` a courier who loads both parcels, delivers one and then never delivers again, resting with the other in the van; your property must fail on both.
 
 `MCCourier.tla` is the course's check. Leave it as it is.
 

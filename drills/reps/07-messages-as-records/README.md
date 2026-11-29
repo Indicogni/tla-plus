@@ -7,7 +7,7 @@ revisit: 08-01
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # rep-07 · Messages as records
 
-**Tier:** idiom rep. **Time:** about 10 minutes. AI is allowed for reps, as for Warm-up and Core practice; it will not make you faster at the thing a rep trains, and a rep it makes green by editing a cfg is not done.
+**Tier:** idiom rep. **Time:** about 10 minutes.
 
 The air is a set of records. Sending adds a record; hearing tests that a record is in the set. Nothing is ever removed, so a message once sent can be heard again.
 

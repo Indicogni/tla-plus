@@ -45,6 +45,7 @@ Cool ==
     /\ temp' = temp - 1
     /\ UNCHANGED heater
 
+\* The changed character: < waits for a temperature that Cool never reaches.
 SwitchOn ==
     /\ heater = "off"
     /\ temp < Target - Band

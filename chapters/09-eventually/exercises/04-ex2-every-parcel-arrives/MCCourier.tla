@@ -8,8 +8,10 @@
    so a property that says every parcel arrives must fail here.
 
    The second never stops while it has work, but it is careless: it loads
-   every parcel, delivers one, and then drives round for ever with the
-   rest in the van. One parcel arrives and the others never do, so a
+   every parcel, delivers one, and then never delivers again. Its spec
+   lets it rest there, with the rest in the van, so TLC reports no
+   deadlock and the trace ends in a stutter. One parcel arrives and the
+   others never do, so a
    property that says every parcel arrives must fail here too. It fails
    only if it is about each parcel, and about delivery, not loading.
 
@@ -23,9 +25,9 @@ DeliverOnlyOne(p) ==
     /\ Deliver(p)
     /\ \A q \in Parcels : at[q] # "delivered"
 
-\* Every parcel has left the depot, one has been delivered, and the courier
-\* drives round with the rest. Nothing changes.
-DriveRound ==
+\* Every parcel has left the depot and one has been delivered: the careless
+\* courier may rest here, with the rest in the van. Nothing changes.
+RestWithParcel ==
     /\ \A p \in Parcels : at[p] # "depot"
     /\ \E p \in Parcels : at[p] = "van"
     /\ \E p \in Parcels : at[p] = "delivered"
@@ -34,7 +36,7 @@ DriveRound ==
 CarelessNext ==
     \/ \E p \in Parcels : Load(p)
     \/ \E p \in Parcels : DeliverOnlyOne(p)
-    \/ DriveRound
+    \/ RestWithParcel
 
 CarelessSpec == Init /\ [][CarelessNext]_vars /\ WF_vars(CarelessNext)
 =============================================================================

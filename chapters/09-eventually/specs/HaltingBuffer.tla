@@ -43,8 +43,8 @@ Take ==
 \* The whole batch has gone through.
 Done == taken = Items
 
-\* Once the batch is through, the system may rest. This disjunct changes
-\* nothing; lesson 09-05 explains why it is here.
+\* Defined as in BoundedBuffer, but deliberately left out of Next: that is
+\* this module's one change.
 Finished ==
     /\ Done
     /\ UNCHANGED vars

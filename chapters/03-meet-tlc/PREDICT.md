@@ -54,8 +54,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **03-03 b.** You ask TLC to check the invariant ~FiveCups (read "not FiveCups") on KitchenMeasures, and it reports a violation. What has it shown?
 
 - x) That the spec is broken: it reaches a state it should not.
-- y) That a state with 5 cups is reachable, and how to reach it.
-- z) That every behavior of the spec reaches 5 cups sooner or later.
+- y) That every behavior of the spec reaches 5 cups sooner or later.
+- z) That a state with 5 cups is reachable, and how to reach it.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -78,9 +78,9 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **03-05 a.** DriftingThermostat.cfg names only INVARIANT TypeOK. The spec defines Comfortable, which is false once the room drifts. What does TLC report?
 
 - x) A violation of Comfortable.
-- y) No violation.
+- y) No violation, so TLC has shown that this thermostat keeps the room comfortable.
 - z) A violation of TypeOK, since the room is too warm.
-- w) No violation, so TLC has shown that this thermostat keeps the room comfortable.
+- w) No violation.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 

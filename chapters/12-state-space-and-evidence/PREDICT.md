@@ -9,7 +9,7 @@ Answers: `solutions/chapters/12-state-space-and-evidence/PREDICT-ANSWERS.md`.
 
 ## 12-01 · Inside TLC
 
-**12-01 a.** Both cfgs describe the same participants. Compared with the safety run, how many distinct states will the liveness run report?
+**12-01 a.** The safety cfg and the liveness cfg of TwoPhaseCommit use the same three participants. Compared with the safety run, how many distinct states will the liveness run report?
 
 - x) The same number.
 - y) More: a liveness check also has to store the loops it searches.
@@ -49,7 +49,7 @@ Answer with a number.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**12-03 b.** What does ./tla report for MCRelay.cfg?
+**12-03 b.** Relay.cfg reports EventuallyFinished violated by an endless relay of two weakly fair runners. MCRelay.cfg runs the same check with a symmetry set over the runners. What does ./tla report for MCRelay.cfg?
 
 - x) The same violation: the runners are interchangeable, so the reduction is sound.
 - y) No violation, with a warning from TLC.
@@ -63,7 +63,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 - x) The violation: more participants give the bug more ways to happen.
 - y) No violation.
-- z) It does not finish: ten participants are far too many states, for simulation as for breadth-first search.
+- z) It does not finish: ten participants make the state space huge, for simulation as for breadth-first search.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -86,7 +86,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**12-05 b.** How many distinct states will the strong check report?
+**12-05 b.** MCPetersonInductive.strong.cfg starts from every typed state in which Inv holds and checks Inv. How many distinct states will it report?
 
 Answer with a number.
 
@@ -102,7 +102,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
-**12-06 b.** Which evidence can support that claim as worded?
+**12-06 b.** Which evidence can support the claim "MoneyConserved holds for every opening balance and every transfer limit" as worded?
 
 - x) TLC breadth-first search of the model with an opening balance of two and a limit of two, every action firing and the witness reached.
 - y) Apalache, checking every behavior of up to ten steps, with the opening balance and the limit left open instead of fixed.

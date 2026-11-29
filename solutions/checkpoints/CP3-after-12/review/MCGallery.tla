@@ -4,10 +4,11 @@
 (* A check on the review answer, not a lesson model. The answer makes these
    claims beyond the solution's own cfgs: the teammate's lost update also
    drives the count below zero; a conditional write without Reread
-   deadlocks; admitting against the current count, with no stored read at
-   all, is also a fix; and a lock round the whole check passes the
-   invariants only by making BothChecking unreachable. It also shows what a
-   state constraint does with the states it excludes. *)
+   deadlocks; admitting against the current count, ignoring the stored
+   read, is also a fix; a lock round the whole check passes the
+   invariants only by making BothChecking unreachable; and the exit race,
+   which needs one gate, survives both the constraint and the lock. It
+   also shows what a state constraint does with the states it excludes. *)
 EXTENDS Gallery
 
 \* The teammate's Admit: it writes back the count the gate read, whatever
@@ -66,6 +67,11 @@ DirectNext ==
     \/ Leave
 
 DirectSpec == Init /\ [][DirectNext]_vars
+
+\* Full, which reads the count, means the room is full. For
+\* MCGallery.drift.cfg and MCGallery.lockdrift.cfg: the exit races a gate
+\* with only one gate checking, so the count runs ahead of the room.
+FullMeansFull == Full => inside = Max
 
 \* For MCGallery.constraint.cfg, where TLC checks the invariants on a state
 \* that fails the state constraint, though it explores nothing from it; and

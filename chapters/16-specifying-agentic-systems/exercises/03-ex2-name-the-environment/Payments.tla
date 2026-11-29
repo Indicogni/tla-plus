@@ -93,6 +93,7 @@ Spec == Init /\ [][Next]_vars
 
 AtMostOnce == charges <= 1
 
-\* Witness: a retried intent that ends with one charge and a reply.
-ChargedAfterRetry == agent = "done" /\ charges = 1 /\ attempts = MaxAttempts
+\* Witness: an intent sent twice that ends with one charge and a reply. It
+\* needs a world with room for a retry.
+ChargedAfterRetry == agent = "done" /\ charges = 1 /\ attempts >= 2
 =============================================================================

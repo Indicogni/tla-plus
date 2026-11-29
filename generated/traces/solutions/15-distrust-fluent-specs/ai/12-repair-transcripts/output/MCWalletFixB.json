@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "key": "solutions/15-distrust-fluent-specs/ai/12-repair-transcripts/output/MCWalletFixB",
+  "id": null,
+  "jar": "fdffef24",
+  "verdict": {"kind": "violation", "name": "NotLostThenSlow"},
+  "vars": ["client", "reqs", "reps", "charges", "attempts"],
+  "states": [
+    {
+      "n": 1,
+      "action": "Init",
+      "v": {"client": "idle", "reqs": 0, "reps": 0, "charges": 0, "attempts": 0},
+      "text": {"client": "\"idle\"", "reqs": "0", "reps": "0", "charges": "0", "attempts": "0"}
+    },
+    {
+      "n": 2,
+      "action": "Send",
+      "v": {"client": "waiting", "reqs": 1, "reps": 0, "charges": 0, "attempts": 1},
+      "text": {"client": "\"waiting\"", "reqs": "1", "reps": "0", "charges": "0", "attempts": "1"}
+    },
+    {
+      "n": 3,
+      "action": "Charge",
+      "v": {"client": "waiting", "reqs": 0, "reps": 1, "charges": 1, "attempts": 1},
+      "text": {"client": "\"waiting\"", "reqs": "0", "reps": "1", "charges": "1", "attempts": "1"}
+    },
+    {
+      "n": 4,
+      "action": "LoseReply",
+      "v": {"client": "waiting", "reqs": 0, "reps": 0, "charges": 1, "attempts": 1},
+      "text": {"client": "\"waiting\"", "reqs": "0", "reps": "0", "charges": "1", "attempts": "1"}
+    },
+    {
+      "n": 5,
+      "action": "Timeout",
+      "v": {"client": "timedout", "reqs": 0, "reps": 0, "charges": 1, "attempts": 1},
+      "text": {"client": "\"timedout\"", "reqs": "0", "reps": "0", "charges": "1", "attempts": "1"}
+    },
+    {
+      "n": 6,
+      "action": "Retry",
+      "v": {"client": "waiting", "reqs": 1, "reps": 0, "charges": 1, "attempts": 2},
+      "text": {"client": "\"waiting\"", "reqs": "1", "reps": "0", "charges": "1", "attempts": "2"}
+    },
+    {
+      "n": 7,
+      "action": "Timeout",
+      "v": {"client": "timedout", "reqs": 1, "reps": 0, "charges": 1, "attempts": 2},
+      "text": {"client": "\"timedout\"", "reqs": "1", "reps": "0", "charges": "1", "attempts": "2"}
+    }
+  ],
+  "loopTo": null,
+  "loopAction": null,
+  "stutter": false
+}

@@ -3,9 +3,9 @@
 ------------------------------ MODULE MCLaunch ------------------------------
 (* The course's own checks of your countdown. MCLaunch.safety.cfg and
    MCLaunch.live.cfg run your properties on your own Spec, whatever your
-   cfgs name, and MCLaunch.safety.cfg adds two of the course's own: a held
-   count is above zero, and the clock does not move while the count is
-   held. The other four run broken countdowns built from your actions. In
+   cfgs name, and MCLaunch.safety.cfg adds three of the course's own: a
+   held count is above zero, no more than MaxHolds holds are called, and
+   the clock does not move while the count is held. The other four run broken countdowns built from your actions. In
    the first, the director may hold the count as often as they like, so
    the count can be held forever: EventuallyLaunched must fail there. In
    the second, the rocket may ignite at any count while the count runs,
@@ -73,5 +73,6 @@ ScrubSpec == Init /\ [][ScrubNext]_vars /\ WF_vars(ScrubNext)
 
 \* The course's own safety checks of your actions.
 HeldAboveZero == holding => count > 0
+HoldsWithinLimit == holds <= MaxHolds
 ClockFrozenWhileHeld == [][holding => count' = count]_vars
 =============================================================================

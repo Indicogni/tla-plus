@@ -12,7 +12,7 @@ lesson: 08-01
 `ConfigPush.tla` again, with one line of `Push` missing: the version never goes into the network.
 
 1. Run `./tla check 08-01-ex1`. Read the outcome: which action never fires, and why can it not?
-2. Fill gap g1: the pushed version joins the set of versions in flight, next to whatever is already there.
+2. Fill gap g1: the pushed version joins the set of versions in flight, next to whatever is already there. Delete the `\* GAP` marker on the line you change, or `./tla` reports the gap as unfilled.
 3. Run the check. It must pass with every action firing and both witnesses reached: `LatestApplied` and `TwoInFlight`.
 
 Before you run it, predict: is `TwoInFlight` reachable if your push *replaces* the network's contents instead of adding to them? Try it if you are not sure, then put the right answer back.

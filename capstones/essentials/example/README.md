@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Worked example: password reset links
 
-This file is course text, not a fixture. Everything in this folder was written by the course as a learner would write it.
+Everything in this folder was written by the course, as a learner would write it.
 
 A whole essentials capstone on a small system, from the owner's sentences to the scorecard. It is here to answer the question every capstone starts with: how much is enough?
 
@@ -10,7 +10,7 @@ A whole essentials capstone on a small system, from the owner's sentences to the
 A web application sends password reset links. You ask for a link, an email arrives (or does not), you click it, you type a new password. Behind that: a row per link in a database, an expiry time, and a handler that answers each submission. The owner signs four sentences:
 
 1. A reset link changes the password at most once.
-2. Asking for a new link kills the old one.
+2. At most one link works at any moment.
 3. Only a working link changes the password: an expired or replaced one never does.
 4. No link works forever.
 
@@ -47,5 +47,3 @@ Do it before you read `MEMO.md`. The owner asked a coding agent to port the rese
 
 - After reading only `MESSAGE.md`: would you merge this? Yes or no, and the one line of the message that decided it.
 - After the agent's own cfg passes with every action fired: does that settle it?
-
-This agent said what it changed; a real one may not. The cfg diff is the evidence, and the message is not.

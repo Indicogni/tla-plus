@@ -7,10 +7,11 @@
 EXTENDS Naturals
 
 CONSTANTS
-    Small,  \* capacity of the small jug in cups; the cfg uses 3
-    Big     \* capacity of the big jug in cups; the cfg uses 7
-            \* 3 and 7 share no factor, so the puzzle has an answer,
-            \* and the whole model fits on one page by hand.
+    Small,  \* capacity of the small jug in cups; KitchenMeasures.cfg uses 3
+    Big     \* capacity of the big jug in cups; KitchenMeasures.cfg uses 7
+            \* 3 and 7 share no factor, so that puzzle has an answer,
+            \* and the whole model fits on one page by hand. The grader
+            \* cfg uses other sizes.
 
 VARIABLES
     small,  \* cups of water in the small jug

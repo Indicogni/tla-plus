@@ -11,7 +11,7 @@ skills: [abstraction, intent]
 
 ## RECALL
 
-One card from 11-02 on which steps must match the abstract spec, one from chapter 08 on the alternating bit protocol, and one from chapter 05 on what `[S -> T]` contains, because a mapping has to produce a value of exactly the abstract type. Chapter 08's protocol is back, and this time you get to say what it is for.
+One card from 11-02 on which steps must match the abstract spec, one from chapter 08 on the alternating bit protocol, and one from chapter 05 on counting the functions in `[S -> T]`: each gives a value to every element of `S`, and the Warm-up's mapping must too. Chapter 08's protocol is back, and this time you get to say what it is for.
 
 ## COMMIT
 
@@ -26,7 +26,7 @@ choice: y | q <- the messages in the data channel: that is what is in transit. |
 choice: z | q <- the sender's current message while the sender waits and the receiver still expects its bit; otherwise << >>. | correct
 choice: w | None: ReliableChannel has a variable the protocol lacks, so no refinement check is possible. | misc=refinement-is-renaming
 feedback: x | Then the sender takes a message, sent grows, and the abstract queue stays empty. ReliableChannel's Send grows sent and q together, so that step has no abstract explanation.
-feedback: y | The data channel holds copies, and copies come and go: the sender adds one before any is lost, resends, and the network drops them. The abstract queue holds each message once from hand-over to delivery. specs/InFlightABP.cfg runs this mapping.
+feedback: y | Follow the first step, Accept. sent grows, but nothing has been sent on the data channel yet, so the shadow q stays empty, and ReliableChannel's Send grows sent and q together. specs/InFlightABP.cfg runs this mapping.
 feedback: w | A mapping is any expression over the protocol's variables, not a variable with the same name. The protocol has no variable called q, but its state still determines which message is in transit.
 ```
 
@@ -119,7 +119,7 @@ When a refinement fails, TLC prints a trace of the implementation, not of the ab
 :::
 
 :::did-not-show
-The check used three messages and channels that hold two each. It covered loss, resends and stale acks, but not duplication inside a channel, reordering, or corrupted bits. It checked safety only: that nothing is lost, duplicated or reordered from the outside. It did not check that a message is ever delivered. That needs fairness, in lesson 11-05.
+The check used three messages and channels that hold two each. It covered loss, resends and stale acks, but not the network itself duplicating, reordering or corrupting a packet. It checked safety only: that nothing is skipped, duplicated or reordered in what is delivered. It did not check that a message is ever delivered. That needs fairness, in lesson 11-05.
 :::
 
 ## IN YOUR EDITOR

@@ -18,6 +18,4 @@ lesson: 06-05
 
 Hints: `HINTS.md`, under "06-05-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/05-ex2-same-order/`; open it after you have an answer of your own.
 
-If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
-
 Done when: `./tla check 06-05-ex2` prints "goal met: pass".

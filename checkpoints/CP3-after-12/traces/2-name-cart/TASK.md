@@ -24,9 +24,9 @@ Registry == INSTANCE NameRegistry WITH owner <- Shadow
 
 Read `NameCart.tla` and `NameRegistry.tla`, then answer:
 
-1. At which step does the refinement break? Name it as "from state *i* to state *i* + 1".
+1. At which step does the refinement break? Name it as "from state *i* to state *i* + 1". <!-- lint-allow: number reason=a form for the answer, not a result -->
 2. Which action fired on that step? What did the shadow do, and why is that neither a step of `NameRegistry` nor a stuttering step?
-3. `NameRegistry` has no action for putting a name in a cart. Why does TLC accept the step from state 1 to state 2?
+3. `NameRegistry` has no action for putting a name in a cart. Why does TLC accept the step from state 1 to state 2? <!-- lint-allow: number reason=state numbers of the trace above, which matches generated/out for NameCart -->
 4. Which line of `NameCart.tla` would you change? A teammate proposes changing the mapping instead, to `owner <- Nobody`, and TLC then finds no violation. What do you say to them?
 
 Then check your answers against the trace `./tla` prints, which names each action:

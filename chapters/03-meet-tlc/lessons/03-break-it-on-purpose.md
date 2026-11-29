@@ -42,10 +42,10 @@ id: b
 kind: choice
 prompt: You ask TLC to check the invariant ~FiveCups (read "not FiveCups") on KitchenMeasures, and it reports a violation. What has it shown?
 choice: x | That the spec is broken: it reaches a state it should not. | misc=confuses-error-violation
-choice: y | That a state with 5 cups is reachable, and how to reach it. | correct
-choice: z | That every behavior of the spec reaches 5 cups sooner or later. | misc=overclaimed-evidence
+choice: y | That every behavior of the spec reaches 5 cups sooner or later. | misc=overclaimed-evidence
+choice: z | That a state with 5 cups is reachable, and how to reach it. | correct
 feedback: x | A violation means only that the claim is false somewhere. Whether that is a bug depends on whether you wanted the claim to be true. Here you wrote the claim so that it would fail.
-feedback: z | One path to the state is enough to refute "never". It says nothing about the other behaviors: a behavior that only fills and empties the small jug never gets near 5 cups. Reachable is not the same as inevitable.
+feedback: y | One path to the state is enough to refute "never". It says nothing about the other behaviors: a behavior that only fills and empties the small jug never gets near 5 cups. Reachable is not the same as inevitable.
 ```
 
 ## LAB
@@ -99,10 +99,10 @@ Checking the invariant `~FiveCups` is breaking your own spec on purpose. If TLC 
 **The witness rule.** Every passing model in this course names at least one witness, and the check is not done until each witness is reached. You never write `~FiveCups` by hand. The cfg header says `@witness: FiveCups`, and `./tla` builds a small wrapper module with `NotW == ~FiveCups`, runs TLC on it, and expects a violation. That is the line you saw in 03-01: "witness FiveCups reached".
 
 :::fold Write something before opening: MergedKitchen fails a second check too. Which one, and what does it look for?
-Coverage. A header line `@coverage: all` asks `./tla` to confirm that every action named in `Next` produced at least one state; this cfg says `@expect: coverage-gap FillSmall` instead, because its author knew the answer. With no initial state, no action ever fires. Had the header named the witness `FiveCups`, that check would fail too, since no state has five cups.
+Coverage. A header line `@coverage: all` asks `./tla` to confirm that TLC computed at least one successor state from every action named in `Next`; this cfg says `@expect: coverage-gap FillSmall` instead, because its author knew the answer. With no initial state, no action ever fires. Had the header named the witness `FiveCups`, that check would fail too, since no state has five cups.
 :::
 
-Coverage and witnesses look for different kinds of emptiness. Coverage asks "did every action ever do anything?" A witness asks "did the system ever get somewhere interesting?" Neither replaces the other. In the Warm-up exercise, an action never fires while five cups stays within reach, and only coverage notices. In the Core exercise, every action fires and a weak witness is reached; only a check that needs the real work notices.
+Coverage and witnesses look for different kinds of emptiness. Coverage asks "was every action ever enabled?" It does not ask whether the step changed anything: an action that leaves every variable unchanged still counts as fired. A witness asks "did the system ever get somewhere interesting?" Neither replaces the other. In the Warm-up exercise, an action never fires while five cups stays within reach, and only coverage notices. In the Core exercise, every action fires and a weak witness is reached; only a check that needs the real work notices.
 
 **Choosing a witness.** Not every reachable state makes a good witness. A witness reached in the initial state tells you only that the model starts; a witness that is a small variation of `TRUE` tells you nothing at all. Pick a state that the system can only reach by doing its real work. `FiveCups` is a good one: it needs fills, empties and pours, in the right order. For a thermostat, "the heater is on and the room is at the top of the band" needs the heater to switch on and the room to warm up. For a vending machine, "an item was sold" needs coins, credit and a sale. If one witness cannot exercise everything, name two.
 
@@ -113,7 +113,7 @@ Almost nothing. `big = 0` holds in the initial state, so `./tla` reaches it with
 None of this costs much. A witness is one line in the module and one in the cfg header. The habit is the expensive part: before you trust a green result, make it go red once on purpose.
 
 :::did-not-show
-A reached witness shows that one state is reachable in this model with `Small = 3` and `Big = 7`. It does not show the invariants are strong enough, that every action matters, or that other constants behave alike. A witness that is not reached means "unreachable in this model": it does not tell you whether the model or your expectation is wrong. Coverage counts states an action produced, not whether they were the right ones.
+A reached witness shows that one state is reachable in this model with `Small = 3` and `Big = 7`. It does not show the invariants are strong enough, that every action matters, or that other constants behave alike. A witness that is not reached means "unreachable in this model": it does not tell you whether the model or your expectation is wrong. Coverage counts successor states an action produced, not whether they differ from where it started or are the right ones.
 :::
 
 ## IN YOUR EDITOR
@@ -128,7 +128,7 @@ The passing spec with its witness:
 
 {{output 03-meet-tlc/specs/KitchenMeasures}}
 
-The witness line is the result of a second TLC run that `./tla` set up for you. Its raw log sits next to the main one in `.tla-out/`, with `witness_FiveCups` in the name, and its working files are under `.tla-out/work/`: a module `MCWitness_FiveCups` that extends `KitchenMeasures` and defines `NotW == ~FiveCups`, and a cfg that checks `NotW` as its only invariant. Open them once. There is no magic in the course's tooling, only checks you could write yourself. On a project without `./tla`, you would write the same two lines by hand: a `NotW` operator in a wrapper module, and a cfg that checks it and expects it to fail.
+The witness line is the result of a second TLC run that `./tla` set up for you. Its raw log sits next to the main one in `.tla-out/`, with `witness_FiveCups` in the name, and its working files are under `.tla-out/work/`: a module `MCWitness_FiveCups` that extends `KitchenMeasures` and defines `NotW == ~FiveCups`, and a cfg that checks `NotW` as its only invariant, with `CHECK_DEADLOCK FALSE` so that a dead end before the witness cannot stop the run first. Open them once. There is no magic in the course's tooling, only checks you could write yourself. On a project without `./tla`, you would write the same three lines by hand: a `NotW` operator in a wrapper module, `INVARIANT NotW`, and `CHECK_DEADLOCK FALSE`, and expect the run to fail.
 
 ## PRACTICE
 
@@ -136,7 +136,7 @@ The witness line is the result of a second TLC run that `./tla` set up for you. 
 
 **Core.** Every action fires, but your break-it-on-purpose check refuses to break. Find what stops the spec from reaching five cups.
 
-Between them, the two exercises show why the course asks for both kinds of evidence. Before you fix anything, write down which check caught each bug and which check missed it. That note is worth more than the fix.
+Between them, the two exercises show why the course asks for both kinds of evidence. Before you fix anything, write down which check caught each bug and which check missed it.
 
 :::exercises
 

@@ -6,7 +6,8 @@
     ./tla validate shardkv_b --seed 5
 
 Run it that way, inside the dev container: ./tla validate lints this folder
-before it runs anything, then replays the log against your spec.
+before it runs anything (a check for mistakes, not a sandbox), then replays
+the log against your spec.
 
 It builds one implementation's cluster (two nodes, two keys, one client),
 then runs a fixed number of scheduler steps. In each step it does one thing:

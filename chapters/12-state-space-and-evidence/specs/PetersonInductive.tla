@@ -5,9 +5,9 @@
    program counter. A process raises its flag, yields the turn to the
    other, waits until the other is not interested or the turn comes back,
    and enters its critical section. It abstracts away what happens inside
-   the critical section, and assumes reads and writes of one variable are
-   atomic. The @type comments are for Apalache (12-05, 12-06); TLC treats
-   them as comments. *)
+   the critical section, and treats each step as atomic, including Enter's
+   reads of the other's flag and the turn. The @type comments are for
+   Apalache (12-05, 12-06); TLC treats them as comments. *)
 
 \* The two processes, as strings, so that the module needs no constants.
 Procs == {"p1", "p2"}
@@ -20,7 +20,7 @@ VARIABLES
     \* @type: Str -> Bool;
     flag,   \* flag[p]: p wants to enter
     \* @type: Str;
-    turn    \* who waits if both want to enter: the process that yielded last
+    turn    \* who may enter if both want to: the one that did not yield last
 
 vars == << pc, flag, turn >>
 

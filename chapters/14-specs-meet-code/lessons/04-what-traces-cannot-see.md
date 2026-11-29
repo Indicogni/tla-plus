@@ -61,7 +61,7 @@ feedback: z | The flush came before the put, so it cannot have saved it: kv.py d
 :::expected 14-specs-meet-code/specs/KVTraceBlind
 
 :::reveal a
-Accepted: the spec matched all {{fact 14-specs-meet-code/specs/KVTraceBlind trace_steps}} records. Read the trace's last rows. After the recovery, the spec's `store` still has `b |-> 1`, and the log, in the very next record, says the code read 0. The replay walked straight past it.
+Accepted: the spec matched all {{fact 14-specs-meet-code/specs/KVTraceBlind trace_steps}} records. The trace shows only the variables each step changes. Row 2 sets the spec's `b` to 1, and no row changes it again before row 7, the blind `MatchGet` of record 6, the read in which the code returned 0. The replay walked straight past it.
 :::
 
 :::reveal b
@@ -72,7 +72,7 @@ Accepted, with {{fact 14-specs-meet-code/specs/KVTrace trace_states}} states. In
 
 If you picked "rejected, the value is in the log", you trusted the log to speak for itself. It cannot. A log is evidence only through the TraceSpec that reads it, and only about the states the records reveal. This lesson is a tour of what that leaves out. There are four blind spots. Every trace validation can have all four; ask about each.
 
-**1. What you logged but did not check.** `KVTraceBlind` drops one conjunct and accepts a run that lost data. Its acceptance is as green as `KVTrace`'s. The habit from chapter 03 applies to TraceSpecs: break each matcher on purpose and confirm that some committed log turns red. The course's grader cfgs exist for that. Each exercise in this chapter runs one log your matcher must accept and one it must reject.
+**1. What you logged but did not check.** `KVTraceBlind` drops one conjunct and accepts a run that lost data. Its acceptance is as green as `KVTrace`'s. The habit from chapter 03 applies to TraceSpecs: break each matcher on purpose and confirm that some committed log turns red. The course's grader cfgs exist for that. Each trace exercise in this chapter runs at least one log your TraceSpec must accept and one it must not.
 
 **2. What you did not log.** Suppose `kv.py` logged puts without their values. Then `MatchPut` cannot say which value was written. It has to admit every value the put could have written, and TLC follows every one of them:
 
@@ -80,7 +80,7 @@ If you picked "rejected, the value is in the log", you trusted the log to speak 
 Exercise 14-04-ex1 replays the seed 1 run, logged without the values of puts. The finished replay is still accepted, but no longer as one path: TLC reports {{fact solutions/14-specs-meet-code/exercises/04-ex1-unlogged-values/KVTrace distinct}} distinct states for a trace of {{fact solutions/14-specs-meet-code/exercises/04-ex1-unlogged-values/KVTrace trace_states}}. Every unlogged value multiplies the behaviors that could explain the log, and each extra behavior is a way for a wrong run to be explained by some right one. Values that a later read reveals still get checked, because a behavior that guessed wrong dies at that read.
 :::
 
-**3. Runs that did not happen.** Commit b showed it: the same bug, on the same code, invisible in one run and visible in another. Seed 1 and seed 3 differ only in the choices `sim.py` made: which call, which key, which value, and when to crash. A replay checks the run you have. It says nothing about the run you would have got with a crash one step later. That is why `sim.py` takes a seed, why `./tla validate` says "try other seeds" after every acceptance, and why CI replays many of them.
+**3. Runs that did not happen.** Commit b showed it: the same bug, on the same code, invisible in one run and visible in another. Seed 1 and seed 3 differ only in the choices `sim.py` made: which call, which key, which value, and when to crash. A replay checks the run you have. It says nothing about the run you would have got with a crash one step later. That is why `sim.py` takes a seed, why `./tla validate` says "try other seeds" after every acceptance, and why a team's CI should replay many of them (lesson 14-06 shows the loop).
 
 :::fold Write something before opening: sim.py runs everything on one thread. Which interleavings can a replay of its logs ever check?
 Only the ones the scheduler happened to produce, which for a single-threaded driver means one per seed. Exercise 14-04-ex2 makes the point with a counter: Monday's log has every read and write of an increment back to back, and is accepted. Tuesday's has two reads before either write, and the finished replay rejects it at record {{fact solutions/14-specs-meet-code/exercises/04-ex2-one-interleaving/CounterTrace.grader depth}}, the second write. The code is the same; the scheduler was not. A model check of a spec explores every interleaving the spec allows within the model's constants and bounds. A replay explores one.
@@ -99,7 +99,7 @@ TLC replayed two logs. It checked only what the matchers compare, only the state
 :::
 
 :::doesnt-buy
-Trace validation buys a check of real code against the real spec, at the cost of one run per log. It does not buy coverage. A store can pass a thousand replays and lose data on the thousand-and-first, if no seed crashed at the wrong moment and then read the key. Use coverage to see which matchers fired, many seeds to reach more paths, and a model check of the spec for everything else.
+Trace validation buys a check of real code against the real spec, at the cost of one run per log. It does not buy coverage. A store can lose data in a run whose replay is accepted, as seed 1 did, and in every run nobody replayed. Use coverage to see which matchers fired, many seeds to reach more paths, and a model check of the spec for everything else.
 :::
 
 ## IN YOUR EDITOR

@@ -26,11 +26,11 @@ NeverOversold == sold <= Stock
 
 Read `LastCroissant.tla`, then answer:
 
-1. Which barista took the step from state 4 to state 5, and which label did it run? Answer the same for the step from state 7 to state 8.
+1. Which barista took the step from state 4 to state 5, and which label did it run? Answer the same for the step from state 7 to state 8. <!-- lint-allow: number reason=state numbers of the trace above, which matches generated/out for LastCroissant -->
 2. On the step that breaks `NeverOversold`, a barista sells from a case that is already empty. Which step produced the value that barista acted on, and where was the other barista in its own code at that moment?
 3. The lock is held on every step that changes `stock`, so why does it not help? Move one labelled statement, and change nothing else, so that the lock does its job. Write the new process body.
 
-Then check your answers against the trace `./tla` prints, which names each action:
+Then check your answers against the trace `./tla` prints, which names each action but not the barista who took it: read that from the `pc` entry that changed.
 
 ```sh
 ./tla check checkpoints/CP2-after-08/traces/1-last-croissant

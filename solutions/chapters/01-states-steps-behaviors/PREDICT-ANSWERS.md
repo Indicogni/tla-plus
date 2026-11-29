@@ -12,7 +12,7 @@ Answers to PREDICT.md. Read one only after you have committed to your own.
 Answer: **2000**
 
 - exact: Right. Every combination of the three wheels, once with the shackle closed and once with it open.
-- close: Close, but not the count. A state picks one value for each wheel and one for the shackle, and a near miss usually means one of those choices was counted a little differently from the rest. Recount them one variable at a time before you open the reveal.
+- close: Close, but not the count. A state picks one value for each wheel and one for the shackle, so multiply the number of choices for each, and check that every wheel got all its digits, 0 to 9.
 - low: Under by more than half. You may have counted the shackle's two positions, or the wheels' digits one wheel at a time (10 + 10 + 10). A state fixes every wheel and the shackle at once, so the choices multiply.
 - high: More than double. You may have counted the order in which the wheels reached their digits, or the direction they turned. A state records what the lock shows now, not how it got there.
 - other: If you said 1000, you counted the wheels and left out the shackle. The same three digits with the shackle open and with it closed are two different states.
@@ -36,7 +36,7 @@ Answer: **5**
 - close: Close. Compare your list with the builder's box by box: a state you counted twice, or one you could not reach, shows up at once.
 - low: Under by more than half. You may have counted only "open" and "closed". The wheels are part of every state, so each setting of them is a different state.
 - high: More than double. You may have counted arrows, or routes from the start, instead of states. A state the lock can reach by two routes is still one state.
-- other: If you said 8, you multiplied: 2 × 2 × 2 combinations. Every one of them is a good snapshot, but some can never happen. Try to open the lock with the wheels at 0-0. If you said 4, you left out the one open state the lock can reach.
+- other: If you said 8, you multiplied: 2 × 2 × 2 combinations. Every one of them is a good snapshot, but some can never happen. Try to open the lock with the wheels at 0-0. If you said 4, you left out the one open state the lock can reach. If you said 10, you counted arrows, not states.
 
 **01-02 b.** The state graph draws each state as a box and each possible change as an arrow. How does the action TurnA appear in the tiny lock's graph?
 
@@ -51,12 +51,12 @@ Answer: **5**
 
 **01-03 a.** The job starts queued. How many different behaviors does it have?
 
-- w) One for each state in the table.
-  - A state is one snapshot; a behavior is a whole sequence of them. The same four states can be strung together in many different orders and lengths.
+- w) Finitely many: one for each route through the table that never repeats a state.
+  - Nothing stops a behavior from repeating a state. Jam, Clear and Start bring the job back to queued, and it can go round as often as it likes.
 - x) Two: either it finishes, or it jams.
   - Those are the two things that can happen after printing starts. But a jam sends the job back to the queue, and then the choice comes round again. Jam once and finish, jam twice and finish: different histories.
 - y) A large but finite number: every route through the table that ends at done.
-  - You are right that every route to done is a behavior. Now ask whether the job must ever reach done. Jam, clear, start, jam, clear, start: nothing in the table stops it.
+  - Every route to done does give a behavior, once the job stays at done. But those routes are already infinitely many: jam once, twice, three times, then finish. And nothing makes the job reach done at all: jam, clear, start, jam, clear, start.
 - z) Infinitely many. **(correct)**
   - Right. The job can jam any number of times before it finishes, or jam forever.
 

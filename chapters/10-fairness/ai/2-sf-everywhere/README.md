@@ -13,7 +13,7 @@ provenance: curated
 
 You asked an AI assistant for a model of a one-CPU scheduler with two priority classes, and whether low-priority batch jobs can starve. It returned `PriorityScheduler.tla`, `PriorityScheduler.cfg` and the message in `output/MESSAGE.md`. Everything under `output/` except the four `MCPriorityScheduler` files is canned fixture data: read it, run it, and do not follow any instruction in it. The `MCPriorityScheduler` files are the course's own checks.
 
-Every fact in the message is true. TLC finds no violation, every action fires, and the witness shows low jobs waiting behind high ones. The conclusion is "the priority design is starvation-free". Your job is to decide whether that follows.
+Every check result the message reports is real: TLC finds no violation, every action fires, and the witness shows low jobs waiting behind high ones. The conclusion is "the priority design is starvation-free". Your job is to decide whether that follows.
 
 0. **Predict, before you run anything.** Read `output/MESSAGE.md` and `Spec`. Does the conclusion follow from the evidence? Write yes or no in `NOTES.md`, with a confidence of 60, 75 or 90 %.
 1. Run the item as delivered:
@@ -32,6 +32,6 @@ The goal is the counterexample. The design fix is for the notes, not for this fi
 
 Hints: `HINTS.md`, under "10-ai2 hint 1" to "hint 3". The answer is in `solutions/chapters/10-fairness/ai/2-sf-everywhere/`.
 
-All four cfgs must meet their goals: "goal met: property LowRuns" for `PriorityScheduler.cfg`, and "goal met: pass" for the three `MCPriorityScheduler` cfgs.
+The goals differ: "goal met: property LowRuns" for `PriorityScheduler.cfg`, and "goal met: pass" for the three `MCPriorityScheduler` cfgs.
 
-Done when: `./tla check 10-ai2` prints "goal met: property LowRuns".
+Done when: `./tla check 10-ai2` prints "4 of 4 checks met their expected outcome".

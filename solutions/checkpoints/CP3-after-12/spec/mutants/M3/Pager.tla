@@ -77,23 +77,8 @@ Next ==
     \/ \E m \in Msgs : Lose(m)
 
 \* >>> GAP g8 (checkpoint): the behavior spec, with a minimal fairness that gets every alert acknowledged: no condition you cannot attribute to a real mechanism. Put no fairness on losing.
-\* Each fairness condition, and the mechanism it stands for:
-\* - Resend, weak: while the alert is open, Resend stays enabled until it
-\*   fires. That is the service's retry timer.
-\* - Answer and Hear, strong: Lose can take the message away again and
-\*   again, so each is enabled only now and then, and weak fairness would
-\*   let the network win every race. Strong fairness on a receive is the
-\*   fair-loss assumption, written on the receive step: a message sent
-\*   again and again is not lost every time. On Answer it also assumes
-\*   that a paged engineer, once woken, does answer.
-\* - Fire: none. Nothing promises an incident. Lose: none. Losing is
-\*   allowed, never owed.
-\* These are assumptions about the network, the phone and a person, not
-\* facts about the design. A permanent partition, a phone that is switched
-\* off, or an engineer who never answers breaks them, and real paging adds
-\* escalation for exactly that reason. What a pass says: TLC found no
-\* violation of Liveness in this one-alert model, under these fairness
-\* assumptions.
+\* Mutant: see WHAT.md. The fairness is the reference's, but this file's
+\* actions differ, so the reference's argument for it does not apply here.
 Spec ==
     /\ Init
     /\ [][Next]_vars

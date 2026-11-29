@@ -22,6 +22,6 @@ Hints: `HINTS.md`, under "02-03-ex1 hint 1" to "hint 3". The solution is in `sol
 
 If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
 
-Both blocks must print it, and no block may print "goal not met". The starter already ends "2 of 2 checks met their expected outcome", because both starter outcomes are the expected ones, so read the "goal met" lines.
+You are done only when both blocks print the line below and neither prints "goal not met". The starter already ends "2 of 2 checks met their expected outcome", because both starter outcomes are the expected ones, so read the "goal met" lines, not the count.
 
 Done when: `./tla check 02-03-ex1` prints "goal met: pass".

@@ -1,0 +1,9 @@
+14-02-ex1  KVTrace.invented.cfg  (Keys={"a", "b"}, Vals={1, 2})
+parse ok
+model check: invariant TraceUnfinished violated; trace has 3 states (2 steps); 3 distinct states
+trace validation: the spec matched all 2 log entries (trace-accepted)
+expected outcome met: trace-accepted
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init      store = [a |-> 0, b |-> 0], up = TRUE, l = 0
+  2  MatchPut  store: [a |-> 0, b |-> 0] -> [a |-> 0, b |-> 1], l: 0 -> 1
+  3  MatchGet  l: 1 -> 2

@@ -25,7 +25,7 @@ This time every sentence of the message about TLC's output is true. TLC finds no
    The assistant's cfg passes. The course's `ShadowCheck.cfg` claims that the abstract store never holds both values at once, one key at `v1` and the other at `v2`, and it passes too. Under a mapping that follows the protocol's writes, would it?
 2. Read the mapping. What is the shadow in the initial state? After a write? After every step?
 3. Which witness would have caught this, and why did the one in the cfg not?
-4. Repair the mapping in `output/MCReplicatedKV.tla`, and add a witness on the shadow to `output/MCReplicatedKV.cfg`, so that the cfg you would keep says what it is about. Leave the two store modules and both `ShadowCheck` files as they are. `ShadowCheck` is the course's witness on the shadow, written out by hand: when the mapping is right, it finds a violation, a trace in which the abstract store holds both values. A mapping that sends every written key to the same value does not get there.
+4. Repair the mapping in `output/MCReplicatedKV.tla`. Then add a witness on the shadow to `output/MCReplicatedKV.cfg`, so that the cfg you would keep says what it is about; the grader does not check that edit. Leave the two store modules and both `ShadowCheck` files as they are. `ShadowCheck` is the course's witness on the shadow, written out by hand, and it is what the grader checks: when the mapping is right, it finds a violation, a trace in which the abstract store holds both values. A mapping that sends every written key to the same value does not get there.
 5. The message ends by suggesting this cfg for CI. What would that have done to every later change of the protocol, including one that loses writes?
 6. In `NOTES.md`, write two sentences: which claim in the message is true and which conclusion is not.
 
@@ -35,4 +35,4 @@ Hints: `HINTS.md`, under "11-ai2 hint 1" to "hint 3". The answer is in `solution
 
 Both cfgs must meet their goals: "goal met: pass" for `MCReplicatedKV.cfg`, with every witness reached, and "goal met: violation ShadowNeverMixed" for `ShadowCheck.cfg`. While `ShadowCheck.cfg` still passes, `./tla` reports "the flaw is still there".
 
-Done when: `./tla check 11-ai2` prints "goal met: violation ShadowNeverMixed".
+Done when: `./tla check 11-ai2` prints "2 of 2 checks met their expected outcome".

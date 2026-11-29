@@ -27,7 +27,7 @@ A flush is invisible to `KVStore`. Which of `KVStore`'s variables may a step tha
 
 ### 14-01-ex2 hint 3
 
-`MatchFlush` is `Is("flush")`, an `UNCHANGED` over both of `KVStore`'s variables, and the step on `l`. In the cfg, add `INVARIANT` with the module's acceptance check, then `CHECK_DEADLOCK FALSE` with a comment naming the two ways a TraceSpec can stop.
+`MatchFlush` is `Is("flush")`, an `UNCHANGED` over both of `KVStore`'s variables, and the step on `l`. In the cfg, add `INVARIANT` with the module's acceptance check, then `CHECK_DEADLOCK FALSE` with a comment naming the two ways a TraceSpec can stop; the grader's gap g3 takes the same switch.
 
 ### 14-02-ex1 hint 1
 
@@ -47,7 +47,7 @@ Copy the shape of the matchers in `KVTrace.tla`: `Is(...)`, then what must hold 
 
 ### 14-02-ex2 hint 2
 
-A blocked push is not a step of `Turnstile`, so it changes nothing; but the spec allows it only when the arm is locked, so say so. A push that went through is `T!Pass`, and the controller's `count` must agree with what `Pass` makes of `passed`.
+A blocked push is a stuttering step of `Turnstile`, which the spec allows anywhere, so it changes nothing. The record also claims the arm was locked: say so, because that claim is what the log line means. A push that went through is `T!Pass`, and the controller's `count` must agree with what `Pass` makes of `passed`.
 
 ### 14-02-ex2 hint 3
 
@@ -75,7 +75,7 @@ Reads see `mem`, crashes keep `disk`. So a put touches only memory, a flush copi
 
 ### 14-03-ex2 hint 3
 
-`Put` changes `mem` only. `Flush` changes `disk` only. `Crash` changes `up` and `mem`. `Recover` changes `up` only, as in `KVStore`. Every variable an action does not change goes in its frame, and each grader log fails a store that changes one it should not. Three of the four need the server to be up. The cfg is the same as every other TraceSpec cfg in this chapter.
+`Put` changes `mem` only. `Flush` changes `disk` only. `Crash` changes `up` and `mem`. `Recover` changes `up` only, as in `KVStore`. Every variable an action does not change goes in its frame. Three of the four need the server to be up, and the fourth needs it down. The cfg is the same as every other TraceSpec cfg in this chapter.
 
 ### 14-04-ex1 hint 1
 
@@ -219,11 +219,11 @@ The contract: a car may be parked only where a space is free, and may leave only
 
 ### 14-gate-twin hint 3
 
-`Arrive` needs a guard that the level has fewer than `Cap` cars; `Leave`, that it has more than 0; `Shift`, both, on `src` and `dst` respectively, with `src # dst`. Each compares `Entry.free` with `Cap` minus the new count. `Safety` is a `\A` over `Levels`. `Divergence` is the log whose replay stops short, with its depth.
+`Arrive` needs a guard comparing the level's count with `Cap`, and `Leave` a guard on the level's count; `Shift` needs both, on `src` and `dst` respectively. Each compares `Entry.free` with `Cap` minus the new count. `Safety` is a `\A` over `Levels`. `Divergence` is the log whose replay stops short, with its depth.
 
 ### 14-01 check your explanation
 
-**Good:** "My `MatchFlush` matches a flush with a step that changes neither `store` nor `up` and moves `l` on, because `KVStore` cannot see a flush; the cfg reports a full match as accepted through `TraceUnfinished`. It breaks if a flush can change what reads see, for example if it applies the buffer out of order; then a stuttering matcher would reject an honest log. TLC did not check other seeds, or whether `kv.py` writes its records at the moment the effect becomes visible."
+**Good:** "My `MatchFlush` matches a flush with a step that changes neither `store` nor `up` and moves `l` on, because `KVStore` cannot see a flush; the cfg reports a full match as accepted through `TraceUnfinished`. It assumes the contract cannot see a flush; under a contract that tracks durability, such as `BufferedKV` in 14-03, a flush is a real step, and a matcher that changes nothing would be wrong. TLC did not check other seeds, or whether `kv.py` writes its records at the moment the effect becomes visible."
 
 **Weak:** "I added `MatchFlush` and the trace was accepted, so flush works."
 
@@ -263,8 +263,8 @@ The weak answer restates the action, which is the draft property from the lesson
 
 ### 14-06 check your explanation
 
-**Good:** "I defined the owner's three properties through `LK` and checked them during the agent's replay; B's seed 8 log then fails `NoRenewAfterExpiry` at the late renewal, while A's log still passes. The fix assumes the owner's properties are right; if the owner had written them over `Renew`, they would pass B too. The agent's refusal matcher still accepts a server that refuses requests the spec would grant, and none of `LeaseKVProps` notices: a refusal leaves the spec's variables unchanged, and every property in that file allows such steps."
+**Good:** "I defined the owner's three properties through `LK` and checked them during the agent's replay; B's seed 8 log then fails `NoRenewAfterExpiry` at the late renewal, while A's log still passes. The fix assumes the owner's properties are right; if the owner had written them over `Renew`, they would pass B too. The agent's refusal matcher still accepts a server that refuses requests the spec would grant, and no property over the variables can object to a step that changes nothing."
 
 **Weak:** "Adding the properties made the agent's TraceSpec catch B, so it is now as good as the owner's."
 
-The weak answer misses the second half of the exercise. The matchers are unchanged and still restate the agent's reading; the properties are a net, and the refusal matcher has a hole that none of the owner's properties covers. Closing it takes a step-level rule that the spec could not have granted the request, which is what the owner's refusal matchers say.
+The weak answer misses the second half of the exercise. The matchers are unchanged and still restate the agent's reading; the properties are a net, and the refusal matcher has a hole that none of them covers (the lesson's fold on refusals says why).

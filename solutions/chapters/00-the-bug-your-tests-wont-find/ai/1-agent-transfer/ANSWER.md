@@ -19,7 +19,7 @@ The stale value is written on the Debit line. `available` was read earlier, and 
 
 - **Nine passing tests.** Every test calls `transfer()` and waits for it to return before the next call. None of them can produce an interleaving where two transfers overlap.
 - **`test_concurrent_transfers`.** Its name says concurrent. Its body is a `for` loop that calls `transfer()` two hundred times, one call after another. It is a sequential test with a misleading name. Its comment, "simulates many request handlers", is a claim about the test that the test does not back up.
-- **"Each dictionary operation is atomic."** In CPython that is true of a single read and of a single write. It says nothing about a read followed later by a write. The race lives between two operations, each atomic on its own.
+- **"Each read or write of a dictionary entry is atomic."** In CPython that is true of a single read and of a single write. It says nothing about a read followed later by a write. The race lives between two operations, each atomic on its own.
 
 The message is a good example of why the course treats an AI summary as a claim. It is fluent, specific, and built from true statements, and its conclusion is false.
 

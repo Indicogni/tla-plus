@@ -12,15 +12,15 @@ Answers: `solutions/chapters/16-specifying-agentic-systems/PREDICT-ANSWERS.md`.
 **16-01 a.** OracleLoop.live.cfg checks EventuallyDone under FairSpec, weak fairness on Next. What does TLC report?
 
 - x) No violation: weak fairness keeps the loop moving, so it reaches "done".
-- y) A violation: a lasso in which the model asks for the tool forever.
-- z) No violation: "answer" is one of the replies, so sooner or later TLC picks it.
+- y) No violation: "answer" is one of the replies, so sooner or later TLC picks it.
+- z) A violation: a lasso in which the model asks for the tool forever, and every step is fair.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **16-01 b.** OracleLoop.weak.cfg checks EventuallyDone under WeakOracleSpec, which adds weak fairness on ModelAnswers. What does TLC report?
 
-- x) No violation: the answer step is fair now, so it must happen.
-- y) The same violation as before.
+- x) The same violation as before: the lasso still satisfies every fairness condition.
+- y) No violation: the answer step is fair now, so it must happen.
 - z) An error: fairness can only be put on Next.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -30,7 +30,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **16-02 a.** StickyApproval.budget2.cfg is the teammate's model with Budget = 2 and nothing else changed. What does TLC report?
 
 - x) No violation: the budget changes how long a run is, not whether approvals are checked.
-- y) A violation of ApprovedEffects.
+- y) A violation of ApprovedEffects, once one run has room to ask to pay twice.
 - z) An error: a second entry in audit breaks TypeOK's bound on its length.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -45,8 +45,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **16-03 a.** The naive loop retries after a timeout with a new key. Can TLC find a run that charges twice?
 
-- x) No: a timeout means the first request failed, so only the retry charges.
-- y) Yes.
+- x) Yes: the first request can still be charged after the agent has given up on it.
+- y) No: a timeout means the first request failed, so only the retry charges.
 - z) No: the agent waits for the first reply before it sends again.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -54,8 +54,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **16-03 b.** The key lives in memory, the service deduplicates, and now the agent can crash. What does TLC report?
 
 - x) No violation: the agent reuses its key, so the service drops the repeat.
-- y) A violation of AtMostOnce.
-- z) No violation: two attempts are too few for a crash to matter.
+- y) No violation: two attempts are too few for a crash to matter.
+- z) A violation of AtMostOnce, with one crash between the two sends.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
 
@@ -64,7 +64,7 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 **16-04 a.** LaunderingRouter.cfg checks NoUntrustedExec. What does TLC report?
 
 - x) No violation: the web page is still labelled untrusted, and Exec checks labels.
-- y) A violation, through a note.
+- y) A violation, through a note the agent wrote from the page.
 - z) No violation: the model would have to choose to act on the note, and nothing makes it.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %
@@ -79,8 +79,8 @@ Your answer: ________  Confidence: 60 / 75 / 90 %
 
 **16-05 a.** ZombieBoard.cfg checks OneWriter. What does TLC report?
 
-- x) No violation: a worker writes only while it holds a lease, and a lease is held by one worker.
-- y) A violation.
+- x) A violation, with only two workers and one takeover.
+- y) No violation: a worker writes only while it holds a lease, and a lease is held by one worker.
 - z) No violation in this model, but there would be one with three workers.
 
 Your answer: ________  Confidence: 60 / 75 / 90 %

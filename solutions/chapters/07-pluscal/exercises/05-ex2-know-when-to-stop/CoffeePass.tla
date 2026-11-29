@@ -4,8 +4,7 @@
 (* A barista makes the orders of one rush, numbered, and puts each cup on
    the pass, a counter with room for Room cups. A runner takes cups from
    the pass to the tables, oldest first. The barista stops after the last
-   order. The runner, as written, never stops. It abstracts away tables,
-   milk and the till. *)
+   order. It abstracts away tables, milk and the till. *)
 EXTENDS Naturals, Sequences
 
 CONSTANTS
@@ -93,10 +92,12 @@ TypeOK ==
     /\ served \in Seq(1..Orders)
     /\ next \in 1..(Orders + 1)
 
-\* Cups reach the tables in order: none lost, none served twice.
+\* Cups reach the tables in order: none skipped, none served twice.
 InOrder == \A i \in 1..Len(served) : served[i] = i
 
-\* Witnesses: the pass was full once, and every order was served.
+\* Witnesses: the pass was full once, every order was served, and both
+\* processes finished.
 PassFull == Len(pass) = Room
 AllServed == Len(served) = Orders
+RushOver == \A p \in ProcSet : pc[p] = "Done"
 =============================================================================

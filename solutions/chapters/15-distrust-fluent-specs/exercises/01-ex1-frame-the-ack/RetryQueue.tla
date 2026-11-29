@@ -98,6 +98,11 @@ AttemptsBounded == \A j \in Jobs : attempts[j] <= MaxAttempts
 \* A job is dead-lettered only after its last attempt.
 DeadOnlyAfterLast == \A j \in dead : attempts[j] = MaxAttempts
 
+\* attempts[j] counts hand-outs: only a delivery changes it, and by one.
+OnlyDeliveryCounts ==
+    [][\A j \in Jobs : attempts'[j] # attempts[j] =>
+                         j \in pending /\ attempts'[j] = attempts[j] + 1]_attempts
+
 \* Witnesses: a job that failed once and was then acknowledged, and a job
 \* that used every attempt and was dead-lettered.
 RetriedThenDone == \E j \in done : attempts[j] = MaxAttempts

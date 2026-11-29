@@ -52,9 +52,9 @@ Send(e) ==
     /\ confirmed' = confirmed \cup {e}
     /\ UNCHANGED << seen, booked >>
 
-\* The warehouse receives an event it has not booked: it books it, records the
-\* id and acks, in one step (one database transaction in the real system). The
-\* message stays in the network: another copy may still arrive.
+\* The warehouse receives an event it has not booked: it books it and records
+\* the id in one database transaction, then acks; the model makes the three
+\* one step. The message stays in the network: another copy may still arrive.
 Apply(e) ==
     /\ EventMsg(e) \in net
     /\ e \notin seen

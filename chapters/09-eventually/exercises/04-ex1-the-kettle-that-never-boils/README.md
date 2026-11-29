@@ -14,7 +14,7 @@ An electric kettle. Switch it on and it heats one step at a time until it boils,
 1. Run `./tla check 09-04-ex1`. Read the trace and the `TLC warning:` line under the verdict. How does the trace end? In its last state, which actions are enabled?
 2. Read `Spec` in gap g1. Compare it with `FairSpec` in lesson 09-04.
 3. Give `Spec` the assumption it is missing. Write it as fairness, as `FairSpec` does, not as the property itself: a `Spec` that assumes `OnLeadsToBoil` passes any check of `OnLeadsToBoil` and tells you nothing.
-4. Run the check again. It should pass, with every action firing and the witness reached.
+4. Run the check again. `Kettle.live.cfg` should pass, with every action firing and the witness reached. `Kettle.cfg`, the safety cfg, passes before and after: fairness never changes which states are reachable.
 
 TLC's warning gave you the answer this time. It does not always appear: lesson 09-04's run of the buffer has no such warning. Learn to read the stutter, not the warning.
 

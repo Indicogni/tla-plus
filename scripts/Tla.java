@@ -166,6 +166,7 @@ public final class Tla {
               ./tla check <file.cfg|file.tla|dir>   any cfg, or every cfg in a folder
               ./tla check --gate 06 [--twin]        grade a chapter gate
               ./tla check --checkpoint 2 [--start] [--twin]
+              ./tla check --drill 1 [--twin]        grade a mastery drill
               ./tla check --all                     everything CI checks
               ./tla trace [--json] [--full]         the last counterexample
               ./tla mutate <file.tla> [--props M] [--cfg f]
@@ -811,9 +812,23 @@ public final class Tla {
 
     record ProcResult(int exit, String output, boolean timedOut, double seconds) {}
 
+    /** True when cmd starts a JVM (java or java.exe), whose temporary files exec() confines and removes. */
+    static boolean isJava(List<String> cmd) {
+        String c = cmd.get(0);
+        return c.substring(Math.max(c.lastIndexOf('/'), c.lastIndexOf('\\')) + 1).matches("(?i)java(\\.exe)?");
+    }
+
     static ProcResult exec(List<String> cmd, Path dir, int timeoutSeconds) {
         long t0 = System.nanoTime();
+        Path jvmTmp = null;
         try {
+            if (isJava(cmd)) {
+                // TLC and SANY unpack the standard modules into java.io.tmpdir/tlc-<n> and never delete it.
+                // Give each child JVM a private folder and remove it afterwards, so runs do not fill /tmp.
+                jvmTmp = Files.createTempDirectory("tla-");
+                cmd = new ArrayList<>(cmd);
+                cmd.add(1, "-Djava.io.tmpdir=" + jvmTmp);
+            }
             ProcessBuilder pb = new ProcessBuilder(cmd).directory(dir.toFile()).redirectErrorStream(true);
             Process p = pb.start();
             p.getOutputStream().close();
@@ -832,6 +847,8 @@ public final class Tla {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new Setup("interrupted");
+        } finally {
+            if (jvmTmp != null) { try { deleteTree(jvmTmp); } catch (Setup ignored) { } }
         }
     }
 
@@ -1181,6 +1198,10 @@ public final class Tla {
         run.kind = decided;
         run.trace = trace;
         if (run.name == null && (decided.equals("violation") || decided.equals("property"))) run.name = "?";
+        // A simulation that stops early reports a "states generated" count that differs from run to
+        // run, even with -workers 1 -seed 1; its verdict and trace do not. Leave the count unknown so
+        // that facts stay reproducible (DECISIONS: chapter 12 builder, open question 4).
+        if (o.simulate != null && !decided.equals("pass")) run.generated = -1;
         return run;
     }
 
@@ -1239,7 +1260,7 @@ public final class Tla {
             String abs = base.toAbsolutePath().toString();
             r = r.replace(abs + "/", "").replace(abs + "\\", "").replace(abs, ".");
         }
-        r = r.replaceAll("/tmp/tlc-\\d+/", "<tmp>/");
+        r = r.replaceAll("/tmp/(?:tla-\\d+/)?tlc-\\d+/", "<tmp>/");
         r = r.replaceAll("\\[pid: \\d+\\]", "[pid]");
         r = r.replaceAll("on \\d+ cores with \\d+MB heap and \\d+MB offheap memory", "on <cores> cores with <heap> heap and <offheap> offheap memory");
         r = r.replaceAll("\\((Linux|Mac OS X|Windows)[^)]*\\)", "(<os, jdk>)");
@@ -1521,6 +1542,21 @@ public final class Tla {
         return run.describe();
     }
 
+    /**
+     * Did `act` take a step? TLC's coverage names the actions it reached at the leaves of Next's
+     * disjunction, so an action that is itself a disjunction of actions (a PlusCal process, of its
+     * labels) has no entry of its own: it fired when one of the actions it is built from fired.
+     */
+    static boolean fired(Run run, String act, ModuleText m) {
+        long[] c = run.coverage.get(act);
+        if (c != null) return c[1] > 0;
+        for (String s : m.subActions(act)) {
+            long[] k = run.coverage.get(s);
+            if (k != null && k[1] > 0) return true;
+        }
+        return false;
+    }
+
     static boolean neverFired(Run run, String action) {
         long[] c = run.coverage.get(action);
         return c != null && c[1] == 0;
@@ -1738,24 +1774,29 @@ public final class Tla {
     // =====================================================================
 
     int check(List<String> a) {
-        if (a.isEmpty()) { out.err("usage: ./tla check <ID|path> | --gate NN [--twin] | --checkpoint N [--start] | --all"); return 2; }
+        if (a.isEmpty()) { out.err("usage: ./tla check <ID|path> | --gate NN [--twin] | --checkpoint N [--start] | --drill N [--twin] | --all"); return 2; }
         boolean twin = a.contains("--twin");
         int gi = a.indexOf("--gate");
         if (gi >= 0) {
             if (gi + 1 >= a.size()) throw new Setup("usage: ./tla check --gate NN [--twin]");
-            return gateCommand(a.get(gi + 1), twin, false);
+            return gateCommand(a.get(gi + 1), twin, "gate");
+        }
+        int di = a.indexOf("--drill");
+        if (di >= 0) {
+            if (di + 1 >= a.size()) throw new Setup("usage: ./tla check --drill N [--twin]");
+            return gateCommand(a.get(di + 1), twin, "drill");
         }
         int ci = a.indexOf("--checkpoint");
         if (ci >= 0) {
             if (ci + 1 >= a.size()) throw new Setup("usage: ./tla check --checkpoint N [--start]");
             String n = a.get(ci + 1);
             if (a.contains("--start")) return checkpointStart(n);
-            return gateCommand(n, twin, true);
+            return gateCommand(n, twin, "checkpoint");
         }
         if (a.contains("--all")) return checkAll();
         String arg = a.get(0);
         Matcher g = Pattern.compile("^(\\d\\d)-gate(-twin)?$").matcher(arg);
-        if (g.matches()) return gateCommand(g.group(1), g.group(2) != null, false);
+        if (g.matches()) return gateCommand(g.group(1), g.group(2) != null, "gate");
         List<Target> targets = resolve(arg);
         jar();
         int exit = 0, met = 0;
@@ -1830,6 +1871,36 @@ public final class Tla {
             all.addAll(properties);
             return String.join(", ", all);
         }
+    }
+
+    /**
+     * A gate's property set. `Safety` is checked as an INVARIANT when it is a state predicate and as a
+     * PROPERTY when it is a temporal formula, such as gate 04's action property `[][PressLap]_lap`.
+     */
+    static PropSet gateProps(String module, boolean safetyTemporal, boolean liveness, Cfg base) {
+        List<String> prop = new ArrayList<>();
+        if (safetyTemporal) prop.add("Safety");
+        if (liveness) prop.add("Liveness");
+        return new PropSet(module, safetyTemporal ? List.of() : List.of("Safety"), prop, base);
+    }
+
+    /** TLC decides a formula's level: it refuses an INVARIANT that is not a state predicate. */
+    static boolean notAStatePredicate(Run run, String name) {
+        return run != null && run.kind.equals("error") && run.message != null
+                && run.message.contains("The invariant " + name + " is not a state predicate");
+    }
+
+    record Judged(PropSet props, Run run) {}
+
+    /** runReference with Safety as an INVARIANT, or as a PROPERTY when TLC says it is not a state predicate. */
+    Judged runGateReference(String slugName, List<Path> layers, String module, boolean liveness, Cfg base, Map<String, String> replace) {
+        PropSet ps = gateProps(module, false, liveness, base);
+        Run r = runReference(slugName, layers, ps, replace);
+        if (notAStatePredicate(r, "Safety")) {
+            ps = gateProps(module, true, liveness, base);
+            r = runReference(slugName, layers, ps, replace);
+        }
+        return new Judged(ps, r);
     }
 
     record MutantRun(Mutant mutant, String verdict, String killedBy) {}   // verdict: killed | survived | discarded
@@ -1924,8 +1995,12 @@ public final class Tla {
         }
         String slugBase = slugPrefix + "__" + slug(module);
         List<Path> layers = List.of(folder);
-        out.println(out.style(Style.HEAD, "mutate  " + file.getFileName() + "  judged by " + props.describe() + "  (" + cfgPath.getFileName() + ")"));
         Run ref = runReference(slugBase + "__ref", layers, props, Map.of());
+        if (propsModule != null && notAStatePredicate(ref, "Safety")) {
+            props = gateProps(propsModule, true, props.properties().contains("Liveness"), cfg);
+            ref = runReference(slugBase + "__ref", layers, props, Map.of());
+        }
+        out.println(out.style(Style.HEAD, "mutate  " + file.getFileName() + "  judged by " + props.describe() + "  (" + cfgPath.getFileName() + ")"));
         if (!ref.kind.equals("pass")) {
             out.println(out.style(Style.BAD, "the unmutated spec does not pass these properties: " + ref.describe()));
             out.println("fix that first: a mutant can only be judged against a passing reference");
@@ -1960,10 +2035,16 @@ public final class Tla {
 
     record GateDirs(String id, Path learner, Path solution, String iface) {}
 
-    GateDirs gateDirs(String n, boolean twin, boolean checkpoint) {
+    /** kind is "gate" (chapter NN), "checkpoint" (CPn) or "drill" (mastery drill Dn). */
+    GateDirs gateDirs(String n, boolean twin, String kind) {
         Path dir;
         String id;
-        if (checkpoint) {
+        if (kind.equals("drill")) {
+            if (!n.matches("\\d+")) throw new Setup("usage: ./tla check --drill N [--twin]");
+            dir = courseRoot.resolve("drills").resolve("mastery").resolve("D" + n);
+            if (!Files.isDirectory(dir)) throw new Setup("no mastery drill D" + n + " under drills/mastery/");
+            id = "D" + n + (twin ? "-twin" : "");
+        } else if (kind.equals("checkpoint")) {
             Path cps = courseRoot.resolve("checkpoints");
             Path cp = findChild(cps, "CP" + n + "-after-");
             if (cp == null) throw new Setup("no checkpoint CP" + n + " under checkpoints/");
@@ -1989,9 +2070,9 @@ public final class Tla {
         return new GateDirs(id, dir, sol, iface);
     }
 
-    int gateCommand(String n, boolean twin, boolean checkpoint) {
+    int gateCommand(String n, boolean twin, String kind) {
         jar();
-        GateDirs g = gateDirs(n, twin, checkpoint);
+        GateDirs g = gateDirs(n, twin, kind);
         GateReport rep = gradeGate(g, List.of(g.learner), false);
         for (Line l : rep.lines) out.println(out.style(l.style, l.text));
         CheckResult pr = new CheckResult(new Target(g.id, g.learner.resolve(g.iface + ".cfg"), List.of(), false));
@@ -2111,6 +2192,18 @@ public final class Tla {
                 : own.summary == null ? "see the output of ./tla check on " + rel(ownCfg) : own.summary;
         rep.step(2, "own cfg", ownOk, ownOk ? "goal met: pass" : ownWhy);
         if (!ownOk) for (Line l : own.lines) if (l.style == Style.BAD || l.style == Style.WARN) rep.note(l.text.strip());
+        // 2b. Every wrapper cfg the gate folder ships (MC*.cfg with a @goal, such as a fairness
+        // ceiling) must meet its goal on the learner's spec too, so that it is graded, not only run.
+        if (ownOk) for (Path mc : listDir(g.learner)) {
+            String mn = mc.getFileName().toString();
+            if (!mn.startsWith("MC") || !mn.endsWith(".cfg") || new Cfg(mc, rel(mc)).goal() == null) continue;
+            Path mcCfg = learnerLayers.get(learnerLayers.size() - 1).resolve(mn);
+            if (!Files.isRegularFile(mcCfg)) mcCfg = mc;
+            CheckResult w = checkTarget(new Target(g.id, mcCfg, learnerLayers, reference), false);
+            boolean wOk = w.exit == 0 && !w.starter;
+            rep.step(2, "own cfg", wOk, mn + ": " + (wOk ? "goal met" : w.summary == null ? "goal not met" : w.summary));
+            if (!wOk) for (Line l : w.lines) if (l.style == Style.BAD || l.style == Style.WARN) rep.note(l.text.strip());
+        }
 
         // 3-5. Hidden properties, coverage and witnesses, against the learner's spec.
         Path work3 = stage(base + "__hidden", learnerLayers);
@@ -2130,10 +2223,9 @@ public final class Tla {
         }
         if (hidden.kind.equals("pass")) {
             List<String> never = new ArrayList<>();
-            for (String act : ref.actionNames()) {
-                long[] c = hidden.coverage.get(act);
-                if (c == null || c[1] == 0) never.add(act);
-            }
+            Path learnerModule = work3.resolve(I + ".tla");
+            ModuleText learnerText = Files.isRegularFile(learnerModule) ? new ModuleText(I, readLines(learnerModule)) : ref;
+            for (String act : ref.actionNames()) if (!fired(hidden, act, learnerText)) never.add(act);
             rep.step(4, "coverage", never.isEmpty(), never.isEmpty() ? "every interface action fires" : "never fires: " + String.join(", ", never));
             List<String> wits = hcfg.witnesses() == null ? List.of() : hcfg.witnesses();
             List<String> missed = new ArrayList<>();
@@ -2152,12 +2244,13 @@ public final class Tla {
         Path learnerProps = learnerLayers.get(learnerLayers.size() - 1).resolve(I + "Props.tla");
         if (!Files.isRegularFile(learnerProps)) learnerProps = g.learner.resolve(I + "Props.tla");
         List<Path> refLayers = List.of(g.learner, g.solution);
-        PropSet learnerSet = new PropSet(I + "Props", List.of("Safety"), needsLiveness ? List.of("Liveness") : List.of(), hcfg);
         Map<String, String> withLearnerProps = Map.of(I + "Props.tla", readString(learnerProps));
         // While the learner's Props file still has an open GAP there is nothing to grade, and
         // listing every surviving hand mutant would hand out the hidden test cases unasked.
         boolean propsGapOpen = own.openGaps.stream().anyMatch(x -> x.startsWith(I + "Props.tla "));
-        Run onRef = propsGapOpen ? null : runReference(base + "__props_ref", refLayers, learnerSet, withLearnerProps);
+        Judged judged = propsGapOpen ? null : runGateReference(base + "__props_ref", refLayers, I + "Props", needsLiveness, hcfg, withLearnerProps);
+        Run onRef = judged == null ? null : judged.run();
+        PropSet learnerSet = judged == null ? gateProps(I + "Props", false, needsLiveness, hcfg) : judged.props();
         List<String> details = new ArrayList<>();
         boolean propsOk = !propsGapOpen && onRef.kind.equals("pass");
         if (propsGapOpen) details.add("skipped: write your properties in " + I + "Props.tla first (its GAP is still open)");
@@ -2269,8 +2362,9 @@ public final class Tla {
             for (Object o : (List<?>) Json.parse(readString(cache))) idx.add(((Number) o).longValue());
             return new Killable(candidates.stream().filter(m -> idx.contains((long) m.index())).toList());
         }
-        PropSet refSet = new PropSet(I + "Props", List.of("Safety"), needsLiveness ? List.of("Liveness") : List.of(), hcfg);
-        Run refRun = runReference(base + "__sys_ref", refLayers, refSet, Map.of());
+        Judged judged = runGateReference(base + "__sys_ref", refLayers, I + "Props", needsLiveness, hcfg, Map.of());
+        PropSet refSet = judged.props();
+        Run refRun = judged.run();
         if (!refRun.kind.equals("pass"))
             throw new Setup("the reference properties fail on the reference spec of " + g.id + ": " + refRun.describe());
         List<MutantRun> runs = runMutants(base + "__sys_ref", refLayers, I + ".tla",
@@ -2368,13 +2462,24 @@ public final class Tla {
             "CONSTANTS", "DOMAIN", "ELSE", "ENABLED", "EXCEPT", "EXTENDS", "FALSE", "IF", "IN", "INSTANCE", "LAMBDA", "LET",
             "LOCAL", "MODULE", "OTHER", "STRING", "SUBSET", "THEN", "THEOREM", "TRUE", "UNCHANGED", "UNION", "VARIABLE",
             "VARIABLES", "WITH", "SF_", "WF_");
-    /** AUTHORING §7.12: what code under impl/ may not do. No network, no processes, no files, no threads. */
+    /**
+     * AUTHORING §7.12: what code under impl/ may not do. No network, no processes, no files, no threads.
+     * A line lint catches honest mistakes and lazy shortcuts; it is not a sandbox, and determined code
+     * can get past it. Code you do not trust needs isolation from the operating system as well.
+     */
     static final List<String[]> PY_BANNED = List.of(
             new String[] {"^\\s*(?:import|from)\\s+(?:socket|subprocess|urllib|http|ftplib|ssl|ctypes|multiprocessing|threading|_thread|asyncio|concurrent)\\b",
                     "imports a module that can open connections, start processes or run threads"},
-            new String[] {"\\bos\\.(?:system|exec\\w*|spawn\\w*|popen|fork\\w*)\\b", "starts a process"},
+            new String[] {"^\\s*(?:import|from)\\s+(?:pathlib|shutil|tempfile|io|fileinput|glob|sqlite3|shelve|dbm|zipfile|tarfile|gzip|bz2|lzma|mmap|pty|signal)\\b",
+                    "imports a module that reads or writes files, or signals processes"},
+            new String[] {"^\\s*(?:import|from)\\s+(?:builtins|runpy|code|codeop)\\b", "imports a module that runs or rewires code"},
+            new String[] {"\\bos\\.(?:system|exec\\w*|spawn\\w*|posix_spawn\\w*|popen|fork\\w*|kill\\w*)\\b", "starts or signals a process"},
+            new String[] {"\\bos\\.(?!path\\b)\\w+", "uses os beyond os.path"},
+            new String[] {"^\\s*from\\s+os\\s+import\\b", "imports names from os"},
             new String[] {"(?<![\\w.])(?:eval|exec|compile|__import__)\\s*\\(", "runs code built from a string"},
-            new String[] {"(?<![\\w.])open\\s*\\(", "opens a file"},
+            new String[] {"(?<![\\w.])(?:getattr|setattr|delattr|globals|locals|vars)\\s*\\(", "looks names up at run time"},
+            new String[] {"__(?:builtins|dict|globals|subclasses|code|loader|spec)__", "reaches into the interpreter's internals"},
+            new String[] {"(?<!\\w)open\\s*\\(", "opens a file"},
             new String[] {"\\bimportlib\\b", "imports modules by name at run time"});
     static final String TRACE_STATS = """
             ---- MODULE TraceStats ----
@@ -2583,20 +2688,38 @@ public final class Tla {
         if (!problems.isEmpty()) {
             for (String p : problems) out.println(out.style(Style.BAD, "  " + p));
             throw new Setup("refusing to run " + rel(implDir) + ": AUTHORING §7.12 allows the standard library only, "
-                    + "with no network, processes, files or threads (" + problems.size() + " problem" + (problems.size() == 1 ? "" : "s") + " above)");
+                    + "with no network, processes, files or threads (" + problems.size() + " problem" + (problems.size() == 1 ? "" : "s") + " above). "
+                    + "The lint catches mistakes; it is not a sandbox, so read code you did not write before you run it");
         }
         String py = findPython();
         if (py == null) throw new Setup("no Python 3.10 or newer on PATH" + withoutPython);
         // -B: no __pycache__ in the chapter folder (the engine writes only under .tla-out/, AUTHORING §8.1).
         out.println("run: " + py + " -I -B " + rel(sim) + " --impl " + implName + " --seed " + seed
-                + "  (run delegated or AI-written code inside the dev container)");
+                + "  (read delegated or AI-written code before you run it; lesson 00-04 says where)");
         List<String> cmd = List.of(py, "-I", "-B", sim.toString(), "--impl", implName, "--seed", String.valueOf(seed));
         String stdout, stderr;
         int exit;
         try {
             Path errFile = vdir.resolve("sim.stderr.txt");
-            Process p = new ProcessBuilder(cmd).directory(implDir.toFile())
-                    .redirectError(ProcessBuilder.Redirect.to(errFile.toFile())).start();
+            // The child gets a minimal environment: PATH, a scratch HOME and TMPDIR,
+            // and on Windows the variables Python needs to start. No tokens or credentials are passed on.
+            ProcessBuilder pb = new ProcessBuilder(cmd).directory(implDir.toFile())
+                    .redirectError(ProcessBuilder.Redirect.to(errFile.toFile()));
+            Map<String, String> env = pb.environment();
+            Map<String, String> keep = new HashMap<>();
+            for (String k : List.of("PATH", "SYSTEMROOT", "SystemRoot", "WINDIR", "PATHEXT", "COMSPEC")) {
+                String v = System.getenv(k);
+                if (v != null) keep.put(k, v);
+            }
+            Path home = vdir.resolve("home");
+            mkdirs(home);
+            env.clear();
+            env.putAll(keep);
+            env.put("HOME", home.toString());
+            env.put("TMPDIR", home.toString());
+            env.put("TEMP", home.toString());
+            env.put("TMP", home.toString());
+            Process p = pb.start();
             p.getOutputStream().close();
             ByteArrayOutputStream buf = new ByteArrayOutputStream();
             Thread reader = new Thread(() -> {
@@ -2799,14 +2922,20 @@ public final class Tla {
         List<GateDirs> gates = new ArrayList<>();
         for (Chapter c : chapters()) {
             if (!Files.isDirectory(c.dir.resolve("gate"))) continue;
-            gates.add(gateDirs(c.nn, false, false));
-            if (Files.isDirectory(c.dir.resolve("gate/twin"))) gates.add(gateDirs(c.nn, true, false));
+            gates.add(gateDirs(c.nn, false, "gate"));
+            if (Files.isDirectory(c.dir.resolve("gate/twin"))) gates.add(gateDirs(c.nn, true, "gate"));
         }
         for (Path cp : listDir(courseRoot.resolve("checkpoints"))) {
             Matcher m = Pattern.compile("^CP(\\d+)-after-").matcher(cp.getFileName().toString());
             if (!m.find() || !Files.isDirectory(cp.resolve("spec"))) continue;
-            gates.add(gateDirs(m.group(1), false, true));
-            if (Files.isDirectory(cp.resolve("spec/twin"))) gates.add(gateDirs(m.group(1), true, true));
+            gates.add(gateDirs(m.group(1), false, "checkpoint"));
+            if (Files.isDirectory(cp.resolve("spec/twin"))) gates.add(gateDirs(m.group(1), true, "checkpoint"));
+        }
+        for (Path d : listDir(courseRoot.resolve("drills").resolve("mastery"))) {
+            Matcher m = Pattern.compile("^D(\\d+)$").matcher(d.getFileName().toString());
+            if (!m.find() || !Files.isDirectory(d)) continue;
+            gates.add(gateDirs(m.group(1), false, "drill"));
+            if (Files.isDirectory(d.resolve("twin"))) gates.add(gateDirs(m.group(1), true, "drill"));
         }
         return gates;
     }
@@ -3638,6 +3767,25 @@ public final class Tla {
             return false;
         }
 
+        /** The actions `name` is built from, transitively: for a PlusCal process, its labels. */
+        Set<String> subActions(String name) {
+            Set<String> seen = new LinkedHashSet<>();
+            java.util.ArrayDeque<Def> todo = new java.util.ArrayDeque<>();
+            Def d0 = def(name);
+            if (d0 != null) todo.add(d0);
+            while (!todo.isEmpty()) {
+                Def d = todo.poll();
+                String t = Cfg.stripComments(text(d));
+                int eq = t.indexOf("==");
+                Matcher id = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*").matcher(eq >= 0 ? t.substring(eq + 2) : t);
+                while (id.find()) {
+                    Def o = def(id.group());
+                    if (o != null && !o.name.equals(name) && !o.name.equals("Next") && isAction(o) && seen.add(o.name)) todo.add(o);
+                }
+            }
+            return seen;
+        }
+
         boolean directAction(Def d) {
             String t = Cfg.stripComments(text(d));
             int eq = t.indexOf("==");
@@ -4385,8 +4533,27 @@ public final class Tla {
         String cst = "\\* @expect: pass\n\\* @goal: violation X\nSPECIFICATION Spec\n\\* >>> GAP g1 (core): c\n\\* GAP\n\\* <<< GAP g1\n";
         expect.accept("overlay rule: a cfg header may differ", overlayProblems("s.cfg", cst, "\\* @expect: violation X\nSPECIFICATION Spec\n\\* >>> GAP g1 (core): c\nINVARIANT X\n\\* <<< GAP g1\n").isEmpty());
         expect.accept("overlay rule: a cfg body may not differ", !overlayProblems("s.cfg", cst, "\\* @expect: violation X\nINIT Init\n\\* >>> GAP g1 (core): c\nINVARIANT X\n\\* <<< GAP g1\n").isEmpty());
+        {
+            // A PlusCal process is a disjunction of its labels, and TLC's coverage names the labels.
+            ModuleText pc = new ModuleText("P", List.of("---- MODULE P ----", "VARIABLE x", "A == x' = 1", "B == x' = 2",
+                    "proc == A \\/ B", "Other == x' = 3", "Next == proc \\/ Other", "===="));
+            Run cov = new Run();
+            cov.coverage.put("A", new long[] {0, 0});
+            cov.coverage.put("B", new long[] {1, 2});
+            cov.coverage.put("Other", new long[] {0, 0});
+            expect.accept("gate coverage: a process fires when one of its labels fires", fired(cov, "proc", pc));
+            expect.accept("gate coverage: an action TLC reports with no step did not fire", !fired(cov, "Other", pc));
+            expect.accept("gate coverage: sub-actions of a process", pc.subActions("proc").equals(Set.of("A", "B")));
+            Run temporal = new Run();
+            temporal.kind = "error";
+            temporal.message = "The invariant Safety is not a state predicate (one with no primes or temporal operators).";
+            expect.accept("gate Safety: TLC's refusal of a temporal invariant is recognised", notAStatePredicate(temporal, "Safety"));
+        }
         expect.accept("normaliser: paths, pids, times", normalise("Parsing file " + courseRoot + "/x/A.tla [pid: 42] at 2026-01-02 03:04:05 /tmp/tlc-123/N.tla")
                 .equals("Parsing file x/A.tla [pid] at <time> <tmp>/N.tla"));
+        expect.accept("normaliser: a child JVM's private temp folder", normalise("Parsing file /tmp/tla-4711/tlc-123/Naturals.tla")
+                .equals("Parsing file <tmp>/Naturals.tla"));
+        expect.accept("exec: only a JVM gets a private temp folder", isJava(List.of("/opt/jdk/bin/java", "-version")) && isJava(List.of("C:\\jdk\\bin\\java.exe")) && !isJava(List.of("node", "x.mjs")));
 
         // Then every command, each in a child engine process. Besides the pristine fixture (F) there
         // are three copies under .tla-out/selftest/: the learner solved everything (S), solved it but
@@ -4430,6 +4597,7 @@ public final class Tla {
                 new String[] {"F", "1", "skipped: write your properties in TurnstileProps.tla first", "check", "--gate", "90"},
                 new String[] {"F", "1", "gate not passed", "check", "--gate", "90", "--twin"},
                 new String[] {"S", "0", "gate passed", "check", "--gate", "90"},
+                new String[] {"F", "2", "no mastery drill D1 under drills/mastery/", "check", "--drill", "1"},
                 new String[] {"S", "0", "goal met: pass", "check", "90-01-ex1"},
                 new String[] {"M", "1", "g1 still has its GAP marker", "check", "90-01-ex1"},
                 new String[] {"V", "1", "Mutant 1: Checks passed against Limit", "check", "--gate", "90"},
@@ -4460,7 +4628,8 @@ public final class Tla {
                 new String[] {"F", "1", "expected trace-rejected at=2, got trace-rejected at=3", "check", "scratch/validate/TallyTrace.wrongat.cfg"},
                 new String[] {"F", "1", "EmptyTrace has no initial state (Init allows none)", "validate", "--log", vlog + "tally-seed1.ndjson",
                         "--spec", "scratch/validate/EmptyTrace.cfg"},
-                new String[] {"F", "2", "refusing to run scratch/validate-lint/impl", "validate", "scratch/validate-lint/impl/bad.py"}));
+                new String[] {"F", "2", "refusing to run scratch/validate-lint/impl", "validate", "scratch/validate-lint/impl/bad.py"},
+                new String[] {"F", "2", "refusing to run scratch/validate-lint/files/impl", "validate", "scratch/validate-lint/files/impl/writes.py"}));
         if (findPython() != null) {
             runs.add(new String[] {"F", "0", "trace accepted: the spec matched all 4 entries", "validate", "scratch/validate/impl/tally.py", "--seed", "2"});
             // An implementation in a subfolder of impl/: the trace cfg is found from the enclosing impl/, with no --spec.
@@ -4493,10 +4662,18 @@ public final class Tla {
         return failures.isEmpty() ? 0 : 1;
     }
 
-    /** How a child engine is launched: compiled classes if the shim cached them, else the source file. */
+    /**
+     * How a child engine is launched: from the compiled classes this engine runs from (the shim's
+     * cache folder for this exact source), else from the source file.
+     */
     String engineClassPath() {
-        Path classes = toolRoot.resolve(".tools/engine");
-        if (Files.isRegularFile(classes.resolve("Tla.class"))) return classes.toString();
+        try {
+            var src = Tla.class.getProtectionDomain().getCodeSource();
+            if (src != null) {
+                Path classes = Path.of(src.getLocation().toURI());
+                if (Files.isRegularFile(classes.resolve("Tla.class"))) return classes.toString();
+            }
+        } catch (Exception ignored) { }
         return toolRoot.resolve("scripts/Tla.java").toString();
     }
 }

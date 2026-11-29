@@ -8,11 +8,9 @@ gate: true
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # 08 · Messages in a world that loses them
 
-The network loses messages, delivers some twice, and hands them over in a different order from the one they were sent in. How do you model reordering without writing a single line about it?
+The network loses messages, delivers some twice, and delivers others out of order. How do you model reordering without a line about it?
 
-With a set. This chapter models a network as the set of messages in flight, and then watches how much that one choice gives you for free: every arrival order, duplicates whenever the receiver leaves a message in the set, and loss whenever it never takes one. You will see where a set is the wrong container, what a queue promises and what it costs you to believe it, why a famous protocol depends on that promise, and how an idempotent receiver turns "at least once" into the effect of "once".
-
-The goals: messages as a set; loss and duplication by not removing; sets, bags and queues, and what each can express; idempotence.
+With a set. This chapter models a network as the set of messages in flight, and shows what that one choice gives you for free: every arrival order, duplicates whenever the receiver leaves a message in the set, and loss whenever it never takes one. You will see where a set is the wrong container, what a queue promises and what believing it costs, why the alternating bit protocol depends on that promise, and how an idempotent receiver turns "at least once" into the effect of "once".
 
 ## Before you start
 
@@ -30,7 +28,7 @@ The goals: messages as a set; loss and duplication by not removing; sets, bags a
 | 08-04 | Alternating bit | A correct protocol fails when its channel stops keeping order | core |
 | 08-05 | Idempotent retries | Idempotency keys, the TaskBoard over a network; milestone 3 | essentials |
 
-Each lesson has a Warm-up and a Core exercise in `exercises/`. 08-03 adds a Stretch: a channel that keeps order but loses and duplicates. `exercises/mx-score-feed/` (`08-mx`) mixes this chapter with earlier ones.
+Each lesson has a Warm-up and a Core exercise in `exercises/`. 08-03 adds a Stretch: a channel that keeps order but loses and duplicates. `exercises/mx-score-feed/` (`08-mx`) mixes in earlier chapters.
 
 ## What else is here
 

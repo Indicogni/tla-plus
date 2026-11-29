@@ -1,6 +1,6 @@
 solutions/12-state-space-and-evidence/exercises/04-ex1-the-silent-simulation/RecantingCommit  RecantingCommit.cfg  (Participants={p1, p2, p3})
 parse ok
-model check: invariant Consistent violated; trace has 7 states (6 steps); 1677 states generated
+model check: invariant Consistent violated; trace has 7 states (6 steps)
 expected outcome met: violation Consistent
 trace (changed variables only; ./tla trace --full shows all):
   1  Init         part = (p1 :> "working" @@ p2 :> "working" @@ p3 :> "working"), coord = "collecting", sent = {}

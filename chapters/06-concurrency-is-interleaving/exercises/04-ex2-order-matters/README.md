@@ -18,6 +18,4 @@ A teammate wrote Peterson's algorithm from memory. To enter, a process makes two
 
 Hints: `HINTS.md`, under "06-04-ex2 hint 1" to "hint 3". The solution is in `solutions/chapters/06-concurrency-is-interleaving/exercises/04-ex2-order-matters/`; open it after you have an answer of your own.
 
-If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
-
 Done when: `./tla check 06-04-ex2` prints "goal met: pass".

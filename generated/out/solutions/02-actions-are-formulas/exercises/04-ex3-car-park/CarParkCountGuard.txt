@@ -1,0 +1,7 @@
+solutions/02-actions-are-formulas/exercises/04-ex3-car-park/CarParkCountGuard  CarParkCountGuard.cfg
+parse ok
+model check: action property OneCarAtATime violated; trace has 2 states (1 steps); 3 distinct states
+expected outcome met: property OneCarAtATime
+trace (changed variables only; ./tla trace --full shows all):
+  1  Init   cars = 0, barrier = "down", sign = "free"
+  2  Enter  cars: 0 -> 1

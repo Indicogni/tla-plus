@@ -30,4 +30,6 @@ Hints: `HINTS.md`, under "03-05-ex3 hint 1" to "hint 3". The solution is in `sol
 
 If TLC finds no violation but an action never fires or a witness is not reached, `./tla` prints "goal not met" and exits with code 1.
 
+There is no course grader here: the check runs your cfg, so it checks only the invariants you named. An oven whose `OpenDoor` leaves the element on passes if your cfg leaves out `DoorInterlock`. Step 4 is where you confirm the interlock is checked. <!-- lint-allow: number reason=a step number of this README's list, not a count -->
+
 Done when: `./tla check 03-05-ex3` prints "goal met: pass".

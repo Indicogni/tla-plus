@@ -157,7 +157,7 @@ function build(fig, data, api) {
   const pick = h('select', { class: 'btn', id: `${uid}-item` }, items.map((it, k) => h('option', { value: String(k), text: it.title })));
   const head = h('p', { class: 'pl-meta' });
   const msgBox = h('details', { class: 'pl-msg' });
-  const code = h('ol', { class: 'pl-code', role: 'group', 'aria-label': 'The spec, one button per line. Up and down arrows move; Space or Enter flags a line; slash jumps to the tag.' });
+  const code = h('ol', { class: 'pl-code', 'aria-label': 'The spec, one button per line. Up and down arrows move; Space or Enter flags a line; slash jumps to the tag.' });
   const flagCount = h('p', { class: 'pl-count small', 'aria-live': 'off' });
   const tagSel = h('select', { class: 'btn pl-tag', id: `${uid}-tag` }, h('option', { value: '', text: 'Choose a tag…' }));
   const grouped = new Set();
@@ -184,7 +184,7 @@ function build(fig, data, api) {
     msgBox.hidden = !it.message;
     if (it.message) {
       msgBox.replaceChildren(h('summary', { text: 'The assistant’s message' }),
-        h('pre', { class: 'pl-pre' }, it.message.map((l) => h('span', { class: /^<!--.*-->$/.test(l.trim()) ? 'pl-line muted' : 'pl-line', text: `${l}\n` }))));
+        h('pre', { class: 'pl-pre', tabindex: '0' }, it.message.map((l) => h('span', { class: /^<!--.*-->$/.test(l.trim()) ? 'pl-line muted' : 'pl-line', text: `${l}\n` }))));
     }
   }
 
@@ -273,7 +273,7 @@ function build(fig, data, api) {
     const bad = it.item.verdict === 'flawed' || (it.verdict && it.verdict.holds === false);
     const kids = [h('h4', { class: 'pl-h', id: `${uid}-rh`, text: 'What the tools said' })];
     kids.push(h('p', { class: `verdict ${bad ? 'violated' : 'holds'}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: bad ? '✗' : '✓' }), headline(it)));
-    if (it.output) kids.push(h('p', { class: 'lbl', text: 'Report from ./tla check' }), h('pre', { class: 'pl-pre pl-out' }, it.output.map((l) => `${l}\n`).join('')));
+    if (it.output) kids.push(h('p', { class: 'lbl', text: 'Report from ./tla check' }), h('pre', { class: 'pl-pre pl-out', tabindex: '0' }, it.output.map((l) => `${l}\n`).join('')));
     if (it.trace) kids.push(h('p', { class: 'lbl', text: 'TLC’s trace' }), renderTrace(it.trace));
     const pointed = pointedLines(it);
     const last = it.trace?.steps?.[it.trace.steps.length - 1];

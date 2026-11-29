@@ -1,0 +1,3 @@
+{"#":"Hand-written for exercise 14-03-ex2: a flush logged while the server is down. SPDX-License-Identifier: MIT"}
+{"op":"crash"}
+{"op":"flush","n":0}

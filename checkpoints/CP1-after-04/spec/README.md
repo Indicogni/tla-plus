@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # CP1 spec · The bike dock
 
-**Tier:** checkpoint. **Time:** about 60 minutes. Graded by `./tla check --checkpoint 1` and by the three other cfgs in this folder. No AI for this one: write the spec and both properties yourself.
+**Tier:** checkpoint. **Time:** about 60 minutes. Graded by `./tla check --checkpoint 1` and by the four cfgs in this folder.
 
 ## The requirement
 
@@ -14,7 +14,7 @@ Above the slots hangs a sign that says either "bikes" or "empty", so that people
 The operator has two requirements, and you write each one in `BikeDockProps.tla`:
 
 - `Safety`: **no bike is ever lost or counted twice, and the sign never lies.**
-- `OneAtATime`: **bikes move one at a time.** No step moves two bikes, however the counts come out afterwards.
+- `OneAtATime`: **bikes move one at a time.** Judged by the counts, no step may look like two bikes moving, even when the total and the sign stay right.
 
 Turning those sentences into formulas is your job. Write them in terms of `Slots` and `Fleet`, never the grader's numbers: `BikeDockProps.cfg` and the shortcut cfgs run with other constants, so a typed-in 3 fails there.
 
@@ -46,7 +46,7 @@ The skeleton's first run stops with a TLC error. Read each message you meet on t
 The grader judges only `Safety` among your properties, so `OneAtATime` has its own cfgs, which you run on the folder:
 
 - `BikeDockProps.cfg`: both properties hold on your spec, with `Slots = 3` and `Fleet = 4`.
-- `MCShortcuts.trolley.cfg` and `MCShortcuts.group.cfg`: a teammate's two shortcuts, a mechanic who docks two bikes in one step and two riders who rent in one step. Each keeps the count right and the sign honest, so `Safety` holds, and each is expected to violate `OneAtATime`. A property that misses either one is too weak.
+- `MCShortcuts.trolley.cfg` and `MCShortcuts.group.cfg`: a teammate's two shortcuts, a mechanic who docks two bikes in one step and two riders who rent in one step. Each keeps the count right and the sign honest, so `Safety` holds, and each is expected to violate `OneAtATime`. A property that misses either one is too weak; one that catches both can still be wrong, so compare yours with the solution after you have committed.
 
 Run both from the repository root:
 
@@ -57,4 +57,4 @@ Run both from the repository root:
 
 Done when: the grader prints "gate passed", and the second command prints "goal met" for each of the four cfgs.
 
-There are no hint files: the checkpoint measures what you can do alone. The grader's notes on a failed run are feedback on an answer you have already committed to. If it does not pass, revisit the lessons it names. The twin, in `twin/`, is the same task in another domain: take it at least a day after a failed attempt here.
+If it does not pass, revisit the lessons the grader names. The twin, in `twin/`, is the same task in another domain: take it at least a day after a failed attempt here.

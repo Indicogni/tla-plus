@@ -36,7 +36,7 @@ band: other | If you divided by the six orderings of three workers, you assumed 
 ```commit
 id: b
 kind: choice
-prompt: What does ./tla report for MCRelay.cfg?
+prompt: Relay.cfg reports EventuallyFinished violated by an endless relay of two weakly fair runners. MCRelay.cfg runs the same check with a symmetry set over the runners. What does ./tla report for MCRelay.cfg?
 choice: x | The same violation: the runners are interchangeable, so the reduction is sound. | misc=symmetry-always-sound
 choice: y | No violation, with a warning from TLC. | correct
 choice: z | A deadlock: once the two unfinished states are one state, a grab leads nowhere new. | misc=symmetry-changes-behavior
@@ -96,7 +96,7 @@ Everywhere a single element of the set can be named. In the cfg: a constant assi
 The second trap is subtler, because it catches a symmetry that is perfectly sound for invariants.
 
 :::tlc src=chapters/12-state-space-and-evidence/specs/MCRelay.cfg
-With a `SYMMETRY` set, TLC warns: "Declaring symmetry during liveness checking is dangerous. It might cause TLC to miss violations of the stated liveness properties. Please check liveness without symmetry defined." A liveness check searches for a loop of states. A symmetry reduction keeps one state per orbit, and the loops of the reduced graph need not correspond to loops of the real one, so a real violation can vanish (M17).
+With a `SYMMETRY` set, TLC warns: "Declaring symmetry during liveness checking is dangerous. It might cause TLC to miss violations of the stated liveness properties. Please check liveness without symmetry defined." A liveness check searches for a loop of states. A symmetry reduction keeps one state per orbit, and the loops of the reduced graph need not correspond to loops of the real one, so a real violation can vanish.
 :::
 
 Here is how it vanished in `Relay`. Without symmetry, the lasso is: one runner holds the baton, the other grabs it, the first grabs it back, for ever. Each runner takes a step again and again, so weak fairness is satisfied, and the job is never done.
@@ -107,7 +107,7 @@ Call the kept state A: runner A holds the baton. From A, the only relay step is 
 
 So the rule from 12-01 earns its keep: symmetry in the safety cfg, never in the liveness cfg. By the course's convention, a cfg with both `SYMMETRY` and `PROPERTY` carries a `\* @lint-allow: symmetry-liveness reason=…` header line that says why. Nothing enforces that convention yet, so check your liveness cfgs yourself. `MCRelay.cfg` carries the line because it is wrong on purpose.
 
-Symmetry is the reduction an assistant is most likely to suggest, because it is a one-line change that makes a check faster. This chapter's AI item is exactly that. Be most suspicious of suggestions that make checks faster.
+Symmetry is a one-line change that makes a check faster, which makes it an easy suggestion for anyone, assistant or teammate, to make. This chapter's AI item is exactly that.
 
 :::did-not-show
 The symmetric board run checked one representative per orbit, which is complete only because no constant, action or property tells workers apart. Roles, priorities or a named worker break that. No symmetric run here says anything about liveness. The counts hold for three tasks and three or four workers, and for nothing larger.

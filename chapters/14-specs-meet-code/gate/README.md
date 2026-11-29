@@ -17,7 +17,7 @@ The service's contract says that a pick or a move may take only units that are i
 
 Two shifts' logs are in `logs/north.ndjson` and `logs/south.ndjson`. The skeleton already holds both as `TraceNorth` and `TraceSouth`, so the modules need no generated `TraceLog`. `Trace` is the north log; a cfg can switch it with `CONSTANT Trace <- TraceSouth`.
 
-Write `TypeOK`, `Init` and the three matchers in `BinTrace.tla`, so that each step matches the next line under the contract and checks what the service logged. Write the cfg. In `BinTraceProps.tla`, write the warehouse's rule as `Safety`: **no bin ever holds less than nothing.** Then decide which of the two logs diverges, and at which line, and write the answer as `Divergence`.
+Write `TypeOK`, `Init` and the three matchers in `BinTrace.tla`, so that each step matches the next line under the contract and checks what the service logged. Write the cfg. In `BinTraceProps.tla`, write the warehouse's rule as `Safety`: **no bin ever holds less than nothing.** Then decide which of the two logs diverges, and at which entry (the k-th record; the file's first line is a comment, not a record), and write the answer as `Divergence`.
 
 ## Required interface
 
@@ -29,15 +29,15 @@ Write `TypeOK`, `Init` and the three matchers in `BinTrace.tla`, so that each st
 | Supplied | `vars`, `Entry`, `Next`, `Spec`, the witness `Accepted` |
 | You write | `TypeOK`, `Init`, and the matchers `Restock`, `Pick`, `Move` (no parameters) |
 | Cfg (`BinTrace.cfg`) | checks the north log, must pass with every action firing and `Accepted` reached |
-| Properties (`BinTraceProps.tla`) | `Safety`, a state predicate; `Divergence`, a pair `<<"north" or "south", line>>` |
+| Properties (`BinTraceProps.tla`) | `Safety`, a state predicate; `Divergence`, a pair `<<"north" or "south", entry>>` |
 
 ## What the grader checks
 
 1. Every name in the table exists.
 2. Your own cfg passes on the north log, with every action firing and `Accepted` reached.
-3. Hidden checks hold on your spec replaying the log that diverges: the replay stops at the right line, no bin goes below empty, and `Divergence` names the right log and line. During that replay the grader also tries your `Pick` and `Move` on steps of its own choosing, each one a step the contract forbids or a step whose `left` disagrees with the spec, and your matchers must refuse every one. It also evaluates your `Safety` at states that break the rule, one for each bin.
+3. Hidden checks hold on your spec replaying the log that diverges: the replay stops at the right entry, no bin goes below empty, and `Divergence` names the right log and line. During that replay the grader also tries your `Pick` and `Move` on steps of its own choosing, each one a step the contract forbids or a step whose `left` disagrees with the spec, and your matchers must refuse every one. It also evaluates your `Safety` at states that break the rule, one for each bin.
 4. Every matcher fires under the hidden checks.
-5. The hidden witness is reached: the replay gets as far as the line before the divergence.
+5. The hidden witness is reached: the replay gets as far as the entry before the divergence.
 6. Your `Safety` holds on the reference TraceSpec, and is violated by every hand mutant, each a TraceSpec that checks the contract wrongly. A mutant that survives is named, with the lesson to revisit.
 
 A failed hidden check is named, with the lesson to revisit. The grader does not show the steps it tried.
